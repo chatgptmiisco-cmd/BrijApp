@@ -14,6 +14,37 @@ on a phone.
 
 ---
 
+## 0. Pending owner action — EAS environment variables (do before relying on any cloud build)
+
+`apps/mobile/eas.json` now sets only `EXPO_ENV` per profile. Nothing else reaches a cloud build, because
+`.env` is git-ignored and not uploaded. Until the variables below exist in EAS, cloud builds behave like this:
+
+| Build         | Without the variables                                                                          |
+| ------------- | ---------------------------------------------------------------------------------------------- |
+| `development` | Works (`dev` needs no Supabase), but EAS Update is **off** (no project ID)                     |
+| `preview`     | Opens to the **configuration-error screen** (staging requires the Supabase URL and key)        |
+| `production`  | Same configuration-error screen; do not ship until the variables exist                         |
+
+The environment name itself is safe: `app.config.ts` derives `dev` / `staging` / `production` from the EAS
+build profile when `EXPO_PUBLIC_APP_ENV` is absent, and the app reads the value baked into its config.
+
+**To do** (run once per environment `development`, `preview`, `production`, from `apps/mobile`):
+
+```
+npx eas-cli env:create --name EAS_PROJECT_ID --value ec4da5c6-95ef-4fb7-bbfb-d370a34231f4 --environment <env> --visibility plaintext
+npx eas-cli env:create --name EAS_OWNER --value miiscoapp --environment <env> --visibility plaintext
+npx eas-cli env:create --name EXPO_PUBLIC_SUPABASE_URL --value https://dptvnpbwbmyjwydqevyh.supabase.co --environment <env> --visibility plaintext
+npx eas-cli env:create --name EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY --value <publishable key from apps/mobile/.env> --environment <env> --visibility plaintext
+```
+
+- **Never** create a `service_role` / secret key here; the app refuses to start if it finds one.
+- If a build still does not see the variables, add `"environment": "<env>"` to that profile in `eas.json`
+  (EAS normally picks it from the profile name; not verified for this CLI version).
+- Only one Supabase project exists and it is treated as staging. Do not point `production` at it for a real
+  release: create a separate production project first (§4).
+- After creating the variables, make a **new build**; existing builds cannot pick them up. Config values
+  such as the app ID are native and need a rebuild; JS-only changes can ship as an EAS update.
+
 ## 1. Where we are, in one table
 
 | Phase | Area                      | State                                                                         |
