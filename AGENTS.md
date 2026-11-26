@@ -1,4 +1,4 @@
-# Mera Braj — engineering instructions (Codex, Claude Code, humans)
+# Mera Brij — engineering instructions (Codex, Claude Code, humans)
 
 ## Source of truth
 

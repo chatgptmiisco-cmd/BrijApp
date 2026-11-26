@@ -2,7 +2,7 @@
   "name": "mera-braj",
   "private": true,
   "version": "0.1.0",
-  "description": "Mera Braj — mobile application monorepo (Phases 01-16 mobile scope only; no admin portal yet)",
+  "description": "Mera Brij — mobile application monorepo (Phases 01-16 mobile scope only; no admin portal yet)",
   "workspaces": [
     "apps/*",
     "packages/*"

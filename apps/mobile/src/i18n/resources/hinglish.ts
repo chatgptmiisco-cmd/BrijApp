@@ -3,7 +3,7 @@ import type { Resources } from './en';
 /** Hinglish (natural Roman-script Hindi) — DRAFT: awaits native-speaker review. */
 const hinglish: Resources = {
   common: {
-    appName: 'Mera Braj',
+    appName: 'Mera Brij',
     continue: 'Aage badhein',
     back: 'Peeche',
     cancel: 'Radd karein',
@@ -53,7 +53,7 @@ const hinglish: Resources = {
     },
     sankalp: { name: 'Mera Sankalp', tagline: 'Aapke apne aadhyatmik sankalp, poori tarah nijee.' },
     parivar: {
-      name: 'Mera Braj Parivar',
+      name: 'Mera Brij Parivar',
       tagline: 'Apne shehar ke bhakton se asli gatividhiyon ke zariye milein.',
     },
     seva: {
@@ -66,7 +66,7 @@ const hinglish: Resources = {
     heroTitle: 'Aap jahan bhi hon, Braj aapke saath hai.',
     startParikrama: 'Parikrama Shuru Karein',
     startParikramaSoon: 'Yatra recording is version mein abhi uplabdh nahin hai.',
-    modulesTitle: 'Mera Braj mein sab kuch',
+    modulesTitle: 'Mera Brij mein sab kuch',
     modulesSubtitle: 'Braj se jude rehne ke chhah tareeke.',
     newUserNote: 'Abhi kuch darj nahin hua hai. Aapki yatraein aur sankalp yahan dikhenge.',
   },
@@ -184,7 +184,7 @@ const hinglish: Resources = {
       'Aapke phone mein location band hai. Phone ki settings mein ise chalu karein, phir dobara koshish karein.',
     permFgTitle: 'Recording ke dauran location ki anumati dein',
     permFgBody:
-      'Aap kitna chale, yeh naapne ke liye Mera Braj ko aapki location chahiye. Yeh sirf us yatra mein use hoti hai jo aap shuru karte hain.',
+      'Aap kitna chale, yeh naapne ke liye Mera Brij ko aapki location chahiye. Yeh sirf us yatra mein use hoti hai jo aap shuru karte hain.',
     permBgTitle: 'Screen lock hone par bhi recording jaari rakhein?',
     permBgBody:
       'Agar aap location "hamesha" ki anumati dete hain, to phone lock hone ya doosra app khulne par bhi recording chalti reh sakti hai. Aap mana bhi kar sakte hain; tab app khula rehne tak recording hogi.',
@@ -254,7 +254,7 @@ const hinglish: Resources = {
     sharePreviewTitle: 'Share ka preview',
     sharePrivacy:
       'Is sandesh mein koi marg, location ya phone number nahin hai. Share karne se pehle jaanch lein.',
-    shareMessage: '{{name}} · {{distance}} km ({{source}}) · {{date}} · Mera Braj',
+    shareMessage: '{{name}} · {{distance}} km ({{source}}) · {{date}} · Mera Brij',
     km: '{{value}} km',
     notFound: 'Yeh yatra nahin mili.',
   },
@@ -270,7 +270,7 @@ const hinglish: Resources = {
       'Isse humein samajh aata hai ki kaun si suvidhayein kaam ki hain. Ismein aapki location, naam, phone number ya aapka likha kuch bhi shamil nahin hota.',
     marketingTitle: 'Updates aur offers',
     marketingBody:
-      'Mera Braj ke baare mein kabhi-kabhar khabrein. App chalane ke liye iski kabhi zaroorat nahin.',
+      'Mera Brij ke baare mein kabhi-kabhar khabrein. App chalane ke liye iski kabhi zaroorat nahin.',
     toggleLabel: '{{name}}, {{state}}',
     on: 'chalu',
     off: 'band',
@@ -282,7 +282,7 @@ const hinglish: Resources = {
     appearance: 'Roop-rang',
     theme: {
       title: 'Theme',
-      subtitle: 'Mera Braj kaisa dikhe, chunein. Badlav turant lagu hote hain.',
+      subtitle: 'Mera Brij kaisa dikhe, chunein. Badlav turant lagu hote hain.',
       system: 'Mere phone ke anusaar',
       systemDescription: 'Din mein halki, phone dark hone par Shyam',
       vrindavan: 'Vrindavan',

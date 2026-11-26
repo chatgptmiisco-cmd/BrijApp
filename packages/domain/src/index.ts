@@ -4,7 +4,7 @@
  * docs/PRODUCT_SPEC.md (sections 13 and 28). Do not introduce alias entities (`journeys`, `ngos`...).
  */
 
-export type AppEnvironment = 'local' | 'staging' | 'production';
+export type AppEnvironment = 'dev' | 'staging' | 'production';
 
 /** Local data partition: a guest device owner, or an authenticated account. */
 export type OwnerKind = 'guest' | 'account';

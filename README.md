@@ -1,4 +1,4 @@
-# Mera Braj | मेरा ब्रज
+# Mera Brij | मेरा ब्रज
 
 Mobile application (Android + iOS) connecting devotees with Braj through six modules: **Yatra**
 (offline GPS journeys), **Shravan** (nearby audio stories), **Passport**, **Sankalp**, **Parivar**
@@ -50,17 +50,18 @@ development build (`expo-dev-client`). Native dependency changes require rebuild
 
 ## Configuration
 
-Public client config only (see [`.env.example`](.env.example)). `EXPO_PUBLIC_APP_ENV` = `local` |
-`staging` | `production`; staging/production require an https Supabase URL and a publishable key.
+Public client config only (see [`.env.example`](.env.example)). `EXPO_PUBLIC_APP_ENV` = `dev` |
+`staging` | `production` (defaults to `dev` when unset: development builds and Expo Go; `staging` = preview
+build; `production` = production build); staging/production require an https Supabase URL and a publishable key.
 **Never** put a service-role/secret key in any `EXPO_PUBLIC_*` variable — the app refuses to start
 with a configuration error screen if it detects one. Secrets live only in Supabase function secrets
 or the CI secret manager.
 
-Each environment installs as its own app (`com.merabraj.app[.staging|.dev]`) so builds never share
+Each environment installs as its own app (`com.merabrij.app[.staging|.dev]`) so builds never share
 data or backends.
 
 ## EAS profiles (`apps/mobile/eas.json`)
 
-`development` (dev client, internal APK, env `local`) · `preview` (internal, env `staging`) ·
+`development` (dev client, internal APK, env `dev`) · `preview` (internal, env `staging`) ·
 `production` (env `production`). No cloud build, submission or OTA update has been performed, and
 none may be without owner approval.

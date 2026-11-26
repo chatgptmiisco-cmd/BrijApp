@@ -10,5 +10,5 @@ Owner-supplied visual references for Phase 02. **Not bundled in the app.**
 | `ui-ref-audio-player.jpg`          | Third-party music-player marketing image                                              | Reference for the full-screen audio player and mini player. Do not copy.         |
 
 The three `ui-ref-*` images show other companies' products and artwork. They are inspiration only;
-the Mera Braj identity must be original (owner's prompt §6). The Radha-Krishna miniature painting is in
+the Mera Brij identity must be original (owner's prompt §6). The Radha-Krishna miniature painting is in
 `apps/mobile/assets/images/braj/` and is tracked in `docs/CONTENT_ASSET_REGISTER.md`.

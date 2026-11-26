@@ -19,7 +19,7 @@ _Last updated: 2026-11-26_
 | 07    | Braj Shravan                | Not started                                                                                      |
 | 08    | Braj Passport               | Not started                                                                                      |
 | 09    | Mera Sankalp                | **Implemented — verification pending** (reminders and Yatra-credit not yet)                      |
-| 10    | Mera Braj Parivar           | Not started                                                                                      |
+| 10    | Mera Brij Parivar           | Not started                                                                                      |
 | 11    | Meri Seva                   | Not started                                                                                      |
 | 12    | Donations (gated)           | Not started                                                                                      |
 | 13    | Cross-module integration    | Not started                                                                                      |
@@ -385,7 +385,7 @@ or directory`. Cause: Windows 260-character path limit — CMake object paths un
 
 1. Followed the owner's prompt for the five-tab layout and theme palettes over the older spec (ADR-003,
    KNOWN_LIMITATIONS §C).
-2. Placeholder bundle ID `com.merabraj.app` (ADR-005) — **owner to confirm**.
+2. Placeholder bundle ID `com.merabrij.app` (ADR-005) — **owner to confirm**.
 3. Removed the Expo template's `.claude/settings.json` (it enabled a third-party plugin) and nested
    `.git` created by the scaffolder.
 

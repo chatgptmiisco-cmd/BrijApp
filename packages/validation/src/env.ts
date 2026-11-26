@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const APP_ENVIRONMENTS = ['local', 'staging', 'production'] as const;
+export const APP_ENVIRONMENTS = ['dev', 'staging', 'production'] as const;
 export type AppEnvironment = (typeof APP_ENVIRONMENTS)[number];
 
 export interface ClientEnv {
@@ -69,13 +69,13 @@ export function isPrivilegedSupabaseKey(key: string): boolean {
 
 /**
  * Validate public client configuration. Fails with human-readable issues (never echoing a key):
- * - APP_ENV is required and must be a known environment.
+ * - APP_ENV defaults to `dev` when unset (development builds and Expo Go); if set it must be known.
  * - staging/production require a https Supabase URL and publishable key.
  * - a privileged key is always rejected, in every environment.
  */
 export function parseClientEnv(raw: RawClientEnv): ClientEnvResult {
   const candidate = {
-    appEnv: emptyToUndefined(raw.EXPO_PUBLIC_APP_ENV),
+    appEnv: emptyToUndefined(raw.EXPO_PUBLIC_APP_ENV) ?? 'dev',
     supabaseUrl: emptyToUndefined(raw.EXPO_PUBLIC_SUPABASE_URL),
     supabasePublishableKey: emptyToUndefined(raw.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY),
   };
@@ -94,7 +94,7 @@ export function parseClientEnv(raw: RawClientEnv): ClientEnvResult {
 
   const { appEnv, supabaseUrl, supabasePublishableKey } = parsed.data;
   const issues: string[] = [];
-  const strict = appEnv !== 'local';
+  const strict = appEnv !== 'dev';
 
   if (supabaseUrl !== undefined) {
     if (!HTTP_URL.test(supabaseUrl)) {

@@ -1,4 +1,4 @@
-# Remaining work — Mera Braj
+# Remaining work — Mera Brij
 
 _Compiled 2026-11-26 from a read-only audit of the Master Specification V2, Architecture V1, Product
 Enhancements and the Mobile-First Roadmap against the repository. Baseline: `DEVELOPMENT_PROGRESS.md`._
@@ -226,7 +226,7 @@ store policy and payment-provider approvals. Does not block the six non-monetary
 
 ## 14. External decisions and assets (not code)
 
-SMS/OTP provider (India DLT) · map provider · final bundle ID (`com.merabraj.app` is a placeholder) · brand
+SMS/OTP provider (India DLT) · map provider · final bundle ID (`com.merabrij.app` is a placeholder) · brand
 legal entity · hosting region · separate production project · iOS: Mac + Apple Developer account · EAS cloud
 build approval · real Braj route survey and Govardhan geography · reviewed spiritual scripts, narration and
 temple-media rights, content advisers · native-speaker review of Hindi/Hinglish copy · legal review of terms,

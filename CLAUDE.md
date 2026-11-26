@@ -1,4 +1,4 @@
-# Claude Code — Mera Braj
+# Claude Code — Mera Brij
 
 Follow `AGENTS.md` (canonical rules) and the documents it names. Read `docs/DEVELOPMENT_PROGRESS.md`
 first to see what is done, what is only "implemented — verification pending", and what is blocked, so

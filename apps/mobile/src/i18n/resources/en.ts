@@ -7,7 +7,7 @@
  */
 const en = {
   common: {
-    appName: 'Mera Braj',
+    appName: 'Mera Brij',
     continue: 'Continue',
     back: 'Back',
     cancel: 'Cancel',
@@ -66,7 +66,7 @@ const en = {
     heroTitle: 'Braj is with you, wherever you are.',
     startParikrama: 'Start Parikrama',
     startParikramaSoon: 'Journey recording is not available in this build yet.',
-    modulesTitle: 'Everything in Mera Braj',
+    modulesTitle: 'Everything in Mera Brij',
     modulesSubtitle: 'Six ways to stay connected with Braj.',
     newUserNote: 'Nothing has been recorded yet. Your journeys and goals will appear here.',
   },
@@ -182,7 +182,7 @@ const en = {
       'Location is switched off on your phone. Turn it on in your phone settings, then try again.',
     permFgTitle: 'Allow location while you record',
     permFgBody:
-      'Mera Braj needs your location to measure the distance you walk. It is used only during a journey you start.',
+      'Mera Brij needs your location to measure the distance you walk. It is used only during a journey you start.',
     permBgTitle: 'Keep recording with the screen locked?',
     permBgBody:
       'If you allow location "all the time", recording can continue when your phone is locked or you open another app. You can say no and still record while this app stays open.',
@@ -251,7 +251,7 @@ const en = {
     shareCta: 'Share',
     sharePreviewTitle: 'Share preview',
     sharePrivacy: 'This message has no route, location or phone number. Check it before you share.',
-    shareMessage: '{{name}} · {{distance}} km ({{source}}) · {{date}} · Mera Braj',
+    shareMessage: '{{name}} · {{distance}} km ({{source}}) · {{date}} · Mera Brij',
     km: '{{value}} km',
     notFound: 'This journey could not be found.',
   },
@@ -266,7 +266,7 @@ const en = {
     analyticsBody:
       'Helps us see which features are useful. Never includes your location, name, phone number or anything you write.',
     marketingTitle: 'Updates and offers',
-    marketingBody: 'Occasional news about Mera Braj. You never need this to use the app.',
+    marketingBody: 'Occasional news about Mera Brij. You never need this to use the app.',
     toggleLabel: '{{name}}, {{state}}',
     on: 'on',
     off: 'off',
@@ -278,7 +278,7 @@ const en = {
     appearance: 'Appearance',
     theme: {
       title: 'Theme',
-      subtitle: 'Choose how Mera Braj looks. Changes apply immediately.',
+      subtitle: 'Choose how Mera Brij looks. Changes apply immediately.',
       system: 'Match my phone',
       systemDescription: 'Light by day, Shyam when your phone is dark',
       vrindavan: 'Vrindavan',

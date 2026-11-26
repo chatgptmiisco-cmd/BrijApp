@@ -12,8 +12,8 @@
     "test": "node --test \"src/**/*.test.ts\"",
     "doctor": "npx expo-doctor",
     "prebuild:check": "expo prebuild --no-install --clean --platform android",
-    "update:preview": "eas update --channel preview --environment preview",
-    "update:production": "eas update --channel production --environment production"
+    "update:preview": "cross-env EXPO_PUBLIC_APP_ENV=staging npx eas-cli update --channel preview",
+    "update:production": "cross-env EXPO_PUBLIC_APP_ENV=production npx eas-cli update --channel production"
   },
   "dependencies": {
     "@expo-google-fonts/noto-sans": "^0.4.2",
@@ -61,6 +61,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
+    "cross-env": "^10.1.0",
     "typescript": "~6.0.3"
   }
 }
