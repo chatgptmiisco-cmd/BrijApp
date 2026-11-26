@@ -1,0 +1,5 @@
+# Source-of-truth documents supplied by the owner: never reformatted by tooling.
+docs/PRODUCT_SPEC.md
+docs/ARCHITECTURE.md
+docs/ROADMAP.md
+package-lock.json

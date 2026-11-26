@@ -1,0 +1,503 @@
+import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
+import { Footprints } from 'lucide-react-native';
+import { useState } from 'react';
+import { FlatList, Share, StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { randomUUID } from 'expo-crypto';
+import { intlLocaleFor } from '@mera-braj/i18n';
+import { radius, spacing } from '@mera-braj/design-tokens';
+import { AppHeader } from '@/components/AppHeader';
+import { AppScreen } from '@/components/AppScreen';
+import { AppText } from '@/components/AppText';
+import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
+import { SpiritualCard } from '@/components/Cards';
+import { ConfirmationDialog } from '@/components/ConfirmationDialog';
+import { FormInput } from '@/components/FormInput';
+import { PressableScale } from '@/components/PressableScale';
+import { EmptyState } from '@/components/States';
+import { useToast } from '@/components/Toast';
+import { haptic } from '@/core/haptics';
+import { identityRepository } from '@/core/identity/identity-repository';
+import { getDatabase } from '@/core/storage/database';
+import { localDateOf } from '@/features/sankalp/dates';
+import { deviceTimeZone } from '@/stores/sankalp-store';
+import { useYatraStore } from '@/stores/yatra-store';
+import { useTheme } from '@/theme/ThemeProvider';
+import { formatDuration, formatJourneyDate, formatKm, parseKm, parseManualDate } from './format';
+import {
+  createManualSession,
+  deleteSaved,
+  updateMeta,
+  type Completion,
+  type SessionRow,
+} from './yatra-persistence';
+import { yatraRecorder } from './yatra-recorder';
+
+const COMPLETION_KEY: Record<Completion, string> = {
+  completed: 'yatra.completed',
+  partial: 'yatra.partial',
+  abandoned: 'yatra.abandoned',
+};
+const COMPLETIONS: readonly Completion[] = ['completed', 'partial', 'abandoned'];
+
+function CompletionChips({
+  value,
+  onChange,
+}: {
+  value: Completion;
+  onChange: (c: Completion) => void;
+}) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  return (
+    <View style={styles.chips} accessibilityRole="radiogroup">
+      {COMPLETIONS.map((c) => {
+        const selected = c === value;
+        return (
+          <PressableScale
+            key={c}
+            onPress={() => onChange(c)}
+            feedback
+            accessibilityRole="radio"
+            accessibilityState={{ selected }}
+            accessibilityLabel={t(COMPLETION_KEY[c])}
+            style={[
+              styles.chip,
+              {
+                borderColor: selected ? colors.primary : colors.border,
+                backgroundColor: selected ? colors.primary : colors.card,
+              },
+            ]}
+          >
+            <AppText variant="small" weight="semibold" color={selected ? 'onPrimary' : 'text'}>
+              {t(COMPLETION_KEY[c])}
+            </AppText>
+          </PressableScale>
+        );
+      })}
+    </View>
+  );
+}
+
+function SourceBadge({ session }: { session: SessionRow }) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const text =
+    session.source === 'manual'
+      ? t('yatra.sourceManual')
+      : session.uncertain
+        ? `${t('yatra.sourceGps')} · ${t('yatra.estimate')}`
+        : t('yatra.sourceGps');
+  return (
+    <View style={[styles.badge, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+      <AppText variant="caption" weight="semibold" color="textSecondary">
+        {text}
+      </AppText>
+    </View>
+  );
+}
+
+function distanceOf(s: SessionRow): number {
+  return s.source === 'manual' ? (s.manualDistanceM ?? 0) : s.distanceM;
+}
+
+/** ---------- Review & save ---------- */
+
+export function JourneyReviewScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const toast = useToast();
+  const { language } = useTheme();
+  const open = useYatraStore((s) => s.open);
+  const refresh = useYatraStore((s) => s.refresh);
+  const [name, setName] = useState(open?.name ?? '');
+  const [note, setNote] = useState('');
+  const [completion, setCompletion] = useState<Completion>(
+    open?.uncertain ? 'partial' : 'completed',
+  );
+  const [saving, setSaving] = useState(false);
+
+  if (!open || open.state !== 'FINISHING') return <Redirect href="/yatra" />;
+  const intl = intlLocaleFor(language);
+
+  const save = async () => {
+    setSaving(true);
+    try {
+      await yatraRecorder.finish(open, completion);
+      const owner = await identityRepository.ensureActiveOwner();
+      const { db } = await getDatabase();
+      await updateMeta(
+        db,
+        owner.id,
+        open.id,
+        { name: name.trim() || open.name, completion, note: note.trim() || null },
+        new Date().toISOString(),
+      );
+      haptic.success();
+      await refresh();
+      router.replace('/yatra');
+    } catch {
+      toast.show(t('yatra.saveError'), 'error');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <AppScreen edges={['top', 'bottom']}>
+      <AppHeader title={t('yatra.reviewTitle')} />
+      <SpiritualCard>
+        <View style={styles.statsRow}>
+          <View style={styles.grow}>
+            <AppText variant="small" color="textSecondary">
+              {t('yatra.distanceLabel')}
+            </AppText>
+            <AppText variant="title">
+              {t('yatra.km', { value: formatKm(open.distanceM, intl) })}
+            </AppText>
+          </View>
+          <View style={styles.grow}>
+            <AppText variant="small" color="textSecondary">
+              {t('yatra.timeLabel')}
+            </AppText>
+            <AppText variant="title">{formatDuration(open.activeMs)}</AppText>
+          </View>
+        </View>
+        {open.uncertain ? (
+          <AppText variant="small" color="warning">
+            {t('yatra.gapNote')}
+          </AppText>
+        ) : null}
+      </SpiritualCard>
+      <View style={styles.form}>
+        <FormInput
+          label={t('yatra.nameLabel')}
+          value={name}
+          onChangeText={setName}
+          maxLength={120}
+        />
+        <View style={styles.group}>
+          <AppText variant="small" weight="semibold">
+            {t('yatra.completionLabel')}
+          </AppText>
+          <CompletionChips value={completion} onChange={setCompletion} />
+        </View>
+        <FormInput
+          label={t('yatra.noteLabel')}
+          value={note}
+          onChangeText={setNote}
+          maxLength={500}
+        />
+        <PrimaryButton label={t('yatra.save')} onPress={() => void save()} loading={saving} />
+      </View>
+    </AppScreen>
+  );
+}
+
+/** ---------- History ---------- */
+
+export function JourneyHistoryScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { language } = useTheme();
+  const saved = useYatraStore((s) => s.saved);
+  const intl = intlLocaleFor(language);
+
+  return (
+    <AppScreen edges={['top', 'bottom']} scroll={false}>
+      <AppHeader title={t('yatra.historyTitle')} back />
+      {saved.length === 0 ? (
+        <EmptyState
+          icon={Footprints}
+          title={t('yatra.historyTitle')}
+          body={t('yatra.historyEmpty')}
+        />
+      ) : (
+        <FlatList
+          data={saved}
+          keyExtractor={(s) => s.id}
+          contentContainerStyle={styles.list}
+          renderItem={({ item }) => (
+            <SpiritualCard
+              onPress={() => router.push({ pathname: '/journey/[id]', params: { id: item.id } })}
+              accessibilityLabel={`${item.name}, ${t('yatra.km', { value: formatKm(distanceOf(item), intl) })}`}
+            >
+              <AppText weight="semibold" numberOfLines={2}>
+                {item.name}
+              </AppText>
+              <AppText variant="small" color="textSecondary">
+                {formatJourneyDate(item.startedAt, item.timezone, intl)} ·{' '}
+                {t('yatra.km', { value: formatKm(distanceOf(item), intl) })}
+              </AppText>
+              <SourceBadge session={item} />
+            </SpiritualCard>
+          )}
+        />
+      )}
+    </AppScreen>
+  );
+}
+
+/** ---------- Detail ---------- */
+
+export function JourneyDetailScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const toast = useToast();
+  const { language } = useTheme();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const session = useYatraStore((s) => s.saved.find((j) => j.id === id));
+  const refresh = useYatraStore((s) => s.refresh);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [sharePreview, setSharePreview] = useState(false);
+  const intl = intlLocaleFor(language);
+
+  if (!session) {
+    return (
+      <AppScreen edges={['top', 'bottom']}>
+        <AppHeader title={t('yatra.detailTitle')} back />
+        <EmptyState icon={Footprints} title={t('yatra.notFound')} body="" />
+      </AppScreen>
+    );
+  }
+
+  const km = formatKm(distanceOf(session), intl);
+  const source =
+    session.source === 'manual'
+      ? t('yatra.sourceManual')
+      : session.uncertain
+        ? t('yatra.estimate')
+        : t('yatra.sourceGps');
+  // No route, coordinates, phone number or exact time: only name, distance, source label and date.
+  const message = t('yatra.shareMessage', {
+    name: session.name,
+    distance: km,
+    source,
+    date: formatJourneyDate(session.startedAt, session.timezone, intl),
+  });
+
+  return (
+    <AppScreen edges={['top', 'bottom']}>
+      <AppHeader title={t('yatra.detailTitle')} back />
+      <SpiritualCard>
+        <AppText variant="subtitle">{session.name}</AppText>
+        <AppText color="textSecondary">
+          {formatJourneyDate(session.startedAt, session.timezone, intl)}
+        </AppText>
+        <SourceBadge session={session} />
+        <View style={styles.statsRow}>
+          <View style={styles.grow}>
+            <AppText variant="small" color="textSecondary">
+              {session.source === 'manual' ? t('yatra.statsManual') : t('yatra.distanceLabel')}
+            </AppText>
+            <AppText variant="title">{t('yatra.km', { value: km })}</AppText>
+          </View>
+          {session.source === 'gps' ? (
+            <View style={styles.grow}>
+              <AppText variant="small" color="textSecondary">
+                {t('yatra.timeLabel')}
+              </AppText>
+              <AppText variant="title">{formatDuration(session.activeMs)}</AppText>
+            </View>
+          ) : null}
+        </View>
+        {session.completion ? (
+          <AppText weight="semibold">{t(COMPLETION_KEY[session.completion])}</AppText>
+        ) : null}
+        {session.uncertain ? (
+          <AppText variant="small" color="warning">
+            {t('yatra.gapNote')}
+          </AppText>
+        ) : null}
+        {session.note ? <AppText color="textSecondary">{session.note}</AppText> : null}
+      </SpiritualCard>
+
+      <View style={styles.form}>
+        <PrimaryButton label={t('yatra.shareCta')} onPress={() => setSharePreview(true)} />
+        <SecondaryButton label={t('yatra.deleteJourney')} onPress={() => setConfirmDelete(true)} />
+      </View>
+
+      <ConfirmationDialog
+        visible={sharePreview}
+        title={t('yatra.sharePreviewTitle')}
+        message={`${message}\n\n${t('yatra.sharePrivacy')}`}
+        confirmLabel={t('yatra.shareCta')}
+        cancelLabel={t('common.cancel')}
+        onCancel={() => setSharePreview(false)}
+        onConfirm={() => {
+          setSharePreview(false);
+          void Share.share({ message });
+        }}
+      />
+      <ConfirmationDialog
+        visible={confirmDelete}
+        title={t('yatra.deleteTitle')}
+        message={t('yatra.deleteBody')}
+        confirmLabel={t('yatra.deleteJourney')}
+        cancelLabel={t('common.cancel')}
+        onCancel={() => setConfirmDelete(false)}
+        onConfirm={async () => {
+          setConfirmDelete(false);
+          try {
+            const owner = await identityRepository.ensureActiveOwner();
+            const { db } = await getDatabase();
+            await deleteSaved(db, owner.id, session.id);
+            await refresh();
+            router.back();
+          } catch {
+            toast.show(t('yatra.saveError'), 'error');
+          }
+        }}
+      />
+    </AppScreen>
+  );
+}
+
+/** ---------- Manual entry ---------- */
+
+export function ManualJourneyScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const toast = useToast();
+  const refresh = useYatraStore((s) => s.refresh);
+  const [name, setName] = useState('');
+  const [day, setDay] = useState('');
+  const [month, setMonth] = useState('');
+  const [year, setYear] = useState('');
+  const [distance, setDistance] = useState('');
+  const [note, setNote] = useState('');
+  const [completion, setCompletion] = useState<Completion>('completed');
+  const [errors, setErrors] = useState<{ date?: string; distance?: string }>({});
+  const [saving, setSaving] = useState(false);
+
+  const save = async () => {
+    const timezone = deviceTimeZone();
+    const today = localDateOf(Date.now(), timezone);
+    const date = parseManualDate(day, month, year, today);
+    const km = parseKm(distance);
+    const next = {
+      date: date ? undefined : t('yatra.errDate'),
+      distance: km !== null ? undefined : t('yatra.errDistance'),
+    };
+    setErrors(next);
+    if (!date || km === null) return;
+
+    setSaving(true);
+    try {
+      const owner = await identityRepository.ensureActiveOwner();
+      const { db } = await getDatabase();
+      await createManualSession(db, {
+        id: randomUUID(),
+        ownerId: owner.id,
+        name: name.trim() || t('yatra.defaultName'),
+        startedAt: `${date}T00:00:00.000Z`,
+        distanceKm: km,
+        completion,
+        note: note.trim() || null,
+        timezone: 'UTC', // a manual date has no time of day: keep it exactly as entered
+        now: new Date().toISOString(),
+      });
+      haptic.success();
+      await refresh();
+      router.back();
+    } catch {
+      toast.show(t('yatra.saveError'), 'error');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <AppScreen edges={['top', 'bottom']}>
+      <AppHeader title={t('yatra.manualTitle')} back />
+      <AppText variant="small" color="textSecondary">
+        {t('yatra.manualNote')}
+      </AppText>
+      <View style={styles.form}>
+        <FormInput
+          label={t('yatra.nameLabel')}
+          value={name}
+          onChangeText={setName}
+          maxLength={120}
+          placeholder={t('yatra.defaultName')}
+        />
+        <View style={styles.dateRow}>
+          <View style={styles.grow}>
+            <FormInput
+              label={t('yatra.fieldDay')}
+              value={day}
+              onChangeText={setDay}
+              numeric
+              maxLength={2}
+              error={errors.date}
+            />
+          </View>
+          <View style={styles.grow}>
+            <FormInput
+              label={t('yatra.fieldMonth')}
+              value={month}
+              onChangeText={setMonth}
+              numeric
+              maxLength={2}
+            />
+          </View>
+          <View style={styles.grow}>
+            <FormInput
+              label={t('yatra.fieldYear')}
+              value={year}
+              onChangeText={setYear}
+              numeric
+              maxLength={4}
+            />
+          </View>
+        </View>
+        <FormInput
+          label={t('yatra.fieldDistance')}
+          value={distance}
+          onChangeText={setDistance}
+          keyboardType="decimal-pad"
+          maxLength={7}
+          error={errors.distance}
+        />
+        <View style={styles.group}>
+          <AppText variant="small" weight="semibold">
+            {t('yatra.completionLabel')}
+          </AppText>
+          <CompletionChips value={completion} onChange={setCompletion} />
+        </View>
+        <FormInput
+          label={t('yatra.noteLabel')}
+          value={note}
+          onChangeText={setNote}
+          maxLength={500}
+        />
+        <PrimaryButton label={t('yatra.save')} onPress={() => void save()} loading={saving} />
+      </View>
+    </AppScreen>
+  );
+}
+
+const styles = StyleSheet.create({
+  form: { gap: spacing.lg, marginTop: spacing.lg },
+  group: { gap: spacing.sm },
+  grow: { flex: 1, gap: 2 },
+  statsRow: { flexDirection: 'row', gap: spacing.md, marginVertical: spacing.sm },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  chip: {
+    minHeight: 44,
+    borderRadius: radius.pill,
+    borderWidth: 1.5,
+    paddingHorizontal: spacing.lg,
+    justifyContent: 'center',
+  },
+  badge: {
+    alignSelf: 'flex-start',
+    borderWidth: 1,
+    borderRadius: radius.pill,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 2,
+    marginTop: spacing.xs,
+  },
+  list: { gap: spacing.md, paddingBottom: spacing.xxl },
+  dateRow: { flexDirection: 'row', gap: spacing.sm },
+});

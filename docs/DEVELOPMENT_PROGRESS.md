@@ -1,0 +1,397 @@
+# Development progress
+
+Scope: roadmap Phases 01–16, mobile only (no admin portal, no dedicated automation, no public
+deployment). Status vocabulary: **Not started · In progress · Implemented — verification pending ·
+Verified · Blocked · Deferred with approval**. "Verified" is used only where the evidence is listed.
+
+_Last updated: 2026-11-26_
+
+## Phase status
+
+| Phase | Title                       | Status                                                                                           |
+| ----- | --------------------------- | ------------------------------------------------------------------------------------------------ |
+| 01    | Project foundation          | **Implemented — verification pending** (see §Phase 01)                                           |
+| 02    | UI and design system        | **Implemented — verification pending** (see §Phase 02)                                           |
+| 03    | Authentication              | **Partly implemented (local scope); OTP blocked** (see §Phase 03)                                |
+| 04    | Backend foundation          | **Server side applied and access-tested; app side implemented, NOT wired to UI** (see §Phase 04) |
+| 05    | GPS and audio engine        | **GPS side implemented, device verification pending**; audio engine not started                  |
+| 06    | Meri Braj Yatra             | **Implemented, device verification REQUIRED** (no map, photos or image share card yet)           |
+| 07    | Braj Shravan                | Not started                                                                                      |
+| 08    | Braj Passport               | Not started                                                                                      |
+| 09    | Mera Sankalp                | **Implemented — verification pending** (reminders and Yatra-credit not yet)                      |
+| 10    | Mera Braj Parivar           | Not started                                                                                      |
+| 11    | Meri Seva                   | Not started                                                                                      |
+| 12    | Donations (gated)           | Not started                                                                                      |
+| 13    | Cross-module integration    | Not started                                                                                      |
+| 14    | Offline and security        | Not started                                                                                      |
+| 15    | UI and performance polish   | Not started                                                                                      |
+| 16    | Complete mobile application | Not started                                                                                      |
+
+Phases 17–19 are out of scope and must not start without separate owner instructions.
+
+## Phase 04 — Backend foundation
+
+Supabase project `dptvnpbwbmyjwydqevyh` (dashboard label: PRODUCTION; **treated as staging** until a
+separate production project exists — owner to confirm).
+
+### Implemented
+
+- **Cloud schema (4 migrations, applied):** `cities`, `profiles`, `privacy_preferences` (created by a
+  signup trigger, most-private defaults), append-only `consent_events`, `feature_flags`, closed
+  `audit_logs`, versioned `routes`/`route_versions` (public read of PUBLISHED only), owner-private
+  `yatra_sessions`/`segments`/`points`, `sync_batches`, `sankalp_definitions` + append-only
+  `sankalp_events`, idempotent RPC `upload_yatra_batch`, and **explicit minimal table grants**.
+- **RLS on every table; default deny.** Cloud backup/writes of private data additionally require the
+  latest `cloud_backup` consent (`has_consent()`), checked in the database. Finalised journey
+  measurements and points are immutable; users cannot change their own `account_status`.
+- **Access tests** (`supabase/tests/access_tests.sql`, transaction + rollback) — run against the
+  project: **ALL ACCESS TESTS PASSED**. They found a real defect (no grants for `authenticated`), fixed
+  by migration 4, and the consent-denial check was tightened so it cannot pass for the wrong reason.
+- **App side (unit-tested, in this repo):** local migration 6 `sync_outbox`; durable outbox engine
+  (idempotent enqueue, frozen payloads, owner isolation, consent gate, jittered backoff, retries
+  capped, action-required parking, group ordering, requeue after fix, discard on withdrawal); pure
+  mappers + bounded ≤200-point batches with stable checksums; Supabase transport with failure
+  classification; lazy client using only the publishable key; **server flag overlay that can only turn
+  a module OFF** (cached on the phone, fails closed); typed error classification in `api-client`.
+
+### NOT done / honest limits
+
+- **Nothing enqueues yet and nothing drains yet.** Backup needs an account; sign-in (Phase 03, OTP) does
+  not exist, so the outbox, transport and mappers are exercised by tests only, never against the real
+  backend with a real signed-in user.
+- No pull/restore of history, no cursor sync, no photo/storage buckets, no server-side finalize/manifest
+  check, no account-delete/export function, no real catalogue data (none exists; seed is flags only).
+- Auth settings: anonymous sign-ins / email signup should be turned OFF in the dashboard (owner action).
+- Docker is absent, so migrations were tested only on the remote project; no local `db reset` rebuild
+  has been run (roadmap exit "empty DB rebuilds" is therefore **not yet demonstrated**).
+- The seed's `cloud_backup` server flag exists but the app does not read it yet.
+
+### Evidence
+
+| Check                                           | Result                                                   |
+| ----------------------------------------------- | -------------------------------------------------------- |
+| `supabase db push --remote`                     | 4 migrations applied; local/remote migration lists match |
+| RLS/policy inventory (remote)                   | RLS on all 14 tables; `audit_logs` 0 policies by design  |
+| `access_tests.sql` (remote, rolled back)        | ALL ACCESS TESTS PASSED                                  |
+| Unit tests (all workspaces)                     | 121 mobile + 6 api-client + 5 + 2 + 22 + 5 pass, 0 fail  |
+| `tsc`, `expo lint`, `expo export` android + ios | Pass                                                     |
+
+## Phase 06 — Meri Braj Yatra (and the GPS side of Phase 05)
+
+### Implemented
+
+- **Recorder:** start → durable `PREPARING` row → one lease → native location task → `RECORDING`;
+  pause (stops collection, breaks the segment), resume, interruption, finish (stops collection FIRST,
+  then a review screen, then idempotent save), discard (confirmed). Spec §7.3 state machine, tested.
+- **Durability (tested on real SQLite):** each batch is processed and stored in ONE transaction with the
+  summary; a failure mid-batch rolls back completely; a restart continues from the stored snapshot to
+  the SAME result as an uninterrupted run; redelivered fixes add nothing; fixes after pause/stop/finish
+  are ignored and not retained; rejected fixes are never stored; a database constraint allows at most
+  one open journey per owner (YAT-01); GPS and manual journeys are mutually consistent by schema.
+- **Recovery:** at app start the persisted state is checked against the OS ("is the native task still
+  running?"); a RECORDING row with no live task becomes INTERRUPTED with an honest gap label; an
+  interrupted finish completes; an orphaned native task with no open journey is stopped.
+- **Permissions:** foreground and background asked in separate contextual steps; denial of background →
+  "record while the app is open" with a warning; denial of foreground → manual entry offered; approximate
+  location warned about; device location off handled. Android 13+ notification permission requested.
+- **Screens:** Yatra tab (start / live panel with distance, active time, signal, gap note), review &
+  save, history, detail (delete with confirmation, privacy-safe text share preview), manual past journey,
+  lifetime stats with GPS and self-recorded distance kept separate (YAT-09), persistent journey banner
+  above the tab bar on every tab. Hindi / English / Hinglish.
+- **Honest labelling:** GPS vs self-recorded vs estimate; no fabricated gap distance; sharing text
+  contains only name, distance, source label and date (no route, location or phone number).
+
+### NOT built
+
+- Map display (provider undecided — recording is independent of maps), route catalogue/selection, journey
+  photos, the image commemorative card (a text share exists), optional cloud backup (needs Phase 04),
+  Shravan/Passport/Sankalp links from a journey.
+
+### Evidence
+
+| Check                                           | Result                                                                                                                                                                                                                                    |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persistence tests (real SQLite)                 | 16 pass: one open journey, atomic batch, rollback, crash-resume equals whole run, redelivery, late fixes ignored, pause/resume segments, interruption, idempotent finish, discard, manual separation, owner isolation, schema constraints |
+| Session machine / permission flow / formatting  | 7 + 7 + 5 pass                                                                                                                                                                                                                            |
+| Tracking snapshot / restore                     | 3 pass                                                                                                                                                                                                                                    |
+| Full suite                                      | **139 pass** (mobile 105, tokens 5, i18n 2, tracking-core 22, validation 5)                                                                                                                                                               |
+| `tsc`, `expo lint`, `expo export` android + ios | All pass                                                                                                                                                                                                                                  |
+
+### MUST be verified on a real phone (NOT RUN) — nothing here is proven yet
+
+1. Foreground-service recording with the screen locked, on at least one budget Android and one iPhone.
+2. Permission prompts and wording (iOS strings are English only), Android 13+ notification prompt.
+3. Recording survives (or honestly reports) swipe-away, battery saver, a phone call, app switching, reboot.
+4. That `RECEIVE_BOOT_COMPLETED` (added by the task manager) never leaves GPS running with no journey.
+5. Real distance accuracy and battery against a known reference walk; tune `DEFAULT_TRACKING_CONFIG`.
+6. `killServiceOnDestroy: false` behaviour after swipe-away; the foreground notification wording.
+7. Hermes `Intl` (dates, numbers, time zones) in Hindi and English.
+
+## Phase 05 — GPS and audio engine (pure cores only)
+
+### Implemented (unit-tested, no device needed)
+
+- **`packages/tracking-core` pipeline:** deterministic fix processing with versioned config —
+  coordinate/time/accuracy validation, duplicate and out-of-order rejection, accuracy-aware stationary
+  jitter floor, implausible-speed JUMP breaks, GAP breaks, manual pause/resume and interruption
+  segment breaks (never a connecting line), degraded-vs-good quality, and active time that excludes
+  unknown intervals. Seeded synthetic walk generator for the replay harness.
+- **Resolves spec conflict §C-5 (provisionally):** a long silence where the person stayed put is a REST,
+  not an interruption (a displacement filter produces no callbacks while stationary). The rest radius
+  is configurable and **must be validated with field data**.
+- **Configurable speed limit** (default 3.5 m/s walking): a cyclist configuration is accepted by
+  passing a different config (spec conflict §C-6); the default still treats faster motion as a jump.
+- **`LeaseRegistry` + `dispatchFix`** (`apps/mobile/src/core/location`): one lease per purpose,
+  derived policy, stop-all with stale-callback rejection (generation counter), revoked-permission
+  handling, Yatra-first dispatch with consumer failure isolation.
+
+### NOT built (needs a physical phone / native modules, so NOT RUN)
+
+- `expo-location` + `expo-task-manager` binding, foreground-service notification, background/locked
+  screen recording, durable Yatra session tables and recorder, permission education screens.
+- Audio engine (`expo-audio`), lock-screen controls, audio focus, trigger queue (Shravan).
+- Passport presence suggestions. All of these require real-device validation before any claim.
+
+### Evidence
+
+| Check                | Result                                                                                                                                                                                                                                        |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| tracking-core tests  | 19 pass (13 new): clean walk accuracy, 20-seed synthetic 2 km walk median < 5% / p90 < 10% error, determinism, jitter, invalid input, duplicates/out-of-order/clock-backwards, jump, gap, rest, pause/resume, interruption, config versioning |
+| lease registry tests | 8 pass                                                                                                                                                                                                                                        |
+
+**The synthetic accuracy result is not field evidence.** It only shows the algorithm is stable on
+simulated noise; the spec's accuracy, battery and recovery gates still require real walks.
+
+## Phase 09 — Mera Sankalp
+
+### Implemented (fully offline, no backend needed)
+
+- **Ledger-first model** (migration 0004): `sankalp_definitions` + append-only `sankalp_events`
+  (trigger forbids editing an event; corrections are new negative events referencing the original;
+  `UNIQUE(goal_id, source_type, source_id)` guarantees a linked source credits a goal at most once;
+  zero deltas rejected; deleting a goal cascades its private events). Progress is ALWAYS summed from
+  the ledger — there is no mutable counter.
+- **Calendar rules:** local date computed once in the goal's IANA time zone (Asia/Kolkata default
+  pilot), exact day/week(Mon)/month arithmetic, tested across midnight, month/year/leap boundaries.
+- **Goals:** binary / count / duration; daily / weekly / monthly / cumulative; templates (daily naam
+  jap 108, daily reading, weekly satsang, monthly seva, custom); validation of every field; pause,
+  resume, archive, delete (confirmation, data removed from this phone).
+- **Digital mala counter:** every tap applied instantly and appended durably (serialised, in order);
+  a failed write rolls the count back and tells the user; mala/bead maths; optional haptics only
+  (no sound, no forced vibration, no microphone).
+- **Undo** is an explicit correction event targeting the latest uncorrected entry of the day; cannot
+  go below zero; double-undo hits different entries (tested on real SQLite).
+- **Month calendar** (check / dot / blank, with spoken labels, no colour-only status, no "missed"
+  marks), lifetime total, neutral "you can continue whenever you wish" copy. No streaks, ranks or
+  leaderboards. Home shows a real "Today's sankalp" card; owner change clears in-memory goals via the
+  owner-lifecycle registry. Hindi / English / Hinglish.
+
+### NOT built / pending
+
+- **Reminders** (opt-in per goal, quiet-hours exemption for user-set times): needs `expo-notifications`
+  and device verification; the field is intentionally not shown until it works.
+- **Eligible Yatra/Seva credit** (SAN-06): needs those modules; the unique source link is in the schema.
+- Multi-device sync (SAN-T03): needs Phase 04 backend; event IDs are already UUIDs for idempotency.
+
+### Evidence
+
+| Check                                           | Result                                                                       |
+| ----------------------------------------------- | ---------------------------------------------------------------------------- |
+| Sankalp logic tests                             | 15 pass (dates, rules, mala, validation, midnight boundaries)                |
+| Real-SQLite ledger tests                        | 4 pass (undo semantics, daily totals, owner isolation) + migration 0004 test |
+| Full suite                                      | **100 pass** (mobile 69, tokens 5, i18n 2, tracking-core 19, validation 5)   |
+| `tsc`, `expo lint`, `expo export` android + ios | All pass                                                                     |
+
+NOT run on device: tap responsiveness/feel, haptics, calendar rendering, `Intl` time-zone behaviour on
+Hermes (Android/iOS), restart persistence.
+
+## Phase 03 — Guest identity, onboarding and profile (local scope)
+
+### Implemented (works without any backend)
+
+- **Local guest identity:** the device gets a locally generated UUID guest owner on first run
+  (`expo-crypto`), stored in SQLite (`local_owners`) and pointed to by `activeOwnerId`. It is never a
+  fabricated server user. All future private records are keyed by `owner_id`.
+- **Consent ledger** (migration 0003): append-only `local_consent_events` (a trigger forbids editing
+  an event's content; only `sync_state` may advance), purposes `analytics`, `marketing`,
+  `cloud_backup`, `hometown_sharing`, each independent and OFF by default. Pure `foldConsent` (latest
+  wins, order- and duplicate-safe). Store writes durably BEFORE the UI changes and fails closed if
+  the ledger cannot be read. Privacy screen (Settings → Privacy) in all three languages; withdrawing
+  is as easy as granting. It states honestly that no usage data is collected yet.
+- **Owner-change teardown registry** (`ownerLifecycle`): features register teardowns (location task,
+  audio, sync, push, caches) that all run — failure-isolated — before a new owner becomes active
+  (AUTH-07, INT-16). Nothing registers yet because those services do not exist.
+- **Idempotent guest→account merge contract** (`decideMerge` + `local_merge_journal`): never merges
+  without explicit confirmation, never repeats a completed pair, resumes an interrupted merge, rejects
+  attaching history to a different owner pair.
+- Onboarding already implements language → intro → guest start with no mandatory prompt and no
+  location/notification permission at launch (Phase 02).
+
+### Blocked (cannot be done honestly yet)
+
+- **Phone OTP sign-in, session restoration, secure session storage, rate limits, profile on server,
+  account deletion/export requests:** need a Supabase project (Phase 04) and an SMS/OTP provider
+  (owner decision; India DLT sender/template). No sign-in button exists until this works.
+- **Terms & privacy notice acceptance (AUTH-04 mandatory part):** needs legally reviewed text. Consent
+  events record the draft label `draft-1` meanwhile.
+- **Hometown selection:** needs the canonical city catalogue (Phase 04 backend).
+- Account switching on a real sign-in cannot be exercised until sign-in exists; the teardown
+  registry and merge decision are unit-tested only.
+
+### Evidence (executed)
+
+| Check                       | Result                                                                                                      |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Unit tests                  | 59 pass (mobile 41, tokens 5, i18n 2, tracking-core 6, validation 5)                                        |
+| New tests                   | consent ledger (6), owner lifecycle (3), merge decisions (4), migration 0003 append-only/unique/cascade (2) |
+| `tsc --noEmit`, `expo lint` | Pass, no errors or warnings                                                                                 |
+| `expo export` android + ios | Success                                                                                                     |
+
+NOT run: on-device behaviour of guest creation, consent toggles and persistence across restart.
+
+## Phase 02 — UI and design system
+
+### Implemented
+
+- **Theme engine** (`packages/design-tokens`): semantic tokens derived from the owner's four palettes
+  (Vrindavan default, Shyam dark, Radha Rani, Govardhan) + "match my phone" (light→Vrindavan,
+  dark→Shyam). `themes.test.ts` enforces WCAG AA for text, secondary text, primary, status colours and
+  onPrimary on every theme; all four passed without palette adjustment. Instant switching via
+  `ThemeProvider`; persisted in SQLite (`device_preferences`, migration 0002).
+- **Three languages** (Hindi / English / Hinglish): i18next with bundled resources, typed so Hindi and
+  Hinglish cannot drift from English; tests check key parity, interpolation tokens, script (Devanagari
+  vs Roman) and the owner-specified nav wording. Fallback to English, never a raw key. Language,
+  theme, text size and haptics are changeable at runtime and persist across restarts.
+- **Fonts:** Noto Sans + Noto Sans Devanagari (regular/semibold/bold), family chosen by language,
+  Devanagari-safe line heights, OS font scaling honoured, optional large/extra-large text preference.
+- **Components** (`src/components`): AppText, AppScreen (safe area, pull-to-refresh, offline banner),
+  AppHeader, PressableScale (spring press + haptics), PrimaryButton/SecondaryButton, IconButton,
+  SpiritualCard/GradientCard, SectionHeader, EmptyState/ErrorState, OfflineBanner, SkeletonLoader,
+  ProgressBar/ProgressRing, ThemeSelector (live previews)/LanguageSelector, Toast, ConfirmationDialog,
+  CustomTabBar, ActivityDock (reserved slot).
+- **Navigation:** Expo Router; custom animated tab bar (Home · Explore · Yatra · Parivar · Profile)
+  with a raised Yatra button; onboarding (4 steps) and the app are `Stack.Protected` groups so deep
+  links cannot skip onboarding; Shravan/Passport/Sankalp/Seva entry screens; Settings (theme,
+  language, text size, touch feedback); not-found screen; development-only Diagnostics.
+- **Animations** (Reanimated 4): entrance transitions, spring press feedback, animated tab pill,
+  animated progress ring/bar, skeleton pulse. All collapse when the OS "reduce motion" setting is on.
+- **Honest availability:** every module is behind a fail-closed feature flag (all off). Their screens
+  show "not available yet"; Home shows "Coming soon" chips and a disabled Start Parikrama button. No
+  fake data, no dead controls. No sign-in button exists until Phase 03 provides one.
+
+### Evidence (executed, Windows, Node 22.23.2)
+
+| Check                                      | Result                                                               |
+| ------------------------------------------ | -------------------------------------------------------------------- |
+| `tsc --noEmit` (mobile + packages)         | Pass                                                                 |
+| Unit tests                                 | 44 pass (mobile 26, tokens 5, i18n 2, tracking-core 6, validation 5) |
+| `expo lint`                                | Pass, 0 errors, 0 warnings                                           |
+| `expo export` android + ios (Metro/Hermes) | Success, ~7.7 MB bundles per platform                                |
+
+### NOT run / verification pending (you are testing on device)
+
+- On-device look-and-feel, gestures, animation smoothness, screen-reader (TalkBack/VoiceOver) and
+  large-text behaviour, Hindi glyph rendering/clipping, reduced-motion behaviour, theme switching feel.
+- Real Android/iOS builds (Windows long-path issue, see Phase 01).
+- Performance on a mid-range Android phone (Phase 15 profiling).
+
+### Deferred from the Phase 02 list (built when their feature needs them, to avoid unused code)
+
+BottomSheet, PermissionCard (Phase 05), FormInput/OTPInput (Phase 03), SearchBar (Phase 06+),
+AudioMiniPlayer (Phase 07), JourneyStatusBanner (Phase 06), PassportStamp (Phase 08), SankalpCard
+(Phase 09), EventCard (Phase 10), NGOCard (Phase 11). The layout slot for the dock exists.
+Animated cross-fade on theme change was not added (instant switch only).
+
+### Content review still required
+
+All Hindi and Hinglish copy is a DRAFT written by the assistant; spiritual terminology needs a
+native-speaker reviewer before release (KNOWN_LIMITATIONS §A).
+
+## Phase 01 — Project foundation
+
+### Implemented
+
+- npm-workspaces monorepo (`apps/mobile`, six `packages/*`, `supabase/` placeholder dirs, `docs/`).
+- Expo SDK 58 / React Native 0.88.1 / React 19.3 / TypeScript 6 strict app, Expo Router (routes in
+  `src/app`), New Architecture, React Compiler; web target removed (ADR-002).
+- Environment-aware `app.config.ts` (`local`/`staging`/`production` → distinct app name, scheme and
+  identifiers), `eas.json` (development, preview, production profiles), `.env.example`.
+- `packages/validation`: client-env validation that fails clearly and **rejects privileged Supabase
+  keys**; `packages/tracking-core`: Haversine primitive; `packages/api-client`: error envelope, retry
+  classification, jittered backoff; `packages/domain`, `packages/i18n`, `packages/design-tokens`
+  (owner's four theme palettes transcribed, spacing/radius/touch-target tokens).
+- Local SQLite: transactional, checksum-verified migration engine + migration 0001
+  (`local_owners`, `local_preferences`), single shared open with FK enforcement.
+- `core/auth/secure-credentials`: owner-namespaced SecureStore adapter
+  (`AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY`, size-guarded).
+- `core/telemetry`: redacting logger (coordinates, phone numbers, OTPs, tokens by key and pattern).
+- Internal diagnostics screen + config-error screen (not product UI).
+- Android manifest hygiene: legacy storage permissions blocked; draw-over-apps blocked in production.
+- Docs: AGENTS.md, CLAUDE.md, README, ADR-001…006, KNOWN_LIMITATIONS, CONTENT_ASSET_REGISTER.
+
+### Files / dependencies / migrations
+
+- Migrations: local SQLite `0001 foundation_owners_and_preferences`. No Supabase migrations yet.
+- Added dependencies: `expo-sqlite`, `expo-secure-store`, `expo-dev-client` (via `expo install`),
+  `zod`, root dev tooling (`eslint ~9.39`, `eslint-config-expo`, `prettier`, `@types/node@22`).
+- The three source documents were copied unmodified to `docs/PRODUCT_SPEC.md`, `ARCHITECTURE.md`,
+  `ROADMAP.md` (byte-identical to the originals, verified with `cmp`). The originals remain in the
+  parent folder.
+
+### Evidence — commands actually executed (2026-11-26, Windows 10, Node 22.23.2)
+
+| Check                                                    | Result                                                                                    |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `npm run typecheck` (7 workspaces)                       | Pass (exit 0)                                                                             |
+| `npm run test` (Node test runner)                        | Pass — 26 tests: migrations/real SQLite 9, redaction 6, tracking-core 6, env validation 5 |
+| `npm run lint` (`expo lint`)                             | Pass, 0 errors (1 warning fixed afterwards)                                               |
+| `npx expo export --platform android --platform ios`      | Success — Hermes bundles built for both platforms (3.2 MB / 3.3 MB)                       |
+| `npx expo-doctor`                                        | 20/20 checks passed                                                                       |
+| `expo config` for local/staging/production               | Distinct names, schemes and IDs confirmed                                                 |
+| `expo prebuild --platform android` + manifest inspection | Success; production manifest permissions: `INTERNET`, `VIBRATE` only                      |
+| `npm audit`                                              | 3 moderate (build-tooling `minimatch`), no safe fix — see KNOWN_LIMITATIONS §B            |
+
+> The unit-test count and any later changes are re-run at the end of the phase; see the section
+> "Android development build on emulator" below for the on-device result.
+
+### Android development build on emulator
+
+- **Attempt 1 (project at its normal location) — FAILED after 14m33s.** Gradle task
+  `:react-native-worklets:buildCMakeDebug[x86_64]` failed with `ninja: error: mkdir(...): No such file
+or directory`. Cause: Windows 260-character path limit — CMake object paths under
+  `C:\Users\HP\Downloads\Brij App Development\mera-braj\node_modules\react-native-worklets\...` exceed
+  it. Not a code defect.
+- **Attempt 2 (repo mounted on `subst M:`) — FAILED after 57s.** Task
+  `:react-native-gesture-handler:generateCodegenSchemaFromJavaScript`: "this and base files have
+  different roots: M:\node_modules\... and C:\Users\HP\Downloads\...". Gradle/codegen mixes the
+  virtual-drive path with the real path, so `subst`/junctions cannot work around the long path.
+  The mapping and generated `android/` folder were removed.
+- **Real fix required (owner/developer machine decision):** build from a repository whose real path is
+  short (for example `C:\mb`), or enable Windows long paths (admin registry change). The current
+  location `C:\Users\HP\Downloads\Brij App Development\mera-braj` is too deep for React Native's
+  native CMake build with the New Architecture. Android Phase 01 on-device verification is therefore
+  **NOT RUN / blocked** until then.
+
+### Not run / blocked (Phase 01 exit criteria)
+
+- **iOS development build:** NOT RUN — no macOS/Xcode and no Apple Developer account. iOS JS bundling
+  was verified only (Metro export), which does not prove the native build or runtime.
+- **Physical Android/iOS device:** NOT RUN. Emulator results do not prove background location, audio,
+  battery or OEM behaviour; those are Phase 05/16 gates.
+- **EAS cloud build:** NOT RUN (needs owner approval; no EAS project linked).
+- **Hermes-specific behaviour of `atob`** in key detection beyond what the emulator run shows.
+
+### Decisions made (need owner awareness)
+
+1. Followed the owner's prompt for the five-tab layout and theme palettes over the older spec (ADR-003,
+   KNOWN_LIMITATIONS §C).
+2. Placeholder bundle ID `com.merabraj.app` (ADR-005) — **owner to confirm**.
+3. Removed the Expo template's `.claude/settings.json` (it enabled a third-party plugin) and nested
+   `.git` created by the scaffolder.
+
+### Next implementation step
+
+Phase 02: theme engine from the owner's palettes (with WCAG checks), three-language i18n
+(Hindi/English/Hinglish), reusable components, custom animated tab bar (Home · Explore · Yatra ·
+Parivar · Profile), onboarding shell, six module entry screens, animation system. Needs: font choice
+and licences, brand icon/splash, and the owner's confirmation of palette role mapping.

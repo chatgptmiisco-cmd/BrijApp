@@ -1,0 +1,126 @@
+import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ConfigErrorScreen } from '@/components/ConfigErrorScreen';
+import { ToastProvider } from '@/components/Toast';
+import { envResult } from '@/core/config/env';
+import '@/core/location/location-task'; // registers the background task at module scope
+import { createLogger } from '@/core/telemetry/logger';
+import { yatraRecorder } from '@/features/yatra/yatra-recorder';
+import '@/i18n';
+import { useConsentStore } from '@/stores/consent-store';
+import { useIdentityStore } from '@/stores/identity-store';
+import { useSankalpStore } from '@/stores/sankalp-store';
+import { useServerFlagsStore } from '@/stores/server-flags-store';
+import { useYatraStore } from '@/stores/yatra-store';
+import { usePreferencesStore } from '@/stores/preferences-store';
+import { useAppFonts } from '@/theme/fonts';
+import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
+
+const log = createLogger('app');
+
+// Keep the native splash up until fonts and stored preferences are ready (no flash of wrong theme).
+void SplashScreen.preventAutoHideAsync();
+
+export default function RootLayout() {
+  if (!envResult.ok) {
+    return (
+      <SafeAreaProvider>
+        <ConfigErrorScreen issues={envResult.issues} />
+      </SafeAreaProvider>
+    );
+  }
+  return <AppRoot />;
+}
+
+function AppRoot() {
+  const fonts = useAppFonts();
+  const preferencesHydrated = usePreferencesStore((s) => s.hydrated);
+  const identityHydrated = useIdentityStore((s) => s.hydrated);
+  const ownerId = useIdentityStore((s) => s.ownerId);
+
+  useEffect(() => {
+    // Order matters: preferences open the database (and run migrations); identity needs it next.
+    void (async () => {
+      await usePreferencesStore.getState().hydrate();
+      await useIdentityStore.getState().hydrate();
+      // Server kill switches; a failure keeps cached or local values (never fails open).
+      void useServerFlagsStore.getState().refresh();
+    })();
+  }, []);
+
+  // Consent belongs to the active owner; reload whenever the owner changes.
+  useEffect(() => {
+    if (ownerId) {
+      void useConsentStore.getState().load(ownerId);
+      void useSankalpStore.getState().load(ownerId);
+      // Never trust a persisted RECORDING: ask the OS, label any gap, then show the true state.
+      void yatraRecorder
+        .recover()
+        .catch((error: unknown) => log.error('journey recovery failed', error))
+        .finally(() => void useYatraStore.getState().refresh());
+    }
+  }, [ownerId]);
+
+  useEffect(() => {
+    if (fonts.error) log.error('font loading failed; using system fonts', fonts.error);
+  }, [fonts.error]);
+
+  const ready = (fonts.loaded || fonts.error !== null) && preferencesHydrated && identityHydrated;
+
+  useEffect(() => {
+    if (ready) void SplashScreen.hideAsync();
+  }, [ready]);
+
+  if (!ready) return null;
+
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <ThemeProvider>
+          <ToastProvider>
+            <ThemedStatusBar />
+            <RootStack />
+          </ToastProvider>
+        </ThemeProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}
+
+function ThemedStatusBar() {
+  const { isDark } = useTheme();
+  return <StatusBar style={isDark ? 'light' : 'dark'} />;
+}
+
+/**
+ * Onboarding and the app proper are mutually exclusive route groups. `Stack.Protected` makes a deep
+ * link into a guarded group redirect instead of rendering it: opening a link never bypasses
+ * onboarding, and it never grants access to anything (authorisation is server-side, Phase 04).
+ */
+function RootStack() {
+  const onboardingCompleted = usePreferencesStore((s) => s.onboardingCompleted);
+  const { colors } = useTheme();
+
+  return (
+    <Stack
+      screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}
+    >
+      <Stack.Protected guard={!onboardingCompleted}>
+        <Stack.Screen name="(onboarding)" />
+      </Stack.Protected>
+      <Stack.Protected guard={onboardingCompleted}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="shravan" />
+        <Stack.Screen name="passport" />
+        <Stack.Screen name="sankalp" />
+        <Stack.Screen name="journey" />
+        <Stack.Screen name="seva" />
+        <Stack.Screen name="settings" />
+      </Stack.Protected>
+    </Stack>
+  );
+}

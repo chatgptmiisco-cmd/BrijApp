@@ -1,0 +1,234 @@
+import type { Migration } from './migrations';
+
+/**
+ * Ordered, append-only list of local SQLite migrations.
+ *
+ * Rules: never edit or reorder a shipped migration (the engine rejects it via checksum); add a new
+ * one instead. Each later phase adds the tables it owns (Yatra sessions/segments/points in Phase
+ * 05/06, outbox in Phase 04, story packs in Phase 07, and so on) following the canonical V2
+ * entities in docs/PRODUCT_SPEC.md. Do not create alias tables.
+ *
+ * Timestamps are ISO-8601 UTC text. Foreign keys are enforced per connection (see database.ts).
+ */
+export const MIGRATIONS: readonly Migration[] = [
+  {
+    version: 1,
+    name: 'foundation_owners_and_preferences',
+    sql: `
+CREATE TABLE local_owners (
+  id             TEXT PRIMARY KEY NOT NULL,
+  kind           TEXT NOT NULL CHECK (kind IN ('guest', 'account')),
+  created_at     TEXT NOT NULL,
+  last_active_at TEXT
+);
+
+CREATE TABLE local_preferences (
+  owner_id   TEXT NOT NULL REFERENCES local_owners (id) ON DELETE CASCADE,
+  key        TEXT NOT NULL CHECK (length(key) > 0),
+  value      TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (owner_id, key)
+);
+`,
+  },
+  {
+    version: 2,
+    name: 'device_preferences',
+    // Device-level (not owner-level) settings that must exist before any account or guest owner:
+    // theme, interface language, onboarding completion, text size, haptics. Values are validated on
+    // read (src/core/preferences); unknown keys are ignored, never trusted.
+    sql: `
+CREATE TABLE device_preferences (
+  key        TEXT PRIMARY KEY NOT NULL CHECK (length(key) > 0),
+  value      TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+`,
+  },
+  {
+    version: 3,
+    name: 'consent_ledger_and_merge_journal',
+    sql: `
+CREATE TABLE local_consent_events (
+  id             TEXT PRIMARY KEY NOT NULL,
+  owner_id       TEXT NOT NULL REFERENCES local_owners (id) ON DELETE CASCADE,
+  purpose        TEXT NOT NULL CHECK (purpose IN ('analytics', 'marketing', 'cloud_backup', 'hometown_sharing')),
+  action         TEXT NOT NULL CHECK (action IN ('grant', 'withdraw')),
+  notice_version TEXT NOT NULL CHECK (length(notice_version) > 0),
+  source         TEXT NOT NULL CHECK (length(source) > 0),
+  occurred_at    TEXT NOT NULL,
+  sync_state     TEXT NOT NULL DEFAULT 'LOCAL_ONLY'
+                 CHECK (sync_state IN ('LOCAL_ONLY', 'PENDING', 'SYNCING', 'SYNCED', 'RETRYABLE_ERROR', 'ACTION_REQUIRED'))
+);
+CREATE INDEX idx_local_consent_owner_time ON local_consent_events (owner_id, occurred_at);
+
+-- Append-only ledger: the content of an event can never be edited; only its sync_state may change.
+CREATE TRIGGER local_consent_events_immutable
+BEFORE UPDATE OF id, owner_id, purpose, action, notice_version, source, occurred_at ON local_consent_events
+BEGIN
+  SELECT RAISE(ABORT, 'consent events are append-only');
+END;
+
+-- Guest-to-account merges (AUTH-06): one row per (from, to) pair makes a repeated or interrupted
+-- merge resumable and idempotent instead of duplicating records.
+CREATE TABLE local_merge_journal (
+  id            TEXT PRIMARY KEY NOT NULL,
+  from_owner_id TEXT NOT NULL,
+  to_owner_id   TEXT NOT NULL,
+  state         TEXT NOT NULL CHECK (state IN ('STARTED', 'COMPLETED', 'FAILED')),
+  started_at    TEXT NOT NULL,
+  completed_at  TEXT,
+  CHECK (from_owner_id <> to_owner_id),
+  UNIQUE (from_owner_id, to_owner_id)
+);
+`,
+  },
+  {
+    version: 4,
+    name: 'sankalp_definitions_and_event_ledger',
+    sql: `
+CREATE TABLE sankalp_definitions (
+  id            TEXT PRIMARY KEY NOT NULL,
+  owner_id      TEXT NOT NULL REFERENCES local_owners (id) ON DELETE CASCADE,
+  title         TEXT NOT NULL CHECK (length(title) BETWEEN 1 AND 120),
+  kind          TEXT NOT NULL CHECK (kind IN ('binary', 'count', 'duration')),
+  unit          TEXT NOT NULL CHECK (length(unit) > 0),
+  target        INTEGER NOT NULL CHECK (target > 0 AND target <= 1000000000),
+  cadence       TEXT NOT NULL CHECK (cadence IN ('daily', 'weekly', 'monthly', 'once')),
+  timezone      TEXT NOT NULL CHECK (length(timezone) > 0),
+  start_date    TEXT NOT NULL,
+  end_date      TEXT,
+  status        TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'paused', 'archived')),
+  is_jap        INTEGER NOT NULL DEFAULT 0 CHECK (is_jap IN (0, 1)),
+  created_at    TEXT NOT NULL,
+  updated_at    TEXT NOT NULL,
+  version       INTEGER NOT NULL DEFAULT 1,
+  sync_state    TEXT NOT NULL DEFAULT 'LOCAL_ONLY'
+                CHECK (sync_state IN ('LOCAL_ONLY', 'PENDING', 'SYNCING', 'SYNCED', 'RETRYABLE_ERROR', 'ACTION_REQUIRED'))
+);
+CREATE INDEX idx_sankalp_defs_owner ON sankalp_definitions (owner_id, status);
+
+-- Source of truth for ALL progress. Append-only in content: a correction is a new negative event
+-- referencing the original (correction_of), never an edit. Progress is always summed from here.
+CREATE TABLE sankalp_events (
+  id            TEXT PRIMARY KEY NOT NULL,
+  goal_id       TEXT NOT NULL REFERENCES sankalp_definitions (id) ON DELETE CASCADE,
+  owner_id      TEXT NOT NULL REFERENCES local_owners (id) ON DELETE CASCADE,
+  delta         INTEGER NOT NULL CHECK (delta <> 0),
+  local_date    TEXT NOT NULL,
+  timezone      TEXT NOT NULL,
+  occurred_at   TEXT NOT NULL,
+  provenance    TEXT NOT NULL CHECK (provenance IN ('jap', 'manual', 'correction', 'import', 'auto')),
+  correction_of TEXT REFERENCES sankalp_events (id),
+  source_type   TEXT,
+  source_id     TEXT,
+  sync_state    TEXT NOT NULL DEFAULT 'LOCAL_ONLY'
+                CHECK (sync_state IN ('LOCAL_ONLY', 'PENDING', 'SYNCING', 'SYNCED', 'RETRYABLE_ERROR', 'ACTION_REQUIRED')),
+  UNIQUE (goal_id, source_type, source_id)
+);
+CREATE INDEX idx_sankalp_events_goal_date ON sankalp_events (goal_id, local_date);
+
+CREATE TRIGGER sankalp_events_immutable
+BEFORE UPDATE OF id, goal_id, owner_id, delta, local_date, timezone, occurred_at, provenance, correction_of, source_type, source_id
+ON sankalp_events
+BEGIN
+  SELECT RAISE(ABORT, 'sankalp events are append-only');
+END;
+`,
+  },
+  {
+    version: 5,
+    name: 'yatra_sessions_segments_points',
+    sql: `
+CREATE TABLE local_sessions (
+  id              TEXT PRIMARY KEY NOT NULL,
+  owner_id        TEXT NOT NULL REFERENCES local_owners (id) ON DELETE CASCADE,
+  name            TEXT NOT NULL CHECK (length(name) BETWEEN 1 AND 120),
+  source          TEXT NOT NULL CHECK (source IN ('gps', 'manual')),
+  state           TEXT NOT NULL CHECK (state IN ('PREPARING', 'RECORDING', 'PAUSED', 'INTERRUPTED', 'FINISHING', 'SAVED_LOCAL')),
+  route_ref       TEXT,
+  started_at      TEXT NOT NULL,
+  ended_at        TEXT,
+  last_update_at  TEXT,
+  distance_m      REAL NOT NULL DEFAULT 0 CHECK (distance_m >= 0),
+  active_ms       INTEGER NOT NULL DEFAULT 0 CHECK (active_ms >= 0),
+  manual_distance_m REAL CHECK (manual_distance_m IS NULL OR manual_distance_m >= 0),
+  segment_no      INTEGER NOT NULL DEFAULT 1 CHECK (segment_no >= 1),
+  accepted_count  INTEGER NOT NULL DEFAULT 0 CHECK (accepted_count >= 0),
+  degraded_count  INTEGER NOT NULL DEFAULT 0 CHECK (degraded_count >= 0),
+  rejected_count  INTEGER NOT NULL DEFAULT 0 CHECK (rejected_count >= 0),
+  uncertain       INTEGER NOT NULL DEFAULT 0 CHECK (uncertain IN (0, 1)),
+  completion      TEXT CHECK (completion IS NULL OR completion IN ('completed', 'partial', 'abandoned')),
+  config_version  INTEGER NOT NULL DEFAULT 1,
+  tracking_json   TEXT,
+  note            TEXT,
+  timezone        TEXT NOT NULL,
+  created_at      TEXT NOT NULL,
+  updated_at      TEXT NOT NULL,
+  sync_state      TEXT NOT NULL DEFAULT 'LOCAL_ONLY'
+                  CHECK (sync_state IN ('LOCAL_ONLY', 'PENDING', 'SYNCING', 'SYNCED', 'RETRYABLE_ERROR', 'ACTION_REQUIRED')),
+  -- GPS and manual records are mutually consistent: a manual journey never carries GPS aggregates
+  -- and is saved immediately; a GPS journey never carries a manual distance.
+  CHECK ((source = 'gps' AND manual_distance_m IS NULL)
+      OR (source = 'manual' AND manual_distance_m IS NOT NULL AND state = 'SAVED_LOCAL'
+          AND accepted_count = 0 AND distance_m = 0))
+);
+CREATE INDEX idx_local_sessions_owner_started ON local_sessions (owner_id, started_at DESC);
+
+-- YAT-01: at most ONE open journey per owner on this installation, enforced by the database.
+CREATE UNIQUE INDEX local_sessions_one_open_per_owner
+  ON local_sessions (owner_id)
+  WHERE state IN ('PREPARING', 'RECORDING', 'PAUSED', 'INTERRUPTED', 'FINISHING');
+
+CREATE TABLE local_segments (
+  session_id   TEXT NOT NULL REFERENCES local_sessions (id) ON DELETE CASCADE,
+  segment_no   INTEGER NOT NULL CHECK (segment_no >= 1),
+  break_reason TEXT NOT NULL CHECK (break_reason IN ('START', 'PAUSE', 'INTERRUPTION', 'GAP', 'JUMP')),
+  started_at   TEXT NOT NULL,
+  PRIMARY KEY (session_id, segment_no)
+);
+
+-- Only ACCEPTED fixes are stored. Rejected fixes are dropped and never retained.
+CREATE TABLE local_points (
+  id             TEXT PRIMARY KEY NOT NULL,
+  session_id     TEXT NOT NULL REFERENCES local_sessions (id) ON DELETE CASCADE,
+  segment_no     INTEGER NOT NULL,
+  seq            INTEGER NOT NULL CHECK (seq >= 1),
+  latitude       REAL NOT NULL CHECK (latitude BETWEEN -90 AND 90),
+  longitude      REAL NOT NULL CHECK (longitude BETWEEN -180 AND 180),
+  captured_at_ms INTEGER NOT NULL CHECK (captured_at_ms > 0),
+  accuracy_m     REAL NOT NULL CHECK (accuracy_m >= 0),
+  quality        TEXT NOT NULL CHECK (quality IN ('good', 'degraded')),
+  UNIQUE (session_id, seq),
+  FOREIGN KEY (session_id, segment_no) REFERENCES local_segments (session_id, segment_no)
+);
+`,
+  },
+  {
+    version: 6,
+    name: 'sync_outbox',
+    // Durable queue of changes waiting to be copied to the cloud (only after the user opts in to
+    // backup). A row is idempotent by (owner_id, dedup_key); the payload is fixed at enqueue time so
+    // a retry resends byte-identical content (same batch ids and checksums). group_key keeps
+    // dependent rows in order (a journey before its point batches).
+    sql: `
+CREATE TABLE sync_outbox (
+  id              TEXT PRIMARY KEY NOT NULL,
+  owner_id        TEXT NOT NULL REFERENCES local_owners (id) ON DELETE CASCADE,
+  kind            TEXT NOT NULL CHECK (kind IN ('consent_event', 'sankalp_definition', 'sankalp_event', 'yatra_session', 'yatra_batch')),
+  entity_id       TEXT NOT NULL,
+  group_key       TEXT NOT NULL,
+  dedup_key       TEXT NOT NULL,
+  payload_json    TEXT NOT NULL CHECK (length(payload_json) <= 262144),
+  status          TEXT NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'SENT', 'ACTION_REQUIRED')),
+  attempts        INTEGER NOT NULL DEFAULT 0 CHECK (attempts >= 0),
+  next_attempt_at TEXT NOT NULL,
+  last_error_code TEXT,
+  created_at      TEXT NOT NULL,
+  updated_at      TEXT NOT NULL,
+  UNIQUE (owner_id, dedup_key)
+);
+CREATE INDEX idx_sync_outbox_due ON sync_outbox (owner_id, status, next_attempt_at);
+`,
+  },
+];

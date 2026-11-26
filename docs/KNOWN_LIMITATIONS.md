@@ -1,0 +1,94 @@
+# Known limitations, open decisions and specification conflicts
+
+Last updated: 2026-11-26 (Phase 01). Entries are removed only when resolved with evidence.
+
+## A. Owner decisions / external dependencies still open
+
+| Item                                                   | Blocks                       | Notes                                                                                                                             |
+| ------------------------------------------------------ | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Final bundle ID / package name, brand and domain       | Store submission, deep links | `com.merabraj.app` is a placeholder (ADR-005). Spec §29.5 notes a similar app name already exists.                                |
+| Apple Developer account / macOS access                 | iOS build and verification   | iOS cannot be built or run on this Windows machine. Phase 01 iOS exit evidence is **NOT RUN**. EAS cloud builds need the account. |
+| EAS project (`projectId`, `updates.url`)               | OTA updates, EAS builds      | EAS CLI is signed in on this machine, but no project is linked; nothing was created or built in the cloud.                        |
+| SMS/OTP provider (India DLT sender/template)           | Phase 03 real OTP            | OTP integration stays explicitly blocked until chosen.                                                                            |
+| Map provider (ADR-008)                                 | Phase 06 map display         | Recording is map-independent by design.                                                                                           |
+| Supabase projects (staging/production), hosting region | Phase 04 non-local backend   | Docker and Supabase CLI are not installed here; local Supabase (Phase 04) needs Docker Desktop.                                   |
+| Brand fonts, icons, splash, illustrations              | Phase 02                     | Current icon/splash are **Expo template placeholders**. Fonts/art need licensing (see CONTENT_ASSET_REGISTER.md).                 |
+| Radha-Krishna painting licence                         | Any public build             | Owner-supplied, source unknown. Treated as placeholder until cleared.                                                             |
+| Surveyed place coordinates, story scripts, narration   | Phases 05, 07, 08            | None exist. Development fixtures will be labelled synthetic.                                                                      |
+| Real coordinators, moderators, verified NGOs           | Phases 10–11 real pilots     | Features stay private/synthetic until authorised operations exist.                                                                |
+| Legal/finance/store/provider approvals for donations   | Phase 12 live money          | Sandbox/UI only; live donations disabled.                                                                                         |
+| Hindi/Hinglish copy review                             | Public release               | Phase 02 copy is an assistant-written draft; spiritual terms need native-speaker review.                                          |
+| Local-database encryption                              | Privacy review               | Not implemented (ADR-004).                                                                                                        |
+
+## B. Phase 01 technical limitations
+
+- **Real-device evidence.** See `docs/DEVELOPMENT_PROGRESS.md` for exactly which platform checks were
+  executed. Anything not listed there has **not** been run. No physical phone has been used.
+- `npm audit` reports 3 moderate advisories (a `minimatch` ReDoS reached through `expo` →
+  `@expo/fingerprint`, build tooling only, not shipped in the app). The suggested "fix" downgrades
+  Expo to SDK 52, which is rejected. Re-check on each Expo patch release.
+- ESLint is pinned to 9.39 because `eslint-plugin-react` does not yet support ESLint 10 (ADR-006).
+- The Phase 01 screen is an **internal diagnostics screen**, not product UI. It must be replaced in
+  Phase 02 and never reach a public build.
+- Android permissions: production builds request only `INTERNET` and `VIBRATE`. Location, audio,
+  notifications, camera and background modes are deliberately NOT configured yet (added in the
+  phases that need them, with contextual explanations).
+- The Hermes/New-Architecture runtime and `expo-sqlite`'s bundled SQLite version were not exercised on
+  iOS. Migration SQL avoids features newer than SQLite 3.35 (no `STRICT` tables).
+- Pure-logic tests run on Node, not on Hermes. `atob` (used by key detection) exists on both, but
+  on-device behaviour must be confirmed by the diagnostics screen and Phase 03 checks.
+
+## C. Specification conflicts to resolve with the owner (not silently chosen)
+
+Found while reading `PRODUCT_SPEC.md`, `ARCHITECTURE.md` and `ROADMAP.md`. Until resolved, the
+implementation follows the precedence in the owner's prompt (latest prompt > roadmap > spec >
+architecture).
+
+1. **Bottom tabs.** Spec §4.2: Home | Yatra | Parivar | Seva | Profile. Architecture ADR-017, roadmap
+   Phase 02 and the owner's prompt: Home | Explore | Yatra | Parivar | Profile. **Following the
+   prompt (Explore tab; Seva reached from Home).** Seva therefore has no tab of its own.
+2. **Palette.** Spec §4.1 vs the owner's four-theme sheet. Following the owner's sheet (ADR-003).
+3. **Two payment/NGO models.** V1 (`payment_orders`, `seva_organisations`, `partner_verifications`,
+   `seva_opportunities`, `/payments/orders`) and V2 (`donation_orders`, `ngo_applications`,
+   `seva_campaigns`, `/v2/campaigns/{id}/donation-orders`) coexist; spec §28.1 says only "extend the
+   shared payment model if possible". Phase 04/11/12 must pick one canonical schema and record it as an ADR.
+4. **API "v2" naming** denotes the spec version, not an API breaking change; decide a real API
+   versioning scheme in Phase 04.
+5. **Gap rule vs displacement filter (spec §7.5).** A >60 s gap breaks a segment, but a 5–10 m
+   displacement filter produces no callbacks while a pilgrim rests. Resting must not be classified as
+   an interruption. To be settled with field data in Phase 05.
+6. **Speed outlier threshold 3.5 m/s** would filter cyclists, which §23.1 says are supported.
+7. **Battery gates inconsistent:** ≤15 points/4 h (Yatra) vs ≤8 points/hour (combined).
+8. **Shravan field-gate statistics.** 30 negative encounters cannot demonstrate a ≤2% false-trigger
+   rate (zero failures in 30 only bounds it near 10%); about 150 clean negatives are needed.
+9. **Quiet hours (21:00–08:00) vs user-set dawn reminders** (Sankalp, parikrama). User-scheduled
+   reminders must be exempt from the default quiet window.
+10. **Foreground-service notification text** ("accurately reflects active purposes") vs "no religious
+    activity on the lock screen". Use neutral wording by default.
+11. **SEV-07 occasion reminders** may hold children's dates despite the adults-only stance.
+12. **Sankalp seva credit:** `ATTENDED` vs `COMPLETED` states and the dispute window are undefined (SAN-T05).
+13. **"Mandali"** communities appear in later sections but §8 models only city communities.
+14. **Retention table (§15.1)** omits passport visits, sankalp logs, listening history, NGO evidence.
+15. **Admin-less operations (roadmap):** real content, moderation and NGO verification before Phase 17
+    need an authorised scripted workflow that still honours two-person approval and audit.
+16. **Notifications infrastructure** is scheduled in Phase 13 but needed by Phases 09–10; it is pulled
+    forward (local reminders in Phase 09, push registration when Parivar needs it).
+17. **DPDP gazette citation (R5)** is unverified; counsel must confirm.
+
+## D. Honest platform limits (carried from the spec)
+
+GPS measures device movement, not worship. No claim is made that recording survives force-stop,
+reboot or aggressive OEM battery management; recovery is honest gap-labelling. Background location
+and background audio behaviour will be validated on real devices in Phase 05/16 before any claim.
+
+## E. Yatra recording — device-only risks (Phase 06)
+
+- Background location, the foreground-service notification and boot behaviour are **unverified on any
+  device**. The Android manifest gains `ACCESS_BACKGROUND_LOCATION`, `FOREGROUND_SERVICE_LOCATION`,
+  `POST_NOTIFICATIONS` and (from the task manager) `RECEIVE_BOOT_COMPLETED`. Google Play requires a
+  background-location declaration and a justification video before release (owner/legal step).
+- iOS permission strings are English only until localised `InfoPlist` strings are added (Phase 15).
+- Tracking thresholds (5 s / 5 m sampling, 60 s gap, 30 m rest radius, 3.5 m/s speed limit, accuracy
+  bands) are hypotheses; the 2 km synthetic-walk accuracy test is not field evidence.
+- No map, no photos, no image share card yet; sharing is a text message with a preview.
+- Reminders for Sankalp and notification infrastructure are still not built.
