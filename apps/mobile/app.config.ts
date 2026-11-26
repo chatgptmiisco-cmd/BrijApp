@@ -27,19 +27,15 @@ function resolveAppEnv(value: string | undefined): AppEnv {
 const APP_ENV = resolveAppEnv(process.env.EXPO_PUBLIC_APP_ENV);
 
 /**
- * EAS project ID and Expo account owner. ALWAYS read from the environment (no value is hard-coded
- * here): locally from apps/mobile/.env, in cloud builds from the `env` block of each profile in
- * eas.json, for `eas update` from the same .env. Both are public identifiers, not secrets.
- * If EAS_PROJECT_ID is missing, over-the-air updates stay OFF rather than pointing nowhere.
+ * EAS project ID and Expo account owner. Public identifiers (not secrets): they are bundled into the app
+ * and EAS CLI needs them in the config to find the project (it does not read .env files, and EAS
+ * variables live inside the project, so they cannot be used to locate it). An `EAS_PROJECT_ID` /
+ * `EAS_OWNER` environment variable overrides these values, e.g. to point CI at another project.
+ * Find them with `npx eas-cli project:info`. The app `slug` must match the EAS project slug.
  */
-const EAS_PROJECT_ID: string = process.env.EAS_PROJECT_ID?.trim() || '';
-const EAS_OWNER: string = process.env.EAS_OWNER?.trim() || '';
-
-if (!EAS_PROJECT_ID && APP_ENV !== 'dev') {
-  console.warn(
-    `[app.config] EAS_PROJECT_ID is not set for a ${APP_ENV} build: over-the-air updates are disabled.`,
-  );
-}
+const EAS_PROJECT_ID: string =
+  process.env.EAS_PROJECT_ID?.trim() || 'ec4da5c6-95ef-4fb7-bbfb-d370a34231f4';
+const EAS_OWNER: string = process.env.EAS_OWNER?.trim() || 'miiscoapp';
 
 const ID_BASE = 'com.merabrij.app';
 const idSuffix: Record<AppEnv, string> = { dev: '.dev', staging: '.staging', production: '' };

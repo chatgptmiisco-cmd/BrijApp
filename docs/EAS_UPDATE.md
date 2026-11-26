@@ -11,9 +11,8 @@ Note: the app `slug` must stay `mera-brij` to match the EAS project.
 - `app.config.ts`: runtime version policy `appVersion`; `updates` block that is enabled only when
   `EAS_PROJECT_ID` is set; checks on launch but never blocks startup (`fallbackToCacheTimeout: 0`), so
   offline users open the app instantly and get a downloaded update on the _next_ launch.
-- `eas.json` build channels: `development` (env `dev`), `preview` (env `staging`), `production`. Each profile's
-  `env` block also carries `EAS_PROJECT_ID` and `EAS_OWNER`; locally they come from `apps/mobile/.env`.
-  `app.config.ts` reads the project ID and owner ONLY from the environment (no hard-coded fallback).
+- `eas.json` build channels: `development` (env `dev`), `preview` (env `staging`), `production`.   `app.config.ts` contains the project ID and owner as plain values (EAS CLI must find them there; it does not read
+  `.env`, and EAS variables live inside the project). `EAS_PROJECT_ID` / `EAS_OWNER` env variables only override them.
 - Scripts in `apps/mobile/package.json`: `npm run update:preview`, `npm run update:production`. Each sets
   `EXPO_PUBLIC_APP_ENV` to match its channel, because `eas update` does not read `eas.json` build env.
 

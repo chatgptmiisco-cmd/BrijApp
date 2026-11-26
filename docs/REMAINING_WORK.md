@@ -16,23 +16,21 @@ on a phone.
 
 ## 0. Pending owner action — EAS environment variables (do before relying on any cloud build)
 
-`apps/mobile/eas.json` now sets only `EXPO_ENV` per profile. Nothing else reaches a cloud build, because
-`.env` is git-ignored and not uploaded. Until the variables below exist in EAS, cloud builds behave like this:
+`apps/mobile/eas.json` sets only `EXPO_ENV` per profile. The EAS project ID and owner now live in
+`app.config.ts`, so they always reach a build. The Supabase settings do not: `.env` is git-ignored and not uploaded. Until the variables below exist in EAS, cloud builds behave like this:
 
 | Build         | Without the variables                                                                          |
 | ------------- | ---------------------------------------------------------------------------------------------- |
-| `development` | Works (`dev` needs no Supabase), but EAS Update is **off** (no project ID)                     |
+| `development` | Works (`dev` needs no Supabase); EAS Update works (project ID is in `app.config.ts`)           |
 | `preview`     | Opens to the **configuration-error screen** (staging requires the Supabase URL and key)        |
 | `production`  | Same configuration-error screen; do not ship until the variables exist                         |
 
 The environment name itself is safe: `app.config.ts` derives `dev` / `staging` / `production` from the EAS
 build profile when `EXPO_PUBLIC_APP_ENV` is absent, and the app reads the value baked into its config.
 
-**To do** (run once per environment `development`, `preview`, `production`, from `apps/mobile`):
+**To do** (run once per environment `development`, `preview`, `production`, from `apps/mobile`; only the two Supabase variables are needed now):
 
 ```
-npx eas-cli env:create --name EAS_PROJECT_ID --value ec4da5c6-95ef-4fb7-bbfb-d370a34231f4 --environment <env> --visibility plaintext
-npx eas-cli env:create --name EAS_OWNER --value miiscoapp --environment <env> --visibility plaintext
 npx eas-cli env:create --name EXPO_PUBLIC_SUPABASE_URL --value https://dptvnpbwbmyjwydqevyh.supabase.co --environment <env> --visibility plaintext
 npx eas-cli env:create --name EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY --value <publishable key from apps/mobile/.env> --environment <env> --visibility plaintext
 ```
