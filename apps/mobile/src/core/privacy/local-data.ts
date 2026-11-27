@@ -80,7 +80,7 @@ export async function exportOwnerData(
       `SELECT id, place_code, scanned_at, status FROM local_qr_scans WHERE owner_id = ? ORDER BY scanned_at, id`,
     ),
     passportVisits: await all(
-      `SELECT id, place_name, visited_on, note, evidence, created_at
+      `SELECT id, place_name, place_id, visited_on, note, evidence, created_at
          FROM local_visits WHERE owner_id = ? ORDER BY visited_on, id`,
     ),
     sankalps: await all(

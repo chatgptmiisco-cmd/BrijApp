@@ -15,6 +15,7 @@ interface FormInputProps {
   /** Digits only (strips everything else as the user types). */
   numeric?: boolean;
   autoFocus?: boolean;
+  multiline?: boolean;
 }
 
 /** Labelled text field with an accessible, non-colour-only error message. */
@@ -28,6 +29,7 @@ export function FormInput({
   placeholder,
   numeric,
   autoFocus,
+  multiline,
 }: FormInputProps) {
   const { colors, language } = useTheme();
   const scale = useTextScale();
@@ -44,11 +46,14 @@ export function FormInput({
         placeholder={placeholder}
         placeholderTextColor={colors.textSecondary}
         autoFocus={autoFocus}
+        multiline={multiline}
+        textAlignVertical={multiline ? 'top' : 'center'}
         accessibilityLabel={label}
         accessibilityHint={error}
         allowFontScaling={false}
         style={[
           styles.input,
+          multiline ? { minHeight: 120 } : null,
           {
             color: colors.text,
             backgroundColor: colors.card,

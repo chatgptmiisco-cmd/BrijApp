@@ -12,6 +12,8 @@ export interface Visit {
   readonly visitedOn: string;
   readonly note: string | null;
   readonly createdAt: string;
+  /** The place from the content library this visit is about, when it was recorded from a place. */
+  readonly placeId: string | null;
 }
 
 export type VisitIssue = 'NAME_REQUIRED' | 'NAME_TOO_LONG' | 'BAD_DATE' | 'FUTURE_DATE' | 'NOTE_TOO_LONG';
@@ -42,7 +44,7 @@ export function validateVisit(
 export async function addVisit(
   db: SqlExecutor,
   ownerId: string,
-  visit: { id: string; placeName: string; visitedOn: string; note: string },
+  visit: { id: string; placeName: string; visitedOn: string; note: string; placeId?: string },
   now: string,
   today: string,
 ): Promise<{ ok: true } | { ok: false; issues: VisitIssue[] }> {
@@ -50,14 +52,15 @@ export async function addVisit(
   if (issues.length > 0) return { ok: false, issues };
   const note = visit.note.trim();
   await db.runAsync(
-    `INSERT INTO local_visits (id, owner_id, place_name, visited_on, note, evidence, created_at)
-     VALUES (?, ?, ?, ?, ?, 'MANUAL', ?)`,
+    `INSERT INTO local_visits (id, owner_id, place_name, visited_on, note, evidence, created_at, place_id)
+     VALUES (?, ?, ?, ?, ?, 'MANUAL', ?, ?)`,
     visit.id,
     ownerId,
     visit.placeName.trim(),
     visit.visitedOn.trim(),
     note === '' ? null : note,
     now,
+    visit.placeId ?? null,
   );
   return { ok: true };
 }
@@ -68,11 +71,12 @@ interface Row {
   visited_on: string;
   note: string | null;
   created_at: string;
+  place_id: string | null;
 }
 
 export async function listVisits(db: SqlExecutor, ownerId: string, limit = 100): Promise<Visit[]> {
   const rows = await db.getAllAsync<Row>(
-    `SELECT id, place_name, visited_on, note, created_at FROM local_visits
+    `SELECT id, place_name, visited_on, note, created_at, place_id FROM local_visits
       WHERE owner_id = ? ORDER BY visited_on DESC, created_at DESC, id LIMIT ?`,
     ownerId,
     Math.min(Math.max(1, limit), 500),
@@ -83,6 +87,7 @@ export async function listVisits(db: SqlExecutor, ownerId: string, limit = 100):
     visitedOn: r.visited_on,
     note: r.note,
     createdAt: r.created_at,
+    placeId: r.place_id,
   }));
 }
 

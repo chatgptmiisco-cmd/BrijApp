@@ -7,6 +7,7 @@ import { AUDIO_LANGUAGE_CHOICES } from '@mera-braj/i18n';
 import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
+import { previewFeaturesEnabled } from '@/core/config/feature-flags';
 import { ListGroup, ListRow } from '@/components/ListGroup';
 import { LanguageSelector, ThemeSelector } from '@/components/Selectors';
 import { SegmentedControl } from '@/components/SegmentedControl';
@@ -56,6 +57,16 @@ export function SettingsScreen() {
             onPress={() => router.push('/settings/audio-language')}
           />
         </ListGroup>
+
+        {previewFeaturesEnabled() ? (
+          <ListGroup title="Development">
+            <ListRow
+              title="Content manager"
+              subtitle="Add or edit stories, places, groups, events, NGOs and campaigns (this phone only)"
+              onPress={() => router.push('/settings/content' as never)}
+            />
+          </ListGroup>
+        ) : null}
 
         <ListGroup title={t('privacy.title')}>
           <ListRow

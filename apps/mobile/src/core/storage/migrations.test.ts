@@ -66,7 +66,9 @@ test('empty database migrates to latest and records history', async () => {
   assert.equal(result.currentVersion, MIGRATIONS.length);
   assert.deepEqual(tables(db.raw), [
     'device_preferences',
+    'local_choices',
     'local_consent_events',
+    'local_content',
     'local_listens',
     'local_media',
     'local_merge_journal',

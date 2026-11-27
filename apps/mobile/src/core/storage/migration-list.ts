@@ -318,4 +318,39 @@ CREATE TABLE local_visits (
 CREATE INDEX idx_local_visits_owner ON local_visits (owner_id, visited_on);
 `,
   },
+  {
+    version: 12,
+    name: 'local_content',
+    // Content added by the owner or seeded as clearly-marked SAMPLE data (stories, places, communities,
+    // events, NGOs, campaigns). Device-level, not personal data. `data` is a JSON object validated by
+    // src/core/content before it is written. sample = 1 means developer placeholder content.
+    sql: `
+CREATE TABLE local_content (
+  id         TEXT PRIMARY KEY NOT NULL CHECK (length(id) BETWEEN 1 AND 80),
+  kind       TEXT NOT NULL CHECK (kind IN ('story', 'place', 'community', 'event', 'ngo', 'campaign')),
+  data       TEXT NOT NULL CHECK (json_valid(data)),
+  sample     INTEGER NOT NULL DEFAULT 0 CHECK (sample IN (0, 1)),
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX idx_local_content_kind ON local_content (kind, created_at);
+`,
+  },
+  {
+    version: 13,
+    name: 'visit_place_links_and_local_choices',
+    // A visit may point at a place from the content store (place_id). local_choices holds what the person
+    // chose in the Parivar and Seva PREVIEWS (joined a community, RSVP to an event, interested in
+    // volunteering). It is saved on this phone only and is not a real membership or booking.
+    sql: `
+ALTER TABLE local_visits ADD COLUMN place_id TEXT CHECK (place_id IS NULL OR length(place_id) BETWEEN 1 AND 80);
+CREATE TABLE local_choices (
+  owner_id   TEXT NOT NULL REFERENCES local_owners (id) ON DELETE CASCADE,
+  kind       TEXT NOT NULL CHECK (kind IN ('community_join', 'event_rsvp', 'seva_interest')),
+  ref_id     TEXT NOT NULL CHECK (length(ref_id) BETWEEN 1 AND 80),
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (owner_id, kind, ref_id)
+);
+`,
+  },
 ];

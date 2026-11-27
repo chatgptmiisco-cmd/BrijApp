@@ -128,3 +128,10 @@ and background audio behaviour will be validated on real devices in Phase 05/16 
 
 - Passport manual visits are dev-only; a visit is a memory, never proof of presence.
 - Goal edits do not rewrite history: past periods are judged against the new target when shown.
+
+## Shravan sample stories
+- Unreviewed placeholder text; replace with reviewed scripts and rights-cleared recordings. Phone voices vary by device and language; Gujarati and Hindi voices may need installing. Background/locked-screen speech is not guaranteed.
+
+## Content library
+- Content added in the Content manager is local to one phone, in dev builds only; there is no sync, review or publishing. Sample content is placeholder text and invented organisations. Joining, attending and interest in the Parivar/Seva previews are not real and notify nobody.
+- No audio pack support: stories are read by the phone voice.

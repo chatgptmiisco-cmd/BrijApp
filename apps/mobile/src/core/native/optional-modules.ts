@@ -47,6 +47,7 @@ export const optionalModules = {
   sharing: guarded(() => require('expo-sharing') as typeof import('expo-sharing')),
   audio: guarded(() => require('expo-audio') as typeof import('expo-audio')),
   camera: guarded(() => require('expo-camera') as typeof import('expo-camera')),
+  speech: guarded(() => require('expo-speech') as typeof import('expo-speech')),
   viewShot: guarded(() => require('react-native-view-shot') as ViewShotModule),
 };
 /* eslint-enable @typescript-eslint/no-require-imports */

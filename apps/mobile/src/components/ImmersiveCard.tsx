@@ -17,7 +17,7 @@ interface ImmersiveCardProps {
   variant?: ImmersiveVariant;
   /** Fixed card height; the illustration is sized and positioned from it. */
   height?: number;
-  /** e.g. "Coming soon". Shown as a pill and spoken with the title. */
+  /** e.g. "Preview". Shown as a pill and spoken with the title. */
   status?: string;
   onPress?: () => void;
   accessibilityHint?: string;

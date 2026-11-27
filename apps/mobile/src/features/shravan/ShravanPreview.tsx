@@ -13,6 +13,7 @@ import { getDatabase } from '@/core/storage/database';
 import { createLogger } from '@/core/telemetry/logger';
 import { useTheme } from '@/theme/ThemeProvider';
 import { listRecentListens, recordListen, type ListenRecord } from './listening-sql';
+import { StoryLibrary } from './StoryLibrary';
 
 const log = createLogger('shravan-preview');
 const TEST_TONE_ID = 'dev-test-tone';
@@ -167,6 +168,7 @@ export function ShravanPreview() {
     <View style={styles.wrap}>
       <StatusPill label={t('ui.devPreviewBanner')} tone="warning" />
       <AppText color="textSecondary">{t('ui.shravanDevBody')}</AppText>
+      <StoryLibrary />
 
       {!audio ? (
         <AppText color="textSecondary">{t('ui.shravanUnavailable')}</AppText>

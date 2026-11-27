@@ -11,6 +11,7 @@ import { Art } from '@/components/art/Art';
 import { PressableScale } from '@/components/PressableScale';
 import { StatusPill } from '@/components/StatusPill';
 import { MODULE_META } from '@/features/modules/module-meta';
+import { isPreviewModule } from '@/core/config/feature-flags';
 import { useModuleEnabled } from '@/stores/server-flags-store';
 import { useEntering } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -49,7 +50,7 @@ function DiscoveryCard({
         feedback
         scaleTo={0.985}
         accessibilityRole="button"
-        accessibilityLabel={enabled ? name : `${name}. ${t('common.comingSoon')}`}
+        accessibilityLabel={enabled && isPreviewModule(module) ? `${name}. ${t('ui.previewTag')}` : name}
         accessibilityHint={blurb}
         style={[styles.card, { backgroundColor: colors[tone] }]}
       >
@@ -66,7 +67,7 @@ function DiscoveryCard({
           <AppText variant="body" color="textSecondary">
             {blurb}
           </AppText>
-          {!enabled ? <StatusPill label={t('common.comingSoon')} dot={false} /> : null}
+          {enabled && isPreviewModule(module) ? <StatusPill label={t('ui.previewTag')} dot={false} /> : null}
         </View>
       </PressableScale>
     </Animated.View>

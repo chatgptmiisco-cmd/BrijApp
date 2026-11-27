@@ -36,6 +36,7 @@ import { malaProgress, type GoalDefinition } from '@/features/sankalp/sankalp-lo
 import { formatDuration, formatJourneyDate, formatKm } from '@/features/yatra/format';
 import { type SessionRow } from '@/features/yatra/yatra-persistence';
 import { useSankalpStore } from '@/stores/sankalp-store';
+import { isPreviewModule } from '@/core/config/feature-flags';
 import { useModuleEnabled } from '@/stores/server-flags-store';
 import { useYatraStore } from '@/stores/yatra-store';
 import { useEntering } from '@/theme/motion';
@@ -405,13 +406,11 @@ function Dashboard() {
 function Modules() {
   const { t } = useTranslation();
   const router = useRouter();
-  const sankalpOn = useModuleEnabled('sankalp');
-  const yatraOn = useModuleEnabled('yatra');
   const shravanOn = useModuleEnabled('shravan');
   const passportOn = useModuleEnabled('passport');
   const parivarOn = useModuleEnabled('parivar');
   const sevaOn = useModuleEnabled('seva');
-  const soon = t('common.comingSoon');
+  const preview = t('ui.previewTag');
   const go = (m: keyof typeof MODULE_META) => () => router.push(MODULE_META[m].route);
   const enter = useEntering();
 
@@ -424,7 +423,6 @@ function Modules() {
           icon={Footprints}
           art="feather"
           tone="tint"
-          {...(yatraOn ? {} : { status: soon })}
           onPress={go('yatra')}
         />
         <ActionTile
@@ -433,7 +431,6 @@ function Modules() {
           icon={Flower2}
           art="lotus"
           tone="accent"
-          {...(sankalpOn ? {} : { status: soon })}
           onPress={go('sankalp')}
         />
       </Animated.View>
@@ -445,7 +442,7 @@ function Modules() {
           art="flute"
           variant="brand"
           height={128}
-          {...(shravanOn ? {} : { status: soon })}
+          {...(shravanOn && isPreviewModule('shravan') ? { status: preview } : {})}
           onPress={go('shravan')}
         />
       </Animated.View>
@@ -457,7 +454,7 @@ function Modules() {
           icon={Stamp}
           art="templeArch"
           tone="accent"
-          {...(passportOn ? {} : { status: soon })}
+          {...(passportOn && isPreviewModule('passport') ? { status: preview } : {})}
           onPress={go('passport')}
         />
         <ActionTile
@@ -466,7 +463,7 @@ function Modules() {
           icon={Users}
           art="tulsi"
           tone="tint"
-          {...(parivarOn ? {} : { status: soon })}
+          {...(parivarOn && isPreviewModule('parivar') ? { status: preview } : {})}
           onPress={go('parivar')}
         />
       </Animated.View>
@@ -477,7 +474,7 @@ function Modules() {
             icon={HeartHandshake}
             title={t('modules.seva.name')}
             subtitle={t('ui.shortSeva')}
-            {...(sevaOn ? {} : { value: soon })}
+            {...(sevaOn && isPreviewModule('seva') ? { value: preview } : {})}
             onPress={go('seva')}
           />
         </ListGroup>

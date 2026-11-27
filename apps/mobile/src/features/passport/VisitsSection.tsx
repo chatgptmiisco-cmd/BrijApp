@@ -23,7 +23,7 @@ const log = createLogger('passport-visits');
  * Places the person has been, recorded by themselves (PAS-05). Always labelled "self-recorded": a
  * typed visit is a memory, never proof of presence, and no place catalogue is implied.
  */
-export function VisitsSection() {
+export function VisitsSection({ version = 0 }: { version?: number }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const toast = useToast();
@@ -60,7 +60,7 @@ export function VisitsSection() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [version]);
 
   const save = async () => {
     setBusy(true);

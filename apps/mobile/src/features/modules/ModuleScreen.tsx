@@ -8,7 +8,6 @@ import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { Art } from '@/components/art/Art';
 import { type ArtName } from '@/components/art/svg';
-import { StatusPill } from '@/components/StatusPill';
 import { useModuleEnabled } from '@/stores/server-flags-store';
 
 interface ModuleScreenProps {
@@ -54,7 +53,6 @@ export function ModuleScreen({ module, back = false, children }: ModuleScreenPro
             <AppText color="textSecondary" align="center">
               {t('states.unavailableBody')}
             </AppText>
-            <StatusPill label={t('common.comingSoon')} tone="primary" centered />
           </View>
         </>
       )}

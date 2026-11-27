@@ -100,6 +100,5 @@ test('tight UI labels stay short in every language (tab bar, status pills, butto
       const label = r.nav[key];
       assert.ok(graphemes(label) <= 12, `${name}.nav.${key} "${label}" is ${graphemes(label)} characters (tab bar limit 12)`);
     }
-    assert.ok(graphemes(r.common.comingSoon) <= 16, `${name}.common.comingSoon too long`);
   }
 });
