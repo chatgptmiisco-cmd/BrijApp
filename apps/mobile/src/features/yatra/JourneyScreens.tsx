@@ -211,9 +211,14 @@ export function JourneyHistoryScreen() {
         </View>
       ) : saved.length === 0 ? (
         <EmptyState
-          icon={Footprints}
-          title={t('yatra.historyTitle')}
-          body={t('yatra.historyEmpty')}
+          art="feather"
+          title={t('ui.historyEmptyTitle')}
+          body={t('ui.historyEmptyBody')}
+          action={{
+            label: t('ui.startJourneyAction'),
+            primary: true,
+            onPress: () => router.navigate('/yatra'),
+          }}
         />
       ) : (
         <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>

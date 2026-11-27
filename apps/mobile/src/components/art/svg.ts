@@ -289,6 +289,47 @@ export function hillsSvg(p: ArtPalette, o: { sun?: boolean; birds?: boolean } = 
 }
 
 // ---------------------------------------------------------------------------------------------
+// Home hero scene: a Braj dawn (designed for the brand gradient; light strokes, transparent)
+// ---------------------------------------------------------------------------------------------
+
+export function heroSceneSvg(p: ArtPalette): string {
+  const lotusBud = (x: number, y: number, s: number): string =>
+    `<g transform="translate(${x} ${y}) scale(${s})">
+      <path d="M0 0 C-9 -6 -10 -17 0 -26 C10 -17 9 -6 0 0 Z" fill="${p.light}" fill-opacity="0.9"/>
+      <path d="M0 0 C-17 -2 -22 -12 -20 -19 C-12 -17 -4 -10 0 0 Z" fill="${p.light}" fill-opacity="0.65"/>
+      <path d="M0 0 C17 -2 22 -12 20 -19 C12 -17 4 -10 0 0 Z" fill="${p.light}" fill-opacity="0.65"/>
+      <circle cx="0" cy="-3" r="2.4" fill="${p.gold}"/>
+    </g>`;
+  const star = (x: number, y: number, r: number): string =>
+    `<circle cx="${x}" cy="${y}" r="${r}" fill="${p.gold}" fill-opacity="0.8"/>`;
+  return svg(
+    '0 0 300 170',
+    `${star(120, 18, 1.6)}${star(168, 10, 1.2)}${star(210, 24, 1.6)}${star(96, 40, 1.1)}${star(272, 34, 1.3)}
+     <circle cx="196" cy="84" r="58" fill="${p.gold}" fill-opacity="0.12"/>
+     <circle cx="196" cy="84" r="40" fill="${p.gold}" fill-opacity="0.22"/>
+     <circle cx="196" cy="84" r="25" fill="${p.gold}" fill-opacity="0.9"/>
+     <path d="M0 120 C34 98 72 104 104 114 C142 92 188 90 224 108 C256 96 284 100 300 110 V170 H0 Z" fill="${p.ink}" fill-opacity="0.12"/>
+     <path d="M0 134 C46 112 92 120 132 132 C170 104 226 98 268 124 C282 118 292 120 300 124 V170 H0 Z" fill="${p.ink}" fill-opacity="0.2"/>
+     <path d="M-6 170 V146 C34 130 72 134 98 144 C112 104 150 76 196 72 C242 76 280 104 292 144 C300 142 304 143 308 146 V170 Z" fill="${p.ink}" fill-opacity="0.3"/>
+     <path d="M178 82 V70 Q178 60 187 54 Q196 60 196 70 V82 Z" fill="${p.ink}" fill-opacity="0.5"/>
+     <path d="M187 54 V44" stroke="${p.ink}" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+     <circle cx="187" cy="41" r="3" fill="${p.gold}"/>
+     <path d="M-6 154 C40 146 70 160 112 152 C160 144 196 160 246 152 C270 148 288 152 308 150 V170 H-6 Z" fill="${p.gold}" fill-opacity="0.18"/>
+     <path d="M20 160 C60 154 90 164 130 158 C170 152 210 164 260 158" stroke="${p.gold}" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+     <path d="M40 166 C70 162 96 168 124 164" stroke="${p.ink}" stroke-opacity="0.3" stroke-width="1.2" stroke-linecap="round"/>
+     <g>
+       <rect x="30" y="96" width="5" height="46" rx="2" fill="${p.ink}" fill-opacity="0.45"/>
+       <circle cx="32" cy="88" r="17" fill="${p.ink}" fill-opacity="0.4"/>
+       <circle cx="19" cy="97" r="11" fill="${p.ink}" fill-opacity="0.4"/>
+       <circle cx="46" cy="98" r="12" fill="${p.ink}" fill-opacity="0.4"/>
+       <circle cx="28" cy="84" r="2" fill="${p.gold}" fill-opacity="0.9"/><circle cx="40" cy="92" r="2" fill="${p.gold}" fill-opacity="0.9"/><circle cx="20" cy="96" r="1.7" fill="${p.gold}" fill-opacity="0.9"/>
+     </g>
+     ${lotusBud(150, 160, 0.9)}${lotusBud(232, 163, 0.75)}${lotusBud(272, 160, 0.55)}
+     <g transform="translate(204 2) scale(0.092)">${featherInner({ ...p, gold: '#E6CB8A' }, { rotate: -10 })}</g>`,
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
 // Brand mark (small feather in a circle) for the application header
 // ---------------------------------------------------------------------------------------------
 
@@ -312,6 +353,8 @@ export const ART = {
   hills: hillsSvg,
   /** Hills without the birds: for hero cards where text sits above the landscape. */
   heroHills: (p: ArtPalette): string => hillsSvg(p, { birds: false }),
+  /** Richer Braj dawn for the Home hero (sun, Govardhan, temple arch, Yamuna, lotuses, kadamba, feather). */
+  heroScene: heroSceneSvg,
   brandMark: brandMarkSvg,
 } as const;
 export type ArtName = keyof typeof ART;

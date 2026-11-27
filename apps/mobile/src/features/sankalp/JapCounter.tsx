@@ -9,13 +9,14 @@ import Animated, {
 import { useTranslation } from 'react-i18next';
 import { spacing } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
-import { ProgressRing } from '@/components/Progress';
+import { GhostButton } from '@/components/Buttons';
 import { useToast } from '@/components/Toast';
 import { PressableScale } from '@/components/PressableScale';
 import { haptic } from '@/core/haptics';
 import { useSankalpStore } from '@/stores/sankalp-store';
 import { useMotion } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
+import { MalaRing } from './MalaRing';
 import { completedMala, malaProgress } from './sankalp-logic';
 
 interface JapCounterProps {
@@ -36,6 +37,7 @@ export function JapCounter({ goalId, total, disabled }: JapCounterProps) {
   const { colors, theme } = useTheme();
   const toast = useToast();
   const log = useSankalpStore((s) => s.log);
+  const undoLast = useSankalpStore((s) => s.undoLast);
   const { reduced, spring } = useMotion();
   const bump = useSharedValue(1);
   const bead = useAnimatedStyle(() => ({ transform: [{ scale: bump.value }] }));
@@ -60,12 +62,7 @@ export function JapCounter({ goalId, total, disabled }: JapCounterProps) {
           importantForAccessibility="no-hide-descendants"
           style={[styles.halo, { backgroundColor: colors.accentSoft }]}
         >
-          <ProgressRing
-            value={beadsInCurrent / 108}
-            size={HALO}
-            strokeWidth={8}
-            label={t('sankalp.japBeads', { n: beadsInCurrent })}
-          />
+          <MalaRing size={HALO} done={beadsInCurrent} />
         </View>
         <Animated.View style={bead}>
           <PressableScale
@@ -98,8 +95,18 @@ export function JapCounter({ goalId, total, disabled }: JapCounterProps) {
         {t('sankalp.japMala', { n: malas + 1 })} · {t('sankalp.japBeads', { n: beadsInCurrent })}
       </AppText>
       <AppText variant="small" color="textSecondary">
-        {t('sankalp.japTotalToday', { total })}
+        {t('sankalp.japTotalToday', { total })} · {t('ui.malasTotal', { count: malas })}
       </AppText>
+      <GhostButton
+        label={t('sankalp.undo')}
+        disabled={disabled}
+        onPress={() => {
+          haptic.light();
+          void undoLast(goalId).then((ok) => {
+            if (!ok) toast.show(t('sankalp.nothingToUndo'));
+          });
+        }}
+      />
     </View>
   );
 }

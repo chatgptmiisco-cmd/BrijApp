@@ -32,7 +32,7 @@ Known unresolved inconsistencies in the source documents are listed in
 - Permission denial, offline, crash/relaunch, retries, duplicates and deletion are normal cases.
 - Keep precise location out of analytics, logs and ads. Log only through `core/telemetry/logger`.
 - Monetary features stay disabled until legal, store, partner and provider approval.
-- Hindi, English and Hinglish, themes, accessibility, and loading/empty/error/offline states are
+- Hindi, English, Hinglish and Gujarati (four first-class languages; every new screen or string ships with all four from the start), themes, accessibility, and loading/empty/error/offline states are
   required for every user-facing feature. No hardcoded visible strings or theme colours in screens.
 - No destructive DB migrations, production deployments, purchases or external communication
   without human approval.

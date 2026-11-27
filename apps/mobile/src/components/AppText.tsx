@@ -7,6 +7,7 @@ import {
   type FontWeightToken,
   type ThemeColors,
 } from '@mera-braj/design-tokens';
+import { usesTallScript } from '@mera-braj/i18n';
 import { fontFamilyFor } from '@/theme/fonts';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -72,7 +73,7 @@ export function AppText({
           color: colors[color as keyof ThemeColors],
           fontFamily: fontFamilyFor(language, resolvedWeight),
           fontSize: size,
-          lineHeight: lineHeightFor(size, language === 'hi'),
+          lineHeight: lineHeightFor(size, usesTallScript(language)),
           textAlign: align,
         },
         style,

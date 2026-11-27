@@ -10,7 +10,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { loadTrace, projectTrace, type Trace } from './track-trace';
 
 const log = createLogger('track-trace');
-const HEIGHT = 190;
+const DEFAULT_HEIGHT = 190;
 const PADDING = 26;
 const EMPTY: Trace = { segments: [], pointCount: 0 };
 
@@ -23,11 +23,14 @@ export function TrackTrace({
   ownerId,
   sessionId,
   pointVersion,
+  height = DEFAULT_HEIGHT,
 }: {
   ownerId: string;
   sessionId: string;
   /** Changes whenever new points were stored (the journey's accepted-point count). */
   pointVersion: number;
+  /** Canvas height. The recording screen gives it about a third of the display (map-first layout). */
+  height?: number;
 }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -51,8 +54,8 @@ export function TrackTrace({
   }, [ownerId, sessionId, pointVersion]);
 
   const projected = useMemo(
-    () => (width > 0 ? projectTrace(trace, width, HEIGHT, PADDING) : null),
-    [trace, width],
+    () => (width > 0 ? projectTrace(trace, width, height, PADDING) : null),
+    [trace, width, height],
   );
   const onLayout = (e: LayoutChangeEvent) => setWidth(Math.round(e.nativeEvent.layout.width));
   const empty = trace.pointCount === 0;
@@ -71,14 +74,14 @@ export function TrackTrace({
       </View>
       <View
         onLayout={onLayout}
-        style={[styles.canvas, { backgroundColor: colors.primarySoft }]}
+        style={[styles.canvas, { height, backgroundColor: colors.primarySoft }]}
         accessible
         accessibilityLabel={
           empty ? t('ui.pathWaiting') : `${t('ui.pathTitle')}: ${t('ui.pathPoints', { count: trace.pointCount })}`
         }
       >
         {projected && width > 0 ? (
-          <Svg width={width} height={HEIGHT}>
+          <Svg width={width} height={height}>
             {projected.segments.map((segment, i) =>
               segment.length > 1 ? (
                 <Path
@@ -121,7 +124,7 @@ export function TrackTrace({
         ) : null}
       </View>
       <AppText variant="caption" color="textSecondary">
-        {t('ui.pathNote')}
+        {t('ui.pathNoMap')}
       </AppText>
     </View>
   );
@@ -130,6 +133,6 @@ export function TrackTrace({
 const styles = StyleSheet.create({
   wrap: { gap: spacing.sm },
   header: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
-  canvas: { height: HEIGHT, borderRadius: radius.xl, overflow: 'hidden' },
+  canvas: { borderRadius: radius.xl, overflow: 'hidden' },
   empty: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', padding: spacing.xl },
 });

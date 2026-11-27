@@ -5,26 +5,36 @@ import { useTranslation } from 'react-i18next';
 import { type LucideIcon } from 'lucide-react-native';
 import { mix, radius, spacing } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
+import { Art } from '@/components/art/Art';
+import { type ArtName } from '@/components/art/svg';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { useTheme } from '@/theme/ThemeProvider';
 
 interface EmptyStateProps {
-  icon: LucideIcon;
+  /** Icon badge, or contextual illustration via `art` (which replaces the badge). */
+  icon?: LucideIcon;
+  art?: ArtName;
   title: string;
   body: string;
   /** Optional call to action. Never a button that does nothing. */
-  action?: { label: string; onPress: () => void };
+  action?: { label: string; onPress: () => void; primary?: boolean };
   children?: ReactNode;
 }
 
 /** Honest empty / unavailable state: explains what is missing and what the user can do. */
-export function EmptyState({ icon: Icon, title, body, action, children }: EmptyStateProps) {
+export function EmptyState({ icon: Icon, art, title, body, action, children }: EmptyStateProps) {
   const { colors } = useTheme();
   return (
     <View style={styles.wrap} accessibilityRole="summary">
-      <View style={[styles.badge, { backgroundColor: colors.primarySoft }]}>
-        <Icon size={36} color={colors.primary} strokeWidth={1.75} />
-      </View>
+      {art ? (
+        <View style={styles.art}>
+          <Art name={art} width={150} />
+        </View>
+      ) : Icon ? (
+        <View style={[styles.badge, { backgroundColor: colors.primarySoft }]}>
+          <Icon size={36} color={colors.primary} strokeWidth={1.75} />
+        </View>
+      ) : null}
       <AppText variant="subtitle" align="center" accessibilityRole="header">
         {title}
       </AppText>
@@ -32,7 +42,13 @@ export function EmptyState({ icon: Icon, title, body, action, children }: EmptyS
         {body}
       </AppText>
       {children}
-      {action ? <SecondaryButton label={action.label} onPress={action.onPress} /> : null}
+      {action ? (
+        action.primary ? (
+          <PrimaryButton label={action.label} onPress={action.onPress} />
+        ) : (
+          <SecondaryButton label={action.label} onPress={action.onPress} />
+        )
+      ) : null}
     </View>
   );
 }
@@ -70,6 +86,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.huge,
     paddingHorizontal: spacing.lg,
   },
+  art: { alignItems: 'center' },
   badge: {
     alignSelf: 'center',
     width: 88,

@@ -11,8 +11,9 @@ OUT = Path(sys.argv[1])
 SS = 4            # supersampling factor
 U = 1000          # design units
 
-NAVY_TOP = (27, 39, 78)
-NAVY_BOT = (11, 17, 38)
+# Brand maroon (the same gradient as the in-app hero and brand mark): icon, hero and mark now match.
+NAVY_TOP = (123, 43, 55)
+NAVY_BOT = (74, 31, 42)
 GOLD = (211, 182, 120)
 GOLD_LT = (243, 224, 172)
 GOLD_DK = (157, 124, 62)

@@ -80,6 +80,62 @@ four themes plus "match my phone" are still supported. No admin portal, no autom
 | `expo export` android + ios | Success, 8.6 MB per platform |
 | Illustrations | Rendered to PNG and inspected in three themes (one flaw found and fixed) |
 
+## Gujarati support and second UI refinement — 2026-11-27
+
+### Gujarati (gu) — fourth first-class language (implemented, NOT yet seen on a phone)
+
+- Locale contract: `hi`, `en`, `hinglish` (BCP-47 `hi-Latn-IN`, internal id unchanged so stored data stays valid) and `gu`.
+  Device Gujarati maps to `gu` on first run; Intl tag `gu-IN`; `usesTallScript()` gives Hindi and Gujarati the taller line height.
+- Font: Noto Sans Gujarati (OFL-1.1), four weights, per-weight imports (12 font files total across the app).
+- Complete resource file `i18n/resources/gu.ts` (all existing keys, ~290 strings) using the owner's terminology table
+  exactly (checked by a test): મારું વ્રજ, રાધે રાધે, મારી વ્રજ યાત્રા, વ્રજ શ્રવણ, વ્રજ યાત્રા પાસપોર્ટ, મારો સંકલ્પ,
+  મારો વ્રજ પરિવાર, મારી સેવા, નામ જપ, પરિક્રમા શરૂ કરો, મારી યાત્રાઓ, સેટિંગ્સ, ભાષા.
+- Language picker and onboarding show four options, each in its own script and font; switching is immediate and persisted.
+- **Separate audio language preference** (`app` = follow the interface language, or any of the four) with its own Settings
+  screen. It is stored and unit-tested but nothing plays audio yet (Braj Shravan is not built).
+- Tests added: key parity and placeholder tokens for `gu`; Gujarati-script-only (no Devanagari, no stray Latin except
+  GPS/km/QR/OTP/Wi-Fi); mandatory terminology; tab-label length in all four languages; preference parsing.
+- **Needs a native speaker before release.** The Gujarati text is an assistant-written draft. Flagged by the translator for
+  review: app name inside sentences (case endings after મારું વ્રજ); the poetic tagline and hero lines; the sankalp
+  explanation (પ્રતિજ્ઞા), `markDone`, `undo`, `kindBinary`, `cadOnce`; the units (વાર) next to counts; માળા/જપ phrasing;
+  weekday abbreviations; theme descriptions; "guest" (મહેમાન); journey completion states; register of privacy/accessibility
+  terms; "version" (આવૃત્તિ); `ui.shortPassport`.
+- Gujarati audio narration, stories and transcripts: not applicable until reviewed content exists (rule recorded: every new
+  module ships Gujarati from the start; content missing a translation is labelled, never silently substituted).
+
+### Second UI refinement (targeted, no re-architecture)
+
+1. **Home hero:** new original "Braj dawn" illustration (sunrise, Govardhan dome with temple arch, Yamuna with lotuses,
+   kadamba tree, peacock feather), card height 156 → 136, tighter spacing.
+2. **Yatra, map-first layout:** the path canvas now leads the recording screen (about a third of the display), with
+   distance and time directly under it, then controls. It is still a drawing of REAL recorded points, **not a map**:
+   no map provider has been chosen (owner decision), so no map tiles exist. Engine and persistence unchanged.
+3. **Journey name optional:** pre-filled, editable default ("Parikrama · 27 Nov"); clearing it uses the default.
+4. **Sankalp creation guided:** pick a template, then only name (and target when relevant); type, frequency and the jap
+   switch sit behind "Customise". All goal types, targets and frequencies retained.
+5. **Naam Jap counter:** 108-bead mala ring (head bead, current bead ringed), completed-mala count, undo; same durable
+   ledger path, haptics still follow the Touch feedback setting.
+6. **Empty states:** contextual art with a real action (journey history → "Start a journey"); module placeholders keep
+   their own motif.
+7. **Activity strip:** solid while recording, quiet tint when paused/interrupted so it is not mistaken for active recording.
+8. **Scroll/keyboard:** scroll views dismiss the keyboard on drag and adjust for it; screen padding 20 everywhere.
+9. **Brand consistency:** launcher icon regenerated on the same maroon gradient as the hero and in-app mark
+   (**native asset: needs a new build to appear**).
+10. **Verification:** see below. Checks that can be automated are; the visual ones cannot.
+
+### Verification (2026-11-27, this round)
+
+| Check | Result |
+| --- | --- |
+| `tsc`, `expo lint` | 0 errors, 0 warnings |
+| Unit tests | 188 pass, 0 fail (mobile 142, i18n 5, design-tokens 7, api-client 6, validation 6, tracking-core 22) |
+| i18n | 4 languages: parity, tokens, script purity, terminology, tab-label length |
+| `expo export` android + ios | Success (8.7 MB), Gujarati fonts bundled |
+| Icon / hero art | Rendered and inspected |
+
+**Not verified (needs a phone):** Gujarati glyph rendering, line height and wrapping on real screens; all four languages and
+all themes at 100 %/130 %/200 % text; the new Yatra layout, mala ring, guided Sankalp flow, bottom sheets and animations.
+
 ### First device review of the redesign (owner screenshots, Android, English, Vrindavan + Radha Rani themes)
 
 **Seen working:** new Home (branded header, hero, primary action, asymmetric six-module layout), Yatra start screen,
@@ -286,6 +342,22 @@ simulated noise; the spec's accuracy, battery and recovery gates still require r
 
 NOT run on device: tap responsiveness/feel, haptics, calendar rendering, `Intl` time-zone behaviour on
 Hermes (Android/iOS), restart persistence.
+
+## Phase 03 addendum — auth rules that need no SMS provider (2026-11-27)
+
+Implemented and unit-tested (11 tests), **not wired to any screen and no sign-in button exists**:
+
+- `core/auth/phone-otp.ts`: Indian mobile validation to E.164, six-digit code validation, request cooldown (30 s) and cap
+  (5 per hour, recovering as old requests age out), 5 wrong codes per code, number masking for display and logs (AUTH-03/08).
+  Client-side guards only; the server's own limits still apply.
+- `core/auth/owner-switch.ts`: guest → account sign-in offers a merge only with the user's confirmation and only when the
+  guest has records; interrupted merges resume, completed ones never repeat; account → account never merges and never
+  exposes the previous account's records; sign-out returns to the device guest owner and deletes nothing (AUTH-06/07, INT-06/16).
+
+**Still blocked (owner decision / external):** SMS/OTP provider (India DLT sender and template), Supabase phone provider
+configuration, session persistence, the sign-in screens, account deletion/export, hometown, legally reviewed terms.
+Because of that, backup/sync (outbox) cannot be switched on either. Nothing was enabled to remove a "Coming soon" label:
+Shravan, Passport, Parivar and Seva remain off because their phases are not built.
 
 ## Phase 03 — Guest identity, onboarding and profile (local scope)
 

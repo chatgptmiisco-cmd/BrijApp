@@ -1,8 +1,9 @@
 import { useRouter } from 'expo-router';
-import { Languages, Palette, ShieldCheck, Vibrate } from 'lucide-react-native';
+import { Languages, Palette, ShieldCheck, Vibrate, Volume2 } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { TEXT_SCALES, spacing, type TextScale } from '@mera-braj/design-tokens';
+import { AUDIO_LANGUAGE_CHOICES } from '@mera-braj/i18n';
 import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
@@ -24,6 +25,7 @@ export function SettingsScreen() {
   const router = useRouter();
   const themeChoice = usePreferencesStore((s) => s.themeChoice);
   const language = usePreferencesStore((s) => s.language);
+  const audioLanguage = usePreferencesStore((s) => s.audioLanguage);
   const textScale = usePreferencesStore((s) => s.textScale);
   const haptics = usePreferencesStore((s) => s.hapticsEnabled);
   const setTextScale = usePreferencesStore((s) => s.setTextScale);
@@ -46,6 +48,12 @@ export function SettingsScreen() {
             title={t('settings.language.title')}
             value={LANGUAGE_NATIVE_NAMES[language]}
             onPress={() => router.push('/settings/language')}
+          />
+          <ListRow
+            icon={Volume2}
+            title={t('ui.audioLanguageTitle')}
+            value={audioLanguage === 'app' ? t('ui.audioSameAsApp') : LANGUAGE_NATIVE_NAMES[audioLanguage]}
+            onPress={() => router.push('/settings/audio-language')}
           />
         </ListGroup>
 
@@ -120,6 +128,31 @@ export function LanguageScreen() {
         {t('settings.language.subtitle')}
       </AppText>
       <LanguageSelector value={value} onChange={setLanguage} />
+    </AppScreen>
+  );
+}
+
+/** Spoken-story language: chosen separately from the app language (used when Braj Shravan arrives). */
+export function AudioLanguageScreen() {
+  const { t } = useTranslation();
+  const value = usePreferencesStore((s) => s.audioLanguage);
+  const setAudioLanguage = usePreferencesStore((s) => s.setAudioLanguage);
+  return (
+    <AppScreen edges={['top', 'bottom']}>
+      <AppHeader title={t('ui.audioLanguageTitle')} back />
+      <AppText color="textSecondary" variant="small" style={styles.subtitle}>
+        {t('ui.audioLanguageHint')}
+      </AppText>
+      <ListGroup>
+        {AUDIO_LANGUAGE_CHOICES.map((choice) => (
+          <ListRow
+            key={choice}
+            title={choice === 'app' ? t('ui.audioSameAsApp') : LANGUAGE_NATIVE_NAMES[choice]}
+            onPress={() => setAudioLanguage(choice)}
+            selected={choice === value}
+          />
+        ))}
+      </ListGroup>
     </AppScreen>
   );
 }

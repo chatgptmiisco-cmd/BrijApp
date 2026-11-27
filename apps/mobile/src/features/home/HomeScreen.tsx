@@ -49,6 +49,7 @@ function Hero() {
   const { theme } = useTheme();
   const [width, setWidth] = useState(360);
   const onLayout = (e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width);
+  const sceneWidth = Math.min(Math.round(width * 0.68), 250);
 
   return (
     <View style={styles.hero} onLayout={onLayout}>
@@ -58,11 +59,8 @@ function Hero() {
         end={{ x: 1, y: 1 }}
         style={StyleSheet.absoluteFill}
       />
-      <View pointerEvents="none" style={styles.heroHills}>
-        <Art name="heroHills" width={Math.max(width, 360)} onBrand opacity={0.4} />
-      </View>
-      <View pointerEvents="none" style={styles.heroFeather}>
-        <Art name="feather" width={92} opacity={0.95} />
+      <View pointerEvents="none" style={styles.heroScene}>
+        <Art name="heroScene" width={sceneWidth} onBrand />
       </View>
       <View style={styles.heroText}>
         <AppText variant="headline" color="onHero" accessibilityRole="header">
@@ -325,20 +323,19 @@ export function HomeScreen() {
 const styles = StyleSheet.create({
   brand: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.md },
   hero: {
-    height: 156,
+    height: 136,
     borderRadius: radius.xl,
     overflow: 'hidden',
     justifyContent: 'flex-start',
   },
-  // sits low so the landscape stays below the greeting text (the card clips the lower part)
-  heroHills: { position: 'absolute', left: 0, right: 0, bottom: -46, alignItems: 'flex-end' },
-  heroFeather: { position: 'absolute', right: 14, top: 10 },
-  heroText: { padding: spacing.lg, gap: spacing.xs, maxWidth: '64%' },
+  // the scene is anchored bottom-right; the greeting sits on the left
+  heroScene: { position: 'absolute', right: -6, bottom: -4 },
+  heroText: { padding: spacing.lg, gap: spacing.xs, maxWidth: '58%' },
   heroSub: { opacity: 0.92 },
-  cta: { gap: spacing.sm, marginVertical: spacing.lg },
-  activeCard: { marginVertical: spacing.lg, gap: spacing.md },
+  cta: { gap: spacing.sm, marginVertical: spacing.md },
+  activeCard: { marginVertical: spacing.md, gap: spacing.md },
   activeTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  sectionGap: { height: spacing.xl },
+  sectionGap: { height: spacing.lg },
   grow: { flex: 1, gap: 2 },
   todayRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   statRow: { flexDirection: 'row', gap: spacing.md },

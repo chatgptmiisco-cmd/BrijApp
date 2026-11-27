@@ -258,7 +258,7 @@ store policy and payment-provider approvals. Does not block the six non-monetary
 SMS/OTP provider (India DLT) · map provider · final bundle ID (`com.merabrij.app` is a placeholder) · brand
 legal entity · hosting region · separate production project · iOS: Mac + Apple Developer account · EAS cloud
 build approval · real Braj route survey and Govardhan geography · reviewed spiritual scripts, narration and
-temple-media rights, content advisers · native-speaker review of Hindi/Hinglish copy · legal review of terms,
+temple-media rights, content advisers · native-speaker review of Hindi/Hinglish/**Gujarati** copy (Gujarati has a list of terms flagged by the translator, see DEVELOPMENT_PROGRESS) · legal review of terms,
 privacy, age policy · cloud route-archive retention · moderation staffing and city coordinators · verified NGO
 partners and evidence capacity · payment/finance/legal approvals · push credentials · crash-reporter choice ·
 device matrix and budget · pilot targets and 100-tester plan · analytics privacy review · brand icon/splash and font

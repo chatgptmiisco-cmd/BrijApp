@@ -21,7 +21,7 @@ import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { Art } from '@/components/art/Art';
-import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
+import { GhostButton, PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { SpiritualCard } from '@/components/Cards';
 import { ConfirmationDialog } from '@/components/ConfirmationDialog';
 import { FormInput } from '@/components/FormInput';
@@ -243,6 +243,7 @@ function Chip({
 
 export function NewSankalpScreen() {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const router = useRouter();
   const createGoal = useSankalpStore((s) => s.createGoal);
   const [name, setName] = useState('');
@@ -252,8 +253,15 @@ export function NewSankalpScreen() {
   const [isJap, setIsJap] = useState(false);
   const [errors, setErrors] = useState<{ name?: string; target?: string; form?: string }>({});
   const [saving, setSaving] = useState(false);
+  // Guided flow: pick a template first; options beyond name and target stay hidden until asked for.
+  const [step, setStep] = useState<'pick' | 'confirm'>('pick');
+  const [customise, setCustomise] = useState(false);
+  const [picked, setPicked] = useState<Template | null>(null);
 
   const apply = (tpl: Template) => {
+    setPicked(tpl);
+    setStep('confirm');
+    setCustomise(tpl.key === 'tplCustom');
     setName(tpl.key === 'tplCustom' ? '' : t(`sankalp.${tpl.key}`));
     setKind(tpl.kind);
     setTarget(String(tpl.target));
@@ -303,87 +311,125 @@ export function NewSankalpScreen() {
     ['once', t('sankalp.cadOnce')],
   ];
 
+  const PickedIcon = picked?.icon;
+  const cadenceLabel = cadences.find(([c]) => c === cadence)?.[1] ?? '';
+
   return (
     <AppScreen edges={['top', 'bottom']}>
       <AppHeader title={t('sankalp.formTitle')} back />
-      <SectionHeader title={t('sankalp.templatesTitle')} />
-      <ListGroup>
-        {TEMPLATES.map((tpl) => (
-          <ListRow
-            key={tpl.key}
-            icon={tpl.icon}
-            title={t(`sankalp.${tpl.key}`)}
-            onPress={() => apply(tpl)}
-          />
-        ))}
-      </ListGroup>
 
-      <View style={styles.form}>
-        <FormInput
-          label={t('sankalp.fieldName')}
-          value={name}
-          onChangeText={setName}
-          maxLength={120}
-          error={errors.name}
-        />
-
-        <View style={styles.group} accessibilityRole="radiogroup">
-          <AppText variant="small" weight="semibold" color="textSecondary">
-            {t('sankalp.fieldKind')}
-          </AppText>
-          <View style={styles.chips}>
-            {kinds.map(([k, label]) => (
-              <Chip
-                key={k}
-                label={label}
-                selected={kind === k}
-                onPress={() => {
-                  setKind(k);
-                  if (k === 'binary') setTarget('1');
-                  if (k === 'binary') setIsJap(false);
-                }}
+      {step === 'pick' ? (
+        <View style={styles.form}>
+          <View style={styles.group}>
+            <AppText variant="subtitle" accessibilityRole="header">
+              {t('ui.sankalpPickTitle')}
+            </AppText>
+            <AppText variant="small" color="textSecondary">
+              {t('ui.sankalpPickHint')}
+            </AppText>
+          </View>
+          <ListGroup>
+            {TEMPLATES.map((tpl) => (
+              <ListRow
+                key={tpl.key}
+                icon={tpl.icon}
+                title={t(`sankalp.${tpl.key}`)}
+                onPress={() => apply(tpl)}
               />
             ))}
-          </View>
+          </ListGroup>
         </View>
+      ) : (
+        <View style={styles.form}>
+          <SpiritualCard tone="tinted" style={styles.picked}>
+            {PickedIcon ? <PickedIcon size={22} color={colors.primary} strokeWidth={2} /> : null}
+            <View style={styles.grow}>
+              <AppText variant="bodyLarge" numberOfLines={2}>
+                {picked && picked.key !== 'tplCustom' ? t(`sankalp.${picked.key}`) : t('sankalp.tplCustom')}
+              </AppText>
+              <AppText variant="small" color="textSecondary">
+                {cadenceLabel}
+              </AppText>
+            </View>
+            <GhostButton label={t('common.back')} onPress={() => setStep('pick')} />
+          </SpiritualCard>
 
-        {kind !== 'binary' ? (
           <FormInput
-            label={t('sankalp.fieldTarget')}
-            value={target}
-            onChangeText={setTarget}
-            numeric
-            maxLength={10}
-            error={errors.target}
+            label={t('sankalp.fieldName')}
+            value={name}
+            onChangeText={setName}
+            maxLength={120}
+            error={errors.name}
           />
-        ) : null}
 
-        <View style={styles.group} accessibilityRole="radiogroup">
-          <AppText variant="small" weight="semibold" color="textSecondary">
-            {t('sankalp.fieldCadence')}
-          </AppText>
-          <View style={styles.chips}>
-            {cadences.map(([c, label]) => (
-              <Chip key={c} label={label} selected={cadence === c} onPress={() => setCadence(c)} />
-            ))}
-          </View>
+          {kind !== 'binary' ? (
+            <FormInput
+              label={t('sankalp.fieldTarget')}
+              value={target}
+              onChangeText={setTarget}
+              numeric
+              maxLength={10}
+              error={errors.target}
+            />
+          ) : null}
+
+          <GhostButton
+            label={customise ? t('ui.sankalpHideOptions') : t('ui.sankalpCustomise')}
+            onPress={() => setCustomise((v) => !v)}
+            accessibilityHint={t('sankalp.fieldKind')}
+          />
+
+          {customise ? (
+            <View style={styles.form}>
+              <View style={styles.group} accessibilityRole="radiogroup">
+                <AppText variant="small" weight="semibold" color="textSecondary">
+                  {t('sankalp.fieldKind')}
+                </AppText>
+                <View style={styles.chips}>
+                  {kinds.map(([k, label]) => (
+                    <Chip
+                      key={k}
+                      label={label}
+                      selected={kind === k}
+                      onPress={() => {
+                        setKind(k);
+                        if (k === 'binary') setTarget('1');
+                        if (k === 'binary') setIsJap(false);
+                      }}
+                    />
+                  ))}
+                </View>
+              </View>
+
+              <View style={styles.group} accessibilityRole="radiogroup">
+                <AppText variant="small" weight="semibold" color="textSecondary">
+                  {t('sankalp.fieldCadence')}
+                </AppText>
+                <View style={styles.chips}>
+                  {cadences.map(([c, label]) => (
+                    <Chip key={c} label={label} selected={cadence === c} onPress={() => setCadence(c)} />
+                  ))}
+                </View>
+              </View>
+
+              {kind === 'count' ? (
+                <Chip
+                  label={t('sankalp.japSwitch')}
+                  selected={isJap}
+                  onPress={() => setIsJap((v) => !v)}
+                />
+              ) : null}
+            </View>
+          ) : null}
+
+          {errors.form ? (
+            <AppText color="error" accessibilityLiveRegion="polite">
+              {errors.form}
+            </AppText>
+          ) : null}
+          <PrimaryButton label={t('sankalp.save')} onPress={() => void submit()} loading={saving} />
         </View>
-
-        {kind === 'count' ? (
-          <Chip
-            label={t('sankalp.japSwitch')}
-            selected={isJap}
-            onPress={() => setIsJap((v) => !v)}
-          />
-        ) : null}
-
-        {errors.form ? (
-          <AppText color="error" accessibilityLiveRegion="polite">
-            {errors.form}
-          </AppText>
-        ) : null}
-        <PrimaryButton label={t('sankalp.save')} onPress={() => void submit()} loading={saving} />
-      </View>
+      )}
     </AppScreen>
   );
 }
@@ -590,6 +636,7 @@ const styles = StyleSheet.create({
   grow: { flex: 1, gap: 2 },
   quick: { marginTop: spacing.md },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  picked: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   chip: {
     minHeight: 44,
     borderRadius: radius.pill,

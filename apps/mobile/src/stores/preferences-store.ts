@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { getLocales } from 'expo-localization';
-import { localeFromDevice, type Locale } from '@mera-braj/i18n';
+import { localeFromDevice, type AudioLanguagePreference, type Locale } from '@mera-braj/i18n';
 import { type TextScale, type ThemeChoice } from '@mera-braj/design-tokens';
 import { setAppLanguage } from '@/i18n';
 import {
@@ -24,6 +24,7 @@ interface PreferencesState extends Preferences {
   hydrate(): Promise<void>;
   setThemeChoice(value: ThemeChoice): void;
   setLanguage(value: Locale): void;
+  setAudioLanguage(value: AudioLanguagePreference): void;
   setHapticsEnabled(value: boolean): void;
   setTextScale(value: TextScale): void;
   completeOnboarding(): void;
@@ -73,6 +74,7 @@ export const usePreferencesStore = create<PreferencesState>()((set, get) => {
       setAppLanguage(value);
       update('language', value);
     },
+    setAudioLanguage: (value) => update('audioLanguage', value),
     setHapticsEnabled: (value) => update('hapticsEnabled', value),
     setTextScale: (value) => update('textScale', value),
     completeOnboarding: () => update('onboardingCompleted', true),

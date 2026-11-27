@@ -14,6 +14,7 @@ const ASPECT: Record<ArtName, number> = {
   tulsi: 1,
   hills: 360 / 160,
   heroHills: 360 / 160,
+  heroScene: 300 / 170,
   brandMark: 1,
 };
 

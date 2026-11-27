@@ -13,7 +13,7 @@ screenshots) is recorded in §10; **nothing has been tried on iOS** and no field
 | Area                                   | State                                                              |
 | -------------------------------------- | ------------------------------------------------------------------ |
 | Project foundation and tooling         | Done                                                               |
-| Design system, themes, three languages | Redesigned 2026-11-27 (premium Bhakti refactor); **not yet seen on a phone** |
+| Design system, themes, four languages (hi/en/hinglish/**gu**) | Redesigned 2026-11-27 (premium Bhakti refactor); **not yet seen on a phone** |
 | Guest identity and consent             | Done locally; real sign-in not built                               |
 | Yatra (journey recording)              | Core done; map, routes, photos, image share card missing           |
 | Sankalp (goals and jap counter)        | Mostly done; reminders and Yatra credit missing                    |
@@ -41,7 +41,7 @@ screenshots) is recorded in §10; **nothing has been tried on iOS** and no field
 
 - Four owner-supplied themes (Vrindavan, Shyam, Radha Rani, Govardhan) plus "match my phone". Contrast checks
   (WCAG AA) pass on every theme.
-- Three languages: Hindi, English, Hinglish, with tests that keep them in step. Hindi/Hinglish copy is a
+- Four languages: Hindi, English, Hinglish, Gujarati, with tests that keep them in step. Hindi/Hinglish copy is a
   draft awaiting a native-speaker review.
 - Noto Sans / Noto Sans Devanagari fonts; large-text preference; reduced-motion support.
 - Component library (screens, headers, buttons, cards, progress, dialogs, toasts, tab bar, offline banner…).

@@ -18,6 +18,7 @@ status is anything other than `Cleared`.** Development and internal staging buil
 | --- | --- | --- | --- |
 | Manrope (400/500/600/700) via `@expo-google-fonts/manrope` (Latin: English and Hinglish) | Google Fonts / Mikhail Sharanda | SIL Open Font License 1.1 (package metadata: MIT AND OFL-1.1) | Cleared |
 | Noto Sans Devanagari (400/500/600/700) via `@expo-google-fonts/noto-sans-devanagari` | Google Fonts / Noto project | SIL Open Font License 1.1 | Cleared |
+| Noto Sans Gujarati (400/500/600/700) via `@expo-google-fonts/noto-sans-gujarati` (Gujarati) | Google Fonts / Noto project | SIL Open Font License 1.1 (package metadata: MIT AND OFL-1.1) | Cleared |
 | UI illustrations: peacock feather, lotus, temple arch, flute, tulsi, Govardhan hills, brand mark (`apps/mobile/src/components/art/svg.ts`) | Created for this project from geometric primitives (no traced or copied artwork) | Original; owner may relicense | Cleared |
 | Lucide icons via `lucide-react-native` | Lucide contributors | ISC | Cleared |
 

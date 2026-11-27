@@ -1,4 +1,4 @@
-import { ChevronRight, type LucideIcon } from 'lucide-react-native';
+import { Check, ChevronRight, type LucideIcon } from 'lucide-react-native';
 import { Children, isValidElement, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { radius, spacing } from '@mera-braj/design-tokens';
@@ -62,6 +62,8 @@ interface ListRowProps {
   /** Replaces the chevron, e.g. a <Toggle />. A row with a custom trailing is not itself pressable. */
   trailing?: ReactNode;
   onPress?: () => void;
+  /** Choice mode: shows a check when true and an empty slot when false (instead of a chevron). */
+  selected?: boolean;
   destructive?: boolean;
   accessibilityLabel?: string;
   accessibilityHint?: string;
@@ -74,6 +76,7 @@ export function ListRow({
   value,
   trailing,
   onPress,
+  selected,
   destructive,
   accessibilityLabel,
   accessibilityHint,
@@ -107,8 +110,16 @@ export function ListRow({
           {value}
         </AppText>
       ) : null}
-      {trailing ??
-        (onPress ? <ChevronRight size={18} color={colors.textSecondary} strokeWidth={2} /> : null)}
+      {selected !== undefined ? (
+        selected ? (
+          <Check size={20} color={colors.primary} strokeWidth={3} />
+        ) : (
+          <View style={styles.checkSlot} />
+        )
+      ) : (
+        (trailing ??
+        (onPress ? <ChevronRight size={18} color={colors.textSecondary} strokeWidth={2} /> : null))
+      )}
     </View>
   );
   if (!onPress || trailing) return inner;
@@ -117,7 +128,8 @@ export function ListRow({
       onPress={onPress}
       feedback
       scaleTo={0.99}
-      accessibilityRole="button"
+      accessibilityRole={selected === undefined ? 'button' : 'radio'}
+      accessibilityState={selected === undefined ? undefined : { selected }}
       accessibilityLabel={accessibilityLabel ?? (value ? `${title}, ${value}` : title)}
       accessibilityHint={accessibilityHint ?? subtitle}
     >
@@ -149,4 +161,5 @@ const styles = StyleSheet.create({
   },
   text: { flex: 1, gap: 1 },
   value: { maxWidth: '45%' },
+  checkSlot: { width: 20, height: 20 },
 });

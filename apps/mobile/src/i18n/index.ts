@@ -3,6 +3,7 @@ import { initReactI18next } from 'react-i18next';
 import { type Locale } from '@mera-braj/i18n';
 import en from './resources/en';
 import hi from './resources/hi';
+import gu from './resources/gu';
 import hinglish from './resources/hinglish';
 
 /**
@@ -19,6 +20,7 @@ void i18n.use(initReactI18next).init({
     en: { translation: en },
     hi: { translation: hi },
     hinglish: { translation: hinglish },
+    gu: { translation: gu },
   },
   lng: 'en',
   fallbackLng: 'en',
@@ -36,6 +38,7 @@ export const LANGUAGE_NATIVE_NAMES: Readonly<Record<Locale, string>> = {
   hi: 'हिन्दी',
   en: 'English',
   hinglish: 'Hinglish',
+  gu: 'ગુજરાતી',
 };
 
 /**
@@ -46,4 +49,5 @@ export const LANGUAGE_DESCRIPTIONS: Readonly<Record<Locale, string>> = {
   hi: 'पूरा ऐप हिन्दी में',
   en: 'The whole app in English',
   hinglish: 'Hindi, English letters mein',
+  gu: 'આખી એપ ગુજરાતીમાં',
 };

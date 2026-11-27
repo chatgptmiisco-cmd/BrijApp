@@ -164,7 +164,7 @@ export function LanguageSelector({ value, onChange }: LanguageSelectorProps) {
         const name = LANGUAGE_NATIVE_NAMES[locale];
         const description = LANGUAGE_DESCRIPTIONS[locale];
         // each option uses the font of its own script, whatever language the app is in right now
-        const family = locale === 'hi' ? 'hi' : 'en';
+        const family = locale; // each row uses the font of its own script
         return (
           <View key={locale}>
             <PressableScale

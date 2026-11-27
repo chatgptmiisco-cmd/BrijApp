@@ -17,7 +17,7 @@ Last updated: 2026-11-26 (Phase 01). Entries are removed only when resolved with
 | Surveyed place coordinates, story scripts, narration   | Phases 05, 07, 08            | None exist. Development fixtures will be labelled synthetic.                                                                      |
 | Real coordinators, moderators, verified NGOs           | Phases 10–11 real pilots     | Features stay private/synthetic until authorised operations exist.                                                                |
 | Legal/finance/store/provider approvals for donations   | Phase 12 live money          | Sandbox/UI only; live donations disabled.                                                                                         |
-| Hindi/Hinglish copy review                             | Public release               | Phase 02 copy is an assistant-written draft; spiritual terms need native-speaker review.                                          |
+| Hindi/Hinglish/**Gujarati** copy review                             | Public release               | Phase 02 copy is an assistant-written draft; spiritual terms need native-speaker review.                                          |
 | Local-database encryption                              | Privacy review               | Not implemented (ADR-004).                                                                                                        |
 
 ## B. Phase 01 technical limitations

@@ -11,7 +11,7 @@ import {
   TriangleAlert,
 } from 'lucide-react-native';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { intlLocaleFor } from '@mera-braj/i18n';
@@ -100,6 +100,9 @@ function ActiveJourney({
   const toast = useToast();
   const refresh = useYatraStore((s) => s.refresh);
   const refreshOpen = useYatraStore((s) => s.refreshOpen);
+  const { height: windowHeight } = useWindowDimensions();
+  // Map-first: the path canvas leads the screen (about a third of the display, 240-340 units).
+  const canvasHeight = Math.max(240, Math.min(340, Math.round(windowHeight * 0.34)));
   const [sheet, setSheet] = useState<null | 'options' | 'confirm'>(null);
   const [busy, setBusy] = useState(false);
   const [now, setNow] = useState(() => Date.now());
@@ -166,6 +169,13 @@ function ActiveJourney({
         {session.name}
       </AppText>
 
+      <TrackTrace
+        ownerId={session.ownerId}
+        sessionId={session.id}
+        pointVersion={session.acceptedCount}
+        height={canvasHeight}
+      />
+
       <View
         style={styles.metrics}
         accessible
@@ -197,8 +207,6 @@ function ActiveJourney({
           </AppText>
         </View>
       ) : null}
-
-      <TrackTrace ownerId={session.ownerId} sessionId={session.id} pointVersion={session.acceptedCount} />
 
       <View style={styles.controls}>
         {recording ? (
@@ -298,12 +306,26 @@ function ActiveJourney({
   );
 }
 
+/** Short local date for the default journey name; falls back to the ISO date if Intl cannot. */
+function shortDate(intl: string): string {
+  try {
+    return new Intl.DateTimeFormat(intl, { day: 'numeric', month: 'short' }).format(new Date());
+  } catch {
+    return new Date().toISOString().slice(0, 10);
+  }
+}
+
 function StartPanel({ onForegroundOnly }: { onForegroundOnly: (v: boolean) => void }) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
-  const [name, setName] = useState('');
+  const { colors, language } = useTheme();
+  // The journey name is optional: it starts as an editable default ("Parikrama · 27 Nov") and if the
+  // field is emptied the default is used. `custom === null` means "still the default".
+  const defaultName = t('ui.yatraDefaultDated', { date: shortDate(intlLocaleFor(language)) });
+  const [custom, setCustom] = useState<string | null>(null);
+  const shown = custom ?? defaultName;
+  const effectiveName = shown.trim() === '' ? defaultName : shown;
   const [whyOpen, setWhyOpen] = useState(false);
-  const { begin, modal, starting } = useStartJourney(name, onForegroundOnly);
+  const { begin, modal, starting } = useStartJourney(effectiveName, onForegroundOnly);
 
   return (
     <View style={styles.gap}>
@@ -315,11 +337,11 @@ function StartPanel({ onForegroundOnly }: { onForegroundOnly: (v: boolean) => vo
         subtitle={t('ui.yatraIntroBody')}
       />
       <FormInput
-        label={t('yatra.nameLabel')}
-        value={name}
-        onChangeText={setName}
+        label={t('ui.yatraNameOptional')}
+        value={shown}
+        onChangeText={setCustom}
         maxLength={120}
-        placeholder={t('yatra.defaultName')}
+        placeholder={defaultName}
       />
       <PrimaryButton
         label={t('home.startParikrama')}

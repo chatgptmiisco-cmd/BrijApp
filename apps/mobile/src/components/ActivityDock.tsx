@@ -36,7 +36,7 @@ export function ActivityDock() {
   );
 }
 
-function PulseDot({ active }: { active: boolean }) {
+function PulseDot({ active, tone }: { active: boolean; tone: 'onPrimary' | 'primary' }) {
   const { colors } = useTheme();
   const { reduced } = useMotion();
   const opacity = useSharedValue(1);
@@ -60,7 +60,7 @@ function PulseDot({ active }: { active: boolean }) {
   const style = useAnimatedStyle(() => ({ opacity: opacity.value }));
   return (
     <Animated.View
-      style={[styles.dot, { backgroundColor: active ? colors.onPrimary : colors.onPrimary }, style]}
+      style={[styles.dot, { backgroundColor: colors[tone] }, style]}
     />
   );
 }
@@ -91,6 +91,8 @@ function JourneyStrip() {
           : t('yatra.reviewTitle');
   const km = t('yatra.km', { value: formatKm(open.distanceM, intlLocaleFor(language)) });
   const time = formatDuration(open.activeMs);
+  // solid while recording; a quiet tint while paused / interrupted / finishing
+  const textTone = recording ? 'onPrimary' : 'primary';
 
   return (
     <PressableScale
@@ -98,17 +100,17 @@ function JourneyStrip() {
       accessibilityRole="button"
       accessibilityLabel={`${label}. ${km}. ${time}`}
       accessibilityLiveRegion="polite"
-      style={[styles.strip, { backgroundColor: colors.primary }]}
+      style={[styles.strip, { backgroundColor: recording ? colors.primary : colors.primarySoft }]}
     >
-      <PulseDot active={recording} />
-      <AppText variant="small" weight="bold" color="onPrimary" numberOfLines={1} maxScale={1.3}>
+      <PulseDot active={recording} tone={textTone} />
+      <AppText variant="small" weight="bold" color={textTone} numberOfLines={1} maxScale={1.3}>
         {label}
       </AppText>
       <View style={styles.grow} />
-      <AppText variant="small" weight="semibold" color="onPrimary" numberOfLines={1} maxScale={1.3}>
+      <AppText variant="small" weight="semibold" color={textTone} numberOfLines={1} maxScale={1.3}>
         {km} · {time}
       </AppText>
-      <ChevronRight size={16} color={colors.onPrimary} />
+      <ChevronRight size={16} color={colors[textTone]} />
     </PressableScale>
   );
 }
