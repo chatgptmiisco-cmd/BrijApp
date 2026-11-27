@@ -44,7 +44,19 @@ export type AcquireResult =
   | { readonly granted: true; readonly lease: Lease; readonly policy: LocationPolicy }
   | { readonly granted: false; readonly reason: 'ALREADY_ACTIVE' | 'PERMISSION_REVOKED' };
 
+/** What any consumer (UI, Shravan, Passport) may observe about location. It never contains coordinates. */
+export interface LocationStatus {
+  readonly active: boolean;
+  readonly purposes: readonly Purpose[];
+  readonly background: boolean;
+  readonly permissionRevoked: boolean;
+  readonly generation: number;
+}
+
+export type StatusListener = (status: LocationStatus) => void;
+
 export class LeaseRegistry {
+  private listeners = new Set<StatusListener>();
   private leases = new Map<string, Lease>();
   private nextId = 1;
   private permissionRevoked = false;
@@ -53,6 +65,36 @@ export class LeaseRegistry {
 
   get generation(): number {
     return this.currentGeneration;
+  }
+
+  status(): LocationStatus {
+    const policy = this.policy();
+    return {
+      active: policy !== null,
+      purposes: policy?.purposes ?? [],
+      background: policy?.background ?? false,
+      permissionRevoked: this.permissionRevoked,
+      generation: this.currentGeneration,
+    };
+  }
+
+  /** Observe changes to the set of active purposes. A throwing listener never affects the others. */
+  subscribe(listener: StatusListener): () => void {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  }
+
+  private notify(): void {
+    const status = this.status();
+    for (const listener of [...this.listeners]) {
+      try {
+        listener(status);
+      } catch {
+        // a bad observer must not break location handling
+      }
+    }
   }
 
   /** The policy the single native task must follow, or null when it must be stopped. */
@@ -76,12 +118,14 @@ export class LeaseRegistry {
     this.leases.set(lease.id, lease);
     const policy = this.policy();
     if (!policy) throw new Error('unreachable: a lease was just added');
+    this.notify();
     return { granted: true, lease, policy };
   }
 
   /** Releases one lease. Returns the new policy (null means: stop the native task). */
   release(leaseId: string): LocationPolicy | null {
-    this.leases.delete(leaseId);
+    const had = this.leases.delete(leaseId);
+    if (had) this.notify();
     return this.policy();
   }
 
@@ -89,17 +133,20 @@ export class LeaseRegistry {
   revokePermission(): void {
     this.stopAll();
     this.permissionRevoked = true;
+    this.notify();
   }
 
   /** Permission was granted again (e.g. via Settings). */
   restorePermission(): void {
     this.permissionRevoked = false;
+    this.notify();
   }
 
   /** Stop everything (global "stop location features", logout, account switch, fatal error). */
   stopAll(): void {
     this.leases.clear();
     this.currentGeneration += 1;
+    this.notify();
   }
 
   /** True while a callback from this generation may still be processed. */

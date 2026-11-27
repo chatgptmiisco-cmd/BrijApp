@@ -115,3 +115,16 @@ and background audio behaviour will be validated on real devices in Phase 05/16 
 - No offline basemap downloads (provider limits cannot be enforced; see OFFLINE_MAP_POLICY.md).
 - Map labels come from OpenStreetMap data and are not translated or reviewed by Mera Brij.
 - GPS sampling values are untuned hypotheses; no field evidence yet.
+
+- Sacred-place markers need a reviewed catalogue (names per language, coordinates, reviewer); until then the map shows none.
+- Coordinator consumers: the fix bus runs only in the app JS runtime; a cold background runtime has no Shravan/Passport consumers.
+- Expo packages are 8 patch versions behind the 58.1 set (expo install --check).
+
+## Shravan / Passport previews
+- Development builds only; staging and production show "not available". The test tone is not content. QR scans cannot be verified until the server verifier and partner public keys exist; a scan is never a visit.
+- Listening history and scans are local only (not synced, not yet in the data export file).
+
+- The share image has no unit test (it is native capture); the route outline uses the same tested projection as the route-only view.
+
+- Passport manual visits are dev-only; a visit is a memory, never proof of presence.
+- Goal edits do not rewrite history: past periods are judged against the new target when shown.

@@ -7,7 +7,7 @@ import {
   type MigrationDb,
   type SqlExecutor,
 } from '../../core/storage/migrations.ts';
-import { SQL_DAILY_TOTALS, SQL_LAST_UNDOABLE } from './sankalp-sql.ts';
+import { SQL_DAILY_TOTALS, SQL_LAST_UNDOABLE, SQL_UPDATE_GOAL } from './sankalp-sql.ts';
 
 type Param = string | number | null;
 
@@ -136,4 +136,27 @@ test('daily totals sum per local date, include corrections and stay inside the r
     (raw.prepare(SQL_DAILY_TOTALS).all('o2', 'g1', '2026-11-01', '2026-11-30') as unknown[]).length,
     0,
   );
+});
+
+test('editing a goal changes only title and target, only for its owner, never an archived goal', async () => {
+  const raw = await freshDb();
+  for (const o of ['o1', 'o2']) {
+    raw.prepare('INSERT OR IGNORE INTO local_owners (id, kind, created_at) VALUES (?, ?, ?)').run(o, 'guest', 'x');
+  }
+  const ins = raw.prepare(
+    `INSERT INTO sankalp_definitions (id, owner_id, title, kind, unit, target, cadence, timezone, start_date, status, is_jap, created_at, updated_at)
+     VALUES (?, 'o1', 'Old', 'count', 'times', 5, 'daily', 'Asia/Kolkata', '2026-11-01', ?, 0, 'x', 'x')`,
+  );
+  ins.run('eg1', 'active');
+  ins.run('eg2', 'archived');
+  const run = (owner: string, id: string) =>
+    raw.prepare(SQL_UPDATE_GOAL).run('New', 9, 'later', owner, id).changes;
+  assert.equal(run('o2', 'eg1'), 0, 'another owner cannot edit');
+  assert.equal(run('o1', 'eg2'), 0, 'an archived goal cannot be edited');
+  assert.equal(run('o1', 'eg1'), 1);
+  const row = raw.prepare('SELECT title, target, kind, cadence, version FROM sankalp_definitions WHERE id = ?').get('eg1') as {
+    title: string; target: number; kind: string; cadence: string; version: number;
+  };
+  assert.deepEqual([row.title, row.target, row.kind, row.cadence], ['New', 9, 'count', 'daily']);
+  assert.equal(row.version, 2);
 });

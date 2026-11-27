@@ -7,6 +7,7 @@ import {
   type AcquireResult,
   type LeaseRequest,
   type LocationPolicy,
+  type StatusListener,
 } from './lease-registry';
 
 /**
@@ -132,6 +133,10 @@ export const locationCoordinator = {
       return false;
     }
   },
+
+  /** Observe which purposes currently hold location (no coordinates). Returns an unsubscribe function. */
+  subscribe: (listener: StatusListener) => leaseRegistry.subscribe(listener),
+  status: () => leaseRegistry.status(),
 
   isTaskRunning(): Promise<boolean> {
     return Location.hasStartedLocationUpdatesAsync(LOCATION_TASK);

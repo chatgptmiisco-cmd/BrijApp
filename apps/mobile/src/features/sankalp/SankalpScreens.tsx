@@ -39,6 +39,7 @@ import { useEntering } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
 import { JapCounter } from './JapCounter';
 import { MonthCalendar } from './MonthCalendar';
+import { EditGoalControl } from './EditGoalControl';
 import { ReminderControl } from './ReminderControl';
 import { sankalpRepository } from './sankalp-repository';
 import { type Cadence, type GoalDefinition, type GoalKind } from './sankalp-logic';
@@ -595,6 +596,7 @@ export function SankalpDetailScreen() {
 
       <View style={styles.actions}>
         <ListGroup>
+          {goal.status !== 'archived' ? <EditGoalControl goal={goal} /> : null}
           {goal.status !== 'archived' ? <ReminderControl goal={goal} /> : null}
           {goal.status !== 'archived' ? (
             <ListRow

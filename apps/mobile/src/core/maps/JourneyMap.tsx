@@ -13,6 +13,7 @@ import { TrackTrace } from '@/features/yatra/TrackTrace';
 import { useTheme } from '@/theme/ThemeProvider';
 import { BRAJ_FALLBACK_CENTER, BRAJ_FALLBACK_ZOOM, MAP_PROVIDER } from './map-config';
 import { getMapLibre, identifyAppToTileProvider } from './maplibre';
+import { PlacesLayer } from './PlacesLayer';
 import { buildRouteFeatures, routeBounds } from './route-geometry';
 
 const log = createLogger('journey-map');
@@ -159,6 +160,7 @@ export function JourneyMap({
               zoom: BRAJ_FALLBACK_ZOOM,
             }}
           />
+          <PlacesLayer />
           {route ? (
             <GeoJSONSource id="journey-route" data={route}>
               <Layer

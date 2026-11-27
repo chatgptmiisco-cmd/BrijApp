@@ -136,3 +136,11 @@ buildable and testable → (4) Sankalp–Yatra credit (SAN-06) → then modules 
 - 2026-11-27: YAT-05 journey photos implemented (local, EXIF-stripped, cleanup on delete). AUTO: record logic tests, tsc, lint, export. DEVICE: not run (new dev build needed).
 
 - 2026-11-27: MAP-01 MapLibre/OpenFreeMap map on live Yatra and journey detail with route-only fallback: implemented; AUTO (geometry tests, tsc, lint, export); DEVICE not run. MAP-02 offline basemap: disabled by policy. MAP-03 sacred-place markers and pre-journey current location: not started.
+
+- 2026-11-27: MAP-03 pre-journey current position (one lookup, stale label), sacred-place marker contract (empty catalogue), COORD-01 subscribe/status + fix bus: implemented; AUTO tests/tsc/lint; DEVICE not run.
+
+- 2026-11-27: SHR engine preview (test tone, history, lock-screen) and PAS-06 QR scan parsing and pending storage: implemented in dev builds only; AUTO (SQL and parser tests, tsc, lint, export); DEVICE not run. Real Shravan and Passport remain Not implemented (content, server verifier).
+
+- 2026-11-27: YAT-07 share as image with preview and optional route outline: implemented; AUTO tsc/lint/export; DEVICE not run.
+
+- 2026-11-27: SAN-03 edit goal, YAT-07 history filters and local-only indicator, PAS-05 manual visits (dev), export of listens/scans/visits: implemented; AUTO tests/tsc/lint/export; DEVICE not run.

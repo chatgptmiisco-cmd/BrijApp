@@ -1,6 +1,6 @@
 import { getDatabase } from '@/core/storage/database';
 import { type LocalDate } from './dates';
-import { SQL_DAILY_TOTALS, SQL_LAST_UNDOABLE } from './sankalp-sql';
+import { SQL_DAILY_TOTALS, SQL_LAST_UNDOABLE, SQL_UPDATE_GOAL } from './sankalp-sql';
 import {
   type Cadence,
   type GoalDefinition,
@@ -98,6 +98,20 @@ export const sankalpRepository = {
       now,
       now,
     );
+  },
+
+  /** Edits title and target (see SQL_UPDATE_GOAL). Returns false if nothing was changed. */
+  async updateGoal(ownerId: string, id: string, title: string, target: number): Promise<boolean> {
+    const { db } = await getDatabase();
+    const result = await db.runAsync(
+      SQL_UPDATE_GOAL,
+      title.trim(),
+      target,
+      new Date().toISOString(),
+      ownerId,
+      id,
+    );
+    return (result as { changes?: number }).changes === 1;
   },
 
   /** Sets (or clears with null) the daily reminder time of a goal. */

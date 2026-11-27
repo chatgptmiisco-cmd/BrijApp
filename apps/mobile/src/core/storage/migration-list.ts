@@ -273,4 +273,49 @@ CREATE TABLE local_media (
 CREATE INDEX idx_local_media_session ON local_media (session_id, created_at);
 `,
   },
+  {
+    version: 10,
+    name: 'listening_history_and_qr_scans',
+    // Listening history (Shravan) and QR scans waiting for verification (Passport). Local only.
+    // played_ms is the time actually played; a scan is never treated as a visit until verified.
+    sql: `
+CREATE TABLE local_listens (
+  id          TEXT PRIMARY KEY NOT NULL,
+  owner_id    TEXT NOT NULL REFERENCES local_owners (id) ON DELETE CASCADE,
+  item_id     TEXT NOT NULL CHECK (length(item_id) BETWEEN 1 AND 100),
+  started_at  TEXT NOT NULL,
+  played_ms   INTEGER NOT NULL CHECK (played_ms >= 0),
+  completed   INTEGER NOT NULL DEFAULT 0 CHECK (completed IN (0, 1)),
+  is_fixture  INTEGER NOT NULL DEFAULT 0 CHECK (is_fixture IN (0, 1))
+);
+CREATE INDEX idx_local_listens_owner ON local_listens (owner_id, started_at);
+CREATE TABLE local_qr_scans (
+  id          TEXT PRIMARY KEY NOT NULL,
+  owner_id    TEXT NOT NULL REFERENCES local_owners (id) ON DELETE CASCADE,
+  place_code  TEXT NOT NULL CHECK (length(place_code) BETWEEN 1 AND 64),
+  token       TEXT NOT NULL CHECK (length(token) BETWEEN 1 AND 512),
+  scanned_at  TEXT NOT NULL,
+  status      TEXT NOT NULL DEFAULT 'QR_PENDING' CHECK (status IN ('QR_PENDING', 'ACCEPTED', 'REJECTED', 'EXPIRED')),
+  UNIQUE (owner_id, token)
+);
+CREATE INDEX idx_local_qr_scans_owner ON local_qr_scans (owner_id, scanned_at);
+`,
+  },
+  {
+    version: 11,
+    name: 'passport_manual_visits',
+    // Self-recorded visits (PAS-05). Evidence is always MANUAL: never shown as verified presence.
+    sql: `
+CREATE TABLE local_visits (
+  id          TEXT PRIMARY KEY NOT NULL,
+  owner_id    TEXT NOT NULL REFERENCES local_owners (id) ON DELETE CASCADE,
+  place_name  TEXT NOT NULL CHECK (length(trim(place_name)) BETWEEN 1 AND 120),
+  visited_on  TEXT NOT NULL CHECK (visited_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+  note        TEXT CHECK (note IS NULL OR length(note) <= 500),
+  evidence    TEXT NOT NULL DEFAULT 'MANUAL' CHECK (evidence = 'MANUAL'),
+  created_at  TEXT NOT NULL
+);
+CREATE INDEX idx_local_visits_owner ON local_visits (owner_id, visited_on);
+`,
+  },
 ];

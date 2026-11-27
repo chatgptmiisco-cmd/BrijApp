@@ -623,3 +623,38 @@ and licences, brand icon/splash, and the owner's confirmation of palette role ma
 - NOT RUN: native build, map load on a device, live follow, fallback on style failure, background/offline/field scenarios (see GPS_FIELD_TEST_REPORT.md).
 - NOT DONE: current-location marker before a journey, sacred-place markers, coordinator subscribe/status, offline basemap (disabled by policy), iOS build.
 - npx expo-doctor reported 4 failed checks (3 unexpected-error checks, 8 packages with newer expected versions); not yet investigated.
+
+## Map round 2: implemented, NOT device-verified
+- Shared Location Coordinator now has subscribe/status (purposes, background flag, revoked flag; never coordinates) and a fix bus (core/location/fix-bus.ts) so Shravan and Passport can later register one consumer each. Fixes reach them only after the durable Yatra write, only while their purpose holds a lease, each consumer isolated, stale callbacks dropped. 5 new tests. No Shravan/Passport consumer exists yet.
+- Idle Yatra screen now shows a map with ONE position lookup (no watcher, no background permission). It reads permission without asking; the button asks for foreground location only when tapped, with a plain explanation. A cached position older than 2 minutes is drawn grey and labelled last known; older than 6 hours or with a future timestamp is not shown. Denied, services-off, timeout and map-failure states have text.
+- Sacred-place marker contract and one-source layer (core/maps/places.ts, PlacesLayer). The reviewed catalogue is EMPTY by design, so no marker appears and none is invented. A place shows only when published AND reviewed.
+- Checks: tsc clean, lint clean, 200 app tests pass. expo install --check lists 8 patch-level updates (expo 58.0.26 to 58.1.0 and 7 expo-* packages); not applied, to avoid changing the stack before device testing.
+
+- Map idle screen location (updated): uses high-accuracy GPS with a bounded refinement watch (stops at 20 m accuracy or after 25 s, and on leaving the screen), shows an accuracy ring and "Accuracy about N m". A cached position is only a labelled placeholder until a real reading arrives. Not device-verified; the true accuracy depends on the phone and sky view.
+
+## Native-module features (round 3): implemented, NOT device-verified
+- Shravan audio engine preview (expo-audio): plays a synthetic 24 s test tone (assets/audio/dev-test-tone.wav), play/pause/stop, background playback and lock-screen entry, audio mode doNotMix, listening history recording only the time actually played (accidental taps under 3 s are ignored). Shown ONLY when EXPO_PUBLIC_APP_ENV=dev, under a "Development preview" label; staging/production keep the honest "not available" screen. It is NOT Braj Shravan: no scripts, recordings, triggers, packs or rights exist. The module flag stays off.
+- Passport QR scanner preview (expo-camera): camera and its permission only after tapping Scan; reads the structure MBQR1:placeCode:token; stores a QR_PENDING scan (deduplicated, owner-scoped). It cannot verify signature, expiry or place binding (needs the server verifier and partner keys), so it never says visit or proof of presence and never opens a link. Dev builds only.
+- Local migration 10: local_listens, local_qr_scans (cascade with the owner). 5 new tests.
+- Checks: tsc clean, lint clean, 205 app tests pass, expo export android OK (run from PowerShell; from Git Bash Metro intermittently fails to resolve the @mera-braj workspace packages).
+- NOT RUN on a device: playback, lock-screen controls, background audio, interruption (call/other app) behaviour, camera scan.
+- NOT DONE: journey share image (react-native-view-shot): the specification says shares exclude the exact route by default and needs a preview; not started. GPS-triggered narration, offline packs, audio focus handling beyond the library defaults.
+
+## Journey share image (round 4): implemented, NOT device-verified
+- Installed react-native-view-shot 6.1.1 (autolinked, no config plugin). Loaded through the guarded loader; its own types are not imported because its TypeScript source does not compile under our strict settings.
+- Share now opens a preview sheet with the actual card (app name, journey name, distance, date, honest source label). The route outline is added only if the person turns it on (off by default); it is a plain outline with no map, place names or coordinates, and only offered for GPS journeys. The image captured is exactly the preview. If the image modules are missing, the same text message is shared instead.
+- Checks: tsc clean, lint clean, 205 tests pass, expo export android OK (PowerShell). NOT RUN: capture and share on a device.
+- No further feature needs a new package. NetInfo and secure-store are already installed but unused until sign-in and sync can be wired (blocked on an SMS provider).
+
+## Round 5: remaining local features (implemented, NOT device-verified)
+- Sankalp edit goal (SAN-03): name and target only; kind, cadence, unit and start date stay fixed so past entries keep their meaning; archived goals cannot be edited; owner-scoped SQL tested. Changing a target also changes how past periods read against it (no history is rewritten).
+- Yatra history (YAT-07): All / This month / This year and All / GPS / Self-recorded filters, a summary (count and total km of the journeys shown), and an honest "stored on this phone only, not backed up yet" line. 3 filter tests. There is still no cloud backup, so no per-journey backup status can exist.
+- Passport manual visits (PAS-05): local_visits (migration 11), self-recorded place name, real date not in the future, note; evidence is always MANUAL and labelled self-recorded; delete; 3 tests. Dev builds only (inside the Passport dev preview). No catalogue, collections or stamps.
+- Data export now also includes listening history, QR scans and visits. Deleting all data cascades through them.
+- Checks: tsc clean, lint clean, 212 app tests pass, expo export android OK (PowerShell).
+## Still not implemented, and why
+- Sign-in (phone OTP), session persistence, guest-to-account merge UI, account deletion, offline sync wiring: need an SMS provider (India DLT) to test. Writing untested login and data-merge code is a data-loss risk, so it was not written.
+- Parivar, Seva: need server tables with RLS and real coordinators/NGO partners; donations stay disabled by decision.
+- Real Shravan and Passport catalogue, route catalogue, sacred-place markers: need reviewed content and coordinates.
+- Offline basemap: needs a licensed tile source. Notifications beyond reminders and push: need a backend and device-token table.
+- Share-with-photo and QR share, hometown (needs city data), iOS build, field GPS validation.

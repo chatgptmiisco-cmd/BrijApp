@@ -98,6 +98,7 @@ test('export contains exactly this owner data and no one else', async () => {
   assert.equal(out.journeyPoints.length, 2, 'the journey real recorded points are included');
   assert.equal(out.journeySegments.length, 1);
   assert.deepEqual(out.journeyPhotos, [], 'photo records are part of the export shape (none here)');
+  assert.deepEqual([out.listeningHistory, out.passportScans, out.passportVisits], [[], [], []]);
   assert.equal(out.sankalps.length, 1);
   assert.equal(out.sankalpEvents.length, 1);
   assert.equal(out.consentEvents.length, 1);

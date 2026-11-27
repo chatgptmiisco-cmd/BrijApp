@@ -1,4 +1,7 @@
 import { JourneyMap } from '@/core/maps/JourneyMap';
+import { SegmentedControl } from '@/components/SegmentedControl';
+import { filterJourneys, totalDistanceM, type PeriodFilter, type SourceFilter } from './history-filter';
+import { ShareCardSheet } from './ShareCardSheet';
 import { PhotosSection } from './PhotosSection';
 import { photoFileNames } from './media-sql';
 import { deletePhotoFiles } from './photo-service';
@@ -6,7 +9,7 @@ import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { ChevronRight, Footprints } from 'lucide-react-native';
 import { useState } from 'react';
 import Animated from 'react-native-reanimated';
-import { ScrollView, Share, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { randomUUID } from 'expo-crypto';
 import { intlLocaleFor } from '@mera-braj/i18n';
@@ -200,9 +203,13 @@ export function JourneyHistoryScreen() {
   const router = useRouter();
   const { language, colors } = useTheme();
   const enter = useEntering();
-  const saved = useYatraStore((s) => s.saved);
+  const allSaved = useYatraStore((s) => s.saved);
   const loaded = useYatraStore((s) => s.loaded);
   const intl = intlLocaleFor(language);
+  const [sourceFilter, setSourceFilter] = useState<SourceFilter>('all');
+  const [periodFilter, setPeriodFilter] = useState<PeriodFilter>('all');
+  const saved = filterJourneys(allSaved, sourceFilter, periodFilter, new Date());
+  const filtering = sourceFilter !== 'all' || periodFilter !== 'all';
 
   return (
     <AppScreen edges={['top', 'bottom']} scroll={false}>
@@ -213,7 +220,7 @@ export function JourneyHistoryScreen() {
           <SkeletonLoader height={64} borderRadius={radius.xl} />
           <SkeletonLoader height={64} borderRadius={radius.xl} />
         </View>
-      ) : saved.length === 0 ? (
+      ) : allSaved.length === 0 ? (
         <EmptyState
           art="feather"
           title={t('ui.historyEmptyTitle')}
@@ -226,6 +233,38 @@ export function JourneyHistoryScreen() {
         />
       ) : (
         <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
+          <SegmentedControl
+            accessibilityLabel={t('ui.historyFilterPeriod')}
+            value={periodFilter}
+            onChange={setPeriodFilter}
+            options={[
+              { value: 'all', label: t('ui.historyAll') },
+              { value: 'month', label: t('ui.historyMonth') },
+              { value: 'year', label: t('ui.historyYear') },
+            ]}
+          />
+          <SegmentedControl
+            accessibilityLabel={t('ui.historyFilterSource')}
+            value={sourceFilter}
+            onChange={setSourceFilter}
+            options={[
+              { value: 'all', label: t('ui.historyAll') },
+              { value: 'gps', label: t('yatra.sourceGps') },
+              { value: 'manual', label: t('yatra.sourceManual') },
+            ]}
+          />
+          <AppText variant="small" color="textSecondary" accessibilityLiveRegion="polite">
+            {t('ui.historySummary', {
+              count: saved.length,
+              distance: formatKm(totalDistanceM(saved, distanceOf), intl),
+            })}
+          </AppText>
+          <AppText variant="caption" color="textSecondary">
+            {t('ui.historyLocalOnly')}
+          </AppText>
+          {saved.length === 0 && filtering ? (
+            <AppText color="textSecondary">{t('ui.historyNoMatch')}</AppText>
+          ) : null}
           <Animated.View entering={enter(0)}>
             <ListGroup>
               {saved.map((item) => (
@@ -360,17 +399,17 @@ export function JourneyDetailScreen() {
         <SecondaryButton label={t('yatra.deleteJourney')} onPress={() => setConfirmDelete(true)} />
       </View>
 
-      <ConfirmationDialog
+      <ShareCardSheet
         visible={sharePreview}
-        title={t('yatra.sharePreviewTitle')}
-        message={`${message}\n\n${t('yatra.sharePrivacy')}`}
-        confirmLabel={t('yatra.shareCta')}
-        cancelLabel={t('common.cancel')}
-        onCancel={() => setSharePreview(false)}
-        onConfirm={() => {
-          setSharePreview(false);
-          void Share.share({ message });
-        }}
+        onClose={() => setSharePreview(false)}
+        ownerId={session.ownerId}
+        sessionId={session.id}
+        hasRoute={session.source === 'gps'}
+        name={session.name}
+        distanceText={t('yatra.km', { value: km })}
+        dateText={formatJourneyDate(session.startedAt, session.timezone, intl)}
+        sourceText={source}
+        message={message}
       />
       <ConfirmationDialog
         visible={confirmDelete}

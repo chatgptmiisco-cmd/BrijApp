@@ -62,6 +62,8 @@ interface SankalpState {
   /** Opt in to (or clear with null) a daily reminder. Asks the OS for permission only when enabling. */
   setReminder(goalId: string, time: string | null): Promise<'ok' | 'denied' | 'unavailable' | 'error'>;
   setStatus(goalId: string, status: GoalStatus): Promise<boolean>;
+  /** Edit title and target. Kind and cadence cannot change. Returns validation issues instead of saving bad input. */
+  editGoal(goalId: string, title: string, target: number): Promise<'ok' | 'invalid' | 'error'>;
   deleteGoal(goalId: string): Promise<boolean>;
   /** Add `amount` (positive). Optimistic; rolled back if the durable write fails. */
   log(goalId: string, amount: number, provenance: Provenance): Promise<boolean>;
@@ -190,6 +192,36 @@ export const useSankalpStore = create<SankalpState>()((set, get) => {
       } catch (error) {
         log.error('could not create sankalp', error);
         return { ok: false, error: 'STORAGE' };
+      }
+    },
+
+    async editGoal(goalId, title, target) {
+      const owner = ownerOrNull();
+      const goal = get().goals.find((g) => g.id === goalId);
+      if (!owner || !goal) return 'error';
+      const issues = validateGoal({
+        title,
+        kind: goal.kind,
+        target: goal.kind === 'binary' ? 1 : target,
+        cadence: goal.cadence,
+        startDate: goal.startDate,
+        endDate: goal.endDate,
+        reminderTime: goal.reminderTime,
+      });
+      if (issues.length > 0) return 'invalid';
+      try {
+        const changed = await sankalpRepository.updateGoal(
+          owner,
+          goalId,
+          title,
+          goal.kind === 'binary' ? 1 : target,
+        );
+        if (!changed) return 'error';
+        await get().load(owner);
+        return 'ok';
+      } catch (error) {
+        log.error('could not edit the sankalp', error);
+        return 'error';
       }
     },
 

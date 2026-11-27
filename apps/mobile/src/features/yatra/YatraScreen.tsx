@@ -35,6 +35,7 @@ import { canDiscard } from './session-machine';
 import { formatDuration, formatKm, signalQuality } from './format';
 import { useStartJourney } from './StartJourney';
 import { JourneyMap } from '@/core/maps/JourneyMap';
+import { LocationMap } from '@/core/maps/LocationMap';
 import { type SessionRow } from './yatra-persistence';
 import { readPermissionSnapshot, yatraRecorder } from './yatra-recorder';
 
@@ -330,6 +331,7 @@ function StartPanel({ onForegroundOnly }: { onForegroundOnly: (v: boolean) => vo
 
   return (
     <View style={styles.gap}>
+      <LocationMap height={220} />
       <ImmersiveCard
         variant="brand"
         art="feather"

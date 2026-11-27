@@ -23,6 +23,9 @@ export interface OwnerExport {
   readonly journeyPoints: readonly Record<string, unknown>[];
   /** Photo records only (file name, size, time). The image files are not embedded in this export. */
   readonly journeyPhotos: readonly Record<string, unknown>[];
+  readonly listeningHistory: readonly Record<string, unknown>[];
+  readonly passportScans: readonly Record<string, unknown>[];
+  readonly passportVisits: readonly Record<string, unknown>[];
   readonly sankalps: readonly Record<string, unknown>[];
   readonly sankalpEvents: readonly Record<string, unknown>[];
   /** Set only when the points were left out to fit the system share sheet: how many were omitted. */
@@ -68,6 +71,17 @@ export async function exportOwnerData(
     journeyPhotos: await all(
       `SELECT id, session_id, file_name, width, height, bytes, created_at
          FROM local_media WHERE owner_id = ? ORDER BY created_at, id`,
+    ),
+    listeningHistory: await all(
+      `SELECT id, item_id, started_at, played_ms, completed, is_fixture
+         FROM local_listens WHERE owner_id = ? ORDER BY started_at, id`,
+    ),
+    passportScans: await all(
+      `SELECT id, place_code, scanned_at, status FROM local_qr_scans WHERE owner_id = ? ORDER BY scanned_at, id`,
+    ),
+    passportVisits: await all(
+      `SELECT id, place_name, visited_on, note, evidence, created_at
+         FROM local_visits WHERE owner_id = ? ORDER BY visited_on, id`,
     ),
     sankalps: await all(
       `SELECT id, title, kind, unit, target, cadence, timezone, start_date, end_date, status, is_jap, credit_source

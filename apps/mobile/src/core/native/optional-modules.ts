@@ -25,6 +25,17 @@ function guarded<T>(factory: () => T): Loader<T> {
   };
 }
 
+/**
+ * Minimal shape of react-native-view-shot. Its package ships TypeScript source that does not compile
+ * under this project's strict settings, so its own types are not imported.
+ */
+export interface ViewShotModule {
+  captureRef: (
+    target: unknown,
+    options: { format: 'png' | 'jpg'; quality: number; result: 'tmpfile' },
+  ) => Promise<string>;
+}
+
 /* eslint-disable @typescript-eslint/no-require-imports */
 export const optionalModules = {
   notifications: guarded(() => require('expo-notifications') as typeof import('expo-notifications')),
@@ -36,6 +47,7 @@ export const optionalModules = {
   sharing: guarded(() => require('expo-sharing') as typeof import('expo-sharing')),
   audio: guarded(() => require('expo-audio') as typeof import('expo-audio')),
   camera: guarded(() => require('expo-camera') as typeof import('expo-camera')),
+  viewShot: guarded(() => require('react-native-view-shot') as ViewShotModule),
 };
 /* eslint-enable @typescript-eslint/no-require-imports */
 
