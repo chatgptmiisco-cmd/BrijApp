@@ -354,6 +354,11 @@ const hinglish: Resources = {
     audioLanguageHint: 'Kathayein uplabdh hone par isi bhasha mein sunayi jayengi. Yeh app ki bhasha se alag hai.',
     audioSameAsApp: 'App ki bhasha ke samaan',
     pathNoMap: 'Path aapke darj kiye binduon se banta hai. Nakshaa baad mein joda jayega.',
+    continueParikrama: 'Parikrama jaari rakhein',
+    resumeParikrama: 'Parikrama phir shuru karein',
+    recoverParikrama: 'Yatra sambhalein',
+    latestJourney: 'Haal ki yatra',
+    naamJap: 'Naam Jap',
   },
 };
 

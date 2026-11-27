@@ -295,37 +295,64 @@ export function hillsSvg(p: ArtPalette, o: { sun?: boolean; birds?: boolean } = 
 export function heroSceneSvg(p: ArtPalette): string {
   const lotusBud = (x: number, y: number, s: number): string =>
     `<g transform="translate(${x} ${y}) scale(${s})">
-      <path d="M0 0 C-9 -6 -10 -17 0 -26 C10 -17 9 -6 0 0 Z" fill="${p.light}" fill-opacity="0.9"/>
-      <path d="M0 0 C-17 -2 -22 -12 -20 -19 C-12 -17 -4 -10 0 0 Z" fill="${p.light}" fill-opacity="0.65"/>
-      <path d="M0 0 C17 -2 22 -12 20 -19 C12 -17 4 -10 0 0 Z" fill="${p.light}" fill-opacity="0.65"/>
+      <path d="M0 0 C-9 -6 -10 -17 0 -26 C10 -17 9 -6 0 0 Z" fill="${p.light}" fill-opacity="0.92"/>
+      <path d="M0 0 C-17 -2 -22 -12 -20 -19 C-12 -17 -4 -10 0 0 Z" fill="${p.light}" fill-opacity="0.66"/>
+      <path d="M0 0 C17 -2 22 -12 20 -19 C12 -17 4 -10 0 0 Z" fill="${p.light}" fill-opacity="0.66"/>
       <circle cx="0" cy="-3" r="2.4" fill="${p.gold}"/>
     </g>`;
   const star = (x: number, y: number, r: number): string =>
-    `<circle cx="${x}" cy="${y}" r="${r}" fill="${p.gold}" fill-opacity="0.8"/>`;
+    `<circle cx="${x}" cy="${y}" r="${r}" fill="${p.gold}" fill-opacity="0.85"/>`;
+  const bird = (x: number, y: number, s: number): string =>
+    `<path transform="translate(${x} ${y}) scale(${s})" d="M0 0 q5 -6 10 0 q5 -6 10 0" stroke="${p.ink}" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/>`;
+  // a small temple spire (shikhara) silhouette
+  const spire = (x: number, y: number, s: number, o: number): string =>
+    `<g transform="translate(${x} ${y}) scale(${s})" fill="${p.ink}" fill-opacity="${o}">
+      <path d="M-9 0 V-14 Q-9 -22 0 -30 Q9 -22 9 -14 V0 Z"/>
+      <rect x="-1" y="-40" width="2" height="12" rx="1"/><circle cx="0" cy="-41" r="2.6" fill="${p.gold}"/>
+    </g>`;
+  // a floating diya: flame, bowl and a soft glow on the water
+  const diya = (x: number, y: number, s: number): string =>
+    `<g transform="translate(${x} ${y}) scale(${s})">
+      <ellipse cx="0" cy="3" rx="9" ry="3" fill="${p.gold}" fill-opacity="0.28"/>
+      <path d="M-6 0 Q0 7 6 0 Z" fill="${p.light}" fill-opacity="0.9"/>
+      <path d="M0 -1 C-3 -5 -1 -9 0 -11 C1 -9 3 -5 0 -1 Z" fill="${p.gold}"/>
+    </g>`;
   return svg(
     '0 0 300 170',
-    `${star(120, 18, 1.6)}${star(168, 10, 1.2)}${star(210, 24, 1.6)}${star(96, 40, 1.1)}${star(272, 34, 1.3)}
-     <circle cx="196" cy="84" r="58" fill="${p.gold}" fill-opacity="0.12"/>
-     <circle cx="196" cy="84" r="40" fill="${p.gold}" fill-opacity="0.22"/>
-     <circle cx="196" cy="84" r="25" fill="${p.gold}" fill-opacity="0.9"/>
-     <path d="M0 120 C34 98 72 104 104 114 C142 92 188 90 224 108 C256 96 284 100 300 110 V170 H0 Z" fill="${p.ink}" fill-opacity="0.12"/>
-     <path d="M0 134 C46 112 92 120 132 132 C170 104 226 98 268 124 C282 118 292 120 300 124 V170 H0 Z" fill="${p.ink}" fill-opacity="0.2"/>
-     <path d="M-6 170 V146 C34 130 72 134 98 144 C112 104 150 76 196 72 C242 76 280 104 292 144 C300 142 304 143 308 146 V170 Z" fill="${p.ink}" fill-opacity="0.3"/>
-     <path d="M178 82 V70 Q178 60 187 54 Q196 60 196 70 V82 Z" fill="${p.ink}" fill-opacity="0.5"/>
-     <path d="M187 54 V44" stroke="${p.ink}" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
-     <circle cx="187" cy="41" r="3" fill="${p.gold}"/>
-     <path d="M-6 154 C40 146 70 160 112 152 C160 144 196 160 246 152 C270 148 288 152 308 150 V170 H-6 Z" fill="${p.gold}" fill-opacity="0.18"/>
-     <path d="M20 160 C60 154 90 164 130 158 C170 152 210 164 260 158" stroke="${p.gold}" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
-     <path d="M40 166 C70 162 96 168 124 164" stroke="${p.ink}" stroke-opacity="0.3" stroke-width="1.2" stroke-linecap="round"/>
+    `<defs>
+       <linearGradient id="fadeX" x1="0" y1="0" x2="1" y2="0">
+         <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+         <stop offset="0.3" stop-color="#fff" stop-opacity="1"/>
+       </linearGradient>
+       <mask id="fade"><rect width="300" height="170" fill="url(#fadeX)"/></mask>
+     </defs>
+     <g mask="url(#fade)">
+     ${star(120, 18, 1.6)}${star(168, 10, 1.2)}${star(214, 26, 1.6)}${star(98, 42, 1.1)}${star(274, 36, 1.3)}${star(142, 34, 1)}
+     ${bird(112, 58, 0.9)}${bird(136, 44, 0.7)}${bird(246, 52, 0.8)}
+     <circle cx="196" cy="86" r="62" fill="${p.gold}" fill-opacity="0.1"/>
+     <circle cx="196" cy="86" r="42" fill="${p.gold}" fill-opacity="0.2"/>
+     <circle cx="196" cy="86" r="26" fill="${p.gold}" fill-opacity="0.92"/>
+     <path d="M0 122 C34 100 72 106 104 116 C142 94 188 92 224 110 C256 98 284 102 300 112 V170 H0 Z" fill="${p.ink}" fill-opacity="0.12"/>
+     ${spire(104, 112, 0.9, 0.2)}${spire(128, 108, 0.7, 0.18)}${spire(262, 112, 0.8, 0.2)}
+     <path d="M0 136 C46 114 92 122 132 134 C170 106 226 100 268 126 C282 120 292 122 300 126 V170 H0 Z" fill="${p.ink}" fill-opacity="0.2"/>
+     <path d="M-6 170 V148 C34 132 72 136 98 146 C112 106 150 78 196 74 C242 78 280 106 292 146 C300 144 304 145 308 148 V170 Z" fill="${p.ink}" fill-opacity="0.3"/>
+     <path d="M178 84 V72 Q178 62 187 56 Q196 62 196 72 V84 Z" fill="${p.ink}" fill-opacity="0.5"/>
+     <path d="M187 56 V46" stroke="${p.ink}" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+     <circle cx="187" cy="43" r="3" fill="${p.gold}"/>
+     <ellipse cx="170" cy="150" rx="120" ry="9" fill="${p.light}" fill-opacity="0.1"/>
+     <path d="M-6 156 C40 148 70 162 112 154 C160 146 196 162 246 154 C270 150 288 154 308 152 V170 H-6 Z" fill="${p.gold}" fill-opacity="0.2"/>
+     <path d="M20 162 C60 156 90 166 130 160 C170 154 210 166 260 160" stroke="${p.gold}" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
      <g>
-       <rect x="30" y="96" width="5" height="46" rx="2" fill="${p.ink}" fill-opacity="0.45"/>
-       <circle cx="32" cy="88" r="17" fill="${p.ink}" fill-opacity="0.4"/>
-       <circle cx="19" cy="97" r="11" fill="${p.ink}" fill-opacity="0.4"/>
-       <circle cx="46" cy="98" r="12" fill="${p.ink}" fill-opacity="0.4"/>
-       <circle cx="28" cy="84" r="2" fill="${p.gold}" fill-opacity="0.9"/><circle cx="40" cy="92" r="2" fill="${p.gold}" fill-opacity="0.9"/><circle cx="20" cy="96" r="1.7" fill="${p.gold}" fill-opacity="0.9"/>
+       <rect x="30" y="98" width="5" height="46" rx="2" fill="${p.ink}" fill-opacity="0.45"/>
+       <circle cx="32" cy="90" r="17" fill="${p.ink}" fill-opacity="0.4"/>
+       <circle cx="19" cy="99" r="11" fill="${p.ink}" fill-opacity="0.4"/>
+       <circle cx="46" cy="100" r="12" fill="${p.ink}" fill-opacity="0.4"/>
+       <circle cx="28" cy="86" r="2" fill="${p.gold}"/><circle cx="40" cy="94" r="2" fill="${p.gold}"/><circle cx="20" cy="98" r="1.7" fill="${p.gold}"/>
      </g>
-     ${lotusBud(150, 160, 0.9)}${lotusBud(232, 163, 0.75)}${lotusBud(272, 160, 0.55)}
-     <g transform="translate(204 2) scale(0.092)">${featherInner({ ...p, gold: '#E6CB8A' }, { rotate: -10 })}</g>`,
+     ${diya(112, 158, 0.9)}${diya(176, 163, 0.8)}${diya(226, 160, 0.7)}
+     ${lotusBud(150, 162, 0.9)}${lotusBud(240, 165, 0.75)}${lotusBud(276, 161, 0.55)}
+     <g transform="translate(204 2) scale(0.092)">${featherInner({ ...p, gold: '#E6CB8A' }, { rotate: -10 })}</g>
+     </g>`,
   );
 }
 

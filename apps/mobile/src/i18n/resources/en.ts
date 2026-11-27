@@ -350,6 +350,11 @@ const en = {
     audioLanguageHint: 'Used for spoken stories when they arrive. Separate from the app language.',
     audioSameAsApp: 'Same as the app',
     pathNoMap: 'The path is drawn from your recorded points. A map will be added later.',
+    continueParikrama: 'Continue Parikrama',
+    resumeParikrama: 'Resume Parikrama',
+    recoverParikrama: 'Recover your journey',
+    latestJourney: 'Latest journey',
+    naamJap: 'Naam Jap',
   },
 } as const;
 

@@ -346,6 +346,11 @@ const gu: Resources = {
     audioLanguageHint: 'કથાઓ આવશે ત્યારે બોલાતી ભાષા માટે વપરાશે. એપની ભાષાથી અલગ.',
     audioSameAsApp: 'એપ જેવી જ',
     pathNoMap: 'માર્ગ તમારા નોંધાયેલા બિંદુઓમાંથી દોરાય છે. નકશો પછીથી ઉમેરાશે.',
+    continueParikrama: 'પરિક્રમા ચાલુ રાખો',
+    resumeParikrama: 'પરિક્રમા ફરી શરૂ કરો',
+    recoverParikrama: 'યાત્રા સંભાળો',
+    latestJourney: 'તાજેતરની યાત્રા',
+    naamJap: 'નામ જપ',
   },
 };
 

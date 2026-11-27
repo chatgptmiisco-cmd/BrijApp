@@ -1,55 +1,137 @@
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useRouter } from 'expo-router';
-import { Flower2, Footprints, HeartHandshake, Stamp, Users } from 'lucide-react-native';
-import { useState } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import {
+  ChevronRight,
+  Flower2,
+  Footprints,
+  HeartHandshake,
+  History,
+  Settings,
+  Stamp,
+  Users,
+  type LucideIcon,
+} from 'lucide-react-native';
+import { useCallback, useState, type ReactNode } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { intlLocaleFor } from '@mera-braj/i18n';
-import { radius, spacing } from '@mera-braj/design-tokens';
+import { radius, spacing, withAlpha } from '@mera-braj/design-tokens';
 import { ActionTile } from '@/components/ActionTile';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { Art } from '@/components/art/Art';
-import { PrimaryButton } from '@/components/Buttons';
+import { SecondaryButton } from '@/components/Buttons';
 import { SpiritualCard } from '@/components/Cards';
+import { IconButton } from '@/components/IconButton';
 import { ImmersiveCard } from '@/components/ImmersiveCard';
 import { ListGroup, ListRow } from '@/components/ListGroup';
+import { PressableScale } from '@/components/PressableScale';
 import { ProgressRing } from '@/components/Progress';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatusPill } from '@/components/StatusPill';
-import { formatDuration, formatKm } from '@/features/yatra/format';
 import { MODULE_META } from '@/features/modules/module-meta';
+import { malaProgress, type GoalDefinition } from '@/features/sankalp/sankalp-logic';
+import { formatDuration, formatJourneyDate, formatKm } from '@/features/yatra/format';
+import { type SessionRow } from '@/features/yatra/yatra-persistence';
 import { useSankalpStore } from '@/stores/sankalp-store';
 import { useModuleEnabled } from '@/stores/server-flags-store';
 import { useYatraStore } from '@/stores/yatra-store';
 import { useEntering } from '@/theme/motion';
+import { APPROVED_HERO_ARTWORK } from '@/theme/images';
 import { useTheme } from '@/theme/ThemeProvider';
+import { decideHeroAction, planDashboard } from './home-state';
 
-/** Branded app header: the feather mark and the wordmark. */
-function BrandHeader() {
+/* ------------------------------------------------------------------------------------------ */
+/* Header                                                                                      */
+/* ------------------------------------------------------------------------------------------ */
+
+/** Compact branded header: feather mark, wordmark and a Settings shortcut. */
+function HomeHeader() {
   const { t } = useTranslation();
+  const router = useRouter();
   return (
-    <View style={styles.brand} accessibilityRole="header">
-      <Art name="brandMark" width={32} />
-      <AppText variant="subtitle" weight="bold">
-        {t('common.appName')}
-      </AppText>
+    <View style={styles.header}>
+      <View style={styles.brand} accessibilityRole="header">
+        <Art name="brandMark" width={30} />
+        <AppText variant="subtitle" weight="bold" numberOfLines={1}>
+          {t('common.appName')}
+        </AppText>
+      </View>
+      <IconButton
+        icon={Settings}
+        accessibilityLabel={t('settings.title')}
+        onPress={() => router.push('/settings')}
+      />
     </View>
   );
 }
 
+/* ------------------------------------------------------------------------------------------ */
+/* Hero with the primary action                                                                */
+/* ------------------------------------------------------------------------------------------ */
+
+function HeroButton({
+  label,
+  icon: Icon,
+  onPress,
+  disabled,
+}: {
+  label: string;
+  icon: LucideIcon;
+  onPress: () => void;
+  disabled?: boolean;
+}) {
+  const { theme, colors } = useTheme();
+  // light pill on the brand gradient; label in the deep end of that gradient for contrast
+  const labelColor = theme.gradients.brand[1];
+  return (
+    <PressableScale
+      onPress={onPress}
+      disabled={disabled}
+      feedback
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!disabled }}
+      style={[styles.heroButton, { backgroundColor: colors.onHero, opacity: disabled ? 0.6 : 1 }]}
+    >
+      <Icon size={18} color={labelColor} strokeWidth={2.2} />
+      <AppText variant="button" weight="bold" numberOfLines={2} style={{ color: labelColor }}>
+        {label}
+      </AppText>
+    </PressableScale>
+  );
+}
+
+const STATE_LABEL: Record<string, string> = {
+  RECORDING: 'yatra.recording',
+  PREPARING: 'yatra.recording',
+  PAUSED: 'yatra.pausedState',
+  INTERRUPTED: 'yatra.interruptedState',
+  FINISHING: 'yatra.reviewTitle',
+};
+
 /**
- * Compact devotional hero (about 150 units, not a full-bleed banner): the greeting on the brand
- * gradient with an original Govardhan landscape and a peacock feather. No photograph or licensed
- * painting is used here.
+ * The hero: greeting, tagline and the ONE primary action, derived from the real Yatra state. It
+ * only navigates; the Yatra screen owns the permission steps and the single start path, and Home
+ * has no location listener of its own, so a duplicate recording cannot start from here.
  */
 function Hero() {
   const { t } = useTranslation();
-  const { theme } = useTheme();
+  const router = useRouter();
+  const { theme, language } = useTheme();
+  const open = useYatraStore((s) => s.open);
+  const yatraEnabled = useModuleEnabled('yatra');
+  const action = decideHeroAction(open);
   const [width, setWidth] = useState(360);
   const onLayout = (e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width);
-  const sceneWidth = Math.min(Math.round(width * 0.68), 250);
+  const sceneWidth = Math.min(Math.round(width * 0.72), 270);
+  const intl = intlLocaleFor(language);
+
+  const stateLabel = open ? t(STATE_LABEL[open.state] ?? 'yatra.recording') : '';
+  const km = open ? t('yatra.km', { value: formatKm(open.distanceM, intl) }) : '';
+  const time = open ? formatDuration(open.activeMs) : '';
 
   return (
     <View style={styles.hero} onLayout={onLayout}>
@@ -59,157 +141,267 @@ function Hero() {
         end={{ x: 1, y: 1 }}
         style={StyleSheet.absoluteFill}
       />
-      <View pointerEvents="none" style={styles.heroScene}>
-        <Art name="heroScene" width={sceneWidth} onBrand />
-      </View>
-      <View style={styles.heroText}>
-        <AppText variant="headline" color="onHero" accessibilityRole="header">
-          {t('home.greeting')}
-        </AppText>
-        <AppText variant="small" color="onHero" style={styles.heroSub}>
-          {t('home.heroTitle')}
-        </AppText>
-      </View>
-    </View>
-  );
-}
-
-/** The primary action: start a journey, or return to the one in progress. */
-function JourneyAction() {
-  const { t } = useTranslation();
-  const router = useRouter();
-  const { colors, language } = useTheme();
-  const open = useYatraStore((s) => s.open);
-  const yatraEnabled = useModuleEnabled('yatra');
-
-  if (open) {
-    const km = t('yatra.km', { value: formatKm(open.distanceM, intlLocaleFor(language)) });
-    return (
-      <SpiritualCard tone="tinted" style={styles.activeCard}>
-        <View style={styles.activeTop}>
-          <StatusPill
-            label={open.state === 'RECORDING' ? t('yatra.recording') : t('ui.journeyInProgress')}
-            tone="primary"
+      {APPROVED_HERO_ARTWORK ? (
+        // The painting fills the right ~64% of the card and fades into the brand gradient on its
+        // left edge, so there is no visible rectangle and the greeting stays readable.
+        <View pointerEvents="none" style={styles.heroImageWrap}>
+          <Image
+            source={APPROVED_HERO_ARTWORK}
+            contentFit="cover"
+            contentPosition="top"
+            style={StyleSheet.absoluteFill}
+            accessible={false}
           />
-          <AppText variant="small" color="textSecondary" numberOfLines={1} style={styles.grow}>
-            {open.name}
+          <LinearGradient
+            colors={[theme.gradients.brand[1], withAlpha(theme.gradients.brand[1], 0.55), withAlpha(theme.gradients.brand[1], 0)]}
+            locations={[0, 0.3, 0.62]}
+            start={{ x: 0, y: 0.5 }}
+            end={{ x: 1, y: 0.5 }}
+            style={StyleSheet.absoluteFill}
+          />
+          <LinearGradient
+            colors={[withAlpha(theme.gradients.brand[1], 0), withAlpha(theme.gradients.brand[1], 0.5)]}
+            start={{ x: 0.5, y: 0.55 }}
+            end={{ x: 0.5, y: 1 }}
+            style={StyleSheet.absoluteFill}
+          />
+        </View>
+      ) : (
+        <View pointerEvents="none" style={styles.heroScene}>
+          <Art name="heroScene" width={sceneWidth} onBrand />
+        </View>
+      )}
+
+      <View style={styles.heroBody}>
+        <View style={styles.heroTexts}>
+          <AppText
+            variant="headline"
+            color="onHero"
+            accessibilityRole="header"
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.7}
+          >
+            {t('home.greeting')}
+          </AppText>
+          <AppText variant="small" color="onHero" numberOfLines={2} style={styles.heroSub}>
+            {t('home.heroTitle')}
           </AppText>
         </View>
-        <AppText variant="display">
-          {km} · {formatDuration(open.activeMs)}
-        </AppText>
-        <PrimaryButton
-          size="sm"
-          label={t('ui.continueJourney')}
-          icon={<Footprints size={18} color={colors.onPrimary} />}
-          onPress={() => router.navigate('/yatra')}
-        />
-      </SpiritualCard>
-    );
-  }
 
-  return (
-    <View style={styles.cta}>
-      <PrimaryButton
-        label={t('home.startParikrama')}
-        icon={<Footprints size={20} color={colors.onPrimary} />}
-        disabled={!yatraEnabled}
-        onPress={() => router.push('/yatra')}
-        accessibilityHint={yatraEnabled ? undefined : t('home.startParikramaSoon')}
-      />
-      {!yatraEnabled ? (
-        <AppText variant="small" color="textSecondary" align="center">
-          {t('home.startParikramaSoon')}
-        </AppText>
-      ) : null}
+        {action.showsProgress && open ? (
+          <View
+            accessible
+            accessibilityLabel={`${stateLabel}. ${km}. ${time}`}
+            accessibilityLiveRegion="polite"
+            style={styles.heroProgress}
+          >
+            <AppText variant="caption" weight="bold" color="onHero" style={styles.heroSub}>
+              {stateLabel}
+            </AppText>
+            <AppText variant="title" color="onHero" numberOfLines={1} adjustsFontSizeToFit>
+              {km} · {time}
+            </AppText>
+          </View>
+        ) : null}
+
+        <HeroButton
+          label={t(action.labelKey)}
+          icon={Footprints}
+          disabled={!yatraEnabled}
+          onPress={() => router.navigate(action.route)}
+        />
+        {!yatraEnabled ? (
+          <AppText variant="caption" color="onHero" style={styles.heroSub}>
+            {t('home.startParikramaSoon')}
+          </AppText>
+        ) : null}
+      </View>
     </View>
   );
 }
 
-/** Real state only: the first active sankalp, or journeys saved so far, or a short honest note. */
-function ActivityCard() {
+/* ------------------------------------------------------------------------------------------ */
+/* Dashboard: only cards backed by real data                                                   */
+/* ------------------------------------------------------------------------------------------ */
+
+function SankalpCard({
+  goal,
+  total,
+  target,
+  fraction,
+  japMode,
+}: {
+  goal: GoalDefinition;
+  total: number;
+  target: number;
+  fraction: number;
+  japMode: boolean;
+}) {
   const { t } = useTranslation();
   const router = useRouter();
-  const { language } = useTheme();
-  const goal = useSankalpStore((s) => s.goals.find((g) => g.status === 'active'));
-  const progress = useSankalpStore((s) => (goal ? s.progress[goal.id] : undefined));
-  const stats = useYatraStore((s) => s.stats);
-
-  if (goal && progress) {
-    const unit = t(`sankalp.units.${goal.unit}`);
-    return (
-      <SpiritualCard
-        onPress={() => router.push({ pathname: '/sankalp/[id]', params: { id: goal.id } })}
-        accessibilityLabel={t('sankalp.progressLabel', {
-          name: goal.title,
-          total: progress.total,
-          target: progress.target,
-          unit,
-        })}
-      >
-        <View style={styles.todayRow}>
-          <ProgressRing
-            value={progress.fraction}
-            size={60}
-            strokeWidth={7}
-            label={goal.title}
-            centerText={`${Math.round(progress.fraction * 100)}%`}
-          />
-          <View style={styles.grow}>
-            <AppText variant="caption" weight="semibold" color="textSecondary">
-              {t('sankalp.todayCardTitle')}
-            </AppText>
-            <AppText variant="bodyLarge" numberOfLines={2}>
-              {goal.title}
-            </AppText>
-            <AppText variant="small" color="textSecondary">
-              {t('sankalp.progressOf', { total: progress.total, target: progress.target, unit })}
-            </AppText>
-          </View>
-        </View>
-      </SpiritualCard>
-    );
-  }
-
-  if (stats.savedCount > 0) {
-    return (
-      <SpiritualCard
-        onPress={() => router.push('/journey/history')}
-        accessibilityLabel={t('yatra.historyCta')}
-      >
-        <View style={styles.statRow}>
-          <View style={styles.grow}>
-            <AppText variant="caption" weight="semibold" color="textSecondary">
-              {t('yatra.statsSaved')}
-            </AppText>
-            <AppText variant="title">{stats.savedCount}</AppText>
-          </View>
-          <View style={styles.grow}>
-            <AppText variant="caption" weight="semibold" color="textSecondary">
-              {t('yatra.statsGps')}
-            </AppText>
-            <AppText variant="title">
-              {t('yatra.km', { value: formatKm(stats.gpsDistanceM, intlLocaleFor(language)) })}
-            </AppText>
-          </View>
-        </View>
-      </SpiritualCard>
-    );
-  }
-
+  const { colors } = useTheme();
+  const unit = t(`sankalp.units.${goal.unit}`);
+  const mala = japMode ? malaProgress(total).malas + 1 : 0;
   return (
-    <SpiritualCard tone="accent">
-      <AppText variant="small" color="textSecondary">
-        {t('home.newUserNote')}
-      </AppText>
+    <SpiritualCard
+      onPress={() => router.push({ pathname: '/sankalp/[id]', params: { id: goal.id } })}
+      accessibilityLabel={t('sankalp.progressLabel', { name: goal.title, total, target, unit })}
+      accessibilityHint={japMode ? t('sankalp.openCounter') : undefined}
+    >
+      <View style={styles.cardRow}>
+        <ProgressRing
+          value={fraction}
+          size={52}
+          strokeWidth={6}
+          label={goal.title}
+          centerText={`${Math.round(fraction * 100)}%`}
+        />
+        <View style={styles.grow}>
+          <AppText variant="caption" weight="semibold" color="textSecondary" numberOfLines={1}>
+            {japMode ? t('ui.naamJap') : t('sankalp.todayCardTitle')}
+          </AppText>
+          <AppText variant="bodyLarge" numberOfLines={1}>
+            {goal.title}
+          </AppText>
+          <AppText variant="small" color="textSecondary" numberOfLines={1}>
+            {t('sankalp.progressOf', { total, target, unit })}
+            {japMode ? ` · ${t('sankalp.japMala', { n: mala })}` : ''}
+          </AppText>
+        </View>
+        <ChevronRight size={18} color={colors.textSecondary} />
+      </View>
     </SpiritualCard>
   );
 }
 
-/**
- * The six original modules as an asymmetric set rather than six identical boxes: two tiles, one
- * wide illustrated card, two tiles, one slim row.
- */
+function LatestJourneyCard({ journey }: { journey: SessionRow }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { colors, language } = useTheme();
+  const intl = intlLocaleFor(language);
+  const distanceM = journey.source === 'manual' ? (journey.manualDistanceM ?? 0) : journey.distanceM;
+  return (
+    <SpiritualCard
+      onPress={() => router.push({ pathname: '/journey/[id]', params: { id: journey.id } })}
+      accessibilityLabel={`${t('ui.latestJourney')}: ${journey.name}`}
+    >
+      <View style={styles.cardRow}>
+        <View style={[styles.well, { backgroundColor: colors.primarySoft }]}>
+          <History size={22} color={colors.primary} strokeWidth={2} />
+        </View>
+        <View style={styles.grow}>
+          <AppText variant="caption" weight="semibold" color="textSecondary" numberOfLines={1}>
+            {t('ui.latestJourney')}
+          </AppText>
+          <AppText variant="bodyLarge" numberOfLines={1}>
+            {journey.name}
+          </AppText>
+          <AppText variant="small" color="textSecondary" numberOfLines={1}>
+            {formatJourneyDate(journey.startedAt, journey.timezone, intl)} ·{' '}
+            {t('yatra.km', { value: formatKm(distanceM, intl) })}
+          </AppText>
+        </View>
+        <StatusPill
+          label={t(journey.source === 'gps' ? 'yatra.sourceGps' : 'yatra.sourceManual')}
+          tone={journey.source === 'gps' ? 'primary' : 'neutral'}
+          dot={false}
+        />
+      </View>
+    </SpiritualCard>
+  );
+}
+
+/** One compact welcome (never several empty sections), shown only when there is truly nothing yet. */
+function WelcomeCard() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  return (
+    <SpiritualCard tone="accent">
+      <View style={styles.cardRow}>
+        <Art name="lotus" width={52} />
+        <View style={styles.grow}>
+          <AppText variant="bodyLarge" numberOfLines={2}>
+            {t('sankalp.emptyTitle')}
+          </AppText>
+          <AppText variant="small" color="textSecondary" numberOfLines={3}>
+            {t('sankalp.emptyBody')}
+          </AppText>
+        </View>
+      </View>
+      <SecondaryButton
+        size="sm"
+        label={t('sankalp.newCta')}
+        onPress={() => router.push('/sankalp/new')}
+      />
+    </SpiritualCard>
+  );
+}
+
+function Dashboard() {
+  const enter = useEntering();
+  const open = useYatraStore((s) => s.open);
+  const saved = useYatraStore((s) => s.saved);
+  const yatraLoaded = useYatraStore((s) => s.loaded);
+  const goals = useSankalpStore((s) => s.goals);
+  const progress = useSankalpStore((s) => s.progress);
+  const sankalpLoading = useSankalpStore((s) => s.loading);
+  const sankalpOwner = useSankalpStore((s) => s.loadedForOwner);
+
+  const plan = planDashboard({
+    goals,
+    hasSavedJourney: saved.length > 0,
+    hasOpenJourney: !!open,
+    loaded: yatraLoaded && sankalpOwner !== null && !sankalpLoading,
+  });
+  if (plan.cards.length === 0 && !plan.showWelcome) return null;
+
+  const japGoal = goals.find((g) => g.id === plan.japGoalId);
+  const sankalpGoal = goals.find((g) => g.id === plan.sankalpGoalId);
+  const latest = saved[0];
+
+  const cards: { key: string; node: ReactNode }[] = [];
+  for (const kind of plan.cards) {
+    const jp = japGoal ? progress[japGoal.id] : undefined;
+    const sp = sankalpGoal ? progress[sankalpGoal.id] : undefined;
+    if (kind === 'jap' && japGoal && jp) {
+      cards.push({
+        key: 'jap',
+        node: <SankalpCard goal={japGoal} total={jp.total} target={jp.target} fraction={jp.fraction} japMode />,
+      });
+    } else if (kind === 'sankalp' && sankalpGoal && sp) {
+      cards.push({
+        key: 'sankalp',
+        node: (
+          <SankalpCard goal={sankalpGoal} total={sp.total} target={sp.target} fraction={sp.fraction} japMode={false} />
+        ),
+      });
+    } else if (kind === 'latestJourney' && latest) {
+      cards.push({ key: 'latest', node: <LatestJourneyCard journey={latest} /> });
+    }
+  }
+
+  return (
+    <View style={styles.dashboard}>
+      {plan.showWelcome ? (
+        <Animated.View entering={enter(0)}>
+          <WelcomeCard />
+        </Animated.View>
+      ) : (
+        cards.map((card, i) => (
+          <Animated.View key={card.key} entering={enter(i)}>
+            {card.node}
+          </Animated.View>
+        ))
+      )}
+    </View>
+  );
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* The six modules: asymmetric layout (two tiles, one wide card, two tiles, one slim row)       */
+/* ------------------------------------------------------------------------------------------ */
+
 function Modules() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -294,25 +486,36 @@ function Modules() {
   );
 }
 
+/* ------------------------------------------------------------------------------------------ */
+/* Screen                                                                                       */
+/* ------------------------------------------------------------------------------------------ */
+
 /**
- * Home: a warm entry point, the primary journey action, the user's real activity and the six
- * modules. It shows only real state; there is no community or NGO data yet, so none is shown.
+ * Home: a compact branded header, a devotional hero whose primary action follows the real Yatra
+ * state, a dashboard of the person's actual activity (nothing invented, no empty sections) and the
+ * six original modules in a compact grid.
  */
 export function HomeScreen() {
   const { t } = useTranslation();
   const enter = useEntering();
+  const refreshYatra = useYatraStore((s) => s.refresh);
+  const refreshSankalp = useSankalpStore((s) => s.refresh);
+
+  // re-read local data whenever Home is shown (cheap SQLite reads; no location access)
+  useFocusEffect(
+    useCallback(() => {
+      void refreshYatra();
+      void refreshSankalp();
+    }, [refreshYatra, refreshSankalp]),
+  );
+
   return (
     <AppScreen>
-      <BrandHeader />
+      <HomeHeader />
       <Animated.View entering={enter(0)}>
         <Hero />
       </Animated.View>
-      <Animated.View entering={enter(1)}>
-        <JourneyAction />
-      </Animated.View>
-      <Animated.View entering={enter(2)}>
-        <ActivityCard />
-      </Animated.View>
+      <Dashboard />
       <View style={styles.sectionGap} />
       <SectionHeader title={t('ui.yourBraj')} />
       <Modules />
@@ -321,24 +524,41 @@ export function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  brand: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.md },
-  hero: {
-    height: 136,
-    borderRadius: radius.xl,
-    overflow: 'hidden',
-    justifyContent: 'flex-start',
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: spacing.md,
   },
-  // the scene is anchored bottom-right; the greeting sits on the left
-  heroScene: { position: 'absolute', right: -6, bottom: -4 },
-  heroText: { padding: spacing.lg, gap: spacing.xs, maxWidth: '58%' },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flex: 1 },
+  hero: { borderRadius: radius.xl, overflow: 'hidden', minHeight: 196 },
+  heroImageWrap: { position: 'absolute', top: 0, right: 0, bottom: 0, width: '64%' },
+  heroScene: { position: 'absolute', right: -4, bottom: -2 },
+  heroBody: { padding: spacing.lg, gap: spacing.md, maxWidth: '66%' },
+  heroTexts: { gap: spacing.xs },
   heroSub: { opacity: 0.92 },
-  cta: { gap: spacing.sm, marginVertical: spacing.md },
-  activeCard: { marginVertical: spacing.md, gap: spacing.md },
-  activeTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  sectionGap: { height: spacing.lg },
+  heroProgress: { gap: 2 },
+  heroButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: spacing.sm,
+    minHeight: 46,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.pill,
+  },
+  dashboard: { gap: spacing.md, marginTop: spacing.md },
+  cardRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   grow: { flex: 1, gap: 2 },
-  todayRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  statRow: { flexDirection: 'row', gap: spacing.md },
+  well: {
+    width: 44,
+    height: 44,
+    borderRadius: radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sectionGap: { height: spacing.lg },
   modules: { gap: spacing.md },
   pair: { flexDirection: 'row', gap: spacing.md },
 });

@@ -80,6 +80,40 @@ four themes plus "match my phone" are still supported. No admin portal, no autom
 | `expo export` android + ios | Success, 8.6 MB per platform |
 | Illustrations | Rendered to PNG and inspected in three themes (one flaw found and fixed) |
 
+## Phased screen refinement — Screen 01: Home — 2026-11-27
+
+Scope respected: Home only; six original modules; no new product features; navigation, themes, translations
+(four languages) and SQLite data untouched.
+
+**Implemented (`features/home/`, `components/art/svg.ts`, `theme/images.ts`):**
+- **Compact header:** feather brand mark, "Mera Brij" wordmark and a Settings shortcut (native identifiers and storage keys unchanged).
+- **Hero with the primary action inside it:** greeting (single line, shrinks to fit rather than wrapping), two-line tagline,
+  and one light pill button on the brand gradient. Height follows content (no fixed height), so large text and longer
+  Hindi/Gujarati strings grow the card instead of clipping.
+- **Primary action follows the real Yatra state** (`home-state.ts`, 8 tests): none → *Start Parikrama*; recording →
+  *Continue Parikrama* with live distance and duration; paused → *Resume Parikrama*; interrupted → *Recover your journey*;
+  finishing → *Save journey*. Every action only **navigates** to an existing screen. Home has no location listener, never
+  calls the recorder, and offers *Start* only when no journey is open, so a duplicate recording cannot start from Home.
+- **Hero artwork (update, owner decision):** the owner-supplied Radha-Krishna miniature is now shown in the Home hero (right panel, fading into the gradient on its left edge, text kept readable); the owner stated that rights are not a concern and accepts responsibility. Set `APPROVED_HERO_ARTWORK = null` to fall back to the vector scene. Earlier note retained below:
+- **Hero artwork (fallback):** richer original "Braj dawn" vector composition (sunrise, Govardhan with temple arch, temple skyline, birds,
+  Yamuna with floating diyas and lotuses, kadamba tree, peacock feather) with a soft edge fade so there is no visible
+  rectangle. No figurative Radha-Krishna art was produced: rights-cleared figurative artwork cannot be created or verified
+  here. `APPROVED_HERO_ARTWORK` (`theme/images.ts`) is the slot for rights-cleared artwork; until set, the vector scene is the
+  fallback. The owner-supplied miniature (licence unknown) is not displayed anywhere.
+- **Personal dashboard, real data only:** Naam Jap goal (progress, mala number), current Sankalp, latest saved journey
+  (opens its detail). No section appears without data. When there is truly nothing yet (checked only after local data has
+  loaded, so it never flashes) there is ONE compact welcome card with a real action (*New sankalp*). The permanent
+  "nothing has been recorded yet" message is gone.
+- **Not shown because the modules are not built:** Shravan playback, Passport visits, community events, verified Seva.
+  They will appear as dashboard cards when their phases exist; nothing is faked.
+- **Six modules: the earlier asymmetric layout restored at the owner's request** (two illustrated tiles, a wide Shravan card, two tiles, a slim Seva row, with the short one-line copy). The compact 3×2 icon grid tried in this round was dropped. The real-data dashboard stays between the hero and the modules.
+- Home re-reads local Yatra and Sankalp data each time it is shown.
+
+**Verification:** `tsc` and lint 0 errors; 207 tests pass (8 new, covering the action-per-state rules and dashboard
+selection); both bundles export; the hero scene was rendered and inspected (the edge boundary was fixed).
+**Not verified (needs a phone):** the actual layout and contrast on the device in all four languages, all themes and large
+text; the live progress block while recording; the fade of the artwork; animations.
+
 ## Gujarati support and second UI refinement — 2026-11-27
 
 ### Gujarati (gu) — fourth first-class language (implemented, NOT yet seen on a phone)

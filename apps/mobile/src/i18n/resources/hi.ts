@@ -338,6 +338,11 @@ const hi: Resources = {
     audioLanguageHint: 'कथाएँ उपलब्ध होने पर इसी भाषा में सुनाई जाएँगी। यह ऐप की भाषा से अलग है।',
     audioSameAsApp: 'ऐप की भाषा के समान',
     pathNoMap: 'पथ आपके दर्ज किए बिंदुओं से बनता है। नक़्शा बाद में जोड़ा जाएगा।',
+    continueParikrama: 'परिक्रमा जारी रखें',
+    resumeParikrama: 'परिक्रमा फिर शुरू करें',
+    recoverParikrama: 'यात्रा सँभालें',
+    latestJourney: 'हाल की यात्रा',
+    naamJap: 'नाम जप',
   },
 };
 
