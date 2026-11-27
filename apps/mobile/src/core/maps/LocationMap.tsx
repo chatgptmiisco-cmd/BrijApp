@@ -207,29 +207,23 @@ export function LocationMap({ height }: { height: number }) {
           />
           <PlacesLayer />
           <GeoJSONSource id="my-position" data={point}>
-            {ringBase !== null ? (
-              <Layer
-                id="my-position-accuracy"
-                type="circle"
-                paint={{
-                  // metres to pixels at every zoom: r = accuracy / (156543 * cos(lat) / 2^zoom)
-                  'circle-radius': [
-                    'interpolate',
-                    ['exponential', 2],
-                    ['zoom'],
-                    0,
-                    ringBase,
-                    22,
-                    ringBase * 4194304,
-                  ],
-                  'circle-color': colors.primary,
-                  'circle-opacity': 0.12,
-                  'circle-stroke-color': colors.primary,
-                  'circle-stroke-width': 1,
-                  'circle-stroke-opacity': 0.4,
-                }}
-              />
-            ) : null}
+            {/* Always rendered, in a fixed order: MapLibre drops empty children, which would shift layer ids. */}
+            <Layer
+              id="my-position-accuracy"
+              type="circle"
+              paint={{
+                // metres to pixels at every zoom: r = accuracy / (156543 * cos(lat) / 2^zoom)
+                'circle-radius':
+                  ringBase === null
+                    ? 0
+                    : ['interpolate', ['exponential', 2], ['zoom'], 0, ringBase, 22, ringBase * 4194304],
+                'circle-color': colors.primary,
+                'circle-opacity': 0.12,
+                'circle-stroke-color': colors.primary,
+                'circle-stroke-width': 1,
+                'circle-stroke-opacity': 0.4,
+              }}
+            />
             <Layer
               id="my-position-dot"
               type="circle"

@@ -10,6 +10,8 @@
  * recovers on its own after a new build is installed.
  */
 
+import { requireOptionalNativeModule } from 'expo-modules-core';
+
 type Loader<T> = () => T | null;
 
 function guarded<T>(factory: () => T): Loader<T> {
@@ -47,7 +49,11 @@ export const optionalModules = {
   sharing: guarded(() => require('expo-sharing') as typeof import('expo-sharing')),
   audio: guarded(() => require('expo-audio') as typeof import('expo-audio')),
   camera: guarded(() => require('expo-camera') as typeof import('expo-camera')),
-  speech: guarded(() => require('expo-speech') as typeof import('expo-speech')),
+  speech: guarded(() => {
+    // Probe first: requiring the JS of a module whose native half is missing logs a red error in dev builds.
+    if (!requireOptionalNativeModule('ExpoSpeech')) throw new Error('expo-speech is not in this build');
+    return require('expo-speech') as typeof import('expo-speech');
+  }),
   viewShot: guarded(() => require('react-native-view-shot') as ViewShotModule),
 };
 /* eslint-enable @typescript-eslint/no-require-imports */

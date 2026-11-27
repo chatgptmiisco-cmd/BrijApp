@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useCanGoBack, useRouter } from 'expo-router';
 import { ChevronLeft } from 'lucide-react-native';
 import { type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -18,7 +18,8 @@ interface AppHeaderProps {
 export function AppHeader({ title, back = false, trailing }: AppHeaderProps) {
   const router = useRouter();
   const { t } = useTranslation();
-  const canShowBack = back && router.canGoBack();
+  const canGoBack = useCanGoBack();
+  const canShowBack = back && canGoBack;
 
   return (
     <View style={styles.row}>

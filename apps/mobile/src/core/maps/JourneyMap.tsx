@@ -133,7 +133,8 @@ export function JourneyMap({
   }
 
   const { Map, Camera, GeoJSONSource, Layer } = ML;
-  const route = features.line;
+  // Always rendered (empty when there is no route yet): MapLibre drops empty children, which would shift ids.
+  const route: GeoJSON.GeoJSON = features.line ?? { type: 'FeatureCollection', features: [] };
 
   return (
     <View style={styles.wrap}>
@@ -161,22 +162,20 @@ export function JourneyMap({
             }}
           />
           <PlacesLayer />
-          {route ? (
-            <GeoJSONSource id="journey-route" data={route}>
-              <Layer
-                id="journey-route-casing"
-                type="line"
-                layout={{ 'line-cap': 'round', 'line-join': 'round' }}
-                paint={{ 'line-color': '#FFFFFF', 'line-width': 8, 'line-opacity': 0.9 }}
-              />
-              <Layer
-                id="journey-route-line"
-                type="line"
-                layout={{ 'line-cap': 'round', 'line-join': 'round' }}
-                paint={{ 'line-color': colors.primary, 'line-width': 5 }}
-              />
-            </GeoJSONSource>
-          ) : null}
+          <GeoJSONSource id="journey-route" data={route}>
+            <Layer
+              id="journey-route-casing"
+              type="line"
+              layout={{ 'line-cap': 'round', 'line-join': 'round' }}
+              paint={{ 'line-color': '#FFFFFF', 'line-width': 8, 'line-opacity': 0.9 }}
+            />
+            <Layer
+              id="journey-route-line"
+              type="line"
+              layout={{ 'line-cap': 'round', 'line-join': 'round' }}
+              paint={{ 'line-color': colors.primary, 'line-width': 5 }}
+            />
+          </GeoJSONSource>
           <GeoJSONSource id="journey-markers" data={markers}>
             <Layer
               id="journey-markers-dot"
