@@ -22,6 +22,7 @@ interface GoalRow {
   status: GoalStatus;
   is_jap: number;
   credit_source: string | null;
+  reminder_time: string | null;
 }
 
 const toGoal = (r: GoalRow): GoalDefinition => ({
@@ -37,7 +38,7 @@ const toGoal = (r: GoalRow): GoalDefinition => ({
   status: r.status,
   isJap: r.is_jap === 1,
   creditSource: r.credit_source === 'yatra' ? 'yatra' : null,
-  reminderTime: null, // reminders are not implemented yet (see docs/DEVELOPMENT_PROGRESS.md)
+  reminderTime: r.reminder_time,
 });
 
 export interface NewEvent {
@@ -55,7 +56,7 @@ export const sankalpRepository = {
   async listGoals(ownerId: string): Promise<GoalDefinition[]> {
     const { db } = await getDatabase();
     const rows = await db.getAllAsync<GoalRow>(
-      `SELECT id, title, kind, unit, target, cadence, timezone, start_date, end_date, status, is_jap, credit_source
+      `SELECT id, title, kind, unit, target, cadence, timezone, start_date, end_date, status, is_jap, credit_source, reminder_time
        FROM sankalp_definitions WHERE owner_id = ?
        ORDER BY CASE status WHEN 'active' THEN 0 WHEN 'paused' THEN 1 ELSE 2 END, created_at`,
       ownerId,
@@ -66,7 +67,7 @@ export const sankalpRepository = {
   async getGoal(ownerId: string, id: string): Promise<GoalDefinition | null> {
     const { db } = await getDatabase();
     const row = await db.getFirstAsync<GoalRow>(
-      `SELECT id, title, kind, unit, target, cadence, timezone, start_date, end_date, status, is_jap, credit_source
+      `SELECT id, title, kind, unit, target, cadence, timezone, start_date, end_date, status, is_jap, credit_source, reminder_time
        FROM sankalp_definitions WHERE owner_id = ? AND id = ?`,
       ownerId,
       id,
@@ -96,6 +97,19 @@ export const sankalpRepository = {
       goal.creditSource ?? null,
       now,
       now,
+    );
+  },
+
+  /** Sets (or clears with null) the daily reminder time of a goal. */
+  async setReminder(ownerId: string, id: string, time: string | null): Promise<void> {
+    const { db } = await getDatabase();
+    await db.runAsync(
+      `UPDATE sankalp_definitions SET reminder_time = ?, updated_at = ?, version = version + 1
+       WHERE owner_id = ? AND id = ?`,
+      time,
+      new Date().toISOString(),
+      ownerId,
+      id,
     );
   },
 

@@ -13,6 +13,8 @@ import { useToast } from '@/components/Toast';
 import { isGranted, type ConsentPurpose } from '@/core/consent/consent';
 import { identityRepository } from '@/core/identity/identity-repository';
 import { deleteOwnerData, exportForSharing, exportOwnerData } from '@/core/privacy/local-data';
+import { shareExportFile } from '@/core/privacy/export-file';
+import { deleteAllPhotoFiles } from '@/features/yatra/photo-service';
 import { getDatabase } from '@/core/storage/database';
 import { useConsentStore } from '@/stores/consent-store';
 import { useIdentityStore } from '@/stores/identity-store';
@@ -42,7 +44,15 @@ export function PrivacyScreen() {
       const owner = await identityRepository.ensureActiveOwner();
       const { db } = await getDatabase();
       const data = await exportOwnerData(db, owner.id, new Date().toISOString());
-      await Share.share({ title: 'mera-brij-data.json', message: exportForSharing(data).text });
+      // Preferred: a real file with EVERYTHING (all recorded points), shared through the system sheet.
+      const stamp = new Date().toISOString().slice(0, 10);
+      const full = JSON.stringify(data, null, 2);
+      const result = await shareExportFile(full, `mera-brij-data-${stamp}.json`);
+      if (result === 'failed') throw new Error('export failed');
+      if (result === 'unavailable') {
+        // This build has no file/sharing module: fall back to sharing text (large exports omit raw points).
+        await Share.share({ title: 'mera-brij-data.json', message: exportForSharing(data).text });
+      }
     } catch {
       toast.show(t('ui.dataExportFailed'), 'error');
     }
@@ -57,6 +67,7 @@ export function PrivacyScreen() {
         toast.show(t('ui.dataDeleteBlocked'), 'error');
         return;
       }
+      deleteAllPhotoFiles(owner.id); // the photo files of the deleted owner
       // Everything keyed to the old owner is gone: clear in-memory copies and start a fresh guest.
       useYatraStore.getState().reset();
       await useIdentityStore.getState().hydrate();

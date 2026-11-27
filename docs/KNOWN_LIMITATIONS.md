@@ -104,3 +104,7 @@ and background audio behaviour will be validated on real devices in Phase 05/16 
 - **Local deletion** removes data on this phone only. Cloud data and the account cannot be deleted until sign-in and the backend
   deletion workflow exist; the external web deletion URL required by the stores is not built.
 
+
+## Journey photos
+- Local only: not backed up or synced, so they are lost with the phone. Not included in the export file.
+- Not device-verified; needs a new development build.

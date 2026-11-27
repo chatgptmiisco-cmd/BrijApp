@@ -1,3 +1,6 @@
+import { PhotosSection } from './PhotosSection';
+import { photoFileNames } from './media-sql';
+import { deletePhotoFiles } from './photo-service';
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { ChevronRight, Footprints } from 'lucide-react-native';
 import { useState } from 'react';
@@ -339,6 +342,8 @@ export function JourneyDetailScreen() {
         </SpiritualCard>
       ) : null}
 
+      <PhotosSection ownerId={session.ownerId} sessionId={session.id} />
+
       <View style={styles.form}>
         <PrimaryButton label={t('yatra.shareCta')} onPress={() => setSharePreview(true)} />
         <SecondaryButton label={t('yatra.deleteJourney')} onPress={() => setConfirmDelete(true)} />
@@ -369,7 +374,9 @@ export function JourneyDetailScreen() {
           try {
             const owner = await identityRepository.ensureActiveOwner();
             const { db } = await getDatabase();
-            await deleteSaved(db, owner.id, session.id);
+            // collect the photo files first; the records go with the journey, then the files are removed
+            const photoFiles = await photoFileNames(db, owner.id, session.id);
+            if (await deleteSaved(db, owner.id, session.id)) deletePhotoFiles(owner.id, photoFiles);
             await refresh();
             router.back();
           } catch {

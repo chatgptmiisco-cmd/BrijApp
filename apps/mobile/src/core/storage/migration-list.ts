@@ -241,4 +241,36 @@ ALTER TABLE sankalp_definitions
   ADD COLUMN credit_source TEXT CHECK (credit_source IS NULL OR credit_source = 'yatra');
 `,
   },
+  {
+    version: 8,
+    name: 'sankalp_reminder_time',
+    // Opt-in daily reminder per goal, local "HH:MM" (24 h). NULL = no reminder. Existing goals keep NULL.
+    sql: `
+ALTER TABLE sankalp_definitions
+  ADD COLUMN reminder_time TEXT CHECK (reminder_time IS NULL OR reminder_time GLOB '[0-2][0-9]:[0-5][0-9]');
+`,
+  },
+  {
+    version: 9,
+    name: 'journey_photos',
+    // Records of photos attached to a saved journey (YAT-05). The image files live in the app's
+    // document directory under journey-photos/<owner>/; file_name can never contain a path.
+    sql: `
+CREATE TABLE local_media (
+  id          TEXT PRIMARY KEY NOT NULL,
+  owner_id    TEXT NOT NULL REFERENCES local_owners (id) ON DELETE CASCADE,
+  session_id  TEXT NOT NULL REFERENCES local_sessions (id) ON DELETE CASCADE,
+  file_name   TEXT NOT NULL CHECK (length(file_name) BETWEEN 1 AND 100
+                                   AND file_name NOT LIKE '%/%' AND file_name NOT LIKE '%\\%'
+                                   AND file_name NOT LIKE '%..%'),
+  width       INTEGER NOT NULL CHECK (width > 0),
+  height      INTEGER NOT NULL CHECK (height > 0),
+  bytes       INTEGER CHECK (bytes IS NULL OR bytes >= 0),
+  created_at  TEXT NOT NULL,
+  sync_state  TEXT NOT NULL DEFAULT 'LOCAL_ONLY'
+              CHECK (sync_state IN ('LOCAL_ONLY', 'PENDING', 'SYNCING', 'SYNCED', 'RETRYABLE_ERROR', 'ACTION_REQUIRED'))
+);
+CREATE INDEX idx_local_media_session ON local_media (session_id, created_at);
+`,
+  },
 ];

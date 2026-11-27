@@ -608,3 +608,10 @@ Phase 02: theme engine from the owner's palettes (with WCAG checks), three-langu
 (Hindi/English/Hinglish), reusable components, custom animated tab bar (Home · Explore · Yatra ·
 Parivar · Profile), onboarding shell, six module entry screens, animation system. Needs: font choice
 and licences, brand icon/splash, and the owner's confirmation of palette role mapping.
+
+## Journey photos (YAT-05) — implemented, verification pending
+- Saved-journey detail has a Photos section: add from library (max 12), thumbnails, view, remove.
+- Each photo is resized to at most 1600 px and re-encoded as JPEG, which drops GPS and camera metadata. Stored only on this phone under the owner's folder. Nothing is uploaded.
+- Deleting a journey, or deleting all data on this phone, removes the photo records and files. The data export lists photo records but does not embed the images.
+- Checks run: tsc clean, lint clean, app tests 188 pass (record logic: 6 real-SQLite tests), `expo export` android OK.
+- NOT RUN: on-device add/remove/delete. It needs a NEW EAS development build (expo-image-picker, expo-image-manipulator and expo-file-system are native). Older builds show "Photos need the latest app update."

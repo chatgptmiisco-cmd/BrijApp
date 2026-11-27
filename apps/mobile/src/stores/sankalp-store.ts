@@ -1,3 +1,6 @@
+import { i18n } from '@/i18n';
+import { isValidReminderTime } from '@/features/sankalp/reminders';
+import { reminderPermission, syncReminders } from '@/features/sankalp/reminders-service';
 import { randomUUID } from 'expo-crypto';
 import { create } from 'zustand';
 import { ownerLifecycle } from '@/core/identity/owner-lifecycle';
@@ -56,6 +59,8 @@ interface SankalpState {
   /** Drop everything held in memory (owner change). Durable data stays in SQLite for its owner. */
   reset(): void;
   createGoal(input: NewGoalInput): Promise<CreateResult>;
+  /** Opt in to (or clear with null) a daily reminder. Asks the OS for permission only when enabling. */
+  setReminder(goalId: string, time: string | null): Promise<'ok' | 'denied' | 'unavailable' | 'error'>;
   setStatus(goalId: string, status: GoalStatus): Promise<boolean>;
   deleteGoal(goalId: string): Promise<boolean>;
   /** Add `amount` (positive). Optimistic; rolled back if the durable write fails. */
@@ -111,6 +116,8 @@ export const useSankalpStore = create<SankalpState>()((set, get) => {
           loadedForOwner: ownerId,
           loading: false,
         });
+        // keep the phone's scheduled reminders in step with the goals (pause/archive/delete remove them)
+        void syncReminders(goals, { title: i18n.t('common.appName'), body: i18n.t('ui.reminderBody') });
       } catch (error) {
         log.error('could not load sankalps', error);
         set({ goals: [], progress: {}, loadedForOwner: ownerId, loading: false });
@@ -119,6 +126,24 @@ export const useSankalpStore = create<SankalpState>()((set, get) => {
 
     reset() {
       set({ loadedForOwner: null, loading: false, goals: [], progress: {} });
+    },
+
+    async setReminder(goalId, time) {
+      const owner = ownerOrNull();
+      if (!owner) return 'error';
+      if (time !== null) {
+        if (!isValidReminderTime(time)) return 'error';
+        const permission = await reminderPermission(true);
+        if (permission !== 'ok') return permission; // never save a reminder that cannot be shown
+      }
+      try {
+        await sankalpRepository.setReminder(owner, goalId, time);
+        await get().load(owner);
+        return 'ok';
+      } catch (error) {
+        log.error('could not save the reminder', error);
+        return 'error';
+      }
     },
 
     async refresh() {

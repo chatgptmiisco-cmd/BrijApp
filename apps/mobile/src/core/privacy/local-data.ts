@@ -21,6 +21,8 @@ export interface OwnerExport {
   readonly journeys: readonly Record<string, unknown>[];
   readonly journeySegments: readonly Record<string, unknown>[];
   readonly journeyPoints: readonly Record<string, unknown>[];
+  /** Photo records only (file name, size, time). The image files are not embedded in this export. */
+  readonly journeyPhotos: readonly Record<string, unknown>[];
   readonly sankalps: readonly Record<string, unknown>[];
   readonly sankalpEvents: readonly Record<string, unknown>[];
   /** Set only when the points were left out to fit the system share sheet: how many were omitted. */
@@ -62,6 +64,10 @@ export async function exportOwnerData(
       `SELECT p.session_id, p.segment_no, p.seq, p.latitude, p.longitude, p.captured_at_ms, p.accuracy_m, p.quality
          FROM local_points p JOIN local_sessions s ON s.id = p.session_id
         WHERE s.owner_id = ? ORDER BY p.session_id, p.seq`,
+    ),
+    journeyPhotos: await all(
+      `SELECT id, session_id, file_name, width, height, bytes, created_at
+         FROM local_media WHERE owner_id = ? ORDER BY created_at, id`,
     ),
     sankalps: await all(
       `SELECT id, title, kind, unit, target, cadence, timezone, start_date, end_date, status, is_jap, credit_source

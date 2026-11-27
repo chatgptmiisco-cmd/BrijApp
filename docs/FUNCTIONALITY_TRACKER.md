@@ -132,3 +132,5 @@ buildable and testable → (4) Sankalp–Yatra credit (SAN-06) → then modules 
 | 2026-11-27 | Native modules installed and configured (least privilege); Android prebuild verified: permissions added are media-playback foreground service, camera, notifications, audio settings; microphone and storage stay removed. Found and fixed a conflict where the photo-picker plugin removed the camera permission the QR scanner needs | `expo prebuild` manifest inspected; `expo export` android+ios OK |
 | 2026-11-27 | SAN-06 / YAT-10: Yatra credit for Sankalp goals (migration 7, atomic with journey save and delete) | 10 real-SQLite tests incl. atomic rollback, idempotency, reversal, owner isolation; 4-language copy; tsc + lint clean |
 | 2026-11-27 | PRIV-02 (local): export a copy and delete all data on this phone | 6 real-SQLite tests (isolation, cascade, refusal while recording, idempotent delete, share-size guard); 4-language copy |
+
+- 2026-11-27: YAT-05 journey photos implemented (local, EXIF-stripped, cleanup on delete). AUTO: record logic tests, tsc, lint, export. DEVICE: not run (new dev build needed).

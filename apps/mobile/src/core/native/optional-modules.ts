@@ -1,0 +1,46 @@
+/**
+ * Guarded access to native modules that were added after the development build on a phone may have
+ * been made (audio, notifications, image picker, camera, file system, sharing, image manipulator).
+ *
+ * A build that does not contain a module makes `require('expo-x')` THROW ("Cannot find native
+ * module"). Importing such a module at the top of a file that loads at startup would therefore crash
+ * the whole app on an old build. Everything that uses these modules goes through here instead: each
+ * loader returns the module, or `null` when this build does not have it, and the feature then
+ * hides itself or says it needs an app update. Nothing is cached when it fails, so a feature
+ * recovers on its own after a new build is installed.
+ */
+
+type Loader<T> = () => T | null;
+
+function guarded<T>(factory: () => T): Loader<T> {
+  let cached: T | null = null;
+  return () => {
+    if (cached) return cached;
+    try {
+      cached = factory();
+      return cached;
+    } catch {
+      return null;
+    }
+  };
+}
+
+/* eslint-disable @typescript-eslint/no-require-imports */
+export const optionalModules = {
+  notifications: guarded(() => require('expo-notifications') as typeof import('expo-notifications')),
+  imagePicker: guarded(() => require('expo-image-picker') as typeof import('expo-image-picker')),
+  imageManipulator: guarded(
+    () => require('expo-image-manipulator') as typeof import('expo-image-manipulator'),
+  ),
+  fileSystem: guarded(() => require('expo-file-system') as typeof import('expo-file-system')),
+  sharing: guarded(() => require('expo-sharing') as typeof import('expo-sharing')),
+  audio: guarded(() => require('expo-audio') as typeof import('expo-audio')),
+  camera: guarded(() => require('expo-camera') as typeof import('expo-camera')),
+};
+/* eslint-enable @typescript-eslint/no-require-imports */
+
+export type OptionalModuleName = keyof typeof optionalModules;
+
+export function isAvailable(name: OptionalModuleName): boolean {
+  return optionalModules[name]() !== null;
+}
