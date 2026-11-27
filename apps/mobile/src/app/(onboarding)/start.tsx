@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { Art } from '@/components/art/Art';
 import { OnboardingFrame } from '@/features/onboarding/OnboardingFrame';
 import { usePreferencesStore } from '@/stores/preferences-store';
 
@@ -16,6 +17,7 @@ export default function StartStep() {
       step={4}
       title={t('onboarding.startTitle')}
       subtitle={t('onboarding.startBody')}
+      illustration={<Art name="lotus" width={96} />}
       ctaLabel={t('onboarding.guestCta')}
       onCta={() => {
         completeOnboarding();

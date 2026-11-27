@@ -20,10 +20,10 @@ export function OfflineBanner() {
       exiting={FadeOutUp.duration(150)}
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"
-      style={[styles.banner, { backgroundColor: colors.surface, borderColor: colors.border }]}
+      style={[styles.banner, { backgroundColor: colors.surface, borderColor: colors.separator }]}
     >
-      <WifiOff size={18} color={colors.textSecondary} />
-      <AppText variant="small" color="textSecondary" style={styles.text}>
+      <WifiOff size={16} color={colors.textSecondary} strokeWidth={2} />
+      <AppText variant="caption" weight="medium" color="textSecondary" style={styles.text}>
         {t('states.offlineBanner')}
       </AppText>
     </Animated.View>
@@ -35,9 +35,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
+    justifyContent: 'center',
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
-    borderBottomWidth: 1,
+    minHeight: 36,
+    borderBottomWidth: StyleSheet.hairlineWidth,
   },
   text: { flex: 1 },
 });

@@ -29,6 +29,69 @@ _Last updated: 2026-11-26_
 
 Phases 17–19 are out of scope and must not start without separate owner instructions.
 
+## UI/UX refactor (premium Bhakti redesign) — 2026-11-27
+
+Scope: visual refactor only. No change to GPS recording, SQLite persistence, consent or Sankalp logic,
+theme switching, localisation or navigation structure (five tabs kept). Hindi, English, Hinglish and all
+four themes plus "match my phone" are still supported. No admin portal, no automation, no new modules.
+
+### Root causes found in the first-device screenshots
+
+- Type was too large and scaled twice: body 17, headline 30, and the OS font scale was multiplied with the
+  in-app "Extra large" preference (system 130 % + Extra large ≈ 170 %; more at higher system scales).
+- One bordered, shadowed card was used for everything (modules, settings rows, stats, forms).
+- Six identical module cards; a 300-unit hero photo; an oversized raised Yatra button; Yatra and Settings
+  read as stacks of cards and buttons; no visual identity beyond one painting.
+
+### What changed
+
+- **Typography:** Manrope (English/Hinglish) + Noto Sans Devanagari (Hindi), both OFL-1.1, four weights, per-weight
+  imports (8 font files bundled, not all weights). Scale: nav 11, caption 12, small 13, body 15, button 15, card title 16,
+  section 18, screen title 24, large title 28/30, live metric 44.
+- **Font scaling fixed:** automatic platform scaling is off in `AppText`/`FormInput`; one scale is applied =
+  max(phone setting, in-app preference), capped at 2×, never their product (`effectiveTextScale`, unit-tested).
+- **Tokens:** 4-pt spacing, `screenPadding` 20, radius to 32, new theme tokens `primarySoft`, `accentSoft`,
+  `separator`, `gradients.brand`; contrast tests extended (they caught and fixed a Radha Rani shortfall).
+- **Original art set** (`components/art/svg.ts`, pure SVG strings, rendered and reviewed in three themes): peacock feather,
+  lotus, temple arch, flute, tulsi, Govardhan hills, brand mark. The licensed-status-unknown miniature painting is
+  **no longer shown anywhere in the UI** (file still in assets, unused).
+- **New components:** card tones (plain/raised/tinted/accent), tonal/ghost/destructive buttons, `ListGroup`/`ListRow`,
+  animated `Toggle`, `SegmentedControl`, `StatusPill`, `BottomSheet` (drag to dismiss), `ImmersiveCard`, `ActionTile`,
+  `LargeTitle`, staggered entrance helper, smooth theme crossfade; all respect reduced motion.
+- **Navigation:** compact tab bar with sliding selection pill and a modest Yatra disc; recording banner is now a slim
+  "activity strip" (pulsing dot, distance · time) in the tab bar's own layout, built to stack with a future audio strip.
+- **Screens redesigned:** Home (branded header, compact original hero, primary action or live-journey card, real activity
+  card, asymmetric six-module layout), Explore (two illustrated discovery cards), Yatra (before: intro card, compact name
+  field, why-location bottom sheet; during: large distance/time, GPS-quality pill, honest gap note, **path drawn from the
+  real GPS points with gaps never joined**, collapsible details, pause/resume/finish, discard behind a two-step sheet),
+  Profile, Settings (grouped list, toggle, segmented text size), Theme picker (live miniatures with background, type,
+  card, button, accent, nav), Language picker (native script + one natural line each), plus journey history/detail/
+  review, Sankalp (goals, form, detail, jap counter, calendar), onboarding, privacy, module placeholders, states, toast,
+  offline banner, dialogs and permission prompts (bottom sheets), not-found.
+
+### Verification actually performed (2026-11-27)
+
+| Check | Result |
+| --- | --- |
+| `tsc` (all workspaces), `expo lint` | 0 errors, 0 warnings |
+| Unit tests | 185 pass, 0 fail (mobile 136, design-tokens 7, api-client 6, validation 6, tracking-core 22, i18n 2) |
+| New tests | font scaling (never compounds), theme contrast for new tokens, separator, path loading/thinning/projection (7) |
+| i18n | key parity and placeholder tokens across Hindi, English, Hinglish (new `ui.*` copy) |
+| `expo export` android + ios | Success, 8.6 MB per platform |
+| Illustrations | Rendered to PNG and inspected in three themes (one flaw found and fixed) |
+
+### NOT verified — needs a phone (honest limits)
+
+- **Nothing was seen running.** Layouts in 3 languages × 4 themes were not viewed; only contrast, key parity and compile checks
+  exist. Expect spacing/clipping issues, especially Hindi at large text, on small screens.
+- Not checked on a device: tab-bar pill and bottom-sheet animations/drag, theme crossfade, screen transitions
+  (`slide_from_right`, tab `fade`), recording-strip pulse, TalkBack/VoiceOver, large text at 130 %/200 %, mid-range Android performance.
+- The path view is a drawing of recorded points, **not a map** (no map provider yet).
+- New Hindi/Hinglish strings are drafts for native-speaker review.
+- A few agents restyled screens in parallel; their changes compile and keep handlers/labels, but received light review only.
+- The icon/hero illustrations are generated first drafts for owner approval, not a designer's final artwork.
+
+
 ## Phase 04 — Backend foundation
 
 Supabase project `dptvnpbwbmyjwydqevyh` (dashboard label: PRODUCTION; **treated as staging** until a

@@ -35,7 +35,15 @@ export function ConfigErrorScreen({ issues }: { issues: readonly string[] }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#FBF7EE' },
-  title: { fontSize: 24, fontWeight: '700', color: '#8D303D', marginBottom: 12 },
+  title: { fontSize: 26, fontWeight: '700', color: '#8D303D', marginBottom: 12 },
   body: { fontSize: 16, color: '#302520', marginBottom: 16 },
-  issue: { fontSize: 15, color: '#302520', marginBottom: 8 },
+  issue: {
+    fontSize: 15,
+    color: '#302520',
+    marginBottom: 8,
+    padding: 12,
+    borderRadius: 12,
+    backgroundColor: '#F3EAD8',
+    overflow: 'hidden',
+  },
 });

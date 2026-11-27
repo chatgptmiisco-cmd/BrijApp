@@ -1,4 +1,4 @@
-import { isRetryableStatus } from './index.ts';
+import { isRetryableStatus } from './retry.ts';
 
 /**
  * What a sync failure means for the outbox:

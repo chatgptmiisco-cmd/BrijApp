@@ -23,20 +23,22 @@ const ICONS: Record<TabName, LucideIcon> = {
   profile: UserRound,
 };
 
-const BAR_HEIGHT = 64;
-const PILL_WIDTH = 56;
-const PILL_HEIGHT = 32;
-const CENTER_SIZE = 58;
+const BAR_HEIGHT = 58;
+const PILL_WIDTH = 52;
+const PILL_HEIGHT = 30;
+const CENTER_SIZE = 46;
+const CENTER_LIFT = 12;
 
 function isTabName(name: string): name is TabName {
   return name in ICONS;
 }
 
 /**
- * Premium custom bottom navigation: an animated pill follows the active tab, and the Yatra tab —
- * the app's core action — is a raised circular button. Active state is conveyed by the pill, a
- * bolder label and `accessibilityState`, never by colour alone. Keeps tab state (and therefore
- * any active journey/audio) alive across tab changes because it is a normal navigator tab bar.
+ * Compact bottom navigation. A soft pill slides (spring) to the active tab; Yatra, the app's core
+ * action, is a modest gradient disc that sits just above the bar line instead of towering over it.
+ * Selection is shown by the pill, a heavier icon and label and `accessibilityState` — never colour
+ * alone. Safe-area aware, haptic on change, spring skipped when the OS reduces motion. It is a normal
+ * navigator tab bar, so tab state (and any active journey or audio) survives tab changes.
  */
 export function CustomTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const { colors, theme } = useTheme();
@@ -72,7 +74,7 @@ export function CustomTabBar({ state, emitter, navigateToTab }: BottomTabBarProp
           styles.bar,
           {
             backgroundColor: colors.tabBar,
-            borderTopColor: colors.border,
+            borderTopColor: colors.separator,
             paddingBottom: insets.bottom,
             height: BAR_HEIGHT + insets.bottom,
           },
@@ -81,7 +83,7 @@ export function CustomTabBar({ state, emitter, navigateToTab }: BottomTabBarProp
         {itemWidth > 0 ? (
           <Animated.View
             pointerEvents="none"
-            style={[styles.pill, { backgroundColor: colors.surface }, pillStyle]}
+            style={[styles.pill, { backgroundColor: colors.primarySoft }, pillStyle]}
           />
         ) : null}
 
@@ -120,25 +122,29 @@ export function CustomTabBar({ state, emitter, navigateToTab }: BottomTabBarProp
                   colors={theme.gradients.primary}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 1 }}
-                  style={[styles.center, { borderColor: colors.tabBar }]}
+                  style={[
+                    styles.center,
+                    { borderColor: colors.tabBar },
+                    focused && { borderColor: colors.primarySoft },
+                  ]}
                 >
-                  <Icon size={26} color={colors.onPrimary} strokeWidth={2.2} />
+                  <Icon size={22} color={colors.onPrimary} strokeWidth={2.2} />
                 </LinearGradient>
               ) : (
                 <View style={styles.iconWrap}>
                   <Icon
-                    size={24}
+                    size={22}
                     color={focused ? colors.primary : colors.textSecondary}
                     strokeWidth={focused ? 2.4 : 1.9}
                   />
                 </View>
               )}
               <AppText
-                variant="caption"
-                weight={focused ? 'semibold' : 'regular'}
+                variant="nav"
+                weight={focused ? 'bold' : 'medium'}
                 color={focused ? 'primary' : 'textSecondary'}
                 numberOfLines={1}
-                maxFontSizeMultiplier={1.25}
+                maxScale={1.2}
                 style={isCenter ? styles.centerLabel : undefined}
               >
                 {label}
@@ -154,27 +160,28 @@ export function CustomTabBar({ state, emitter, navigateToTab }: BottomTabBarProp
 const styles = StyleSheet.create({
   bar: {
     flexDirection: 'row',
-    borderTopWidth: 1,
+    borderTopWidth: StyleSheet.hairlineWidth,
     alignItems: 'flex-start',
-    paddingTop: spacing.sm,
+    paddingTop: spacing.xs + 2,
   },
   pill: {
     position: 'absolute',
-    top: spacing.sm,
+    top: spacing.xs + 2,
     width: PILL_WIDTH,
     height: PILL_HEIGHT,
     borderRadius: radius.pill,
   },
-  item: { flex: 1, alignItems: 'center', minHeight: 48, gap: 2 },
+  item: { flex: 1, alignItems: 'center', minHeight: 48, gap: 1 },
   iconWrap: { height: PILL_HEIGHT, justifyContent: 'center' },
   center: {
     width: CENTER_SIZE,
     height: CENTER_SIZE,
     borderRadius: CENTER_SIZE / 2,
-    marginTop: -26,
+    marginTop: -CENTER_LIFT,
+    marginBottom: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 4,
+    borderWidth: 3,
   },
-  centerLabel: { marginTop: -2 },
+  centerLabel: { marginTop: 0 },
 });

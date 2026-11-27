@@ -36,7 +36,7 @@ export function ProgressBar({ value, label }: { value: number; label: string }) 
       accessibilityRole="progressbar"
       accessibilityLabel={label}
       accessibilityValue={{ min: 0, max: 100, now: Math.round(clamp01(value) * 100) }}
-      style={[styles.track, { backgroundColor: colors.surface }]}
+      style={[styles.track, { backgroundColor: colors.primarySoft }]}
     >
       <Animated.View style={[styles.fill, { backgroundColor: colors.primary }, fill]} />
     </View>
@@ -92,7 +92,7 @@ export function ProgressRing({
           cx={size / 2}
           cy={size / 2}
           r={r}
-          stroke={colors.surface}
+          stroke={colors.primarySoft}
           strokeWidth={strokeWidth}
           fill="none"
         />
@@ -111,7 +111,7 @@ export function ProgressRing({
         />
       </Svg>
       {centerText ? (
-        <AppText variant="small" weight="semibold" align="center">
+        <AppText variant={size >= 110 ? 'title' : 'small'} weight="semibold" align="center">
           {centerText}
         </AppText>
       ) : null}

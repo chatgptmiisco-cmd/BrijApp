@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react-native';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { LOCALES, type Locale } from '@mera-braj/i18n';
 import {
@@ -12,34 +12,63 @@ import {
 } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
 import { PressableScale } from '@/components/PressableScale';
-import { LANGUAGE_NATIVE_NAMES } from '@/i18n';
+import { LANGUAGE_DESCRIPTIONS, LANGUAGE_NATIVE_NAMES } from '@/i18n';
+import { fontFamilyFor } from '@/theme/fonts';
 import { useTheme } from '@/theme/ThemeProvider';
 
-/** A miniature of a theme drawn in ITS OWN colours, so the choice is previewed before applying. */
-function ThemePreview({ theme }: { theme: Theme }) {
+const PREVIEW_HEIGHT = 172;
+
+/**
+ * A miniature of the app drawn in a theme's OWN colours so the choice is previewed before applying:
+ * background, typography (a real "Aa" in the app font), card surface, primary button, accent colour
+ * and the navigation bar with its selected pill.
+ */
+function ThemePreview({ theme, language }: { theme: Theme; language: Locale }) {
   const c = theme.colors;
   return (
-    <View style={[styles.preview, { backgroundColor: c.background, borderColor: c.border }]}>
-      <View style={[styles.previewBar, { backgroundColor: c.primary }]} />
-      <View style={[styles.previewCard, { backgroundColor: c.card, borderColor: c.border }]}>
-        <View style={[styles.previewLine, { backgroundColor: c.text }]} />
-        <View
-          style={[styles.previewLine, styles.previewShort, { backgroundColor: c.textSecondary }]}
-        />
+    <View style={[styles.preview, { backgroundColor: c.background }]}>
+      <View style={styles.previewHeader}>
+        <Text
+          allowFontScaling={false}
+          style={{ color: c.text, fontFamily: fontFamilyFor(language, 'bold'), fontSize: 22, lineHeight: 28 }}
+        >
+          Aa
+        </Text>
+        <View style={[styles.previewDot, { backgroundColor: c.accent }]} />
       </View>
-      <View style={[styles.previewDot, { backgroundColor: c.accent }]} />
+      <View style={[styles.previewCard, { backgroundColor: c.card }]}>
+        <View style={[styles.previewLine, { backgroundColor: c.text }]} />
+        <View style={[styles.previewLine, styles.previewShort, { backgroundColor: c.textSecondary }]} />
+        <View style={[styles.previewChip, { backgroundColor: c.accentSoft }]} />
+      </View>
+      <View style={[styles.previewButton, { backgroundColor: c.primary }]}>
+        <View style={[styles.previewButtonLabel, { backgroundColor: c.onPrimary }]} />
+      </View>
+      <View style={[styles.previewNav, { backgroundColor: c.tabBar, borderTopColor: c.separator }]}>
+        <View style={[styles.previewNavPill, { backgroundColor: c.primarySoft }]}>
+          <View style={[styles.previewNavIcon, { backgroundColor: c.primary }]} />
+        </View>
+        <View style={[styles.previewNavIcon, { backgroundColor: c.textSecondary }]} />
+        <View style={[styles.previewNavCentre, { backgroundColor: c.primary }]} />
+        <View style={[styles.previewNavIcon, { backgroundColor: c.textSecondary }]} />
+      </View>
     </View>
   );
 }
 
-function SystemPreview() {
+/** "Match my phone": the light and the dark theme split down the middle. */
+function SystemPreview({ language }: { language: Locale }) {
   return (
-    <View style={styles.systemPreview}>
+    <View style={[styles.preview, styles.systemPreview]}>
       <View style={styles.half}>
-        <ThemePreview theme={themes.vrindavan} />
+        <View style={styles.halfInner}>
+          <ThemePreview theme={themes.vrindavan} language={language} />
+        </View>
       </View>
       <View style={styles.half}>
-        <ThemePreview theme={themes.shyam} />
+        <View style={[styles.halfInner, styles.halfInnerRight]}>
+          <ThemePreview theme={themes.shyam} language={language} />
+        </View>
       </View>
     </View>
   );
@@ -50,53 +79,67 @@ interface ThemeSelectorProps {
   onChange: (value: ThemeChoice) => void;
 }
 
-/** Theme picker with live previews. Selection is shown by a check mark and border, not colour alone. */
+/**
+ * Theme picker: two-column grid of live previews. Selection is shown by a ring AND a check badge,
+ * never colour alone. Match-my-phone spans the full width. Applying is immediate.
+ */
 export function ThemeSelector({ value, onChange }: ThemeSelectorProps) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, language } = useTheme();
 
-  return (
-    <View style={styles.list} accessibilityRole="radiogroup">
-      {THEME_CHOICES.map((choice) => {
-        const selected = choice === value;
-        const name = t(`settings.theme.${choice}`);
-        const description = t(`settings.theme.${choice}Description`);
-        return (
-          <PressableScale
-            key={choice}
-            onPress={() => onChange(choice)}
-            feedback
-            accessibilityRole="radio"
-            accessibilityLabel={t('settings.theme.optionLabel', {
-              name,
-              state: t(selected ? 'settings.theme.selected' : 'settings.theme.notSelected'),
-            })}
-            accessibilityHint={description}
-            accessibilityState={{ selected }}
-            style={[
-              styles.option,
-              {
-                backgroundColor: colors.card,
-                borderColor: selected ? colors.primary : colors.border,
-                borderWidth: selected ? 2 : 1,
-              },
-            ]}
-          >
-            {choice === 'system' ? <SystemPreview /> : <ThemePreview theme={themes[choice]} />}
-            <View style={styles.optionText}>
-              <AppText weight="semibold">{name}</AppText>
-              <AppText variant="small" color="textSecondary">
-                {description}
-              </AppText>
+  const card = (choice: ThemeChoice, wide: boolean) => {
+    const selected = choice === value;
+    const name = t(`settings.theme.${choice}`);
+    const description = t(`settings.theme.${choice}Description`);
+    return (
+      <PressableScale
+        key={choice}
+        onPress={() => onChange(choice)}
+        feedback
+        scaleTo={0.97}
+        accessibilityRole="radio"
+        accessibilityLabel={t('settings.theme.optionLabel', {
+          name,
+          state: t(selected ? 'settings.theme.selected' : 'settings.theme.notSelected'),
+        })}
+        accessibilityHint={description}
+        accessibilityState={{ selected }}
+        style={[styles.themeCard, wide ? styles.wide : styles.half2]}
+      >
+        <View
+          style={[
+            styles.ring,
+            { borderColor: selected ? colors.primary : 'transparent' },
+          ]}
+        >
+          {choice === 'system' ? (
+            <SystemPreview language={language} />
+          ) : (
+            <ThemePreview theme={themes[choice]} language={language} />
+          )}
+          {selected ? (
+            <View style={[styles.badge, { backgroundColor: colors.primary }]}>
+              <Check size={14} color={colors.onPrimary} strokeWidth={3} />
             </View>
-            {selected ? (
-              <Check size={22} color={colors.primary} strokeWidth={2.5} />
-            ) : (
-              <View style={styles.checkSpace} />
-            )}
-          </PressableScale>
-        );
-      })}
+          ) : null}
+        </View>
+        <View style={styles.themeText}>
+          <AppText variant="body" weight="semibold">
+            {name}
+          </AppText>
+          <AppText variant="caption" color="textSecondary" numberOfLines={2}>
+            {description}
+          </AppText>
+        </View>
+      </PressableScale>
+    );
+  };
+
+  const concrete = THEME_CHOICES.filter((c) => c !== 'system');
+  return (
+    <View style={styles.themeList} accessibilityRole="radiogroup">
+      {card('system', true)}
+      <View style={styles.grid}>{concrete.map((c) => card(c, false))}</View>
     </View>
   );
 }
@@ -106,45 +149,73 @@ interface LanguageSelectorProps {
   onChange: (value: Locale) => void;
 }
 
+/**
+ * Compact language choice. Each option is written in its own language and script (Devanagari for
+ * Hindi) with a natural one-line description, so the choice is clear before anything changes.
+ */
 export function LanguageSelector({ value, onChange }: LanguageSelectorProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
 
   return (
-    <View style={styles.list} accessibilityRole="radiogroup">
-      {LOCALES.map((locale) => {
+    <View style={[styles.langGroup, { backgroundColor: colors.card }]} accessibilityRole="radiogroup">
+      {LOCALES.map((locale, index) => {
         const selected = locale === value;
         const name = LANGUAGE_NATIVE_NAMES[locale];
+        const description = LANGUAGE_DESCRIPTIONS[locale];
+        // each option uses the font of its own script, whatever language the app is in right now
+        const family = locale === 'hi' ? 'hi' : 'en';
         return (
-          <PressableScale
-            key={locale}
-            onPress={() => onChange(locale)}
-            feedback
-            accessibilityRole="radio"
-            accessibilityLabel={t('settings.language.optionLabel', {
-              name,
-              state: t(selected ? 'settings.theme.selected' : 'settings.theme.notSelected'),
-            })}
-            accessibilityState={{ selected }}
-            style={[
-              styles.option,
-              styles.languageOption,
-              {
-                backgroundColor: colors.card,
-                borderColor: selected ? colors.primary : colors.border,
-                borderWidth: selected ? 2 : 1,
-              },
-            ]}
-          >
-            <AppText variant="bodyLarge" weight="semibold" style={styles.optionText}>
-              {name}
-            </AppText>
-            {selected ? (
-              <Check size={22} color={colors.primary} strokeWidth={2.5} />
-            ) : (
-              <View style={styles.checkSpace} />
-            )}
-          </PressableScale>
+          <View key={locale}>
+            <PressableScale
+              onPress={() => onChange(locale)}
+              feedback
+              scaleTo={0.99}
+              accessibilityRole="radio"
+              accessibilityLabel={t('settings.language.optionLabel', {
+                name,
+                state: t(selected ? 'settings.theme.selected' : 'settings.theme.notSelected'),
+              })}
+              accessibilityHint={description}
+              accessibilityState={{ selected }}
+              style={[styles.langRow, selected && { backgroundColor: colors.primarySoft }]}
+            >
+              <View style={styles.langText}>
+                <Text
+                  allowFontScaling={false}
+                  style={{
+                    color: colors.text,
+                    fontFamily: fontFamilyFor(family, 'bold'),
+                    fontSize: 20,
+                    lineHeight: 30,
+                  }}
+                >
+                  {name}
+                </Text>
+                <Text
+                  allowFontScaling={false}
+                  style={{
+                    color: colors.textSecondary,
+                    fontFamily: fontFamilyFor(family, 'regular'),
+                    fontSize: 13,
+                    lineHeight: 20,
+                  }}
+                >
+                  {description}
+                </Text>
+              </View>
+              {selected ? (
+                <View style={[styles.langCheck, { backgroundColor: colors.primary }]}>
+                  <Check size={16} color={colors.onPrimary} strokeWidth={3} />
+                </View>
+              ) : (
+                <View style={[styles.langCheck, { borderColor: colors.border, borderWidth: 1.5 }]} />
+              )}
+            </PressableScale>
+            {index < LOCALES.length - 1 ? (
+              <View style={[styles.langSep, { backgroundColor: colors.separator }]} />
+            ) : null}
+          </View>
         );
       })}
     </View>
@@ -152,45 +223,86 @@ export function LanguageSelector({ value, onChange }: LanguageSelectorProps) {
 }
 
 const styles = StyleSheet.create({
-  list: { gap: spacing.md },
-  option: {
+  themeList: { gap: spacing.lg },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.lg },
+  themeCard: { gap: spacing.sm },
+  wide: { width: '100%' },
+  half2: { width: '47.5%', flexGrow: 1 },
+  themeText: { gap: 2, paddingHorizontal: spacing.xs },
+  ring: { borderRadius: radius.xl + 3, borderWidth: 2.5, padding: 2 },
+  badge: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  preview: {
+    height: PREVIEW_HEIGHT,
+    borderRadius: radius.xl,
+    overflow: 'hidden',
+    justifyContent: 'space-between',
+  },
+  previewHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 14,
+    paddingTop: 10,
+  },
+  previewDot: { width: 10, height: 10, borderRadius: 5 },
+  previewCard: { marginHorizontal: 12, borderRadius: 12, padding: 10, gap: 5 },
+  previewLine: { height: 4, borderRadius: 2, width: '82%' },
+  previewShort: { width: '50%' },
+  previewChip: { height: 10, width: 38, borderRadius: 5, marginTop: 2 },
+  previewButton: {
+    marginHorizontal: 12,
+    height: 24,
+    borderRadius: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  previewButtonLabel: { height: 4, width: '34%', borderRadius: 2 },
+  previewNav: {
+    height: 30,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    paddingHorizontal: 8,
+  },
+  previewNavPill: {
+    width: 28,
+    height: 18,
+    borderRadius: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  previewNavIcon: { width: 8, height: 8, borderRadius: 4 },
+  previewNavCentre: { width: 18, height: 18, borderRadius: 9, marginTop: -8 },
+  systemPreview: { flexDirection: 'row' },
+  half: { width: '50%', height: PREVIEW_HEIGHT, overflow: 'hidden' },
+  halfInner: { width: '200%', height: PREVIEW_HEIGHT },
+  halfInnerRight: { marginLeft: '-100%' },
+  langGroup: { borderRadius: radius.xl, overflow: 'hidden' },
+  langRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
-    padding: spacing.md,
-    borderRadius: radius.lg,
-    minHeight: 64,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    minHeight: 68,
   },
-  languageOption: { minHeight: 60, paddingHorizontal: spacing.lg },
-  optionText: { flex: 1, gap: 2 },
-  checkSpace: { width: 22, height: 22 },
-  preview: {
-    width: 64,
-    height: 52,
-    borderRadius: radius.sm,
-    borderWidth: 1,
-    padding: 6,
-    gap: 4,
-    overflow: 'hidden',
-  },
-  previewBar: { height: 8, borderRadius: 4, width: '60%' },
-  previewCard: {
-    flex: 1,
-    borderRadius: 6,
-    borderWidth: 1,
-    padding: 4,
-    gap: 3,
+  langText: { flex: 1 },
+  langCheck: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: 'center',
     justifyContent: 'center',
   },
-  previewLine: { height: 3, borderRadius: 2, width: '85%' },
-  previewShort: { width: '55%' },
-  previewDot: { position: 'absolute', right: 6, top: 6, width: 8, height: 8, borderRadius: 4 },
-  systemPreview: {
-    width: 64,
-    height: 52,
-    flexDirection: 'row',
-    borderRadius: radius.sm,
-    overflow: 'hidden',
-  },
-  half: { width: 32, height: 52, overflow: 'hidden' },
+  langSep: { height: StyleSheet.hairlineWidth, marginHorizontal: spacing.lg },
 });

@@ -1,7 +1,7 @@
 import { StyleSheet, TextInput, View, type KeyboardTypeOptions } from 'react-native';
 import { fontFamilyFor } from '@/theme/fonts';
 import { radius, fontSizes, spacing } from '@mera-braj/design-tokens';
-import { AppText } from '@/components/AppText';
+import { AppText, useTextScale } from '@/components/AppText';
 import { useTheme } from '@/theme/ThemeProvider';
 
 interface FormInputProps {
@@ -29,7 +29,8 @@ export function FormInput({
   numeric,
   autoFocus,
 }: FormInputProps) {
-  const { colors, language, textScale } = useTheme();
+  const { colors, language } = useTheme();
+  const scale = useTextScale();
   return (
     <View style={styles.wrap}>
       <AppText variant="small" weight="semibold">
@@ -45,6 +46,7 @@ export function FormInput({
         autoFocus={autoFocus}
         accessibilityLabel={label}
         accessibilityHint={error}
+        allowFontScaling={false}
         style={[
           styles.input,
           {
@@ -53,7 +55,7 @@ export function FormInput({
             borderColor: error ? colors.error : colors.border,
             borderWidth: error ? 2 : 1,
             fontFamily: fontFamilyFor(language, 'regular'),
-            fontSize: Math.round(fontSizes.body * textScale),
+            fontSize: Math.round(fontSizes.body * scale),
           },
         ]}
       />

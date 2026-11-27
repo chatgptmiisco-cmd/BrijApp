@@ -62,7 +62,7 @@ export function MonthCalendar({ goal }: { goal: GoalDefinition }) {
           accessibilityLabel={t('sankalp.prevMonth')}
           onPress={() => setAnchor(addDays(from, -1))}
         />
-        <AppText weight="semibold" accessibilityLiveRegion="polite">
+        <AppText variant="bodyLarge" weight="semibold" accessibilityLiveRegion="polite">
           {monthLabel}
         </AppText>
         <IconButton
@@ -99,7 +99,7 @@ export function MonthCalendar({ goal }: { goal: GoalDefinition }) {
                   styles.day,
                   {
                     borderColor: isToday ? colors.primary : 'transparent',
-                    backgroundColor: complete ? colors.surface : 'transparent',
+                    backgroundColor: complete ? colors.primarySoft : 'transparent',
                   },
                 ]}
               >
@@ -133,9 +133,9 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   cell: { width: `${100 / 7}%`, alignItems: 'center', paddingVertical: 2 },
   day: {
-    width: 40,
-    height: 46,
-    borderRadius: radius.md,
+    width: 42,
+    height: 48,
+    borderRadius: radius.pill,
     borderWidth: 1.5,
     alignItems: 'center',
     justifyContent: 'center',

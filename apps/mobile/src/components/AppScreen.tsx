@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
-import { spacing } from '@mera-braj/design-tokens';
+import { screenPadding, spacing } from '@mera-braj/design-tokens';
 import { OfflineBanner } from '@/components/OfflineBanner';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -72,5 +72,5 @@ export function AppScreen({
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  padded: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.xxl },
+  padded: { paddingHorizontal: screenPadding, paddingTop: spacing.sm, paddingBottom: spacing.xxl },
 });

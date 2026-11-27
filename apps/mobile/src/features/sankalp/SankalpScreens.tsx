@@ -1,24 +1,41 @@
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { Flower2, Plus } from 'lucide-react-native';
+import {
+  Archive,
+  BookOpen,
+  Flower2,
+  HeartHandshake,
+  type LucideIcon,
+  Pause,
+  Pencil,
+  Play,
+  Plus,
+  Trash2,
+  Users,
+} from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { radius, spacing } from '@mera-braj/design-tokens';
 import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
+import { Art } from '@/components/art/Art';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { SpiritualCard } from '@/components/Cards';
 import { ConfirmationDialog } from '@/components/ConfirmationDialog';
 import { FormInput } from '@/components/FormInput';
+import { ListGroup, ListRow } from '@/components/ListGroup';
 import { PressableScale } from '@/components/PressableScale';
 import { ProgressRing } from '@/components/Progress';
 import { SectionHeader } from '@/components/SectionHeader';
 import { EmptyState } from '@/components/States';
+import { StatusPill } from '@/components/StatusPill';
 import { useToast } from '@/components/Toast';
 import { haptic } from '@/core/haptics';
 import { useIdentityStore } from '@/stores/identity-store';
 import { useSankalpStore, type NewGoalInput } from '@/stores/sankalp-store';
+import { useEntering } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
 import { JapCounter } from './JapCounter';
 import { MonthCalendar } from './MonthCalendar';
@@ -50,7 +67,6 @@ function unitLabel(t: (k: string) => string, goal: Pick<GoalDefinition, 'unit'>)
 
 function GoalCard({ goal }: { goal: GoalDefinition }) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
   const router = useRouter();
   const progress = useSankalpStore((s) => s.progress[goal.id]);
   const log = useSankalpStore((s) => s.log);
@@ -66,6 +82,7 @@ function GoalCard({ goal }: { goal: GoalDefinition }) {
 
   return (
     <SpiritualCard
+      tone={progress.done ? 'tinted' : 'plain'}
       onPress={() => router.push({ pathname: '/sankalp/[id]', params: { id: goal.id } })}
       accessibilityLabel={t('sankalp.progressLabel', {
         name: goal.title,
@@ -77,13 +94,13 @@ function GoalCard({ goal }: { goal: GoalDefinition }) {
       <View style={styles.cardRow}>
         <ProgressRing
           value={progress.fraction}
-          size={72}
-          strokeWidth={8}
+          size={64}
+          strokeWidth={7}
           label={goal.title}
           centerText={progress.done ? '✓' : `${Math.round(progress.fraction * 100)}%`}
         />
         <View style={styles.grow}>
-          <AppText weight="semibold" numberOfLines={2}>
+          <AppText variant="bodyLarge" weight="semibold" numberOfLines={2}>
             {goal.title}
           </AppText>
           <AppText variant="small" color="textSecondary">
@@ -91,19 +108,23 @@ function GoalCard({ goal }: { goal: GoalDefinition }) {
             {t('sankalp.progressOf', { total: progress.total, target: progress.target, unit })}
           </AppText>
           {inactive ? (
-            <AppText variant="small" weight="semibold" color="textSecondary">
-              {t(goal.status === 'paused' ? 'sankalp.paused' : 'sankalp.archived')}
-            </AppText>
+            <View style={styles.pillRow}>
+              <StatusPill
+                label={t(goal.status === 'paused' ? 'sankalp.paused' : 'sankalp.archived')}
+                tone="neutral"
+              />
+            </View>
           ) : progress.done ? (
-            <AppText variant="small" weight="semibold" color="success">
-              {t('sankalp.completed')}
-            </AppText>
+            <View style={styles.pillRow}>
+              <StatusPill label={t('sankalp.completed')} tone="success" />
+            </View>
           ) : null}
         </View>
       </View>
       {!inactive && !goal.isJap && !progress.done ? (
-        <View style={[styles.quick, { borderTopColor: colors.border }]}>
+        <View style={styles.quick}>
           <SecondaryButton
+            size="sm"
             label={goal.kind === 'binary' ? t('sankalp.markDone') : t('sankalp.addOne')}
             onPress={() => void quick()}
           />
@@ -117,6 +138,8 @@ export function SankalpHomeScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const goals = useSankalpStore((s) => s.goals);
+  const { colors } = useTheme();
+  const enter = useEntering();
   useRefreshOnFocus();
 
   return (
@@ -126,17 +149,27 @@ export function SankalpHomeScreen() {
         {t('sankalp.privacyNote')}
       </AppText>
       {goals.length === 0 ? (
-        <EmptyState icon={Flower2} title={t('sankalp.emptyTitle')} body={t('sankalp.emptyBody')} />
+        <SpiritualCard tone="accent" style={styles.empty}>
+          <Art name="lotus" width={120} />
+          <AppText variant="subtitle" align="center" accessibilityRole="header">
+            {t('sankalp.emptyTitle')}
+          </AppText>
+          <AppText color="textSecondary" align="center">
+            {t('sankalp.emptyBody')}
+          </AppText>
+        </SpiritualCard>
       ) : (
         <View style={styles.list}>
-          {goals.map((g) => (
-            <GoalCard key={g.id} goal={g} />
+          {goals.map((g, i) => (
+            <Animated.View key={g.id} entering={enter(i)}>
+              <GoalCard goal={g} />
+            </Animated.View>
           ))}
         </View>
       )}
       <PrimaryButton
         label={t('sankalp.newCta')}
-        icon={<Plus size={22} color="#fff" />}
+        icon={<Plus size={22} color={colors.onPrimary} />}
         onPress={() => router.push('/sankalp/new')}
       />
     </AppScreen>
@@ -146,6 +179,7 @@ export function SankalpHomeScreen() {
 /** ---------- Create ---------- */
 
 interface Template {
+  icon: LucideIcon;
   key: 'tplJap' | 'tplReading' | 'tplSatsang' | 'tplSeva' | 'tplCustom';
   kind: GoalKind;
   target: number;
@@ -154,11 +188,25 @@ interface Template {
 }
 
 const TEMPLATES: readonly Template[] = [
-  { key: 'tplJap', kind: 'count', target: 108, cadence: 'daily', isJap: true },
-  { key: 'tplReading', kind: 'duration', target: 15, cadence: 'daily', isJap: false },
-  { key: 'tplSatsang', kind: 'binary', target: 1, cadence: 'weekly', isJap: false },
-  { key: 'tplSeva', kind: 'binary', target: 1, cadence: 'monthly', isJap: false },
-  { key: 'tplCustom', kind: 'count', target: 1, cadence: 'daily', isJap: false },
+  { icon: Flower2, key: 'tplJap', kind: 'count', target: 108, cadence: 'daily', isJap: true },
+  {
+    icon: BookOpen,
+    key: 'tplReading',
+    kind: 'duration',
+    target: 15,
+    cadence: 'daily',
+    isJap: false,
+  },
+  { icon: Users, key: 'tplSatsang', kind: 'binary', target: 1, cadence: 'weekly', isJap: false },
+  {
+    icon: HeartHandshake,
+    key: 'tplSeva',
+    kind: 'binary',
+    target: 1,
+    cadence: 'monthly',
+    isJap: false,
+  },
+  { icon: Pencil, key: 'tplCustom', kind: 'count', target: 1, cadence: 'daily', isJap: false },
 ];
 
 function Chip({
@@ -181,12 +229,11 @@ function Chip({
       style={[
         styles.chip,
         {
-          borderColor: selected ? colors.primary : colors.border,
-          backgroundColor: selected ? colors.primary : colors.card,
+          backgroundColor: selected ? colors.primary : colors.primarySoft,
         },
       ]}
     >
-      <AppText variant="small" weight="semibold" color={selected ? 'onPrimary' : 'text'}>
+      <AppText variant="small" weight="semibold" color={selected ? 'onPrimary' : 'primary'}>
         {label}
       </AppText>
     </PressableScale>
@@ -259,16 +306,16 @@ export function NewSankalpScreen() {
     <AppScreen edges={['top', 'bottom']}>
       <AppHeader title={t('sankalp.formTitle')} back />
       <SectionHeader title={t('sankalp.templatesTitle')} />
-      <View style={styles.chips}>
+      <ListGroup>
         {TEMPLATES.map((tpl) => (
-          <Chip
+          <ListRow
             key={tpl.key}
-            label={t(`sankalp.${tpl.key}`)}
-            selected={false}
+            icon={tpl.icon}
+            title={t(`sankalp.${tpl.key}`)}
             onPress={() => apply(tpl)}
           />
         ))}
-      </View>
+      </ListGroup>
 
       <View style={styles.form}>
         <FormInput
@@ -280,7 +327,7 @@ export function NewSankalpScreen() {
         />
 
         <View style={styles.group} accessibilityRole="radiogroup">
-          <AppText variant="small" weight="semibold">
+          <AppText variant="small" weight="semibold" color="textSecondary">
             {t('sankalp.fieldKind')}
           </AppText>
           <View style={styles.chips}>
@@ -311,7 +358,7 @@ export function NewSankalpScreen() {
         ) : null}
 
         <View style={styles.group} accessibilityRole="radiogroup">
-          <AppText variant="small" weight="semibold">
+          <AppText variant="small" weight="semibold" color="textSecondary">
             {t('sankalp.fieldCadence')}
           </AppText>
           <View style={styles.chips}>
@@ -344,7 +391,6 @@ export function NewSankalpScreen() {
 
 export function SankalpDetailScreen() {
   const { t } = useTranslation();
-  const { colors } = useTheme();
   const router = useRouter();
   const toast = useToast();
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -394,10 +440,10 @@ export function SankalpDetailScreen() {
     <AppScreen edges={['top', 'bottom']}>
       <AppHeader title={goal.title} back />
 
-      <View style={styles.center}>
+      <SpiritualCard tone={progress.done ? 'tinted' : 'accent'} style={styles.center}>
         <ProgressRing
           value={progress.fraction}
-          size={132}
+          size={136}
           strokeWidth={12}
           label={t('sankalp.progressLabel', {
             name: goal.title,
@@ -407,19 +453,15 @@ export function SankalpDetailScreen() {
           })}
           centerText={`${progress.total}`}
         />
-        <AppText weight="semibold">
+        <AppText weight="semibold" align="center">
           {t(PERIOD_KEY[goal.cadence])} ·{' '}
           {t('sankalp.progressOf', { total: progress.total, target: progress.target, unit })}
         </AppText>
-        {progress.done ? (
-          <AppText weight="semibold" color="success">
-            {t('sankalp.completed')}
-          </AppText>
-        ) : null}
-      </View>
+        {progress.done ? <StatusPill label={t('sankalp.completed')} tone="success" /> : null}
+      </SpiritualCard>
 
       {!active ? (
-        <SpiritualCard>
+        <SpiritualCard tone="accent">
           <AppText color="textSecondary">{t('sankalp.pausedNote')}</AppText>
         </SpiritualCard>
       ) : goal.isJap ? (
@@ -469,6 +511,7 @@ export function SankalpDetailScreen() {
       {active ? (
         <SecondaryButton
           label={t('sankalp.undo')}
+          size="sm"
           onPress={() => void doUndo()}
           style={styles.gapTop}
         />
@@ -486,25 +529,37 @@ export function SankalpDetailScreen() {
         {t('sankalp.missedNote')}
       </AppText>
 
-      <View style={[styles.actions, { borderTopColor: colors.border }]}>
-        {goal.status !== 'archived' ? (
-          <SecondaryButton
-            label={goal.status === 'paused' ? t('sankalp.resume') : t('sankalp.pause')}
-            onPress={() => void setStatus(goal.id, goal.status === 'paused' ? 'active' : 'paused')}
+      <View style={styles.actions}>
+        <ListGroup>
+          {goal.status !== 'archived' ? (
+            <ListRow
+              icon={goal.status === 'paused' ? Play : Pause}
+              title={goal.status === 'paused' ? t('sankalp.resume') : t('sankalp.pause')}
+              onPress={() =>
+                void setStatus(goal.id, goal.status === 'paused' ? 'active' : 'paused')
+              }
+            />
+          ) : (
+            <ListRow
+              icon={Play}
+              title={t('sankalp.resume')}
+              onPress={() => void setStatus(goal.id, 'active')}
+            />
+          )}
+          {goal.status !== 'archived' ? (
+            <ListRow
+              icon={Archive}
+              title={t('sankalp.archive')}
+              onPress={() => void setStatus(goal.id, 'archived')}
+            />
+          ) : null}
+          <ListRow
+            icon={Trash2}
+            title={t('sankalp.delete')}
+            destructive
+            onPress={() => setConfirmDelete(true)}
           />
-        ) : (
-          <SecondaryButton
-            label={t('sankalp.resume')}
-            onPress={() => void setStatus(goal.id, 'active')}
-          />
-        )}
-        {goal.status !== 'archived' ? (
-          <SecondaryButton
-            label={t('sankalp.archive')}
-            onPress={() => void setStatus(goal.id, 'archived')}
-          />
-        ) : null}
-        <SecondaryButton label={t('sankalp.delete')} onPress={() => setConfirmDelete(true)} />
+        </ListGroup>
       </View>
 
       <ConfirmationDialog
@@ -527,9 +582,11 @@ export function SankalpDetailScreen() {
 const styles = StyleSheet.create({
   note: { marginBottom: spacing.lg },
   list: { gap: spacing.md, marginBottom: spacing.lg },
+  empty: { alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xl },
+  pillRow: { flexDirection: 'row', marginTop: spacing.xs },
   cardRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   grow: { flex: 1, gap: 2 },
-  quick: { marginTop: spacing.md, paddingTop: spacing.md, borderTopWidth: 1 },
+  quick: { marginTop: spacing.md },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   chip: {
     minHeight: 44,
@@ -540,7 +597,12 @@ const styles = StyleSheet.create({
   },
   form: { gap: spacing.lg, marginTop: spacing.lg },
   group: { gap: spacing.sm },
-  center: { alignItems: 'center', gap: spacing.sm, marginBottom: spacing.lg },
+  center: {
+    alignItems: 'center',
+    gap: spacing.md,
+    marginBottom: spacing.lg,
+    paddingVertical: spacing.xl,
+  },
   amountRow: {
     flexDirection: 'row',
     alignItems: 'flex-end',
@@ -549,5 +611,5 @@ const styles = StyleSheet.create({
   },
   quickBtn: { minWidth: 72 },
   gapTop: { marginTop: spacing.lg },
-  actions: { gap: spacing.sm, marginTop: spacing.xl, paddingTop: spacing.lg, borderTopWidth: 1 },
+  actions: { marginTop: spacing.xl },
 });

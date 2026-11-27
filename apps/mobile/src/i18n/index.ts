@@ -37,3 +37,13 @@ export const LANGUAGE_NATIVE_NAMES: Readonly<Record<Locale, string>> = {
   en: 'English',
   hinglish: 'Hinglish',
 };
+
+/**
+ * One natural line per language, written in that language (not translated: the choice must be
+ * readable before it is applied). Hindi is Devanagari; Hinglish is Hindi in English letters.
+ */
+export const LANGUAGE_DESCRIPTIONS: Readonly<Record<Locale, string>> = {
+  hi: 'पूरा ऐप हिन्दी में',
+  en: 'The whole app in English',
+  hinglish: 'Hindi, English letters mein',
+};

@@ -1,113 +1,106 @@
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
-import { Bug, ChevronRight, Settings, UserRound } from 'lucide-react-native';
+import { Bug, Info, Settings, ShieldCheck } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { radius, spacing } from '@mera-braj/design-tokens';
-import { AppHeader } from '@/components/AppHeader';
+import { LargeTitle } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
-import { SpiritualCard } from '@/components/Cards';
+import { Art } from '@/components/art/Art';
+import { ListGroup, ListRow } from '@/components/ListGroup';
+import { StatusPill } from '@/components/StatusPill';
 import { getEnv } from '@/core/config/env';
+import { useEntering } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
 
-function Row({
-  icon: Icon,
-  title,
-  hint,
-  onPress,
-}: {
-  icon: typeof Settings;
-  title: string;
-  hint?: string;
-  onPress: () => void;
-}) {
+/** Compact account header. Guest today; sign-in arrives with the account features. */
+function AccountHeader() {
+  const { t } = useTranslation();
   const { colors } = useTheme();
   return (
-    <SpiritualCard onPress={onPress} accessibilityLabel={title} accessibilityHint={hint}>
-      <View style={styles.row}>
-        <View style={[styles.iconWrap, { backgroundColor: colors.surface }]}>
-          <Icon size={22} color={colors.primary} />
-        </View>
-        <View style={styles.rowText}>
-          <AppText weight="semibold">{title}</AppText>
-          {hint ? (
-            <AppText variant="small" color="textSecondary">
-              {hint}
-            </AppText>
-          ) : null}
-        </View>
-        <ChevronRight size={20} color={colors.textSecondary} />
+    <View style={[styles.header, { backgroundColor: colors.primarySoft }]}>
+      <View style={[styles.avatar, { backgroundColor: colors.card }]}>
+        <Art name="brandMark" width={44} />
       </View>
-    </SpiritualCard>
+      <View style={styles.headerText}>
+        <StatusPill label={t('profile.guestTitle')} tone="primary" />
+        <AppText variant="small" color="textSecondary">
+          {t('profile.guestBody')}
+        </AppText>
+      </View>
+    </View>
   );
 }
 
 export function ProfileScreen() {
   const { t } = useTranslation();
-  const { colors } = useTheme();
   const router = useRouter();
+  const enter = useEntering();
   const showDiagnostics = getEnv().appEnv !== 'production';
 
   return (
     <AppScreen>
-      <AppHeader title={t('profile.title')} />
+      <LargeTitle title={t('profile.title')} />
+      <Animated.View entering={enter(0)}>
+        <AccountHeader />
+      </Animated.View>
 
-      <SpiritualCard>
-        <View style={styles.row}>
-          <View style={[styles.avatar, { backgroundColor: colors.surface }]}>
-            <UserRound size={30} color={colors.primary} />
-          </View>
-          <View style={styles.rowText}>
-            <AppText weight="semibold">{t('profile.guestTitle')}</AppText>
-            <AppText variant="small" color="textSecondary">
-              {t('profile.guestBody')}
-            </AppText>
-          </View>
-        </View>
-      </SpiritualCard>
+      <View style={styles.groups}>
+        <Animated.View entering={enter(1)}>
+          <ListGroup title={t('ui.profilePreferences')}>
+            <ListRow
+              icon={Settings}
+              title={t('profile.settings')}
+              subtitle={t('profile.settingsHint')}
+              onPress={() => router.push('/settings')}
+            />
+            <ListRow
+              icon={ShieldCheck}
+              title={t('privacy.title')}
+              subtitle={t('privacy.rowHint')}
+              onPress={() => router.push('/settings/privacy')}
+            />
+          </ListGroup>
+        </Animated.View>
 
-      <View style={styles.list}>
-        <Row
-          icon={Settings}
-          title={t('profile.settings')}
-          hint={t('profile.settingsHint')}
-          onPress={() => router.push('/settings')}
-        />
-        {showDiagnostics ? (
-          <Row
-            icon={Bug}
-            title="Diagnostics (development)"
-            onPress={() => router.push('/settings/diagnostics')}
-          />
-        ) : null}
+        <Animated.View entering={enter(2)}>
+          <ListGroup title={t('ui.profileAbout')}>
+            <ListRow
+              icon={Info}
+              title={t('common.appName')}
+              value={t('common.version', { version: Constants.expoConfig?.version ?? '' })}
+            />
+            {showDiagnostics ? (
+              <ListRow
+                icon={Bug}
+                title="Diagnostics (development)"
+                onPress={() => router.push('/settings/diagnostics')}
+              />
+            ) : null}
+          </ListGroup>
+        </Animated.View>
       </View>
-
-      <AppText variant="small" color="textSecondary" align="center" style={styles.version}>
-        {t('common.appName')} ·{' '}
-        {t('common.version', { version: Constants.expoConfig?.version ?? '' })}
-      </AppText>
     </AppScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  rowText: { flex: 1, gap: 2 },
-  iconWrap: {
-    width: 40,
-    height: 40,
-    borderRadius: radius.pill,
+  header: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: spacing.lg,
+    borderRadius: radius.xl,
+    padding: spacing.lg,
   },
   avatar: {
-    width: 56,
-    height: 56,
-    borderRadius: radius.pill,
+    width: 60,
+    height: 60,
+    borderRadius: 30,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  list: { gap: spacing.md, marginTop: spacing.lg },
-  version: { marginTop: spacing.xl },
+  headerText: { flex: 1, gap: spacing.sm },
+  groups: { gap: spacing.xl, marginTop: spacing.xl },
 });

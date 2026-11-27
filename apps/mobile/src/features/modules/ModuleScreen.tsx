@@ -1,9 +1,13 @@
 import { type ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { type ModuleId } from '@mera-braj/domain';
+import { spacing } from '@mera-braj/design-tokens';
 import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
+import { Art } from '@/components/art/Art';
+import { StatusPill } from '@/components/StatusPill';
 import { EmptyState } from '@/components/States';
 import { useModuleEnabled } from '@/stores/server-flags-store';
 import { MODULE_META } from './module-meta';
@@ -34,13 +38,25 @@ export function ModuleScreen({ module, back = false, children }: ModuleScreenPro
       ) : (
         <>
           <AppText color="textSecondary">{t(`modules.${module}.tagline`)}</AppText>
+          <View style={styles.art} pointerEvents="none">
+            <Art name="lotus" width={120} opacity={0.9} />
+          </View>
           <EmptyState
             icon={Icon}
             title={t('states.unavailableTitle')}
             body={t('states.unavailableBody')}
-          />
+          >
+            <View style={styles.pill}>
+              <StatusPill label={t('common.comingSoon')} tone="primary" />
+            </View>
+          </EmptyState>
         </>
       )}
     </AppScreen>
   );
 }
+
+const styles = StyleSheet.create({
+  art: { alignItems: 'center', marginTop: spacing.xl },
+  pill: { alignItems: 'center' },
+});

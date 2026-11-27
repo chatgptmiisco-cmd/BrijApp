@@ -8,10 +8,11 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { radius, spacing } from '@mera-braj/design-tokens';
+import { CheckCircle2, CircleAlert, Info } from 'lucide-react-native';
+import { elevation, radius, spacing } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -59,6 +60,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         ? colors.success
         : colors.primary;
 
+  const ToastIcon =
+    message?.tone === 'error' ? CircleAlert : message?.tone === 'success' ? CheckCircle2 : Info;
+
   return (
     <ToastContext.Provider value={api}>
       {children}
@@ -72,10 +76,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           pointerEvents="none"
           style={[
             styles.toast,
-            { bottom: insets.bottom + 96, backgroundColor: colors.card, borderColor: accent },
+            { bottom: insets.bottom + 96, backgroundColor: colors.card, shadowColor: colors.text },
           ]}
         >
-          <AppText weight="semibold">{message.text}</AppText>
+          <ToastIcon size={20} color={accent} strokeWidth={2.25} />
+          <AppText variant="small" weight="semibold" style={styles.text}>
+            {message.text}
+          </AppText>
         </Animated.View>
       ) : null}
     </ToastContext.Provider>
@@ -93,9 +100,20 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: spacing.lg,
     right: spacing.lg,
-    borderRadius: radius.md,
-    borderWidth: 1.5,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    borderRadius: radius.xl,
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
+    ...Platform.select({
+      ios: {
+        shadowOpacity: elevation.card.shadowOpacity,
+        shadowRadius: elevation.card.shadowRadius * 1.5,
+        shadowOffset: { width: 0, height: elevation.card.shadowOffsetY },
+      },
+      default: { elevation: 6 },
+    }),
   },
+  text: { flex: 1 },
 });

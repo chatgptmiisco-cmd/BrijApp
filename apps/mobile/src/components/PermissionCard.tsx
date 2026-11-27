@@ -1,7 +1,8 @@
-import { Modal, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { type LucideIcon } from 'lucide-react-native';
 import { radius, spacing } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
+import { BottomSheet } from '@/components/BottomSheet';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -35,48 +36,30 @@ export function PermissionCard({
 }: PermissionCardProps) {
   const { colors } = useTheme();
   return (
-    <Modal
-      visible={visible}
-      transparent
-      animationType="fade"
-      onRequestClose={onSecondary}
-      statusBarTranslucent
-    >
-      <View style={[styles.scrim, { backgroundColor: colors.overlay }]}>
-        <View
-          accessibilityViewIsModal
-          style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}
-        >
-          <View style={[styles.badge, { backgroundColor: colors.surface }]}>
-            <Icon size={30} color={colors.primary} strokeWidth={1.8} />
-          </View>
-          <AppText variant="subtitle" accessibilityRole="header">
-            {title}
-          </AppText>
-          <AppText color="textSecondary">{body}</AppText>
-          {note ? (
-            <AppText variant="small" color="textSecondary">
-              {note}
-            </AppText>
-          ) : null}
-          <View style={styles.actions}>
-            <PrimaryButton label={primaryLabel} onPress={onPrimary} />
-            {secondaryLabel && onSecondary ? (
-              <SecondaryButton label={secondaryLabel} onPress={onSecondary} />
-            ) : null}
-          </View>
-        </View>
+    <BottomSheet visible={visible} onClose={onSecondary ?? (() => undefined)} title={title}>
+      <View style={[styles.badge, { backgroundColor: colors.primarySoft }]}>
+        <Icon size={28} color={colors.primary} strokeWidth={1.8} />
       </View>
-    </Modal>
+      <AppText color="textSecondary">{body}</AppText>
+      {note ? (
+        <AppText variant="small" color="textSecondary">
+          {note}
+        </AppText>
+      ) : null}
+      <View style={styles.actions}>
+        <PrimaryButton label={primaryLabel} onPress={onPrimary} />
+        {secondaryLabel && onSecondary ? (
+          <SecondaryButton label={secondaryLabel} onPress={onSecondary} />
+        ) : null}
+      </View>
+    </BottomSheet>
   );
 }
 
 const styles = StyleSheet.create({
-  scrim: { flex: 1, justifyContent: 'center', padding: spacing.xl },
-  card: { borderRadius: radius.lg, borderWidth: 1, padding: spacing.xl, gap: spacing.md },
   badge: {
-    width: 60,
-    height: 60,
+    width: 56,
+    height: 56,
     borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',

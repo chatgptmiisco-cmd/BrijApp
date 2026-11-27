@@ -1,23 +1,40 @@
 import { useFocusEffect, useRouter } from 'expo-router';
-import { Footprints } from 'lucide-react-native';
-import { useCallback, useEffect, useState } from 'react';
+import {
+  ChevronDown,
+  ChevronUp,
+  Ellipsis,
+  Footprints,
+  History,
+  Info,
+  PencilLine,
+  Trash2,
+  TriangleAlert,
+} from 'lucide-react-native';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { intlLocaleFor } from '@mera-braj/i18n';
-import { radius, spacing } from '@mera-braj/design-tokens';
-import { AppHeader } from '@/components/AppHeader';
+import { mix, radius, spacing } from '@mera-braj/design-tokens';
+import { LargeTitle } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
-import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
+import { BottomSheet } from '@/components/BottomSheet';
+import { DestructiveButton, GhostButton, PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { SpiritualCard } from '@/components/Cards';
-import { ConfirmationDialog } from '@/components/ConfirmationDialog';
 import { FormInput } from '@/components/FormInput';
+import { ImmersiveCard } from '@/components/ImmersiveCard';
+import { ListGroup, ListRow } from '@/components/ListGroup';
+import { PressableScale } from '@/components/PressableScale';
+import { StatusPill } from '@/components/StatusPill';
 import { useToast } from '@/components/Toast';
-import { canDiscard } from './session-machine';
+import { useEntering } from '@/theme/motion';
 import { useYatraStore } from '@/stores/yatra-store';
 import { useTheme } from '@/theme/ThemeProvider';
+import { canDiscard } from './session-machine';
 import { formatDuration, formatKm, signalQuality } from './format';
 import { useStartJourney } from './StartJourney';
+import { TrackTrace } from './TrackTrace';
 import { type SessionRow } from './yatra-persistence';
 import { readPermissionSnapshot, yatraRecorder } from './yatra-recorder';
 
@@ -32,10 +49,40 @@ const STATE_KEY: Record<string, string> = {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <View style={styles.stat} accessible accessibilityLabel={`${label}: ${value}`}>
-      <AppText variant="small" color="textSecondary">
+      <AppText variant="caption" weight="semibold" color="textSecondary" numberOfLines={2}>
         {label}
       </AppText>
-      <AppText variant="title">{value}</AppText>
+      <AppText variant="subtitle">{value}</AppText>
+    </View>
+  );
+}
+
+/** Collapsible statistics: closed by default so the screen stays calm while walking. */
+function DetailsPanel({ title, children }: { title: string; children: ReactNode }) {
+  const { colors } = useTheme();
+  const [open, setOpen] = useState(false);
+  const Chevron = open ? ChevronUp : ChevronDown;
+  return (
+    <View style={[styles.details, { backgroundColor: colors.card }]}>
+      <PressableScale
+        onPress={() => setOpen((v) => !v)}
+        feedback
+        scaleTo={0.99}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityLabel={title}
+        style={styles.detailsHeader}
+      >
+        <AppText variant="body" weight="semibold" style={styles.grow}>
+          {title}
+        </AppText>
+        <Chevron size={18} color={colors.textSecondary} />
+      </PressableScale>
+      {open ? (
+        <Animated.View entering={FadeIn.duration(180)} style={styles.detailsBody}>
+          {children}
+        </Animated.View>
+      ) : null}
     </View>
   );
 }
@@ -53,7 +100,7 @@ function ActiveJourney({
   const toast = useToast();
   const refresh = useYatraStore((s) => s.refresh);
   const refreshOpen = useYatraStore((s) => s.refreshOpen);
-  const [confirmDiscard, setConfirmDiscard] = useState(false);
+  const [sheet, setSheet] = useState<null | 'options' | 'confirm'>(null);
   const [busy, setBusy] = useState(false);
   const [now, setNow] = useState(() => Date.now());
 
@@ -80,6 +127,9 @@ function ActiveJourney({
         ? 'yatra.signalDegraded'
         : 'yatra.signalNone',
   );
+  const signalTone = quality === 'good' ? 'success' : quality === 'degraded' ? 'warning' : 'neutral';
+  const recording = session.state === 'RECORDING';
+  const resumable = session.state === 'PAUSED' || session.state === 'INTERRUPTED';
 
   const run = async (task: () => Promise<unknown>) => {
     setBusy(true);
@@ -98,90 +148,152 @@ function ActiveJourney({
       if (!ok) toast.show(t('yatra.startFailed'), 'error');
     });
 
+  const finish = () =>
+    run(async () => {
+      await yatraRecorder.beginFinish(session);
+      router.push('/journey/review');
+    });
+
   return (
     <View style={styles.gap}>
-      <SpiritualCard>
-        <View style={styles.chipRow}>
-          <View
-            style={[styles.state, { backgroundColor: colors.surface, borderColor: colors.border }]}
-          >
-            <AppText variant="small" weight="semibold" color="primary">
-              {t(STATE_KEY[session.state] ?? 'yatra.recording')}
-            </AppText>
-          </View>
-          <AppText variant="small" color="textSecondary" numberOfLines={1} style={styles.grow}>
-            {session.name}
-          </AppText>
-        </View>
-        <View style={styles.statsRow}>
-          <Stat
-            label={t('yatra.distanceLabel')}
-            value={t('yatra.km', { value: formatKm(session.distanceM, intl) })}
-          />
-          <Stat label={t('yatra.timeLabel')} value={formatDuration(session.activeMs)} />
-        </View>
-        {session.state === 'RECORDING' ? (
-          <AppText variant="small" color="textSecondary" accessibilityLiveRegion="polite">
-            {t('yatra.signalLabel')}: {signalText}
-          </AppText>
+      <View style={styles.pills}>
+        <StatusPill label={t(STATE_KEY[session.state] ?? 'yatra.recording')} tone="primary" />
+        {recording ? (
+          <StatusPill label={`${t('yatra.signalLabel')}: ${signalText}`} tone={signalTone} />
         ) : null}
-        {session.uncertain ? (
-          <AppText variant="small" color="warning">
+      </View>
+      <AppText variant="small" color="textSecondary" numberOfLines={1}>
+        {session.name}
+      </AppText>
+
+      <View
+        style={styles.metrics}
+        accessible
+        accessibilityLabel={`${t('yatra.distanceLabel')}: ${t('yatra.km', { value: formatKm(session.distanceM, intl) })}. ${t('yatra.timeLabel')}: ${formatDuration(session.activeMs)}`}
+        accessibilityLiveRegion="polite"
+      >
+        <View>
+          <AppText variant="caption" weight="semibold" color="textSecondary">
+            {t('yatra.distanceLabel')}
+          </AppText>
+          <AppText variant="metric">{t('yatra.km', { value: formatKm(session.distanceM, intl) })}</AppText>
+        </View>
+        <View>
+          <AppText variant="caption" weight="semibold" color="textSecondary">
+            {t('yatra.timeLabel')}
+          </AppText>
+          <AppText variant="headline">{formatDuration(session.activeMs)}</AppText>
+        </View>
+      </View>
+
+      {session.uncertain ? (
+        <View
+          style={[styles.gap_note, { backgroundColor: mix(colors.card, colors.warning, 0.12) }]}
+          accessibilityRole="alert"
+        >
+          <TriangleAlert size={18} color={colors.warning} />
+          <AppText variant="small" style={styles.grow}>
             {t('yatra.gapNote')}
           </AppText>
+        </View>
+      ) : null}
+
+      <TrackTrace ownerId={session.ownerId} sessionId={session.id} pointVersion={session.acceptedCount} />
+
+      <View style={styles.controls}>
+        {recording ? (
+          <SecondaryButton
+            label={t('yatra.pause')}
+            disabled={busy}
+            style={styles.controlSide}
+            onPress={() => void run(() => yatraRecorder.pause(session))}
+          />
         ) : null}
+        {resumable ? (
+          <PrimaryButton
+            label={t('yatra.resume')}
+            disabled={busy}
+            style={styles.controlMain}
+            onPress={() => void resume()}
+          />
+        ) : null}
+        {session.state === 'FINISHING' ? (
+          <PrimaryButton
+            label={t('yatra.save')}
+            style={styles.controlMain}
+            onPress={() => router.push('/journey/review')}
+          />
+        ) : resumable ? (
+          <SecondaryButton
+            label={t('yatra.finish')}
+            disabled={busy}
+            style={styles.controlSide}
+            onPress={() => void finish()}
+          />
+        ) : (
+          <PrimaryButton
+            label={t('yatra.finish')}
+            disabled={busy}
+            style={styles.controlMain}
+            onPress={() => void finish()}
+          />
+        )}
+      </View>
+
+      <DetailsPanel title={t('ui.details')}>
+        <Stat label={t('yatra.signalLabel')} value={signalText} />
+        <Stat label={t('ui.pathPoints', { count: session.acceptedCount })} value={String(session.acceptedCount)} />
         {session.state === 'INTERRUPTED' ? (
           <AppText variant="small" color="textSecondary">
             {t('yatra.recoveredBody')}
           </AppText>
         ) : null}
-        {foregroundOnly && session.state === 'RECORDING' ? (
+        {foregroundOnly && recording ? (
           <AppText variant="small" color="textSecondary">
             {t('yatra.foregroundOnlyNote')}
           </AppText>
         ) : null}
-      </SpiritualCard>
+      </DetailsPanel>
 
-      {session.state === 'RECORDING' ? (
-        <SecondaryButton
-          label={t('yatra.pause')}
-          disabled={busy}
-          onPress={() => void run(() => yatraRecorder.pause(session))}
-        />
-      ) : null}
-      {session.state === 'PAUSED' || session.state === 'INTERRUPTED' ? (
-        <PrimaryButton label={t('yatra.resume')} disabled={busy} onPress={() => void resume()} />
-      ) : null}
-      {session.state === 'FINISHING' ? (
-        <PrimaryButton label={t('yatra.save')} onPress={() => router.push('/journey/review')} />
-      ) : (
-        <PrimaryButton
-          label={t('yatra.finish')}
-          disabled={busy}
-          onPress={() =>
-            void run(async () => {
-              await yatraRecorder.beginFinish(session);
-              router.push('/journey/review');
-            })
-          }
-        />
-      )}
       {canDiscard(session.state) ? (
-        <SecondaryButton label={t('yatra.discard')} onPress={() => setConfirmDiscard(true)} />
+        <GhostButton
+          label={t('ui.moreOptions')}
+          icon={<Ellipsis size={18} color={colors.primary} />}
+          onPress={() => setSheet('options')}
+        />
       ) : null}
 
-      <ConfirmationDialog
-        visible={confirmDiscard}
+      <BottomSheet
+        visible={sheet === 'options'}
+        onClose={() => setSheet(null)}
+        title={t('ui.moreOptions')}
+      >
+        <ListGroup>
+          <ListRow
+            icon={Trash2}
+            title={t('yatra.discard')}
+            destructive
+            onPress={() => setSheet('confirm')}
+          />
+        </ListGroup>
+      </BottomSheet>
+
+      <BottomSheet
+        visible={sheet === 'confirm'}
+        onClose={() => setSheet(null)}
         title={t('yatra.discardTitle')}
-        message={t('yatra.discardBody')}
-        confirmLabel={t('yatra.discard')}
-        cancelLabel={t('common.cancel')}
-        onCancel={() => setConfirmDiscard(false)}
-        onConfirm={() => {
-          setConfirmDiscard(false);
-          void run(() => yatraRecorder.discard(session));
-        }}
-      />
+      >
+        <AppText color="textSecondary">{t('yatra.discardBody')}</AppText>
+        <DestructiveButton
+          label={t('yatra.discard')}
+          icon={<Trash2 size={18} color={colors.error} />}
+          onPress={() => {
+            setSheet(null);
+            void run(() => yatraRecorder.discard(session));
+          }}
+        />
+        <SecondaryButton label={t('ui.keepRecording')} onPress={() => setSheet(null)} />
+      </BottomSheet>
     </View>
   );
 }
@@ -190,36 +302,47 @@ function StartPanel({ onForegroundOnly }: { onForegroundOnly: (v: boolean) => vo
   const { t } = useTranslation();
   const { colors } = useTheme();
   const [name, setName] = useState('');
+  const [whyOpen, setWhyOpen] = useState(false);
   const { begin, modal, starting } = useStartJourney(name, onForegroundOnly);
 
   return (
     <View style={styles.gap}>
-      <SpiritualCard>
-        <AppText variant="subtitle">{t('yatra.startTitle')}</AppText>
-        <AppText color="textSecondary">{t('yatra.startIntro')}</AppText>
-        <FormInput
-          label={t('yatra.nameLabel')}
-          value={name}
-          onChangeText={setName}
-          maxLength={120}
-          placeholder={t('yatra.defaultName')}
-        />
-        <AppText variant="small" color="textSecondary">
-          {t('yatra.whyLocation')}
-        </AppText>
-      </SpiritualCard>
+      <ImmersiveCard
+        variant="brand"
+        art="feather"
+        height={148}
+        title={t('ui.yatraIntroTitle')}
+        subtitle={t('ui.yatraIntroBody')}
+      />
+      <FormInput
+        label={t('yatra.nameLabel')}
+        value={name}
+        onChangeText={setName}
+        maxLength={120}
+        placeholder={t('yatra.defaultName')}
+      />
       <PrimaryButton
         label={t('home.startParikrama')}
-        icon={<Footprints size={22} color={colors.onPrimary} />}
+        icon={<Footprints size={20} color={colors.onPrimary} />}
         onPress={begin}
         loading={starting}
       />
+      <GhostButton
+        label={t('ui.whyLocationLink')}
+        icon={<Info size={16} color={colors.primary} />}
+        onPress={() => setWhyOpen(true)}
+      />
+      <BottomSheet visible={whyOpen} onClose={() => setWhyOpen(false)} title={t('ui.whyLocationTitle')}>
+        <AppText color="textSecondary">{t('yatra.whyLocation')}</AppText>
+        <AppText color="textSecondary">{t('yatra.startIntro')}</AppText>
+        <SecondaryButton label={t('common.close')} onPress={() => setWhyOpen(false)} />
+      </BottomSheet>
       {modal}
     </View>
   );
 }
 
-/** The Yatra tab: start a journey, or control the one in progress. */
+/** The Yatra tab: begin a journey, or watch and control the one in progress. */
 export function YatraScreen() {
   const { t } = useTranslation();
   const { language } = useTheme();
@@ -229,6 +352,7 @@ export function YatraScreen() {
   const refresh = useYatraStore((s) => s.refresh);
   const [foregroundOnly, setForegroundOnly] = useState(false);
   const intl = intlLocaleFor(language);
+  const enter = useEntering();
 
   useFocusEffect(
     useCallback(() => {
@@ -238,44 +362,52 @@ export function YatraScreen() {
 
   return (
     <AppScreen>
-      <AppHeader title={t('modules.yatra.name')} />
-      {open ? (
-        <ActiveJourney session={open} foregroundOnly={foregroundOnly} />
-      ) : (
-        <StartPanel onForegroundOnly={setForegroundOnly} />
-      )}
+      <LargeTitle title={t('modules.yatra.name')} />
+      <Animated.View entering={enter(0)}>
+        {open ? (
+          <ActiveJourney session={open} foregroundOnly={foregroundOnly} />
+        ) : (
+          <StartPanel onForegroundOnly={setForegroundOnly} />
+        )}
+      </Animated.View>
 
-      {stats.savedCount > 0 ? (
-        <SpiritualCard style={styles.statsCard}>
-          <View style={styles.statsRow}>
-            <Stat label={t('yatra.statsSaved')} value={String(stats.savedCount)} />
-            <Stat label={t('yatra.statsCompleted')} value={String(stats.completedCount)} />
-          </View>
-          <View style={styles.statsRow}>
-            <Stat
-              label={t('yatra.statsGps')}
-              value={t('yatra.km', { value: formatKm(stats.gpsDistanceM, intl) })}
-            />
-            <Stat
-              label={t('yatra.statsManual')}
-              value={t('yatra.km', { value: formatKm(stats.manualDistanceM, intl) })}
-            />
-          </View>
-        </SpiritualCard>
+      {!open && stats.savedCount > 0 ? (
+        <Animated.View entering={enter(1)}>
+          <SpiritualCard tone="tinted" style={styles.statsCard}>
+            <View style={styles.statsRow}>
+              <Stat label={t('yatra.statsSaved')} value={String(stats.savedCount)} />
+              <Stat label={t('yatra.statsCompleted')} value={String(stats.completedCount)} />
+            </View>
+            <View style={styles.statsRow}>
+              <Stat
+                label={t('yatra.statsGps')}
+                value={t('yatra.km', { value: formatKm(stats.gpsDistanceM, intl) })}
+              />
+              <Stat
+                label={t('yatra.statsManual')}
+                value={t('yatra.km', { value: formatKm(stats.manualDistanceM, intl) })}
+              />
+            </View>
+          </SpiritualCard>
+        </Animated.View>
       ) : null}
 
-      <View style={styles.links}>
-        <SecondaryButton
-          label={t('yatra.historyCta')}
-          onPress={() => router.push('/journey/history')}
-        />
-        {!open ? (
-          <SecondaryButton
-            label={t('yatra.manualCta')}
-            onPress={() => router.push('/journey/manual')}
+      <Animated.View entering={enter(2)} style={styles.links}>
+        <ListGroup>
+          <ListRow
+            icon={History}
+            title={t('yatra.historyCta')}
+            onPress={() => router.push('/journey/history')}
           />
-        ) : null}
-      </View>
+          {!open ? (
+            <ListRow
+              icon={PencilLine}
+              title={t('yatra.manualCta')}
+              onPress={() => router.push('/journey/manual')}
+            />
+          ) : null}
+        </ListGroup>
+      </Animated.View>
     </AppScreen>
   );
 }
@@ -283,20 +415,28 @@ export function YatraScreen() {
 const styles = StyleSheet.create({
   gap: { gap: spacing.md },
   grow: { flex: 1 },
-  chipRow: {
+  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  metrics: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginVertical: spacing.xs },
+  gap_note: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    marginBottom: spacing.sm,
+    borderRadius: radius.lg,
+    padding: spacing.md,
   },
-  state: {
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 4,
+  controls: { flexDirection: 'row', gap: spacing.md },
+  controlMain: { flex: 1.4 },
+  controlSide: { flex: 1 },
+  details: { borderRadius: radius.xl, overflow: 'hidden' },
+  detailsHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 52,
+    paddingHorizontal: spacing.lg,
   },
-  statsRow: { flexDirection: 'row', gap: spacing.md, marginVertical: spacing.sm },
+  detailsBody: { gap: spacing.md, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg },
+  statsRow: { flexDirection: 'row', gap: spacing.md },
   stat: { flex: 1, gap: 2 },
-  statsCard: { marginTop: spacing.lg },
-  links: { gap: spacing.sm, marginTop: spacing.lg },
+  statsCard: { marginTop: spacing.lg, gap: spacing.md },
+  links: { marginTop: spacing.lg },
 });

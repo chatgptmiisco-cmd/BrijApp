@@ -1,32 +1,71 @@
 import { useRouter } from 'expo-router';
-import { Footprints } from 'lucide-react-native';
+import { ChevronRight } from 'lucide-react-native';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { intlLocaleFor } from '@mera-braj/i18n';
-import { spacing } from '@mera-braj/design-tokens';
+import { radius, spacing } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
 import { PressableScale } from '@/components/PressableScale';
-import { formatKm } from '@/features/yatra/format';
+import { formatDuration, formatKm } from '@/features/yatra/format';
 import { useYatraStore } from '@/stores/yatra-store';
+import { useMotion } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
 
 /**
- * Persistent dock above the tab bar for ACTIVE activity, so it stays visible on every tab and
- * never depends on the screen that started it. Today it shows the journey-in-progress banner;
- * the audio mini player (Phase 07) will sit alongside it. It renders nothing when idle and shows
- * only real stored state — no placeholders. Recording itself lives in `core/`, not here, so
- * switching tabs can never interrupt it.
+ * Persistent dock above the tab bar for ACTIVE activity. Each activity is one compact strip; strips
+ * stack with a small gap, so a recording strip and (Phase 07) an audio strip coexist without
+ * overlapping any screen content: the dock is part of the tab bar's own layout, not an overlay.
+ * It renders nothing when idle and shows only real stored state.
  */
 export function ActivityDock() {
+  const open = useYatraStore((s) => s.open);
+  if (!open) return null;
   return (
-    <View>
-      <JourneyStatusBanner />
+    <View style={styles.dock}>
+      <JourneyStrip />
     </View>
   );
 }
 
-function JourneyStatusBanner() {
+function PulseDot({ active }: { active: boolean }) {
+  const { colors } = useTheme();
+  const { reduced } = useMotion();
+  const opacity = useSharedValue(1);
+
+  useEffect(() => {
+    if (active && !reduced) {
+      opacity.set(
+        withRepeat(
+          withSequence(
+            withTiming(0.25, { duration: 700, easing: Easing.inOut(Easing.ease) }),
+            withTiming(1, { duration: 700, easing: Easing.inOut(Easing.ease) }),
+          ),
+          -1,
+        ),
+      );
+    } else {
+      opacity.set(1);
+    }
+  }, [active, reduced, opacity]);
+
+  const style = useAnimatedStyle(() => ({ opacity: opacity.value }));
+  return (
+    <Animated.View
+      style={[styles.dot, { backgroundColor: active ? colors.onPrimary : colors.onPrimary }, style]}
+    />
+  );
+}
+
+function JourneyStrip() {
   const { t } = useTranslation();
   const { colors, language } = useTheme();
   const router = useRouter();
@@ -34,7 +73,7 @@ function JourneyStatusBanner() {
   const refreshOpen = useYatraStore((s) => s.refreshOpen);
   const recording = open?.state === 'RECORDING';
 
-  // keep the banner truthful on every tab while a journey is recording
+  // keep the strip truthful on every tab while a journey is recording
   useEffect(() => {
     if (!recording) return;
     const id = setInterval(() => void refreshOpen(), 3000);
@@ -51,33 +90,39 @@ function JourneyStatusBanner() {
           ? t('yatra.interruptedState')
           : t('yatra.reviewTitle');
   const km = t('yatra.km', { value: formatKm(open.distanceM, intlLocaleFor(language)) });
+  const time = formatDuration(open.activeMs);
 
   return (
     <PressableScale
       onPress={() => router.navigate('/yatra')}
       accessibilityRole="button"
-      accessibilityLabel={`${label}. ${km}`}
+      accessibilityLabel={`${label}. ${km}. ${time}`}
       accessibilityLiveRegion="polite"
-      style={[styles.banner, { backgroundColor: colors.primary }]}
+      style={[styles.strip, { backgroundColor: colors.primary }]}
     >
-      <Footprints size={20} color={colors.onPrimary} />
-      <AppText weight="semibold" color="onPrimary" style={styles.grow} numberOfLines={1}>
+      <PulseDot active={recording} />
+      <AppText variant="small" weight="bold" color="onPrimary" numberOfLines={1} maxScale={1.3}>
         {label}
       </AppText>
-      <AppText weight="semibold" color="onPrimary">
-        {km}
+      <View style={styles.grow} />
+      <AppText variant="small" weight="semibold" color="onPrimary" numberOfLines={1} maxScale={1.3}>
+        {km} · {time}
       </AppText>
+      <ChevronRight size={16} color={colors.onPrimary} />
     </PressableScale>
   );
 }
 
 const styles = StyleSheet.create({
-  banner: {
+  dock: { gap: spacing.sm, paddingHorizontal: spacing.md, paddingTop: spacing.sm },
+  strip: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    minHeight: 48,
+    minHeight: 44,
     paddingHorizontal: spacing.lg,
+    borderRadius: radius.lg,
   },
   grow: { flex: 1 },
+  dot: { width: 8, height: 8, borderRadius: 4 },
 });

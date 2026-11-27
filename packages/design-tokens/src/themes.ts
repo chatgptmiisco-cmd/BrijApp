@@ -17,6 +17,12 @@ export interface ThemeColors {
   card: string;
   /** Muted fill (chips, inputs, skeletons, selected rows). */
   surface: string;
+  /** Faint tint of the primary colour: selected states, soft badges, quiet icon wells. */
+  primarySoft: string;
+  /** Faint tint of the accent colour: illustrated tiles and decorative washes. */
+  accentSoft: string;
+  /** Hairline between rows of a grouped list (lighter than `border`). */
+  separator: string;
   primary: string;
   onPrimary: string;
   /** Decorative gold/rose/olive accent. Not for body text. */
@@ -46,6 +52,8 @@ export interface Theme {
     readonly card: readonly [string, string];
     /** Primary call-to-action fill. */
     readonly primary: readonly [string, string];
+    /** Rich brand wash for hero and immersive surfaces (text on it uses `onHero`). */
+    readonly brand: readonly [string, string];
   };
 }
 
@@ -66,6 +74,9 @@ function lightTheme(
       background: bg,
       card,
       surface,
+      primarySoft: mix(bg, primary, 0.08),
+      accentSoft: mix(bg, accent, 0.3),
+      separator: mix(bg, ink, 0.09),
       primary,
       onPrimary: bg,
       accent,
@@ -83,6 +94,7 @@ function lightTheme(
       hero: [withAlpha(ink, 0), withAlpha(ink, 0.78)],
       card: [card, surface],
       primary: [primary, mix(primary, ink, 0.32)],
+      brand: [mix(primary, ink, 0.12), mix(primary, ink, 0.62)],
     },
   };
 }
@@ -117,6 +129,9 @@ const shyam: Theme = (() => {
       background: bg,
       card: cardColor,
       surface: mix(bg, cardColor, 0.55),
+      primarySoft: mix(bg, gold, 0.14),
+      accentSoft: mix(bg, steel, 0.22),
+      separator: mix(bg, cream, 0.1),
       primary: gold,
       onPrimary: bg,
       accent: steel,
@@ -134,6 +149,7 @@ const shyam: Theme = (() => {
       hero: [withAlpha(bg, 0), withAlpha(bg, 0.88)],
       card: [cardColor, mix(bg, cardColor, 0.55)],
       primary: [gold, mix(gold, '#8A6F2E', 0.5)],
+      brand: [mix(cardColor, '#2F4A86', 0.45), mix(bg, '#000000', 0.25)],
     },
   };
 })();

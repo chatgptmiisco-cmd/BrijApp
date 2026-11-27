@@ -1,11 +1,13 @@
-import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
+import { openDatabaseAsync } from 'expo-sqlite';
 import { MIGRATIONS } from './migration-list';
 import { runMigrations, type MigrationResult } from './migrations';
+import { serializeDatabase, type AppDatabase } from './serialized-db';
 
 const DATABASE_NAME = 'mera-braj.db';
 
 export interface OpenDatabase {
-  readonly db: SQLiteDatabase;
+  /** The one shared connection behind a single lock (see serialized-db.ts). */
+  readonly db: AppDatabase;
   readonly migration: MigrationResult;
 }
 
@@ -27,9 +29,14 @@ export function getDatabase(): Promise<OpenDatabase> {
 }
 
 async function open(): Promise<OpenDatabase> {
-  const db = await openDatabaseAsync(DATABASE_NAME);
-  // Foreign keys are a per-connection setting in SQLite and are off by default.
-  await db.execAsync('PRAGMA foreign_keys = ON;');
+  const raw = await openDatabaseAsync(DATABASE_NAME);
+  // Per-connection settings. WAL lets readers and a writer coexist; the busy timeout makes a second
+  // connection (for example the OS-started background location runtime) WAIT instead of failing at once
+  // with "database is locked". Foreign keys are off by default in SQLite.
+  await raw.execAsync('PRAGMA journal_mode = WAL;');
+  await raw.execAsync('PRAGMA busy_timeout = 5000;');
+  await raw.execAsync('PRAGMA foreign_keys = ON;');
+  const db = serializeDatabase(raw);
   const migration = await runMigrations(db, MIGRATIONS);
   return { db, migration };
 }

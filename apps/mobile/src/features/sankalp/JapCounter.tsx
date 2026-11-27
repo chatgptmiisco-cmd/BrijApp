@@ -1,3 +1,4 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
   useAnimatedStyle,
@@ -8,6 +9,7 @@ import Animated, {
 import { useTranslation } from 'react-i18next';
 import { spacing } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
+import { ProgressRing } from '@/components/Progress';
 import { useToast } from '@/components/Toast';
 import { PressableScale } from '@/components/PressableScale';
 import { haptic } from '@/core/haptics';
@@ -31,7 +33,7 @@ interface JapCounterProps {
  */
 export function JapCounter({ goalId, total, disabled }: JapCounterProps) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, theme } = useTheme();
   const toast = useToast();
   const log = useSankalpStore((s) => s.log);
   const { reduced, spring } = useMotion();
@@ -51,33 +53,48 @@ export function JapCounter({ goalId, total, disabled }: JapCounterProps) {
 
   return (
     <View style={styles.wrap}>
-      <Animated.View style={bead}>
-        <PressableScale
-          onPress={onTap}
-          disabled={disabled}
-          scaleTo={0.94}
-          accessibilityRole="button"
-          accessibilityLabel={t('sankalp.japTap')}
-          accessibilityHint={t('sankalp.japTapHint')}
-          accessibilityValue={{ text: t('sankalp.japBeads', { n: beadsInCurrent }) }}
-          style={[
-            styles.button,
-            {
-              backgroundColor: colors.primary,
-              borderColor: colors.accent,
-              opacity: disabled ? 0.5 : 1,
-            },
-          ]}
+      <View style={styles.stage}>
+        <View
+          pointerEvents="none"
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={[styles.halo, { backgroundColor: colors.accentSoft }]}
         >
-          <AppText variant="display" color="onPrimary" accessibilityElementsHidden>
-            {beadsInCurrent}
-          </AppText>
-          <AppText variant="small" color="onPrimary" accessibilityElementsHidden>
-            {t('sankalp.japTap')}
-          </AppText>
-        </PressableScale>
-      </Animated.View>
-      <AppText weight="semibold" accessibilityLiveRegion="polite">
+          <ProgressRing
+            value={beadsInCurrent / 108}
+            size={HALO}
+            strokeWidth={8}
+            label={t('sankalp.japBeads', { n: beadsInCurrent })}
+          />
+        </View>
+        <Animated.View style={bead}>
+          <PressableScale
+            onPress={onTap}
+            disabled={disabled}
+            scaleTo={0.94}
+            accessibilityRole="button"
+            accessibilityLabel={t('sankalp.japTap')}
+            accessibilityHint={t('sankalp.japTapHint')}
+            accessibilityValue={{ text: t('sankalp.japBeads', { n: beadsInCurrent }) }}
+            style={[styles.button, { borderColor: colors.accentSoft, opacity: disabled ? 0.5 : 1 }]}
+          >
+            <LinearGradient
+              colors={theme.gradients.primary}
+              start={{ x: 0.2, y: 0 }}
+              end={{ x: 0.8, y: 1 }}
+              style={styles.fill}
+            >
+              <AppText variant="metric" color="onPrimary" accessibilityElementsHidden>
+                {beadsInCurrent}
+              </AppText>
+              <AppText variant="small" color="onPrimary" accessibilityElementsHidden>
+                {t('sankalp.japTap')}
+              </AppText>
+            </LinearGradient>
+          </PressableScale>
+        </Animated.View>
+      </View>
+      <AppText variant="bodyLarge" weight="semibold" accessibilityLiveRegion="polite">
         {t('sankalp.japMala', { n: malas + 1 })} · {t('sankalp.japBeads', { n: beadsInCurrent })}
       </AppText>
       <AppText variant="small" color="textSecondary">
@@ -87,14 +104,26 @@ export function JapCounter({ goalId, total, disabled }: JapCounterProps) {
   );
 }
 
+const HALO = 264;
+const BUTTON = 216;
+
 const styles = StyleSheet.create({
   wrap: { alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.lg },
-  button: {
-    width: 220,
-    height: 220,
-    borderRadius: 110,
-    borderWidth: 4,
+  stage: { width: HALO, height: HALO, alignItems: 'center', justifyContent: 'center' },
+  halo: {
+    position: 'absolute',
+    width: HALO,
+    height: HALO,
+    borderRadius: HALO / 2,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  button: {
+    width: BUTTON,
+    height: BUTTON,
+    borderRadius: BUTTON / 2,
+    borderWidth: 6,
+    overflow: 'hidden',
+  },
+  fill: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 });

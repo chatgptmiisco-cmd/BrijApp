@@ -32,16 +32,25 @@ export default function IntroStep() {
       ctaLabel={t('onboarding.next')}
       onCta={() => router.push('/start')}
     >
-      <View style={styles.list}>
-        {points.map(({ icon: Icon, title, body }) => (
-          <View key={title} style={styles.row} accessible accessibilityLabel={`${title}. ${body}`}>
-            <View style={[styles.iconWrap, { backgroundColor: colors.surface }]}>
-              <Icon size={24} color={colors.primary} />
+      <View>
+        {points.map(({ icon: Icon, title, body }, index) => (
+          <View key={title}>
+            <View style={styles.row} accessible accessibilityLabel={`${title}. ${body}`}>
+              <View style={[styles.iconWrap, { backgroundColor: colors.primarySoft }]}>
+                <Icon size={22} color={colors.primary} strokeWidth={2} />
+              </View>
+              <View style={styles.text}>
+                <AppText variant="bodyLarge" weight="semibold">
+                  {title}
+                </AppText>
+                <AppText variant="small" color="textSecondary">
+                  {body}
+                </AppText>
+              </View>
             </View>
-            <View style={styles.text}>
-              <AppText weight="semibold">{title}</AppText>
-              <AppText color="textSecondary">{body}</AppText>
-            </View>
+            {index < points.length - 1 ? (
+              <View style={[styles.separator, { backgroundColor: colors.separator }]} />
+            ) : null}
           </View>
         ))}
       </View>
@@ -50,14 +59,19 @@ export default function IntroStep() {
 }
 
 const styles = StyleSheet.create({
-  list: { gap: spacing.xl },
-  row: { flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' },
+  row: {
+    flexDirection: 'row',
+    gap: spacing.lg,
+    alignItems: 'flex-start',
+    paddingVertical: spacing.lg,
+  },
   iconWrap: {
     width: 48,
     height: 48,
-    borderRadius: radius.pill,
+    borderRadius: radius.lg,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  text: { flex: 1, gap: 2 },
+  text: { flex: 1, gap: spacing.xxs },
+  separator: { height: StyleSheet.hairlineWidth, marginLeft: 48 + spacing.lg },
 });

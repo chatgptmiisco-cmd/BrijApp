@@ -1,7 +1,8 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
-import { Footprints } from 'lucide-react-native';
+import { ChevronRight, Footprints } from 'lucide-react-native';
 import { useState } from 'react';
-import { FlatList, Share, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { ScrollView, Share, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { randomUUID } from 'expo-crypto';
 import { intlLocaleFor } from '@mera-braj/i18n';
@@ -11,6 +12,9 @@ import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { SpiritualCard } from '@/components/Cards';
+import { ListGroup } from '@/components/ListGroup';
+import { SkeletonLoader } from '@/components/Progress';
+import { StatusPill } from '@/components/StatusPill';
 import { ConfirmationDialog } from '@/components/ConfirmationDialog';
 import { FormInput } from '@/components/FormInput';
 import { PressableScale } from '@/components/PressableScale';
@@ -22,6 +26,7 @@ import { getDatabase } from '@/core/storage/database';
 import { localDateOf } from '@/features/sankalp/dates';
 import { deviceTimeZone } from '@/stores/sankalp-store';
 import { useYatraStore } from '@/stores/yatra-store';
+import { useEntering } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
 import { formatDuration, formatJourneyDate, formatKm, parseKm, parseManualDate } from './format';
 import {
@@ -63,10 +68,7 @@ function CompletionChips({
             accessibilityLabel={t(COMPLETION_KEY[c])}
             style={[
               styles.chip,
-              {
-                borderColor: selected ? colors.primary : colors.border,
-                backgroundColor: selected ? colors.primary : colors.card,
-              },
+              { backgroundColor: selected ? colors.primary : colors.primarySoft },
             ]}
           >
             <AppText variant="small" weight="semibold" color={selected ? 'onPrimary' : 'text'}>
@@ -81,20 +83,11 @@ function CompletionChips({
 
 function SourceBadge({ session }: { session: SessionRow }) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
-  const text =
-    session.source === 'manual'
-      ? t('yatra.sourceManual')
-      : session.uncertain
-        ? `${t('yatra.sourceGps')} · ${t('yatra.estimate')}`
-        : t('yatra.sourceGps');
-  return (
-    <View style={[styles.badge, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <AppText variant="caption" weight="semibold" color="textSecondary">
-        {text}
-      </AppText>
-    </View>
-  );
+  if (session.source === 'manual') return <StatusPill label={t('yatra.sourceManual')} />;
+  if (session.uncertain) {
+    return <StatusPill tone="warning" label={`${t('yatra.sourceGps')} · ${t('yatra.estimate')}`} />;
+  }
+  return <StatusPill tone="primary" label={t('yatra.sourceGps')} />;
 }
 
 function distanceOf(s: SessionRow): number {
@@ -146,13 +139,13 @@ export function JourneyReviewScreen() {
   return (
     <AppScreen edges={['top', 'bottom']}>
       <AppHeader title={t('yatra.reviewTitle')} />
-      <SpiritualCard>
+      <SpiritualCard tone="accent">
         <View style={styles.statsRow}>
           <View style={styles.grow}>
             <AppText variant="small" color="textSecondary">
               {t('yatra.distanceLabel')}
             </AppText>
-            <AppText variant="title">
+            <AppText variant="headline" weight="bold">
               {t('yatra.km', { value: formatKm(open.distanceM, intl) })}
             </AppText>
           </View>
@@ -160,7 +153,9 @@ export function JourneyReviewScreen() {
             <AppText variant="small" color="textSecondary">
               {t('yatra.timeLabel')}
             </AppText>
-            <AppText variant="title">{formatDuration(open.activeMs)}</AppText>
+            <AppText variant="headline" weight="bold">
+              {formatDuration(open.activeMs)}
+            </AppText>
           </View>
         </View>
         {open.uncertain ? (
@@ -199,40 +194,59 @@ export function JourneyReviewScreen() {
 export function JourneyHistoryScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { language } = useTheme();
+  const { language, colors } = useTheme();
+  const enter = useEntering();
   const saved = useYatraStore((s) => s.saved);
+  const loaded = useYatraStore((s) => s.loaded);
   const intl = intlLocaleFor(language);
 
   return (
     <AppScreen edges={['top', 'bottom']} scroll={false}>
       <AppHeader title={t('yatra.historyTitle')} back />
-      {saved.length === 0 ? (
+      {!loaded ? (
+        <View style={styles.skeletons}>
+          <SkeletonLoader height={64} borderRadius={radius.xl} />
+          <SkeletonLoader height={64} borderRadius={radius.xl} />
+          <SkeletonLoader height={64} borderRadius={radius.xl} />
+        </View>
+      ) : saved.length === 0 ? (
         <EmptyState
           icon={Footprints}
           title={t('yatra.historyTitle')}
           body={t('yatra.historyEmpty')}
         />
       ) : (
-        <FlatList
-          data={saved}
-          keyExtractor={(s) => s.id}
-          contentContainerStyle={styles.list}
-          renderItem={({ item }) => (
-            <SpiritualCard
-              onPress={() => router.push({ pathname: '/journey/[id]', params: { id: item.id } })}
-              accessibilityLabel={`${item.name}, ${t('yatra.km', { value: formatKm(distanceOf(item), intl) })}`}
-            >
-              <AppText weight="semibold" numberOfLines={2}>
-                {item.name}
-              </AppText>
-              <AppText variant="small" color="textSecondary">
-                {formatJourneyDate(item.startedAt, item.timezone, intl)} ·{' '}
-                {t('yatra.km', { value: formatKm(distanceOf(item), intl) })}
-              </AppText>
-              <SourceBadge session={item} />
-            </SpiritualCard>
-          )}
-        />
+        <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
+          <Animated.View entering={enter(0)}>
+            <ListGroup>
+              {saved.map((item) => (
+                <PressableScale
+                  key={item.id}
+                  onPress={() =>
+                    router.push({ pathname: '/journey/[id]', params: { id: item.id } })
+                  }
+                  feedback
+                  scaleTo={0.99}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${item.name}, ${t('yatra.km', { value: formatKm(distanceOf(item), intl) })}`}
+                  style={styles.journeyRow}
+                >
+                  <View style={styles.grow}>
+                    <AppText weight="semibold" numberOfLines={2}>
+                      {item.name}
+                    </AppText>
+                    <AppText variant="small" color="textSecondary">
+                      {formatJourneyDate(item.startedAt, item.timezone, intl)} ·{' '}
+                      {t('yatra.km', { value: formatKm(distanceOf(item), intl) })}
+                    </AppText>
+                  </View>
+                  <SourceBadge session={item} />
+                  <ChevronRight size={18} color={colors.textSecondary} strokeWidth={2} />
+                </PressableScale>
+              ))}
+            </ListGroup>
+          </Animated.View>
+        </ScrollView>
       )}
     </AppScreen>
   );
@@ -279,38 +293,46 @@ export function JourneyDetailScreen() {
   return (
     <AppScreen edges={['top', 'bottom']}>
       <AppHeader title={t('yatra.detailTitle')} back />
-      <SpiritualCard>
+      <SpiritualCard tone="accent">
+        <View style={styles.pillRow}>
+          <SourceBadge session={session} />
+          {session.completion ? <StatusPill label={t(COMPLETION_KEY[session.completion])} /> : null}
+        </View>
         <AppText variant="subtitle">{session.name}</AppText>
-        <AppText color="textSecondary">
+        <AppText variant="small" color="textSecondary">
           {formatJourneyDate(session.startedAt, session.timezone, intl)}
         </AppText>
-        <SourceBadge session={session} />
         <View style={styles.statsRow}>
           <View style={styles.grow}>
             <AppText variant="small" color="textSecondary">
               {session.source === 'manual' ? t('yatra.statsManual') : t('yatra.distanceLabel')}
             </AppText>
-            <AppText variant="title">{t('yatra.km', { value: km })}</AppText>
+            <AppText variant="headline" weight="bold">
+              {t('yatra.km', { value: km })}
+            </AppText>
           </View>
           {session.source === 'gps' ? (
             <View style={styles.grow}>
               <AppText variant="small" color="textSecondary">
                 {t('yatra.timeLabel')}
               </AppText>
-              <AppText variant="title">{formatDuration(session.activeMs)}</AppText>
+              <AppText variant="headline" weight="bold">
+                {formatDuration(session.activeMs)}
+              </AppText>
             </View>
           ) : null}
         </View>
-        {session.completion ? (
-          <AppText weight="semibold">{t(COMPLETION_KEY[session.completion])}</AppText>
-        ) : null}
         {session.uncertain ? (
           <AppText variant="small" color="warning">
             {t('yatra.gapNote')}
           </AppText>
         ) : null}
-        {session.note ? <AppText color="textSecondary">{session.note}</AppText> : null}
       </SpiritualCard>
+      {session.note ? (
+        <SpiritualCard tone="plain">
+          <AppText color="textSecondary">{session.note}</AppText>
+        </SpiritualCard>
+      ) : null}
 
       <View style={styles.form}>
         <PrimaryButton label={t('yatra.shareCta')} onPress={() => setSharePreview(true)} />
@@ -333,6 +355,7 @@ export function JourneyDetailScreen() {
         visible={confirmDelete}
         title={t('yatra.deleteTitle')}
         message={t('yatra.deleteBody')}
+        destructive
         confirmLabel={t('yatra.deleteJourney')}
         cancelLabel={t('common.cancel')}
         onCancel={() => setConfirmDelete(false)}
@@ -486,18 +509,19 @@ const styles = StyleSheet.create({
   chip: {
     minHeight: 44,
     borderRadius: radius.pill,
-    borderWidth: 1.5,
     paddingHorizontal: spacing.lg,
     justifyContent: 'center',
   },
-  badge: {
-    alignSelf: 'flex-start',
-    borderWidth: 1,
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 2,
-    marginTop: spacing.xs,
+  pillRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  journeyRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    minHeight: 64,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
   },
-  list: { gap: spacing.md, paddingBottom: spacing.xxl },
+  skeletons: { gap: spacing.md, marginTop: spacing.md },
+  list: { paddingBottom: spacing.xxl },
   dateRow: { flexDirection: 'row', gap: spacing.sm },
 });

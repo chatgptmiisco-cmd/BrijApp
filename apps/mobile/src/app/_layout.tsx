@@ -107,7 +107,13 @@ function RootStack() {
 
   return (
     <Stack
-      screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: colors.background },
+        // Screen transitions: a gentle slide-in. The OS "remove animations" setting still applies.
+        animation: 'slide_from_right',
+        animationDuration: 260,
+      }}
     >
       <Stack.Protected guard={!onboardingCompleted}>
         <Stack.Screen name="(onboarding)" />

@@ -1,9 +1,11 @@
-import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react';
-import { useColorScheme } from 'react-native';
+import { createContext, useContext, useEffect, useMemo, useRef, type ReactNode } from 'react';
+import { StyleSheet, useColorScheme } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import * as SystemUI from 'expo-system-ui';
 import { resolveTheme, textScaleFactor, type Theme } from '@mera-braj/design-tokens';
 import { type Locale } from '@mera-braj/i18n';
 import { usePreferencesStore } from '@/stores/preferences-store';
+import { useMotion } from './motion';
 
 interface ThemeContextValue {
   readonly theme: Theme;
@@ -42,11 +44,41 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     void SystemUI.setBackgroundColorAsync(value.colors.background).catch(() => undefined);
   }, [value.colors.background]);
 
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={value}>
+      {children}
+      <ThemeFade color={value.colors.background} />
+    </ThemeContext.Provider>
+  );
 }
 
 export function useTheme(): ThemeContextValue {
   const ctx = useContext(ThemeContext);
   if (!ctx) throw new Error('useTheme must be used inside <ThemeProvider>');
   return ctx;
+}
+
+/**
+ * Smooth theme change. The new theme applies instantly; a veil in the PREVIOUS background colour
+ * starts mostly opaque and fades out over ~260 ms, so the switch reads as a crossfade rather than a
+ * jump. It never blocks touches, and does nothing when the OS reduces motion.
+ */
+function ThemeFade({ color }: { color: string }) {
+  const { reduced, duration } = useMotion();
+  const previous = useRef(color);
+  const from = useSharedValue(color);
+  const opacity = useSharedValue(0);
+
+  useEffect(() => {
+    if (previous.current === color) return;
+    const old = previous.current;
+    previous.current = color;
+    if (reduced) return;
+    from.set(old);
+    opacity.set(0.92);
+    opacity.set(withTiming(0, { duration: duration('slow') * 0.62 }));
+  }, [color, reduced, duration, from, opacity]);
+
+  const style = useAnimatedStyle(() => ({ opacity: opacity.value, backgroundColor: from.value }));
+  return <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, style]} />;
 }

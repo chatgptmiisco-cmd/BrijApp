@@ -4,7 +4,7 @@ import { spacing } from '@mera-braj/design-tokens';
 import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
-import { SpiritualCard } from '@/components/Cards';
+import { ListGroup } from '@/components/ListGroup';
 import { getEnv } from '@/core/config/env';
 import { useFoundationChecks, type CheckState } from './useFoundationChecks';
 
@@ -36,27 +36,32 @@ export function DiagnosticsScreen() {
   return (
     <AppScreen edges={['top', 'bottom']}>
       <AppHeader title="Diagnostics" back />
-      <SpiritualCard>
-        <AppText weight="semibold">Build</AppText>
-        <AppText variant="small" color="textSecondary">
-          env: {env.appEnv} · v{Constants.expoConfig?.version ?? '?'} · {Platform.OS}{' '}
-          {String(Platform.Version)}
-        </AppText>
-        <AppText variant="small" color="textSecondary">
-          supabase: {env.supabaseUrl ? 'configured' : 'not configured (Phase 04)'}
-        </AppText>
-      </SpiritualCard>
+      <ListGroup title="Build">
+        <View style={styles.cell}>
+          <AppText variant="small" color="textSecondary">
+            env: {env.appEnv} · v{Constants.expoConfig?.version ?? '?'} · {Platform.OS}{' '}
+            {String(Platform.Version)}
+          </AppText>
+          <AppText variant="small" color="textSecondary">
+            supabase: {env.supabaseUrl ? 'configured' : 'not configured (Phase 04)'}
+          </AppText>
+        </View>
+      </ListGroup>
       <View style={styles.gap} />
-      <SpiritualCard>
-        <CheckRow label="Local database (SQLite migrations)" state={checks.database} />
-        <View style={styles.gap} />
-        <CheckRow label="Secure credential storage" state={checks.secureStore} />
-      </SpiritualCard>
+      <ListGroup title="Checks">
+        <View style={styles.cell}>
+          <CheckRow label="Local database (SQLite migrations)" state={checks.database} />
+        </View>
+        <View style={styles.cell}>
+          <CheckRow label="Secure credential storage" state={checks.secureStore} />
+        </View>
+      </ListGroup>
     </AppScreen>
   );
 }
 
 const styles = StyleSheet.create({
   row: { gap: 4 },
-  gap: { height: spacing.md },
+  cell: { gap: 4, padding: spacing.lg },
+  gap: { height: spacing.xl },
 });

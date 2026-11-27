@@ -3,7 +3,7 @@ import { type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { type LucideIcon } from 'lucide-react-native';
-import { radius, spacing } from '@mera-braj/design-tokens';
+import { mix, radius, spacing } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -22,8 +22,8 @@ export function EmptyState({ icon: Icon, title, body, action, children }: EmptyS
   const { colors } = useTheme();
   return (
     <View style={styles.wrap} accessibilityRole="summary">
-      <View style={[styles.badge, { backgroundColor: colors.surface }]}>
-        <Icon size={32} color={colors.primary} strokeWidth={1.75} />
+      <View style={[styles.badge, { backgroundColor: colors.primarySoft }]}>
+        <Icon size={36} color={colors.primary} strokeWidth={1.75} />
       </View>
       <AppText variant="subtitle" align="center" accessibilityRole="header">
         {title}
@@ -49,8 +49,8 @@ export function ErrorState({ title, body, onRetry }: ErrorStateProps) {
   const { colors } = useTheme();
   return (
     <View style={styles.wrap} accessibilityRole="alert">
-      <View style={[styles.badge, { backgroundColor: colors.surface }]}>
-        <TriangleAlert size={32} color={colors.error} strokeWidth={1.75} />
+      <View style={[styles.badge, { backgroundColor: mix(colors.card, colors.error, 0.12) }]}>
+        <TriangleAlert size={36} color={colors.error} strokeWidth={1.75} />
       </View>
       <AppText variant="subtitle" align="center" accessibilityRole="header">
         {title ?? t('states.errorTitle')}
@@ -67,13 +67,13 @@ const styles = StyleSheet.create({
   wrap: {
     alignItems: 'stretch',
     gap: spacing.md,
-    paddingVertical: spacing.xxl,
+    paddingVertical: spacing.huge,
     paddingHorizontal: spacing.lg,
   },
   badge: {
     alignSelf: 'center',
-    width: 72,
-    height: 72,
+    width: 88,
+    height: 88,
     borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
