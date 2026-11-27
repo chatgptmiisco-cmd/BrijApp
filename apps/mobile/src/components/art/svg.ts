@@ -1,5 +1,5 @@
 /**
- * Original Braj-inspired vector illustrations, written as pure functions that return SVG strings.
+ * Original Brij-inspired vector illustrations, written as pure functions that return SVG strings.
  * They are drawn from simple geometric primitives (no traced or copied artwork) and take a palette,
  * so every theme gets its own colouring. Rendered in the app with react-native-svg's `SvgXml`; being
  * plain strings they can also be rendered in Node for review.
@@ -289,7 +289,7 @@ export function hillsSvg(p: ArtPalette, o: { sun?: boolean; birds?: boolean } = 
 }
 
 // ---------------------------------------------------------------------------------------------
-// Home hero scene: a Braj dawn (designed for the brand gradient; light strokes, transparent)
+// Home hero scene: a Brij dawn (designed for the brand gradient; light strokes, transparent)
 // ---------------------------------------------------------------------------------------------
 
 export function heroSceneSvg(p: ArtPalette): string {
@@ -380,7 +380,7 @@ export const ART = {
   hills: hillsSvg,
   /** Hills without the birds: for hero cards where text sits above the landscape. */
   heroHills: (p: ArtPalette): string => hillsSvg(p, { birds: false }),
-  /** Richer Braj dawn for the Home hero (sun, Govardhan, temple arch, Yamuna, lotuses, kadamba, feather). */
+  /** Richer Brij dawn for the Home hero (sun, Govardhan, temple arch, Yamuna, lotuses, kadamba, feather). */
   heroScene: heroSceneSvg,
   brandMark: brandMarkSvg,
 } as const;

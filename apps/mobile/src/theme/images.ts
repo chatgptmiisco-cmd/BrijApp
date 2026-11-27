@@ -10,7 +10,7 @@ export const HERO_IMAGE: ImageSource = require('../../assets/images/braj/hero-ra
 /**
  * Hero artwork for the Home screen. The owner has directed that the Radha-Krishna miniature be used
  * (and accepts responsibility for its rights; see docs/CONTENT_ASSET_REGISTER.md). Set this to `null`
- * to fall back to the original vector Braj scene (components/art/svg.ts) at any time. Home keeps the
+ * to fall back to the original vector Brij scene (components/art/svg.ts) at any time. Home keeps the
  * text readable over the artwork.
  */
 export const APPROVED_HERO_ARTWORK: ImageSource | null = HERO_IMAGE;

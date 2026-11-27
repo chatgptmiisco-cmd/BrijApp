@@ -143,7 +143,7 @@ export function LanguageScreen() {
   );
 }
 
-/** Spoken-story language: chosen separately from the app language (used when Braj Shravan arrives). */
+/** Spoken-story language: chosen separately from the app language (used when Brij Shravan arrives). */
 export function AudioLanguageScreen() {
   const { t } = useTranslation();
   const value = usePreferencesStore((s) => s.audioLanguage);

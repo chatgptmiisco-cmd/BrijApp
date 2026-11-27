@@ -108,3 +108,23 @@ test('preview choices are per owner and toggle on and off', async () => {
   await setChoice(db, 'o1', 'community_join', 'c1', false, 'n');
   assert.equal((await listChoices(db, 'o1', 'community_join')).size, 0);
 });
+
+test('a device seeded by the first version gets sample text refreshed, but keeps edits and deletions', async () => {
+  const { raw, db } = await setup();
+  const old = { ...SEED_CONTENT.find((x) => x.id === 'sample-giriraj')!, data: { region: 'Govardhan', title_en: 'Old Braj title', body_en: 'Old Braj body' } };
+  for (const s of SEED_CONTENT) {
+    raw.prepare("INSERT INTO local_content (id, kind, data, sample, created_at, updated_at) VALUES (?, ?, ?, 1, 'o', 'o')").run(s.id, s.kind, JSON.stringify(s.id === old.id ? old.data : s.data));
+  }
+  raw.prepare("INSERT INTO device_preferences (key, value, updated_at) VALUES ('content_seeded_v1', '1', 'o')").run();
+  await deleteContent(db, 'sample-place-nidhivan');
+  await saveContent(db, { id: 'sample-place-prem-mandir', kind: 'place', data: { region: 'Vrindavan', name_en: 'My own name' } }, 'mine');
+
+  assert.equal(await seedContentOnce(db, SEED_CONTENT, 'n'), true);
+  const stories = await listContent(db, 'story');
+  const refreshed = stories.find((x) => x.id === 'sample-giriraj')!;
+  assert.notEqual(refreshed.data.title_en, 'Old Braj title');
+  const places = await listContent(db, 'place');
+  assert.equal(places.some((p) => p.id === 'sample-place-nidhivan'), false, 'a deleted sample is not brought back');
+  assert.equal(places.find((p) => p.id === 'sample-place-prem-mandir')!.data.name_en, 'My own name', 'an owner edit is kept');
+  assert.equal(await seedContentOnce(db, SEED_CONTENT, 'again'), false);
+});

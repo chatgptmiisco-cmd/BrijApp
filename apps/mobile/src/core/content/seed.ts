@@ -50,7 +50,7 @@ const communities: SeedItem[] = [
     kind: 'community',
     data: {
       city: 'Ahmedabad',
-      name_en: 'Sample: Ahmedabad Braj Group',
+      name_en: 'Sample: Ahmedabad Brij Group',
       name_hi: 'नमूना: अहमदाबाद ब्रज समूह',
       about_en: 'An invented example group for testing. It is not a real community or coordinator.',
       about_hi: 'परीक्षण के लिए बनाया गया काल्पनिक समूह। यह कोई वास्तविक समुदाय या समन्वयक नहीं है।',

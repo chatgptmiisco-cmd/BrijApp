@@ -28,7 +28,7 @@ const clock = (seconds: number) => {
  * DEVELOPMENT PREVIEW of the Shravan audio engine. It plays a synthetic test tone, not narration: there
  * are no reviewed scripts, recordings or rights yet, so no devotional content exists. It exists to
  * prove playback, background/lock-screen audio, interruption handling and listening history on a real
- * phone. It is shown only in development builds and never as real Braj Shravan content.
+ * phone. It is shown only in development builds and never as real Brij Shravan content.
  */
 export function ShravanPreview() {
   const { t } = useTranslation();

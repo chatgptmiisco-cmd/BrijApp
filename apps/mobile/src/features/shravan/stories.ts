@@ -1,5 +1,5 @@
 /**
- * SAMPLE story library for Braj Shravan. This is placeholder text written for development, NOT reviewed
+ * SAMPLE story library for Brij Shravan. This is placeholder text written for development, NOT reviewed
  * scripts: no scholar, local reviewer or narration owner has approved it, and it must be replaced by
  * reviewed content before any real release. Every story is marked `sample: true` and the screen says so.
  * Statements are kept to widely told traditions, phrased as "it is said". There are no coordinates and
@@ -28,8 +28,8 @@ export const SAMPLE_STORIES: readonly SampleStory[] = [
     },
     body: {
       hi: 'कहा जाता है कि ब्रज में जब इंद्र के क्रोध से भारी वर्षा हुई, तब श्रीकृष्ण ने गोवर्धन पर्वत को अपनी छोटी उँगली पर उठा लिया। ब्रजवासी और उनकी गायें सात दिन तक उसकी छाया में सुरक्षित रहे। तभी से भक्त गिरिराज जी को श्रद्धा से नमन करते हैं और उनकी परिक्रमा करते हैं।',
-      en: 'It is said that when heavy rains fell on Braj in the anger of Indra, Shri Krishna lifted Govardhan hill on his little finger. The people of Braj and their cows stayed safe in its shelter for seven days. Since then devotees bow to Giriraj with love and walk around the hill.',
-      hinglish: 'Kaha jaata hai ki Braj mein jab Indra ke krodh se bhaari barsaat hui, tab Shri Krishna ne Govardhan parvat ko apni chhoti ungli par utha liya. Brajvaasi aur unki gaayein saat din tak uski chhaya mein surakshit rahe. Tabhi se bhakt Giriraj ji ko shraddha se naman karte hain aur unki parikrama karte hain.',
+      en: 'It is said that when heavy rains fell on Brij in the anger of Indra, Shri Krishna lifted Govardhan hill on his little finger. The people of Brij and their cows stayed safe in its shelter for seven days. Since then devotees bow to Giriraj with love and walk around the hill.',
+      hinglish: 'Kaha jaata hai ki Brij mein jab Indra ke krodh se bhaari barsaat hui, tab Shri Krishna ne Govardhan parvat ko apni chhoti ungli par utha liya. Brajvaasi aur unki gaayein saat din tak uski chhaya mein surakshit rahe. Tabhi se bhakt Giriraj ji ko shraddha se naman karte hain aur unki parikrama karte hain.',
       gu: 'કહેવાય છે કે વ્રજમાં જ્યારે ઇન્દ્રના ક્રોધથી ભારે વરસાદ પડ્યો, ત્યારે શ્રીકૃષ્ણે ગોવર્ધન પર્વતને પોતાની નાની આંગળી પર ઊંચક્યો. વ્રજવાસીઓ અને તેમની ગાયો સાત દિવસ સુધી તેની છાયામાં સુરક્ષિત રહ્યા. ત્યારથી ભક્તો ગિરિરાજજીને શ્રદ્ધાથી નમન કરે છે અને તેમની પરિક્રમા કરે છે.',
     },
   },

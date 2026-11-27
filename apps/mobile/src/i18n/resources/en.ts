@@ -25,10 +25,10 @@ const en = {
     profile: 'Profile',
   },
   onboarding: {
-    tagline: 'You may be far from Braj, but Braj is never far from you.',
+    tagline: 'You may be far from Brij, but Brij is never far from you.',
     languageTitle: 'Choose your language',
     languageSubtitle: 'You can change this any time in Settings.',
-    introTitle: 'Your lifelong connection with Braj',
+    introTitle: 'Your lifelong connection with Brij',
     introPoint1Title: 'Record your journeys',
     introPoint1Body: 'Keep a private memory of every parikrama and pilgrimage.',
     introPoint2Title: 'Listen as you walk',
@@ -44,15 +44,15 @@ const en = {
     stepOf: 'Step {{current}} of {{total}}',
   },
   modules: {
-    yatra: { name: 'My Braj Journey', tagline: 'Remember every pilgrimage, on your own terms.' },
-    shravan: { name: 'Braj Shravan', tagline: 'Hear reviewed stories of the places you pass.' },
+    yatra: { name: 'My Brij Journey', tagline: 'Remember every pilgrimage, on your own terms.' },
+    shravan: { name: 'Brij Shravan', tagline: 'Hear reviewed stories of the places you pass.' },
     passport: {
-      name: 'Braj Yatra Passport',
+      name: 'Brij Yatra Passport',
       tagline: 'A private record of the sacred places you have visited.',
     },
     sankalp: { name: 'My Sankalp', tagline: 'Your own spiritual commitments, kept private.' },
     parivar: {
-      name: 'My Braj Parivar',
+      name: 'My Brij Parivar',
       tagline: 'Meet devotees from your city through real activities.',
     },
     seva: {
@@ -62,11 +62,11 @@ const en = {
   },
   home: {
     greeting: 'Radhe Radhe',
-    heroTitle: 'Braj is with you, wherever you are.',
+    heroTitle: 'Brij is with you, wherever you are.',
     startParikrama: 'Start Parikrama',
     startParikramaSoon: 'Journey recording is not available in this build yet.',
     modulesTitle: 'Everything in Mera Brij',
-    modulesSubtitle: 'Six ways to stay connected with Braj.',
+    modulesSubtitle: 'Six ways to stay connected with Brij.',
     newUserNote: 'Nothing has been recorded yet. Your journeys and goals will appear here.',
   },
   states: {
@@ -315,7 +315,7 @@ const en = {
     shortSankalp: 'Commitments, kept private.',
     shortParivar: 'Devotees in your city.',
     shortSeva: 'Verified service, together.',
-    yourBraj: 'Your Braj',
+    yourBraj: 'Your Brij',
     journeyInProgress: 'Journey in progress',
     continueJourney: 'Continue',
     exploreSubtitle: 'Stories and sacred places',

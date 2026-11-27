@@ -18,7 +18,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { type ModuleId } from '@mera-braj/domain';
 
 /**
- * Explore ("Braj Darshan"): the two modules that live here, as large illustrated cards. They stay
+ * Explore ("Brij Darshan"): the two modules that live here, as large illustrated cards. They stay
  * honestly labelled until built; no place catalogue or map is implied.
  */
 function DiscoveryCard({

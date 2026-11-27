@@ -56,7 +56,7 @@ test('navigation labels match the owner-specified wording', () => {
   assert.equal(hi.nav.profile, 'प्रोफ़ाइल');
   assert.equal(hi.home.startParikrama, 'परिक्रमा शुरू करें');
   assert.equal(hinglish.home.startParikrama, 'Parikrama Shuru Karein');
-  assert.equal(hinglish.modules.yatra.name, 'Meri Braj Yatra');
+  assert.equal(hinglish.modules.yatra.name, 'Meri Brij Yatra');
   assert.equal(hi.modules.yatra.name, 'मेरी ब्रज यात्रा');
 });
 

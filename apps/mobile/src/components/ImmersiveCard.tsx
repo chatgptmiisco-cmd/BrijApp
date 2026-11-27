@@ -24,7 +24,7 @@ interface ImmersiveCardProps {
 }
 
 /**
- * Illustrated feature card: text on one side, a Braj motif cropped into the other. The `brand`
+ * Illustrated feature card: text on one side, a Brij motif cropped into the other. The `brand`
  * variant sits on the theme's brand gradient (light text); `tint` and `accent` use faint washes.
  */
 export function ImmersiveCard({

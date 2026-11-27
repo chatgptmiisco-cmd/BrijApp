@@ -116,21 +116,43 @@ export interface SeedItem {
   readonly data: ContentData;
 }
 
-const SEED_KEY = 'content_seeded_v1';
+const SEED_KEY_V1 = 'content_seeded_v1';
+const SEED_KEY = 'content_seeded_v2';
 
-/** Adds the sample library ONCE per device. After the owner deletes things they stay deleted. */
+/**
+ * Adds the sample library once per device. A device that already had version 1 only gets its untouched
+ * SAMPLE rows refreshed to the current text (items the owner edited or deleted are left alone, and
+ * deleted samples stay deleted). Returns true when anything was written.
+ */
 export async function seedContentOnce(db: SqlExecutor, seed: readonly SeedItem[], now: string): Promise<boolean> {
-  const done = await db.getAllAsync<{ key: string }>(`SELECT key FROM device_preferences WHERE key = ?`, SEED_KEY);
-  if (done.length > 0) return false;
+  const marks = await db.getAllAsync<{ key: string }>(
+    `SELECT key FROM device_preferences WHERE key IN (?, ?)`,
+    SEED_KEY_V1,
+    SEED_KEY,
+  );
+  const keys = new Set(marks.map((m) => m.key));
+  if (keys.has(SEED_KEY)) return false;
+  const fresh = !keys.has(SEED_KEY_V1);
   for (const s of seed) {
-    await db.runAsync(
-      `INSERT OR IGNORE INTO local_content (id, kind, data, sample, created_at, updated_at) VALUES (?, ?, ?, 1, ?, ?)`,
-      s.id,
-      s.kind,
-      JSON.stringify(normalizeContent(s.kind, s.data)),
-      now,
-      now,
-    );
+    const json = JSON.stringify(normalizeContent(s.kind, s.data));
+    if (fresh) {
+      await db.runAsync(
+        `INSERT OR IGNORE INTO local_content (id, kind, data, sample, created_at, updated_at) VALUES (?, ?, ?, 1, ?, ?)`,
+        s.id,
+        s.kind,
+        json,
+        now,
+        now,
+      );
+    } else {
+      await db.runAsync(
+        `UPDATE local_content SET data = ?, updated_at = ? WHERE id = ? AND kind = ? AND sample = 1`,
+        json,
+        now,
+        s.id,
+        s.kind,
+      );
+    }
   }
   await db.runAsync(`INSERT INTO device_preferences (key, value, updated_at) VALUES (?, '1', ?)`, SEED_KEY, now);
   return true;

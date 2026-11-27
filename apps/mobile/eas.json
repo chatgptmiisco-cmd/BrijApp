@@ -12,7 +12,8 @@
       "developmentClient": true,
       "channel": "development",
       "env": {
-        "EXPO_ENV": "development"
+        "EXPO_ENV": "development",
+        "EXPO_PUBLIC_APP_ENV": "dev"
       },
       "android": {
         "buildType": "apk"
@@ -36,7 +37,8 @@
       "developmentClient": false,
       "channel": "preview",
       "env": {
-        "EXPO_ENV": "preview"
+        "EXPO_ENV": "preview",
+        "EXPO_PUBLIC_APP_ENV": "staging"
       },
       "android": {
         "buildType": "apk"
@@ -54,7 +56,8 @@
       "channel": "production",
       "autoIncrement": true,
       "env": {
-        "EXPO_ENV": "production"
+        "EXPO_ENV": "production",
+        "EXPO_PUBLIC_APP_ENV": "production"
       },
       "android": {
         "buildType": "app-bundle"

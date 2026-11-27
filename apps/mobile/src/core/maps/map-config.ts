@@ -38,6 +38,6 @@ export const MAP_PROVIDER: MapProviderConfig = {
   offlineDownloads: false,
 };
 
-/** Where the map opens when there is no location and no route: the Braj region (Govardhan area). */
+/** Where the map opens when there is no location and no route: the Brij region (Govardhan area). */
 export const BRAJ_FALLBACK_CENTER: readonly [number, number] = [77.4616, 27.4967]; // [lon, lat]
 export const BRAJ_FALLBACK_ZOOM = 9;

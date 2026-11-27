@@ -19,12 +19,15 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 type AppEnv = 'dev' | 'staging' | 'production';
 
-function resolveAppEnv(value: string | undefined): AppEnv {
-  if (value === 'staging' || value === 'production') return value;
+function resolveAppEnv(value: string | undefined, buildProfile: string | undefined): AppEnv {
+  if (value === 'dev' || value === 'staging' || value === 'production') return value;
+  // A cloud build that did not set EXPO_PUBLIC_APP_ENV still knows which profile it is built with.
+  if (buildProfile === 'production') return 'production';
+  if (buildProfile === 'preview') return 'staging';
   return 'dev';
 }
 
-const APP_ENV = resolveAppEnv(process.env.EXPO_PUBLIC_APP_ENV);
+const APP_ENV = resolveAppEnv(process.env.EXPO_PUBLIC_APP_ENV, process.env.EAS_BUILD_PROFILE);
 
 /**
  * EAS project ID and Expo account owner. Public identifiers (not secrets), written here on purpose and NOT
@@ -110,7 +113,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     // --- Native modules for the remaining modules (added 2026-11-27, owner-approved). Least privilege:
     // none of them asks for the microphone, and push (remote) notifications are NOT enabled yet.
     [
-      // Braj Shravan: story playback only (no recording). Background playback keeps audio going with
+      // Brij Shravan: story playback only (no recording). Background playback keeps audio going with
       // the screen locked and lets lock-screen controls work.
       'expo-audio',
       {
