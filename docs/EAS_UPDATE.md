@@ -8,17 +8,16 @@ Note: the app `slug` must stay `mera-brij` to match the EAS project.
 ## What is already set up
 
 - `expo-updates` installed (`apps/mobile`, SDK 58).
-- `app.config.ts`: runtime version policy `appVersion`; `updates` block that is enabled only when
-  `EAS_PROJECT_ID` is set; checks on launch but never blocks startup (`fallbackToCacheTimeout: 0`), so
+- `app.config.ts`: runtime version policy `appVersion`; `updates` block pointing at the EAS project set in the app file; checks on launch but never blocks startup (`fallbackToCacheTimeout: 0`), so
   offline users open the app instantly and get a downloaded update on the _next_ launch.
 - `eas.json` build channels: `development` (env `dev`), `preview` (env `staging`), `production`.   `app.config.ts` contains the project ID and owner as plain values (EAS CLI must find them there; it does not read
-  `.env`, and EAS variables live inside the project). `EAS_PROJECT_ID` / `EAS_OWNER` env variables only override them.
+  `.env`, and EAS variables live inside the project). They are NOT read from environment variables or `.env`.
 - Scripts in `apps/mobile/package.json`: `npm run update:preview`, `npm run update:production`. Each sets
   `EXPO_PUBLIC_APP_ENV` to match its channel, because `eas update` does not read `eas.json` build env.
 
 ## Remaining owner steps (needs your Expo account)
 
-1. ~~Create the EAS project and set `EAS_PROJECT_ID`~~ — done.
+1. ~~Create the EAS project and put its ID in `app.config.ts`~~ — done.
 2. Make new **development/preview/production builds** (`npx eas-cli build --profile preview --platform android`).
    Updates only reach builds made _after_ the project was linked; older builds cannot receive them.
 3. Publish: `npm run update:preview -- --message "what changed"` from `apps/mobile`.

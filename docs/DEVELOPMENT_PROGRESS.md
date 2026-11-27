@@ -658,3 +658,5 @@ and licences, brand icon/splash, and the owner's confirmation of palette role ma
 - Real Shravan and Passport catalogue, route catalogue, sacred-place markers: need reviewed content and coordinates.
 - Offline basemap: needs a licensed tile source. Notifications beyond reminders and push: need a backend and device-token table.
 - Share-with-photo and QR share, hometown (needs city data), iOS build, field GPS validation.
+
+- 2026-11-27: App name under the icon now depends on the build (owner decision, replaces the one-name rule): dev = "Mera Brij Dev" (com.merabrij.app.dev), preview = "Mera Brij Preview" (com.merabrij.app.staging), production = "Mera Brij" (com.merabrij.app). Set in apps/mobile/app.config.ts (displayName). Checked with expo config for all three environments; needs a new build to appear on the phone. In-app text and notifications still say "Mera Brij".

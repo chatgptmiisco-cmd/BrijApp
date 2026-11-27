@@ -27,28 +27,30 @@ function resolveAppEnv(value: string | undefined): AppEnv {
 const APP_ENV = resolveAppEnv(process.env.EXPO_PUBLIC_APP_ENV);
 
 /**
- * EAS project ID and Expo account owner. Public identifiers (not secrets): they are bundled into the app
- * and EAS CLI needs them in the config to find the project (it does not read .env files, and EAS
- * variables live inside the project, so they cannot be used to locate it). An `EAS_PROJECT_ID` /
- * `EAS_OWNER` environment variable overrides these values, e.g. to point CI at another project.
+ * EAS project ID and Expo account owner. Public identifiers (not secrets), written here on purpose and NOT
+ * read from any environment variable or .env file: EAS CLI reads them from this file to find the project.
  * Find them with `npx eas-cli project:info`. The app `slug` must match the EAS project slug.
  */
-const EAS_PROJECT_ID: string =
-  process.env.EAS_PROJECT_ID?.trim() || 'ec4da5c6-95ef-4fb7-bbfb-d370a34231f4';
-const EAS_OWNER: string = process.env.EAS_OWNER?.trim() || 'miiscoapp';
+const EAS_PROJECT_ID = 'ec4da5c6-95ef-4fb7-bbfb-d370a34231f4';
+const EAS_OWNER = 'miiscoapp';
 
 const CAMERA_PURPOSE =
   'Mera Brij uses the camera only to scan an official check-in QR code at a place you visit.';
 
 const ID_BASE = 'com.merabrij.app';
 const idSuffix: Record<AppEnv, string> = { dev: '.dev', staging: '.staging', production: '' };
+// Name shown under the icon. Only dev and preview builds carry a label, so they can sit beside the real app.
+const displayName: Record<AppEnv, string> = {
+  dev: 'Mera Brij Dev',
+  staging: 'Mera Brij Preview',
+  production: 'Mera Brij',
+};
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  // One display name in every environment. Builds are told apart by their IDs (idSuffix), not names.
-  name: 'Mera Brij',
+  name: displayName[APP_ENV],
   slug: 'mera-brij',
-  ...(EAS_OWNER ? { owner: EAS_OWNER } : {}),
+  owner: EAS_OWNER,
   scheme: APP_ENV === 'production' ? 'merabraj' : `merabraj-${APP_ENV}`,
   version: '1.0.0',
   orientation: 'portrait',
@@ -149,8 +151,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     typedRoutes: true,
     reactCompiler: true,
   },
-  // Over-the-air updates (EAS Update). They stay OFF unless EAS_PROJECT_ID is set in the environment, so a
-  // build can never point at a project that does not exist. Channels (development / preview /
+  // Over-the-air updates (EAS Update), pointed at the EAS project above. Channels (development / preview /
   // production) are set per build profile in eas.json; an update published to a channel reaches only
   // builds made with that channel AND the same runtime version.
   //
@@ -158,17 +159,15 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   // whenever a native dependency, plugin or permission changes, bump `version` above and make a new
   // build; publishing JS-only updates to old native builds can crash the app.
   runtimeVersion: { policy: 'appVersion' },
-  updates: EAS_PROJECT_ID
-    ? {
-        url: `https://u.expo.dev/${EAS_PROJECT_ID}`,
-        // Check on launch but never block startup waiting for the network (offline pilgrims): a
-        // downloaded update is applied on the next launch.
-        checkAutomatically: 'ON_LOAD',
-        fallbackToCacheTimeout: 0,
-      }
-    : { enabled: false },
+  updates: {
+    url: `https://u.expo.dev/${EAS_PROJECT_ID}`,
+    // Check on launch but never block startup waiting for the network (offline pilgrims): a
+    // downloaded update is applied on the next launch.
+    checkAutomatically: 'ON_LOAD',
+    fallbackToCacheTimeout: 0,
+  },
   extra: {
     appEnv: APP_ENV,
-    ...(EAS_PROJECT_ID ? { eas: { projectId: EAS_PROJECT_ID } } : {}),
+    eas: { projectId: EAS_PROJECT_ID },
   },
 });
