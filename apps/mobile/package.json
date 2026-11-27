@@ -19,6 +19,7 @@
     "@expo-google-fonts/manrope": "^0.4.3",
     "@expo-google-fonts/noto-sans-devanagari": "^0.4.2",
     "@expo-google-fonts/noto-sans-gujarati": "^0.4.2",
+    "@maplibre/maplibre-react-native": "^11.5.1",
     "@mera-braj/api-client": "*",
     "@mera-braj/design-tokens": "*",
     "@mera-braj/domain": "*",

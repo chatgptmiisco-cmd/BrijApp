@@ -134,3 +134,5 @@ buildable and testable → (4) Sankalp–Yatra credit (SAN-06) → then modules 
 | 2026-11-27 | PRIV-02 (local): export a copy and delete all data on this phone | 6 real-SQLite tests (isolation, cascade, refusal while recording, idempotent delete, share-size guard); 4-language copy |
 
 - 2026-11-27: YAT-05 journey photos implemented (local, EXIF-stripped, cleanup on delete). AUTO: record logic tests, tsc, lint, export. DEVICE: not run (new dev build needed).
+
+- 2026-11-27: MAP-01 MapLibre/OpenFreeMap map on live Yatra and journey detail with route-only fallback: implemented; AUTO (geometry tests, tsc, lint, export); DEVICE not run. MAP-02 offline basemap: disabled by policy. MAP-03 sacred-place markers and pre-journey current location: not started.

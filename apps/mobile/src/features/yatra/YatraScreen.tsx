@@ -34,7 +34,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { canDiscard } from './session-machine';
 import { formatDuration, formatKm, signalQuality } from './format';
 import { useStartJourney } from './StartJourney';
-import { TrackTrace } from './TrackTrace';
+import { JourneyMap } from '@/core/maps/JourneyMap';
 import { type SessionRow } from './yatra-persistence';
 import { readPermissionSnapshot, yatraRecorder } from './yatra-recorder';
 
@@ -169,11 +169,12 @@ function ActiveJourney({
         {session.name}
       </AppText>
 
-      <TrackTrace
+      <JourneyMap
         ownerId={session.ownerId}
         sessionId={session.id}
         pointVersion={session.acceptedCount}
         height={canvasHeight}
+        live={recording}
       />
 
       <View

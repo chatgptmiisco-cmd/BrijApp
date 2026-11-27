@@ -1,3 +1,4 @@
+import { JourneyMap } from '@/core/maps/JourneyMap';
 import { PhotosSection } from './PhotosSection';
 import { photoFileNames } from './media-sql';
 import { deletePhotoFiles } from './photo-service';
@@ -340,6 +341,16 @@ export function JourneyDetailScreen() {
         <SpiritualCard tone="plain">
           <AppText color="textSecondary">{session.note}</AppText>
         </SpiritualCard>
+      ) : null}
+
+      {session.source === 'gps' ? (
+        <JourneyMap
+          ownerId={session.ownerId}
+          sessionId={session.id}
+          pointVersion={session.acceptedCount}
+          height={280}
+          live={false}
+        />
       ) : null}
 
       <PhotosSection ownerId={session.ownerId} sessionId={session.id} />

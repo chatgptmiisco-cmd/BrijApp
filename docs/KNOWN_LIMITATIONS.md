@@ -108,3 +108,10 @@ and background audio behaviour will be validated on real devices in Phase 05/16 
 ## Journey photos
 - Local only: not backed up or synced, so they are lost with the phone. Not included in the export file.
 - Not device-verified; needs a new development build.
+
+## Maps
+- Needs a new native build; older development builds show the route-only view.
+- OpenFreeMap has no uptime guarantee and sees the viewer IP and the areas viewed. Dark themes use the light style for now.
+- No offline basemap downloads (provider limits cannot be enforced; see OFFLINE_MAP_POLICY.md).
+- Map labels come from OpenStreetMap data and are not translated or reviewed by Mera Brij.
+- GPS sampling values are untuned hypotheses; no field evidence yet.

@@ -615,3 +615,11 @@ and licences, brand icon/splash, and the owner's confirmation of palette role ma
 - Deleting a journey, or deleting all data on this phone, removes the photo records and files. The data export lists photo records but does not embed the images.
 - Checks run: tsc clean, lint clean, app tests 188 pass (record logic: 6 real-SQLite tests), `expo export` android OK.
 - NOT RUN: on-device add/remove/delete. It needs a NEW EAS development build (expo-image-picker, expo-image-manipulator and expo-file-system are native). Older builds show "Photos need the latest app update."
+
+## MapLibre map layer (M01-M03, parts of M05/M07): implemented, NOT device-verified
+- Installed @maplibre/maplibre-react-native 11.5.1 (compatible with Expo 58, RN 0.88, React 19.3). Plugin added to app.config.ts. A new EAS development build is required.
+- New core/maps/ (config, guarded loader, pure route geometry with 5 tests, JourneyMap). Used on the live Yatra screen and saved GPS journeys, with a route-only fallback when the module or style is unavailable.
+- Checks run: tsc clean, lint clean, app tests 193 pass, expo export android OK (with --clear), expo config lists the plugin.
+- NOT RUN: native build, map load on a device, live follow, fallback on style failure, background/offline/field scenarios (see GPS_FIELD_TEST_REPORT.md).
+- NOT DONE: current-location marker before a journey, sacred-place markers, coordinator subscribe/status, offline basemap (disabled by policy), iOS build.
+- npx expo-doctor reported 4 failed checks (3 unexpected-error checks, 8 packages with newer expected versions); not yet investigated.

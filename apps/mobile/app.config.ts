@@ -88,6 +88,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
     'expo-localization',
+    // Map rendering (MapLibre 11, New Architecture). Needs a native rebuild.
+    '@maplibre/maplibre-react-native',
     [
       'expo-location',
       {
