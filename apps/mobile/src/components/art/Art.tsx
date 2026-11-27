@@ -13,6 +13,7 @@ const ASPECT: Record<ArtName, number> = {
   flute: 260 / 200,
   tulsi: 1,
   hills: 360 / 160,
+  heroHills: 360 / 160,
   brandMark: 1,
 };
 

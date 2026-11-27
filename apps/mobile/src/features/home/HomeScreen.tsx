@@ -59,7 +59,7 @@ function Hero() {
         style={StyleSheet.absoluteFill}
       />
       <View pointerEvents="none" style={styles.heroHills}>
-        <Art name="hills" width={Math.max(width, 360)} onBrand opacity={0.55} />
+        <Art name="heroHills" width={Math.max(width, 360)} onBrand opacity={0.4} />
       </View>
       <View pointerEvents="none" style={styles.heroFeather}>
         <Art name="feather" width={92} opacity={0.95} />
@@ -330,7 +330,8 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     justifyContent: 'flex-start',
   },
-  heroHills: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'flex-end' },
+  // sits low so the landscape stays below the greeting text (the card clips the lower part)
+  heroHills: { position: 'absolute', left: 0, right: 0, bottom: -46, alignItems: 'flex-end' },
   heroFeather: { position: 'absolute', right: 14, top: 10 },
   heroText: { padding: spacing.lg, gap: spacing.xs, maxWidth: '64%' },
   heroSub: { opacity: 0.92 },

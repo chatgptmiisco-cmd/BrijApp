@@ -80,6 +80,25 @@ four themes plus "match my phone" are still supported. No admin portal, no autom
 | `expo export` android + ios | Success, 8.6 MB per platform |
 | Illustrations | Rendered to PNG and inspected in three themes (one flaw found and fixed) |
 
+### First device review of the redesign (owner screenshots, Android, English, Vrindavan + Radha Rani themes)
+
+**Seen working:** new Home (branded header, hero, primary action, asymmetric six-module layout), Yatra start screen,
+Sankalp (empty state, template list, goal card), module placeholder screens, Profile, Settings (segmented text size,
+toggle), Privacy toggles, language picker (Devanagari renders), theme picker with live previews, Radha Rani theme applied,
+new launcher icon and "Mera Brij" name. Manrope renders as intended.
+
+**Problems found in the screenshots and fixed (JS only, not yet re-checked on the phone):**
+- Home hero: faint birds overlapped the "Radhe Radhe" title and pale hills sat behind the subtitle. Birds removed from the
+  hero landscape, hills lowered and made fainter.
+- Sankalp form: option chips drew thick black outlines (`borderWidth` with no `borderColor`, which Android renders black).
+  Border removed. The empty-state card also touched the "New sankalp" button; spacing added.
+- Placeholder module screens: all four used the same lotus and the "Coming soon" pill was left-aligned. Each module now has
+  its own motif, the redundant icon circle is gone and the pill is centred.
+
+**Still open from the screenshots:** the "Coming soon" pill overlaps the corner illustration on the Passport tile; the Shyam
+theme preview's accent chip is nearly invisible on its card; Hindi/Hinglish, large text, Shyam/Govardhan full-app screens,
+the live recording view with the path drawing, bottom sheets and animations have not been seen yet.
+
 ### NOT verified — needs a phone (honest limits)
 
 - **Nothing was seen running.** Layouts in 3 languages × 4 themes were not viewed; only contrast, key parity and compile checks

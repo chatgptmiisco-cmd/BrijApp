@@ -7,10 +7,9 @@ import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { Art } from '@/components/art/Art';
+import { type ArtName } from '@/components/art/svg';
 import { StatusPill } from '@/components/StatusPill';
-import { EmptyState } from '@/components/States';
 import { useModuleEnabled } from '@/stores/server-flags-store';
-import { MODULE_META } from './module-meta';
 
 interface ModuleScreenProps {
   module: ModuleId;
@@ -20,14 +19,23 @@ interface ModuleScreenProps {
   children?: ReactNode;
 }
 
+/** Each module keeps its own motif so the placeholder screens are not all the same picture. */
+const MODULE_ART: Record<ModuleId, ArtName> = {
+  yatra: 'feather',
+  shravan: 'flute',
+  passport: 'templeArch',
+  sankalp: 'lotus',
+  parivar: 'tulsi',
+  seva: 'lotus',
+};
+
 /**
- * Shared entry screen for a module. While the module's flag is off (all of them in Phase 02) it
- * shows what the module is and an honest "not available yet" message — no fake data, no dead
- * controls. A phase enables its module and passes its real UI as `children`.
+ * Shared entry screen for a module. While the module's flag is off it shows what the module is and an
+ * honest "not available yet" message: no fake data, no dead controls. A phase enables its module and
+ * passes its real UI as `children`.
  */
 export function ModuleScreen({ module, back = false, children }: ModuleScreenProps) {
   const { t } = useTranslation();
-  const Icon = MODULE_META[module].icon;
   const enabled = useModuleEnabled(module);
 
   return (
@@ -38,18 +46,16 @@ export function ModuleScreen({ module, back = false, children }: ModuleScreenPro
       ) : (
         <>
           <AppText color="textSecondary">{t(`modules.${module}.tagline`)}</AppText>
-          <View style={styles.art} pointerEvents="none">
-            <Art name="lotus" width={120} opacity={0.9} />
+          <View style={styles.center} accessibilityRole="summary">
+            <Art name={MODULE_ART[module]} width={168} />
+            <AppText variant="subtitle" align="center" accessibilityRole="header">
+              {t('states.unavailableTitle')}
+            </AppText>
+            <AppText color="textSecondary" align="center">
+              {t('states.unavailableBody')}
+            </AppText>
+            <StatusPill label={t('common.comingSoon')} tone="primary" centered />
           </View>
-          <EmptyState
-            icon={Icon}
-            title={t('states.unavailableTitle')}
-            body={t('states.unavailableBody')}
-          >
-            <View style={styles.pill}>
-              <StatusPill label={t('common.comingSoon')} tone="primary" />
-            </View>
-          </EmptyState>
         </>
       )}
     </AppScreen>
@@ -57,6 +63,10 @@ export function ModuleScreen({ module, back = false, children }: ModuleScreenPro
 }
 
 const styles = StyleSheet.create({
-  art: { alignItems: 'center', marginTop: spacing.xl },
-  pill: { alignItems: 'center' },
+  center: {
+    alignItems: 'center',
+    gap: spacing.md,
+    paddingTop: spacing.xxl,
+    paddingHorizontal: spacing.lg,
+  },
 });

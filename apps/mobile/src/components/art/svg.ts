@@ -254,8 +254,9 @@ export function tulsiSvg(p: ArtPalette): string {
 // Govardhan landscape (wide, transparent: sits over a gradient)
 // ---------------------------------------------------------------------------------------------
 
-export function hillsSvg(p: ArtPalette, o: { sun?: boolean } = {}): string {
+export function hillsSvg(p: ArtPalette, o: { sun?: boolean; birds?: boolean } = {}): string {
   const sun = o.sun ?? true;
+  const birds = o.birds ?? true;
   const tree = (x: number, y: number, s: number): string =>
     `<g transform="translate(${x} ${y}) scale(${s})">
       <rect x="-1.6" y="-4" width="3.2" height="12" rx="1.4" fill="${p.ink}" fill-opacity="0.55"/>
@@ -278,8 +279,12 @@ export function hillsSvg(p: ArtPalette, o: { sun?: boolean } = {}): string {
      <path d="M172 76 V64 C172 58 178 56 180 52 C182 56 188 58 188 64 V76 Z" fill="${p.ink}" fill-opacity="0.62"/>
      <circle cx="180" cy="48" r="3" fill="${p.gold}"/>
      ${tree(52, 138, 0.9)}${tree(74, 142, 0.7)}${tree(318, 140, 0.85)}${tree(338, 144, 0.65)}
-     <path d="M90 34 q5 -6 10 0 q5 -6 10 0" stroke="${p.ink}" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
-     <path d="M130 22 q4 -5 8 0 q4 -5 8 0" stroke="${p.ink}" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>`,
+     ${
+       birds
+         ? `<path d="M90 34 q5 -6 10 0 q5 -6 10 0" stroke="${p.ink}" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+     <path d="M130 22 q4 -5 8 0 q4 -5 8 0" stroke="${p.ink}" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>`
+         : ''
+     }`,
   );
 }
 
@@ -305,6 +310,8 @@ export const ART = {
   flute: fluteSvg,
   tulsi: tulsiSvg,
   hills: hillsSvg,
+  /** Hills without the birds: for hero cards where text sits above the landscape. */
+  heroHills: (p: ArtPalette): string => hillsSvg(p, { birds: false }),
   brandMark: brandMarkSvg,
 } as const;
 export type ArtName = keyof typeof ART;

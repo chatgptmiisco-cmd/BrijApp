@@ -171,6 +171,7 @@ export function SankalpHomeScreen() {
         label={t('sankalp.newCta')}
         icon={<Plus size={22} color={colors.onPrimary} />}
         onPress={() => router.push('/sankalp/new')}
+        style={styles.cta}
       />
     </AppScreen>
   );
@@ -583,6 +584,7 @@ const styles = StyleSheet.create({
   note: { marginBottom: spacing.lg },
   list: { gap: spacing.md, marginBottom: spacing.lg },
   empty: { alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xl },
+  cta: { marginTop: spacing.lg },
   pillRow: { flexDirection: 'row', marginTop: spacing.xs },
   cardRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   grow: { flex: 1, gap: 2 },
@@ -591,7 +593,6 @@ const styles = StyleSheet.create({
   chip: {
     minHeight: 44,
     borderRadius: radius.pill,
-    borderWidth: 1.5,
     paddingHorizontal: spacing.lg,
     justifyContent: 'center',
   },
