@@ -231,4 +231,14 @@ CREATE TABLE sync_outbox (
 CREATE INDEX idx_sync_outbox_due ON sync_outbox (owner_id, status, next_attempt_at);
 `,
   },
+  {
+    version: 7,
+    name: 'sankalp_yatra_credit_link',
+    // A count goal can opt in to be credited automatically when a COMPLETED GPS journey is saved
+    // (SAN-06 / YAT-10). NULL = not linked. Existing goals and their events are untouched.
+    sql: `
+ALTER TABLE sankalp_definitions
+  ADD COLUMN credit_source TEXT CHECK (credit_source IS NULL OR credit_source = 'yatra');
+`,
+  },
 ];

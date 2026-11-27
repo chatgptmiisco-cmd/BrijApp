@@ -251,6 +251,8 @@ export function NewSankalpScreen() {
   const [target, setTarget] = useState('1');
   const [cadence, setCadence] = useState<Cadence>('daily');
   const [isJap, setIsJap] = useState(false);
+  // SAN-06: opt in to automatic credit from completed Yatra journeys (count goals only)
+  const [creditYatra, setCreditYatra] = useState(false);
   const [errors, setErrors] = useState<{ name?: string; target?: string; form?: string }>({});
   const [saving, setSaving] = useState(false);
   // Guided flow: pick a template first; options beyond name and target stay hidden until asked for.
@@ -275,10 +277,11 @@ export function NewSankalpScreen() {
     const input: NewGoalInput = {
       title: name,
       kind,
-      unit: isJap ? 'jap' : kind === 'duration' ? 'minutes' : 'times',
+      unit: isJap ? 'jap' : creditYatra && kind === 'count' ? 'journeys' : kind === 'duration' ? 'minutes' : 'times',
       target: Number(target || '0'),
       cadence,
       isJap,
+      ...(creditYatra && kind === 'count' && !isJap ? { creditSource: 'yatra' as const } : {}),
     };
     const result = await createGoal(input);
     setSaving(false);
@@ -395,6 +398,7 @@ export function NewSankalpScreen() {
                         setKind(k);
                         if (k === 'binary') setTarget('1');
                         if (k === 'binary') setIsJap(false);
+                        if (k !== 'count') setCreditYatra(false);
                       }}
                     />
                   ))}
@@ -413,11 +417,23 @@ export function NewSankalpScreen() {
               </View>
 
               {kind === 'count' ? (
-                <Chip
-                  label={t('sankalp.japSwitch')}
-                  selected={isJap}
-                  onPress={() => setIsJap((v) => !v)}
-                />
+                <View style={styles.chips}>
+                  <Chip
+                    label={t('sankalp.japSwitch')}
+                    selected={isJap}
+                    onPress={() => {
+                      setIsJap((v) => !v);
+                      setCreditYatra(false);
+                    }}
+                  />
+                  {!isJap ? (
+                    <Chip
+                      label={t('ui.sankalpYatraLink')}
+                      selected={creditYatra}
+                      onPress={() => setCreditYatra((v) => !v)}
+                    />
+                  ) : null}
+                </View>
               ) : null}
             </View>
           ) : null}

@@ -37,6 +37,9 @@ const EAS_PROJECT_ID: string =
   process.env.EAS_PROJECT_ID?.trim() || 'ec4da5c6-95ef-4fb7-bbfb-d370a34231f4';
 const EAS_OWNER: string = process.env.EAS_OWNER?.trim() || 'miiscoapp';
 
+const CAMERA_PURPOSE =
+  'Mera Brij uses the camera only to scan an official check-in QR code at a place you visit.';
+
 const ID_BASE = 'com.merabrij.app';
 const idSuffix: Record<AppEnv, string> = { dev: '.dev', staging: '.staging', production: '' };
 
@@ -100,6 +103,45 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     'expo-sqlite',
     'expo-secure-store',
+    // --- Native modules for the remaining modules (added 2026-11-27, owner-approved). Least privilege:
+    // none of them asks for the microphone, and push (remote) notifications are NOT enabled yet.
+    [
+      // Braj Shravan: story playback only (no recording). Background playback keeps audio going with
+      // the screen locked and lets lock-screen controls work.
+      'expo-audio',
+      {
+        microphonePermission: false,
+        recordAudioAndroid: false,
+        enableBackgroundPlayback: true,
+        enableBackgroundRecording: false,
+      },
+    ],
+    [
+      // Journey photos chosen from the library. No camera or microphone access.
+      'expo-image-picker',
+      {
+        photosPermission:
+          'Mera Brij lets you add photos to your journeys. Photos stay on this phone unless you choose to back them up.',
+        // Must match expo-camera below: if the picker plugin REMOVED the camera permission, QR scanning
+        // could never ask for it. The picker is only ever used for the photo library, never the camera.
+        cameraPermission: CAMERA_PURPOSE,
+        microphonePermission: false,
+      },
+    ],
+    [
+      // Passport: scan an official check-in QR code. Camera only, never the microphone.
+      'expo-camera',
+      {
+        cameraPermission: CAMERA_PURPOSE,
+        microphonePermission: false,
+        recordAudioAndroid: false,
+        barcodeScannerEnabled: true,
+      },
+    ],
+    // Sankalp reminders (local notifications). Remote push is not enabled until a provider is chosen.
+    ['expo-notifications', { color: '#8D303D' }],
+    // Share a full data export / journey card as a file.
+    'expo-sharing',
   ],
   experiments: {
     typedRoutes: true,

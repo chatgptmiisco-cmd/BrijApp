@@ -34,6 +34,8 @@ export interface GoalDefinition {
   readonly isJap: boolean;
   /** Local 'HH:MM' reminder time, or null. */
   readonly reminderTime: string | null;
+  /** 'yatra' = credited automatically when a completed GPS journey is saved (SAN-06); null/absent = not linked. */
+  readonly creditSource?: 'yatra' | null;
 }
 
 export type Provenance = 'jap' | 'manual' | 'correction' | 'import' | 'auto';

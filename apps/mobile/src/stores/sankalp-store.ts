@@ -36,6 +36,8 @@ export interface NewGoalInput {
   target: number;
   cadence: GoalDefinition['cadence'];
   isJap: boolean;
+  /** Opt in to automatic credit from completed Yatra journeys (count goals only). */
+  creditSource?: 'yatra';
 }
 
 type CreateResult =
@@ -153,6 +155,7 @@ export const useSankalpStore = create<SankalpState>()((set, get) => {
         endDate: null,
         status: 'active',
         isJap: input.isJap,
+        creditSource: input.kind === 'count' && !input.isJap ? (input.creditSource ?? null) : null,
         reminderTime: null,
       };
       try {

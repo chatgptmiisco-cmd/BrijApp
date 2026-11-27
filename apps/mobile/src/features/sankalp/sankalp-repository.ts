@@ -21,6 +21,7 @@ interface GoalRow {
   end_date: string | null;
   status: GoalStatus;
   is_jap: number;
+  credit_source: string | null;
 }
 
 const toGoal = (r: GoalRow): GoalDefinition => ({
@@ -35,6 +36,7 @@ const toGoal = (r: GoalRow): GoalDefinition => ({
   endDate: r.end_date,
   status: r.status,
   isJap: r.is_jap === 1,
+  creditSource: r.credit_source === 'yatra' ? 'yatra' : null,
   reminderTime: null, // reminders are not implemented yet (see docs/DEVELOPMENT_PROGRESS.md)
 });
 
@@ -53,7 +55,7 @@ export const sankalpRepository = {
   async listGoals(ownerId: string): Promise<GoalDefinition[]> {
     const { db } = await getDatabase();
     const rows = await db.getAllAsync<GoalRow>(
-      `SELECT id, title, kind, unit, target, cadence, timezone, start_date, end_date, status, is_jap
+      `SELECT id, title, kind, unit, target, cadence, timezone, start_date, end_date, status, is_jap, credit_source
        FROM sankalp_definitions WHERE owner_id = ?
        ORDER BY CASE status WHEN 'active' THEN 0 WHEN 'paused' THEN 1 ELSE 2 END, created_at`,
       ownerId,
@@ -64,7 +66,7 @@ export const sankalpRepository = {
   async getGoal(ownerId: string, id: string): Promise<GoalDefinition | null> {
     const { db } = await getDatabase();
     const row = await db.getFirstAsync<GoalRow>(
-      `SELECT id, title, kind, unit, target, cadence, timezone, start_date, end_date, status, is_jap
+      `SELECT id, title, kind, unit, target, cadence, timezone, start_date, end_date, status, is_jap, credit_source
        FROM sankalp_definitions WHERE owner_id = ? AND id = ?`,
       ownerId,
       id,
@@ -77,8 +79,8 @@ export const sankalpRepository = {
     const now = new Date().toISOString();
     await db.runAsync(
       `INSERT INTO sankalp_definitions
-         (id, owner_id, title, kind, unit, target, cadence, timezone, start_date, end_date, status, is_jap, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         (id, owner_id, title, kind, unit, target, cadence, timezone, start_date, end_date, status, is_jap, credit_source, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       goal.id,
       ownerId,
       goal.title.trim(),
@@ -91,6 +93,7 @@ export const sankalpRepository = {
       goal.endDate,
       goal.status,
       goal.isJap ? 1 : 0,
+      goal.creditSource ?? null,
       now,
       now,
     );

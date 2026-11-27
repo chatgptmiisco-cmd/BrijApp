@@ -92,3 +92,15 @@ and background audio behaviour will be validated on real devices in Phase 05/16 
   bands) are hypotheses; the 2 km synthetic-walk accuracy test is not field evidence.
 - No map, no photos, no image share card yet; sharing is a text message with a preview.
 - Reminders for Sankalp and notification infrastructure are still not built.
+
+## Functionality-first round 1 (2026-11-27)
+
+- **Export size:** the export is shared as text through the system share sheet. Above roughly 600,000 characters the raw GPS
+  points are left out and the file says how many (`journeyPointsOmitted`). A full export needs a file-sharing module (native,
+  new build).
+- **Yatra credit:** a journey is credited only if a linked, active goal exists when it is saved. Journeys saved earlier are not
+  back-credited; a goal paused at save time is not credited. The server `sankalp_definitions` table has no `credit_source`
+  column yet and the sync mapper does not send it (needs a server migration when sync is enabled).
+- **Local deletion** removes data on this phone only. Cloud data and the account cannot be deleted until sign-in and the backend
+  deletion workflow exist; the external web deletion URL required by the stores is not built.
+

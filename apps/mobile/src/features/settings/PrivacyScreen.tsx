@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Share, StyleSheet, View } from 'react-native';
+import { Download, Trash2 } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { spacing } from '@mera-braj/design-tokens';
 import { AppHeader } from '@/components/AppHeader';
@@ -7,9 +8,15 @@ import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { ListGroup, ListRow } from '@/components/ListGroup';
 import { Toggle } from '@/components/Toggle';
+import { ConfirmationDialog } from '@/components/ConfirmationDialog';
 import { useToast } from '@/components/Toast';
 import { isGranted, type ConsentPurpose } from '@/core/consent/consent';
+import { identityRepository } from '@/core/identity/identity-repository';
+import { deleteOwnerData, exportForSharing, exportOwnerData } from '@/core/privacy/local-data';
+import { getDatabase } from '@/core/storage/database';
 import { useConsentStore } from '@/stores/consent-store';
+import { useIdentityStore } from '@/stores/identity-store';
+import { useYatraStore } from '@/stores/yatra-store';
 
 /** Optional purposes the user can control today. More are added as their features are built. */
 const CONTROLS: readonly { purpose: ConsentPurpose; title: string; body: string }[] = [
@@ -28,6 +35,36 @@ export function PrivacyScreen() {
   const consent = useConsentStore((s) => s.state);
   const setPurpose = useConsentStore((s) => s.setPurpose);
   const [busy, setBusy] = useState<ConsentPurpose | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  const exportData = async () => {
+    try {
+      const owner = await identityRepository.ensureActiveOwner();
+      const { db } = await getDatabase();
+      const data = await exportOwnerData(db, owner.id, new Date().toISOString());
+      await Share.share({ title: 'mera-brij-data.json', message: exportForSharing(data).text });
+    } catch {
+      toast.show(t('ui.dataExportFailed'), 'error');
+    }
+  };
+
+  const deleteData = async () => {
+    setConfirmDelete(false);
+    try {
+      const owner = await identityRepository.ensureActiveOwner();
+      const { db } = await getDatabase();
+      if ((await deleteOwnerData(db, owner.id)) === 'OPEN_JOURNEY') {
+        toast.show(t('ui.dataDeleteBlocked'), 'error');
+        return;
+      }
+      // Everything keyed to the old owner is gone: clear in-memory copies and start a fresh guest.
+      useYatraStore.getState().reset();
+      await useIdentityStore.getState().hydrate();
+      toast.show(t('ui.dataDeleted'));
+    } catch {
+      toast.show(t('privacy.saveError'), 'error');
+    }
+  };
 
   const change = async (purpose: ConsentPurpose, granted: boolean) => {
     setBusy(purpose);
@@ -77,6 +114,28 @@ export function PrivacyScreen() {
       <AppText variant="small" color="textSecondary" style={styles.note}>
         {t('privacy.nothingCollected')}
       </AppText>
+
+      <View style={styles.list}>
+        <ListGroup title={t('ui.dataTitle')} footer={t('ui.dataExportHint')}>
+          <ListRow icon={Download} title={t('ui.dataExport')} onPress={() => void exportData()} />
+          <ListRow
+            icon={Trash2}
+            title={t('ui.dataDelete')}
+            destructive
+            onPress={() => setConfirmDelete(true)}
+          />
+        </ListGroup>
+      </View>
+      <ConfirmationDialog
+        visible={confirmDelete}
+        title={t('ui.dataDeleteTitle')}
+        message={t('ui.dataDeleteBody')}
+        destructive
+        confirmLabel={t('ui.dataDelete')}
+        cancelLabel={t('common.cancel')}
+        onCancel={() => setConfirmDelete(false)}
+        onConfirm={() => void deleteData()}
+      />
     </AppScreen>
   );
 }

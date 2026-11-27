@@ -80,6 +80,31 @@ four themes plus "match my phone" are still supported. No admin portal, no autom
 | `expo export` android + ios | Success, 8.6 MB per platform |
 | Illustrations | Rendered to PNG and inspected in three themes (one flaw found and fixed) |
 
+## Functionality-first development — round 1 (2026-11-27)
+
+UI is frozen. Audit written to `docs/FUNCTIONALITY_TRACKER.md` (every requirement classified with the evidence actually
+obtained). Implemented and verified by automated tests in this round:
+
+- **SAN-06 / YAT-10 Sankalp credit from Yatra.** A count goal can be linked to Yatra (Customise → "Count my completed Yatra
+  journeys"; local migration 7 adds `credit_source`). Saving a COMPLETED GPS journey credits each active linked goal +1,
+  inside the same transaction as the save (a failing credit rolls the save back); deleting the journey appends one
+  correction in the same transaction. Event ids are derived deterministically from goal + journey and backed by the existing
+  unique constraint, so retries, crash recovery and later sync cannot double-count. Manual, partial and abandoned journeys,
+  unlinked/paused/archived goals and other owners never receive credit. 10 tests on a real SQLite engine.
+- **PRIV-02 (local) export and deletion.** Privacy → "Your data on this phone": share a readable JSON copy of the person's
+  journeys (incl. recorded points), sankalps and consent history; delete everything on this phone (journeys, points, goals,
+  events, consent, outbox), refused while a journey is open; device settings (theme, language) are kept; a fresh guest owner
+  is created. 6 tests. All strings in four languages.
+
+- **Native modules added (owner-approved):** `expo-audio`, `expo-notifications`, `expo-image-picker`, `expo-camera`,
+  `expo-file-system`, `expo-sharing`, `expo-image-manipulator` with least-privilege config (no microphone, no storage, camera
+  only for QR, no remote push). Android prebuild was run and the manifest inspected; a camera-permission conflict between the
+  picker and camera plugins was found and fixed. **A new EAS development build is required before any of them can be used or
+  tested; nothing uses them yet.**
+
+Verification: `tsc` and lint clean; 177 app tests pass (up from 142 + new). Not verified: neither UI was seen on a device; the
+share sheet on large exports; deletion followed by app restart on a phone.
+
 ## Phased screen refinement — Screen 01: Home — 2026-11-27
 
 Scope respected: Home only; six original modules; no new product features; navigation, themes, translations

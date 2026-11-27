@@ -9,6 +9,7 @@ import {
 } from '@mera-braj/tracking-core';
 import type { Fix, FixOutcome, SegmentBreakReason, TrackingConfig } from '@mera-braj/tracking-core';
 import type { MigrationDb } from '../../core/storage/migrations.ts';
+import { creditJourneyInTxn, reverseJourneyCreditInTxn } from '../sankalp/yatra-credit.ts';
 import { canDiscard, transition } from './session-machine.ts';
 import type { SessionEvent, SessionState } from './session-machine.ts';
 
@@ -399,6 +400,8 @@ export async function finishSession(
       sessionId,
       ownerId,
     );
+    // Same transaction: a completed GPS journey credits the goals linked to Yatra (SAN-06), once.
+    await creditJourneyInTxn(txn, ownerId, { id: sessionId, source: row.source, completion }, now);
   });
 }
 
@@ -493,12 +496,24 @@ export async function updateMeta(
 
 /** Delete a saved journey (and its points). */
 export async function deleteSaved(db: MigrationDb, ownerId: string, id: string): Promise<boolean> {
-  const res = await db.runAsync(
-    `DELETE FROM local_sessions WHERE owner_id = ? AND id = ? AND state = 'SAVED_LOCAL'`,
-    ownerId,
-    id,
-  );
-  return changesOf(res) === 1;
+  let removed = false;
+  await db.withExclusiveTransactionAsync(async (txn) => {
+    const found = await txn.getAllAsync<{ x: number }>(
+      `SELECT 1 AS x FROM local_sessions WHERE owner_id = ? AND id = ? AND state = 'SAVED_LOCAL'`,
+      ownerId,
+      id,
+    );
+    if (found.length === 0) return;
+    // Same transaction: the journey and the Sankalp credit it produced go together (one correction).
+    await reverseJourneyCreditInTxn(txn, ownerId, id, new Date().toISOString());
+    await txn.runAsync(
+      `DELETE FROM local_sessions WHERE owner_id = ? AND id = ? AND state = 'SAVED_LOCAL'`,
+      ownerId,
+      id,
+    );
+    removed = true;
+  });
+  return removed;
 }
 
 export interface LifetimeStats {
