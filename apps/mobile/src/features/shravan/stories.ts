@@ -103,3 +103,12 @@ export function hasVoiceFor(voices: readonly { language: string }[], speechLangu
   const primary = speechLanguage.split('-')[0]?.toLowerCase() ?? '';
   return voices.some((v) => v.language.toLowerCase().replace('_', '-').split('-')[0] === primary);
 }
+
+/**
+ * Rough length of reading a text aloud, in whole minutes (at least 1). It is an ESTIMATE from the word
+ * count (about 140 words a minute), shown as "about N min", never as a recorded duration.
+ */
+export function estimateListenMinutes(text: string): number {
+  const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+  return Math.max(1, Math.round(words / 140));
+}

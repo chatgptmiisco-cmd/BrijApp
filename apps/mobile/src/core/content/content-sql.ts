@@ -117,7 +117,8 @@ export interface SeedItem {
 }
 
 const SEED_KEY_V1 = 'content_seeded_v1';
-const SEED_KEY = 'content_seeded_v2';
+const SEED_KEY_V2 = 'content_seeded_v2';
+const SEED_KEY = 'content_seeded_v3';
 
 /**
  * Adds the sample library once per device. A device that already had version 1 only gets its untouched
@@ -126,13 +127,14 @@ const SEED_KEY = 'content_seeded_v2';
  */
 export async function seedContentOnce(db: SqlExecutor, seed: readonly SeedItem[], now: string): Promise<boolean> {
   const marks = await db.getAllAsync<{ key: string }>(
-    `SELECT key FROM device_preferences WHERE key IN (?, ?)`,
+    `SELECT key FROM device_preferences WHERE key IN (?, ?, ?)`,
     SEED_KEY_V1,
+    SEED_KEY_V2,
     SEED_KEY,
   );
   const keys = new Set(marks.map((m) => m.key));
   if (keys.has(SEED_KEY)) return false;
-  const fresh = !keys.has(SEED_KEY_V1);
+  const fresh = !keys.has(SEED_KEY_V1) && !keys.has(SEED_KEY_V2);
   for (const s of seed) {
     const json = JSON.stringify(normalizeContent(s.kind, s.data));
     if (fresh) {

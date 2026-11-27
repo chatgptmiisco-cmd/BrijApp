@@ -105,6 +105,7 @@ export const KIND_META: Readonly<Record<ContentKind, KindMeta>> = {
     titleBase: 'title',
     fields: [
       { key: 'ngo', label: 'NGO', type: 'ref', ref: 'ngo', required: true },
+      { key: 'type', label: 'Type: volunteer or goods', type: 'text', hint: 'Type exactly: volunteer  or  goods' },
       ...localized('title', 'Title', 'text'),
       ...localized('about', 'About', 'multiline'),
       { key: 'goal', label: 'Goal (text, e.g. "Plant 500 trees")', type: 'text' },
@@ -156,6 +157,10 @@ export function validateContent(
     if (f.type === 'ref' && f.ref && !existing[f.ref]?.has(String(text))) {
       issues.push({ field: f.key, code: 'MISSING_REF' });
     }
+  }
+  if (kind === 'campaign') {
+    const type = typeof data.type === 'string' ? data.type.trim() : '';
+    if (type !== '' && type !== 'volunteer' && type !== 'goods') issues.push({ field: 'type', code: 'OUT_OF_RANGE' });
   }
   // a place needs both coordinates or neither
   if (kind === 'place') {

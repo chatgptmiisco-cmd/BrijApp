@@ -6,6 +6,7 @@ import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { ListGroup } from '@/components/ListGroup';
 import { getEnv } from '@/core/config/env';
+import { AudioTestTone } from '@/features/shravan/AudioTestTone';
 import { useFoundationChecks, type CheckState } from './useFoundationChecks';
 
 function CheckRow({ label, state }: { label: string; state: CheckState }) {
@@ -48,6 +49,8 @@ export function DiagnosticsScreen() {
         </View>
       </ListGroup>
       <View style={styles.gap} />
+      <AudioTestTone />
+
       <ListGroup title="Checks">
         <View style={styles.cell}>
           <CheckRow label="Local database (SQLite migrations)" state={checks.database} />

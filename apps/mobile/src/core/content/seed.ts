@@ -116,6 +116,7 @@ const campaigns: SeedItem[] = [
     kind: 'campaign',
     data: {
       ngo: 'sample-ngo-one',
+      type: 'volunteer',
       title_en: 'Sample: Tree plantation drive',
       title_hi: 'नमूना: वृक्षारोपण अभियान',
       about_en: 'An invented example campaign for testing. Nothing here is real and no money can be given.',
@@ -128,6 +129,7 @@ const campaigns: SeedItem[] = [
     kind: 'campaign',
     data: {
       ngo: 'sample-ngo-one',
+      type: 'volunteer',
       title_en: 'Sample: Parikrama path cleaning',
       title_hi: 'नमूना: परिक्रमा मार्ग सफ़ाई',
       about_en: 'An invented example campaign for testing. Nothing here is real and no money can be given.',

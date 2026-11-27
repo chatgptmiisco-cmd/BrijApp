@@ -148,3 +148,5 @@ buildable and testable → (4) Sankalp–Yatra credit (SAN-06) → then modules 
 - 2026-11-27: SHR manual listening preview with 4 sample stories x 4 languages read by phone TTS: implemented in dev builds; AUTO tests/tsc/lint/export; DEVICE not run. Real content, packs, triggers still not implemented.
 
 - 2026-11-27: Content library + Content manager (stories, places, communities, events, NGOs, campaigns) and dev previews of Passport places, Parivar and Seva: implemented; AUTO tests/tsc/lint/export; DEVICE not run. Real multi-user content needs server tables and publishing.
+
+- 2026-11-27: UI refactor round 1: Shravan, Passport, Parivar, Seva rebuilt to the mockup layouts on shared components and typed view builders; AUTO tests/tsc/lint/export; DEVICE not run. Explore, Yatra, History, Sankalp, Home, Profile pending.

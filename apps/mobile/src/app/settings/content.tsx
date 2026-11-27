@@ -1,3 +1,9 @@
+import { Redirect } from 'expo-router';
+import { previewFeaturesEnabled } from '@/core/config/feature-flags';
 import { ContentHomeScreen } from '@/features/content/ContentManager';
 
-export default ContentHomeScreen;
+/** The content manager is a development tool: production builds redirect away, no publishing from the client. */
+export default function Screen() {
+  if (!previewFeaturesEnabled()) return <Redirect href="/home" />;
+  return <ContentHomeScreen />;
+}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { hasVoiceFor, SAMPLE_STORIES, speechLanguageFor, type StoryLang } from './stories.ts';
+import { estimateListenMinutes, hasVoiceFor, SAMPLE_STORIES, speechLanguageFor, type StoryLang } from './stories.ts';
 
 const LANGS: StoryLang[] = ['hi', 'en', 'hinglish', 'gu'];
 const DEVANAGARI = /[ऀ-ॿ]/;
@@ -42,4 +42,10 @@ test('speech language and installed-voice detection', () => {
   assert.equal(hasVoiceFor([{ language: 'en_US' }], 'gu-IN'), false);
   assert.equal(hasVoiceFor([{ language: 'en_US' }], 'en-IN'), true);
   assert.equal(hasVoiceFor([], 'hi-IN'), false);
+});
+
+test('the listening time is an estimate from the word count, at least one minute', () => {
+  assert.equal(estimateListenMinutes(''), 1);
+  assert.equal(estimateListenMinutes('one two three'), 1);
+  assert.equal(estimateListenMinutes(Array(420).fill('word').join(' ')), 3);
 });

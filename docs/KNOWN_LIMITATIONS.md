@@ -135,3 +135,6 @@ and background audio behaviour will be validated on real devices in Phase 05/16 
 ## Content library
 - Content added in the Content manager is local to one phone, in dev builds only; there is no sync, review or publishing. Sample content is placeholder text and invented organisations. Joining, attending and interest in the Parivar/Seva previews are not real and notify nobody.
 - No audio pack support: stories are read by the phone voice.
+
+## Screen refactor
+- Thumbnails are the app's own illustrations, not photographs. Shravan length is an estimate. Parivar/Seva actions are local-only. Explore, Yatra, History, Sankalp, Home and Profile are not yet re-laid-out to the mockups.

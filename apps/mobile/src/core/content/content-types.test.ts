@@ -40,3 +40,11 @@ test('localized text falls back to English, then to any language that has it', (
   assert.equal(numberOrNull(''), null);
   assert.equal(numberOrNull('abc'), null);
 });
+
+test('a campaign type must be volunteer or goods when given', () => {
+  const base = { ngo: 'n1', title_en: 'Drive', about_en: 'About' };
+  const existing = { ngo: new Set(['n1']) };
+  assert.deepEqual(validateContent('campaign', base, existing), []);
+  assert.deepEqual(validateContent('campaign', { ...base, type: 'goods' }, existing), []);
+  assert.equal(validateContent('campaign', { ...base, type: 'cash' }, existing)[0]?.field, 'type');
+});

@@ -15,6 +15,8 @@ import { intlLocaleFor } from '@mera-braj/i18n';
 import { radius, spacing } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
 import { PressableScale } from '@/components/PressableScale';
+import { usePlaybackStore } from '@/features/shravan/playback-store';
+import { MiniPlayerBar } from '@/features/shravan/ShravanScreens';
 import { formatDuration, formatKm } from '@/features/yatra/format';
 import { useYatraStore } from '@/stores/yatra-store';
 import { useMotion } from '@/theme/motion';
@@ -28,10 +30,12 @@ import { useTheme } from '@/theme/ThemeProvider';
  */
 export function ActivityDock() {
   const open = useYatraStore((s) => s.open);
-  if (!open) return null;
+  const audio = usePlaybackStore((s) => s.current);
+  if (!open && !audio) return null;
   return (
     <View style={styles.dock}>
-      <JourneyStrip />
+      {open ? <JourneyStrip /> : null}
+      {audio ? <MiniPlayerBar /> : null}
     </View>
   );
 }
