@@ -79,3 +79,12 @@ export function planDashboard(input: {
     showWelcome: input.loaded && cards.length === 0 && !input.hasOpenJourney,
   };
 }
+
+export type GreetingPeriod = 'morning' | 'afternoon' | 'evening';
+
+/** Which greeting to show for a local hour (0-23): before noon, before 5 pm, otherwise evening. */
+export function greetingPeriod(hour: number): GreetingPeriod {
+  if (hour < 12) return 'morning';
+  if (hour < 17) return 'afternoon';
+  return 'evening';
+}

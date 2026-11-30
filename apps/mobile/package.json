@@ -4,6 +4,7 @@
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
+    "artwork:sync": "node scripts/sync-artwork.mjs",
     "start": "expo start --dev-client",
     "android": "expo run:android",
     "ios": "expo run:ios",
@@ -16,9 +17,12 @@
     "update:production": "cross-env EXPO_PUBLIC_APP_ENV=production npx eas-cli update --channel production"
   },
   "dependencies": {
+    "@expo-google-fonts/cormorant-garamond": "^0.4.1",
     "@expo-google-fonts/manrope": "^0.4.3",
     "@expo-google-fonts/noto-sans-devanagari": "^0.4.2",
     "@expo-google-fonts/noto-sans-gujarati": "^0.4.2",
+    "@expo-google-fonts/noto-serif-devanagari": "^0.4.1",
+    "@expo-google-fonts/noto-serif-gujarati": "^0.4.2",
     "@maplibre/maplibre-react-native": "^11.5.1",
     "@mera-braj/api-client": "*",
     "@mera-braj/design-tokens": "*",

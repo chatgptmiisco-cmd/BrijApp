@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Clock3, Download, History, MapPin, Pause, Play, Square } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
@@ -9,6 +10,7 @@ import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { Art } from '@/components/art/Art';
+import { DevotionalHero } from '@/components/DevotionalHero';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { ArtThumb, FilterChips, MediaRow, SearchField } from '@/components/discovery';
 import { IconButton } from '@/components/IconButton';
@@ -21,6 +23,8 @@ import { identityRepository } from '@/core/identity/identity-repository';
 import { getDatabase } from '@/core/storage/database';
 import { createLogger } from '@/core/telemetry/logger';
 import { LANGUAGE_NATIVE_NAMES } from '@/i18n';
+import { artwork } from '@/theme/artwork';
+import { storyArtworkKey } from '@/theme/artwork-keys';
 import { usePreferencesStore } from '@/stores/preferences-store';
 import { useTheme } from '@/theme/ThemeProvider';
 import { listRecentListens, type ListenRecord } from './listening-sql';
@@ -111,23 +115,21 @@ export function ShravanCatalogue() {
           onPress={() => router.push({ pathname: '/shravan/[id]', params: { id: featured.id } } as never)}
           accessibilityRole="button"
           accessibilityLabel={`${t('ui.shrFeatured')}: ${featured.title}`}
-          style={[styles.featured, { backgroundColor: colors.primary }]}
         >
-          <View pointerEvents="none" style={styles.featuredArt}>
-            <Art name="flute" width={170} onBrand opacity={0.28} />
-          </View>
-          <AppText variant="caption" weight="bold" color="onPrimary" style={styles.upper}>
-            {t('ui.shrFeatured')}
-          </AppText>
-          <AppText variant="title" color="onPrimary" numberOfLines={2}>
-            {featured.title}
-          </AppText>
-          <View style={styles.featuredFoot}>
-            <AppText variant="small" color="onPrimary" style={styles.grow}>
-              {`${featured.region} · ${t('ui.shrAboutMin', { count: featured.minutes })}`}
-            </AppText>
-            <PlayCircleOnBrand story={featured} lang={lang} />
-          </View>
+          <DevotionalHero
+            artworkKey={storyArtworkKey(featured.id) ?? 'shravanCover'}
+            fallbackArt="flute"
+            title={featured.title}
+            subtitle={`${featured.region} · ${t('ui.shrAboutMin', { count: featured.minutes })}`}
+            minHeight={196}
+          >
+            <View style={styles.featuredFoot}>
+              <View style={styles.grow}>
+                <StatusPill label={t('ui.shrFeatured')} tone="primary" />
+              </View>
+              <PlayCircleOnBrand story={featured} lang={lang} />
+            </View>
+          </DevotionalHero>
         </PressableScale>
       ) : null}
       <AppText variant="subtitle" accessibilityRole="header">
@@ -157,6 +159,7 @@ export function ShravanCatalogue() {
         renderItem={({ item }) => (
           <MediaRow
             art={item.art}
+            image={artwork(storyArtworkKey(item.id))}
             title={item.title}
             subtitle={`${item.region} · ${t('ui.shrAboutMin', { count: item.minutes })}`}
             onPress={() => router.push({ pathname: '/shravan/[id]', params: { id: item.id } } as never)}
@@ -238,7 +241,11 @@ export function StoryDetailsScreen() {
     <AppScreen edges={['top', 'bottom']}>
       <AppHeader title={t('modules.shravan.name')} back />
       <View style={[styles.cover, { backgroundColor: colors.primarySoft }]}>
-        <Art name={story.art} width={150} />
+        {artwork(storyArtworkKey(story.id)) ? (
+          <Image source={artwork(storyArtworkKey(story.id))} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
+        ) : (
+          <Art name={story.art} width={150} />
+        )}
       </View>
       <View style={styles.block}>
         <AppText variant="caption" weight="semibold" color="textSecondary" style={styles.upper}>

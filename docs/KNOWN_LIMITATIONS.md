@@ -138,3 +138,8 @@ and background audio behaviour will be validated on real devices in Phase 05/16 
 
 ## Screen refactor
 - Thumbnails are the app's own illustrations, not photographs. Shravan length is an estimate. Parivar/Seva actions are local-only. Explore, Yatra, History, Sankalp, Home and Profile are not yet re-laid-out to the mockups.
+
+## Premium UI
+- Artwork is still mostly vector; only one painting exists. No screenshot comparison with the references has been done. Several reference features are intentionally absent (see docs/design/DESIGN_SYSTEM.md).
+
+- Explore shows no distances, routes or map. The new maroon is not yet in the native splash screen or notification accent (native rebuild). Visual match with the references is unverified.

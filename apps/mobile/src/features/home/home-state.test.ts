@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { decideHeroAction, planDashboard } from './home-state.ts';
+import { decideHeroAction, greetingPeriod, planDashboard } from './home-state.ts';
 
 test('no open journey: the hero offers Start and goes to the Yatra screen (it never records itself)', () => {
   const a = decideHeroAction(null);
@@ -71,4 +71,13 @@ test('paused and archived goals alone do not count as current activity', () => {
   });
   assert.deepEqual(plan.cards, []);
   assert.equal(plan.showWelcome, true);
+});
+
+test('the greeting follows the local hour', () => {
+  assert.equal(greetingPeriod(5), 'morning');
+  assert.equal(greetingPeriod(11), 'morning');
+  assert.equal(greetingPeriod(12), 'afternoon');
+  assert.equal(greetingPeriod(16), 'afternoon');
+  assert.equal(greetingPeriod(17), 'evening');
+  assert.equal(greetingPeriod(23), 'evening');
 });

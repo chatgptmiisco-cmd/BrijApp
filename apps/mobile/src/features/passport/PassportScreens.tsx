@@ -1,6 +1,7 @@
 import { randomUUID } from 'expo-crypto';
+import { Image } from 'expo-image';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { Check, Landmark, QrCode, Stamp } from 'lucide-react-native';
+import { Check, Footprints, Landmark, MapPin, QrCode, Stamp, Star, type LucideIcon } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -9,6 +10,7 @@ import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { Art } from '@/components/art/Art';
+import { DevotionalHero } from '@/components/DevotionalHero';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { ArtThumb, MediaRow } from '@/components/discovery';
 import { IconButton } from '@/components/IconButton';
@@ -24,8 +26,11 @@ import { getDatabase } from '@/core/storage/database';
 import { createLogger } from '@/core/telemetry/logger';
 import { localDateOf } from '@/features/sankalp/dates';
 import { deviceTimeZone } from '@/stores/sankalp-store';
+import { useYatraStore } from '@/stores/yatra-store';
 import { useTheme } from '@/theme/ThemeProvider';
 import { artForKey } from '@/features/shravan/story-view';
+import { artwork } from '@/theme/artwork';
+import { regionArtworkKey } from '@/theme/artwork-keys';
 import { computeProgress, type PassportProgress } from './passport-progress';
 import { QrScannerPreview } from './QrScannerPreview';
 import { VisitsSection } from './VisitsSection';
@@ -113,9 +118,25 @@ function usePlaceVisitAction(reload: () => Promise<void>) {
   };
 }
 
+function PassportStat({ icon: Icon, value, label }: { icon: LucideIcon; value: string; label: string }) {
+  const { colors } = useTheme();
+  return (
+    <View style={styles.stat} accessible accessibilityLabel={`${label}: ${value}`}>
+      <Icon size={20} color={colors.primary} />
+      <AppText variant="bodyLarge" weight="bold" numberOfLines={1} maxScale={1.3}>
+        {value}
+      </AppText>
+      <AppText variant="caption" color="textSecondary" numberOfLines={2} align="center" maxScale={1.3}>
+        {label}
+      </AppText>
+    </View>
+  );
+}
+
 function StampCircle({ name, collected }: { name: string; collected: boolean }) {
   const { colors } = useTheme();
   const Icon = collected ? Stamp : Landmark;
+  const stampImage = artwork('stamp.default');
   return (
     <View style={styles.stamp} accessible accessibilityLabel={`${name}${collected ? '' : ''}`}>
       <View
@@ -126,7 +147,11 @@ function StampCircle({ name, collected }: { name: string; collected: boolean }) 
             : { backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1, opacity: 0.7 },
         ]}
       >
-        <Icon size={26} color={collected ? colors.primary : colors.textSecondary} />
+        {stampImage && collected ? (
+          <Image source={stampImage} style={styles.stampImage} contentFit="contain" accessible={false} />
+        ) : (
+          <Icon size={26} color={collected ? colors.primary : colors.textSecondary} />
+        )}
       </View>
       <AppText variant="caption" color="textSecondary" align="center" numberOfLines={2}>
         {name}
@@ -142,6 +167,7 @@ export function PassportHome() {
   const router = useRouter();
   const { colors } = useTheme();
   const { places, progress, loading } = usePassport();
+  const journeys = useYatraStore((s) => s.saved.length);
 
   return (
     <AppScreen edges={['top', 'bottom']}>
@@ -150,35 +176,23 @@ export function PassportHome() {
         back
         trailing={<IconButton icon={QrCode} accessibilityLabel={t('ui.qrScan')} onPress={() => router.push('/passport/scan' as never)} />}
       />
-      <View style={[styles.cover, { backgroundColor: colors.primary }]}>
-        <View pointerEvents="none" style={styles.coverArt}>
-          <Art name="templeArch" width={92} onBrand />
-        </View>
-        <AppText variant="title" color="onPrimary" align="center" accessibilityRole="header">
-          {t('modules.passport.name')}
-        </AppText>
-        <AppText variant="small" color="onPrimary" align="center">
-          {t('ui.passportCoverSub')}
-        </AppText>
-        <View style={[styles.coverDivider, { backgroundColor: colors.onPrimary }]} />
-        <View style={styles.coverStats}>
-          <View style={styles.coverStat}>
-            <AppText variant="headline" color="onPrimary">
-              {String(progress.placesVisited)}
-            </AppText>
-            <AppText variant="caption" color="onPrimary">
-              {t('ui.passportPlacesVisited')}
-            </AppText>
-          </View>
-          <View style={styles.coverStat}>
-            <AppText variant="headline" color="onPrimary">
-              {String(progress.collectionsComplete)}
-            </AppText>
-            <AppText variant="caption" color="onPrimary">
-              {t('ui.passportCollectionsComplete')}
-            </AppText>
-          </View>
-        </View>
+      <DevotionalHero
+        artworkKey="passportCover"
+        fallbackArt="templeArch"
+        title={t('modules.passport.name')}
+        subtitle={t('ui.passportCoverSub')}
+        minHeight={176}
+      />
+      <View style={[styles.statsStrip, { backgroundColor: colors.card, borderColor: colors.separator }]}>
+        <PassportStat icon={MapPin} value={`${progress.placesVisited} / ${progress.placesTotal}`} label={t('ui.passportPlacesVisited')} />
+        <View style={[styles.statDivider, { backgroundColor: colors.separator }]} />
+        <PassportStat icon={Footprints} value={String(journeys)} label={t('ui.passportJourneys')} />
+        <View style={[styles.statDivider, { backgroundColor: colors.separator }]} />
+        <PassportStat
+          icon={Star}
+          value={progress.placesTotal === 0 ? '0%' : `${Math.round((progress.placesVisited / progress.placesTotal) * 100)}%`}
+          label={t('ui.passportCompletion')}
+        />
       </View>
 
       {places.some((p) => p.sample) ? <StatusPill label={t('ui.passportSampleShort')} tone="warning" /> : null}
@@ -199,7 +213,7 @@ export function PassportHome() {
             accessibilityLabel={`${c.region}. ${t('ui.placesProgress', { done: c.visited, total: c.total })}`}
             style={styles.collection}
           >
-            <ArtThumb art={artForKey(c.region, PLACE_ART)} size={64} />
+            <ArtThumb art={artForKey(c.region, PLACE_ART)} image={artwork(regionArtworkKey(c.region))} size={64} />
             <View style={styles.grow}>
               <AppText weight="bold">{c.region}</AppText>
               <AppText variant="small" color="textSecondary">
@@ -366,15 +380,14 @@ export function PassportScanScreen() {
 
 const styles = StyleSheet.create({
   grow: { flex: 1, gap: 4 },
-  cover: { borderRadius: radius.xxl, padding: spacing.xl, gap: spacing.sm, alignItems: 'center', overflow: 'hidden' },
-  coverArt: { marginBottom: spacing.xs },
-  coverDivider: { height: StyleSheet.hairlineWidth, alignSelf: 'stretch', opacity: 0.5, marginVertical: spacing.sm },
-  coverStats: { flexDirection: 'row', alignSelf: 'stretch', justifyContent: 'space-around' },
-  coverStat: { alignItems: 'center', gap: 2 },
+  statsStrip: { flexDirection: 'row', alignItems: 'stretch', borderRadius: radius.xl, borderWidth: StyleSheet.hairlineWidth, paddingVertical: spacing.md },
+  stat: { flex: 1, alignItems: 'center', gap: 2, paddingHorizontal: spacing.xs },
+  statDivider: { width: StyleSheet.hairlineWidth },
   collection: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm },
   collectionHead: { gap: spacing.sm },
   stampGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
   stamp: { width: 88, alignItems: 'center', gap: 4 },
+  stampImage: { width: 56, height: 56 },
   stampDisc: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },
   placeCover: { borderRadius: radius.xxl, height: 160, alignItems: 'center', justifyContent: 'center' },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },

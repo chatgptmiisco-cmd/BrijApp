@@ -150,3 +150,7 @@ buildable and testable → (4) Sankalp–Yatra credit (SAN-06) → then modules 
 - 2026-11-27: Content library + Content manager (stories, places, communities, events, NGOs, campaigns) and dev previews of Passport places, Parivar and Seva: implemented; AUTO tests/tsc/lint/export; DEVICE not run. Real multi-user content needs server tables and publishing.
 
 - 2026-11-27: UI refactor round 1: Shravan, Passport, Parivar, Seva rebuilt to the mockup layouts on shared components and typed view builders; AUTO tests/tsc/lint/export; DEVICE not run. Explore, Yatra, History, Sankalp, Home, Profile pending.
+
+- 2026-11-30: UI transformation foundations (reference analysis, asset manifest and prompts, serif typography, greeting row, artwork registry): implemented; AUTO tsc/lint/tests/export; DEVICE and visual comparison not run. Artwork, Explore and the remaining screens pending.
+
+- 2026-11-30: UI round 2: artwork JSON manifest + sync, DevotionalHero, Explore, Passport stats strip, hero/tile/story image slots, reference maroon in Vrindavan: implemented; AUTO tsc/lint/tests/export; visual comparison pending device screenshots. Yatra, history, Sankalp, Profile layouts pending.

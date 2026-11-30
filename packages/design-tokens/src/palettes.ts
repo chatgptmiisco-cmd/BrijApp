@@ -28,7 +28,7 @@ export const themePalettes: Readonly<Record<ThemeId, ThemeSwatches>> = {
     id: 'vrindavan',
     name: 'Vrindavan',
     description: 'Premium default theme',
-    swatches: ['#FBF7EE', '#8D303D', '#BA9655', '#E9DAC3', '#302520'],
+    swatches: ['#FDF6EF', '#8C1F30', '#BA9655', '#E9DAC3', '#302520'],
     isDark: false,
   },
   shyam: {

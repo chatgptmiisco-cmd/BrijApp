@@ -1,3 +1,4 @@
+import { Image, type ImageSource } from 'expo-image';
 import { Search, X } from 'lucide-react-native';
 import { type ReactNode } from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
@@ -91,11 +92,14 @@ export function FilterChips<T extends string>({
 /** A rounded tile with one of the app's own illustrations on a soft themed ground. */
 export function ArtThumb({
   art,
+  image,
   size = 56,
   tone = 'primarySoft',
   rounded = radius.lg,
 }: {
   art: ArtName;
+  /** A real artwork file when one exists for this slot; otherwise the vector illustration is shown. */
+  image?: ImageSource | null;
   size?: number;
   tone?: 'primarySoft' | 'accentSoft' | 'card';
   rounded?: number;
@@ -103,7 +107,11 @@ export function ArtThumb({
   const { colors } = useTheme();
   return (
     <View style={[styles.thumb, { width: size, height: size, borderRadius: rounded, backgroundColor: colors[tone] }]}>
-      <Art name={art} width={Math.round(size * 0.78)} />
+      {image ? (
+        <Image source={image} style={{ width: size, height: size }} contentFit="cover" accessible={false} />
+      ) : (
+        <Art name={art} width={Math.round(size * 0.78)} />
+      )}
     </View>
   );
 }
@@ -111,6 +119,7 @@ export function ArtThumb({
 /** A compact list row: art tile, title, one subtitle line, optional trailing control. */
 export function MediaRow({
   art,
+  image,
   title,
   subtitle,
   trailing,
@@ -119,6 +128,7 @@ export function MediaRow({
   badge,
 }: {
   art: ArtName;
+  image?: ImageSource | null;
   title: string;
   subtitle?: string;
   trailing?: ReactNode;
@@ -129,7 +139,7 @@ export function MediaRow({
   const { colors } = useTheme();
   const body = (
     <View style={styles.row}>
-      <ArtThumb art={art} />
+      <ArtThumb art={art} image={image ?? null} />
       <View style={styles.rowText}>
         <AppText weight="semibold" numberOfLines={2}>
           {title}

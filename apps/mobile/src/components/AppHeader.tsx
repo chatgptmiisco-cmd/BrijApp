@@ -30,7 +30,7 @@ export function AppHeader({ title, back = false, trailing }: AppHeaderProps) {
           onPress={() => router.back()}
         />
       ) : null}
-      <AppText variant="title" accessibilityRole="header" style={styles.title} numberOfLines={2}>
+      <AppText variant="title" display accessibilityRole="header" style={styles.title} numberOfLines={2}>
         {title}
       </AppText>
       {trailing}
@@ -54,7 +54,7 @@ export function LargeTitle({
   return (
     <View style={styles.large}>
       <View style={styles.largeText}>
-        <AppText variant="headline" accessibilityRole="header" numberOfLines={2}>
+        <AppText variant="headline" display accessibilityRole="header" numberOfLines={2}>
           {title}
         </AppText>
         {subtitle ? (

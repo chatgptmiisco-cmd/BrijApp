@@ -13,7 +13,7 @@ export function SectionHeader({ title, subtitle, trailing }: SectionHeaderProps)
   return (
     <View style={styles.row}>
       <View style={styles.text}>
-        <AppText variant="subtitle" accessibilityRole="header">
+        <AppText variant="subtitle" display accessibilityRole="header">
           {title}
         </AppText>
         {subtitle ? (

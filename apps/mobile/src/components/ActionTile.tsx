@@ -1,3 +1,4 @@
+import { Image, type ImageSource } from 'expo-image';
 import { type LucideIcon } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { radius, spacing } from '@mera-braj/design-tokens';
@@ -14,6 +15,8 @@ interface ActionTileProps {
   icon: LucideIcon;
   /** Faint illustration tucked into the corner (decorative). */
   art?: ArtName;
+  /** Real artwork for this tile when a file exists (from the artwork registry); the vector `art` is the fallback. */
+  image?: ImageSource | null;
   tone?: 'tint' | 'accent' | 'plain';
   status?: string;
   onPress: () => void;
@@ -26,6 +29,7 @@ export function ActionTile({
   subtitle,
   icon: Icon,
   art,
+  image,
   tone = 'tint',
   status,
   onPress,
@@ -48,7 +52,11 @@ export function ActionTile({
         tone === 'plain' && { borderWidth: StyleSheet.hairlineWidth, borderColor: colors.separator },
       ]}
     >
-      {art ? (
+      {image ? (
+        <View pointerEvents="none" style={styles.art}>
+          <Image source={image} style={styles.artImage} contentFit="contain" accessible={false} />
+        </View>
+      ) : art ? (
         <View pointerEvents="none" style={styles.art}>
           <Art name={art} width={92} opacity={0.9} />
         </View>
@@ -81,6 +89,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   art: { position: 'absolute', right: -14, bottom: -14, opacity: 0.55 },
+  artImage: { width: 112, height: 112 },
   iconWell: {
     width: 40,
     height: 40,

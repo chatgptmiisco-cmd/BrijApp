@@ -12,6 +12,9 @@ import { NotoSansDevanagari_400Regular } from '@expo-google-fonts/noto-sans-deva
 import { NotoSansDevanagari_500Medium } from '@expo-google-fonts/noto-sans-devanagari/500Medium';
 import { NotoSansDevanagari_600SemiBold } from '@expo-google-fonts/noto-sans-devanagari/600SemiBold';
 import { NotoSansDevanagari_700Bold } from '@expo-google-fonts/noto-sans-devanagari/700Bold';
+import { CormorantGaramond_600SemiBold } from '@expo-google-fonts/cormorant-garamond/600SemiBold';
+import { NotoSerifDevanagari_600SemiBold } from '@expo-google-fonts/noto-serif-devanagari/600SemiBold';
+import { NotoSerifGujarati_600SemiBold } from '@expo-google-fonts/noto-serif-gujarati/600SemiBold';
 import { type FontWeightToken } from '@mera-braj/design-tokens';
 import { type Locale } from '@mera-braj/i18n';
 
@@ -35,6 +38,10 @@ const FONT_FILES = {
   NotoSansGujarati_500Medium,
   NotoSansGujarati_600SemiBold,
   NotoSansGujarati_700Bold,
+  // Display (devotional headings): one semibold weight per script keeps the download small.
+  CormorantGaramond_600SemiBold,
+  NotoSerifDevanagari_600SemiBold,
+  NotoSerifGujarati_600SemiBold,
 };
 
 const WEIGHT_SUFFIX: Record<FontWeightToken, string> = {
@@ -48,6 +55,24 @@ export function fontFamilyFor(language: Locale, weight: FontWeightToken): string
   const family =
     language === 'hi' ? 'NotoSansDevanagari' : language === 'gu' ? 'NotoSansGujarati' : 'Manrope';
   return `${family}_${WEIGHT_SUFFIX[weight]}`;
+}
+
+/**
+ * Serif display family for editorial headings (screen titles, section titles, the greeting). Cormorant
+ * Garamond for English and Hinglish, Noto Serif Devanagari for Hindi, Noto Serif Gujarati for Gujarati
+ * (all SIL OFL 1.1). Buttons, numbers, GPS figures and navigation keep the sans families.
+ */
+export function displayFontFamily(language: Locale): string {
+  return language === 'hi'
+    ? 'NotoSerifDevanagari_600SemiBold'
+    : language === 'gu'
+      ? 'NotoSerifGujarati_600SemiBold'
+      : 'CormorantGaramond_600SemiBold';
+}
+
+/** Cormorant has a small x-height, so its Latin headings are drawn a little larger to look equal. */
+export function displaySizeFactor(language: Locale): number {
+  return language === 'hi' || language === 'gu' ? 1 : 1.14;
 }
 
 /** Loads every font file once. The root layout holds the splash until this reports loaded. */

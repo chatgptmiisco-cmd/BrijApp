@@ -8,7 +8,7 @@ import {
   type ThemeColors,
 } from '@mera-braj/design-tokens';
 import { usesTallScript } from '@mera-braj/i18n';
-import { fontFamilyFor } from '@/theme/fonts';
+import { displayFontFamily, displaySizeFactor, fontFamilyFor } from '@/theme/fonts';
 import { useTheme } from '@/theme/ThemeProvider';
 
 export type TextColorRole =
@@ -19,6 +19,8 @@ export interface AppTextProps extends Omit<TextProps, 'style' | 'allowFontScalin
   weight?: FontWeightToken;
   color?: TextColorRole;
   align?: TextStyle['textAlign'];
+  /** Editorial serif heading face (titles and greetings only; never for numbers, buttons or controls). */
+  display?: boolean;
   /** Upper bound for the applied scale (tight layouts such as the tab bar use ~1.2). */
   maxScale?: number;
   style?: StyleProp<TextStyle>;
@@ -55,13 +57,14 @@ export function AppText({
   weight,
   color = 'text',
   align,
+  display = false,
   maxScale,
   style,
   ...rest
 }: AppTextProps) {
   const { colors, language } = useTheme();
   const scale = useTextScale(maxScale);
-  const size = Math.round(fontSizes[variant] * scale);
+  const size = Math.round(fontSizes[variant] * scale * (display ? displaySizeFactor(language) : 1));
   const resolvedWeight = weight ?? DEFAULT_WEIGHT[variant] ?? 'regular';
 
   return (
@@ -71,7 +74,7 @@ export function AppText({
       style={[
         {
           color: colors[color as keyof ThemeColors],
-          fontFamily: fontFamilyFor(language, resolvedWeight),
+          fontFamily: display ? displayFontFamily(language) : fontFamilyFor(language, resolvedWeight),
           fontSize: size,
           lineHeight: lineHeightFor(size, usesTallScript(language)),
           textAlign: align,

@@ -9,6 +9,7 @@ import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { Art } from '@/components/art/Art';
+import { DevotionalHero } from '@/components/DevotionalHero';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { MediaRow } from '@/components/discovery';
 import { ListRow } from '@/components/ListGroup';
@@ -76,17 +77,7 @@ export function SevaHub() {
   return (
     <AppScreen edges={['top', 'bottom']}>
       <AppHeader title={t('modules.seva.name')} back />
-      <View style={[styles.hero, { backgroundColor: colors.accentSoft }]}>
-        <View pointerEvents="none" style={styles.heroArt}>
-          <Art name="lotus" width={120} />
-        </View>
-        <AppText variant="title" color="primary" style={styles.heroText} accessibilityRole="header">
-          {t('ui.sevaHeroTitle')}
-        </AppText>
-        <AppText variant="small" color="textSecondary" style={styles.heroText}>
-          {t('ui.sevaHeroSub')}
-        </AppText>
-      </View>
+      <DevotionalHero artworkKey="sevaHero" fallbackArt="lotus" title={t('ui.sevaHeroTitle')} subtitle={t('ui.sevaHeroSub')} />
 
       <View style={styles.grid}>
         <View style={styles.gridRow}>

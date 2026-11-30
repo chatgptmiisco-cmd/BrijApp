@@ -9,6 +9,7 @@ import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { Art } from '@/components/art/Art';
+import { DevotionalHero } from '@/components/DevotionalHero';
 import { BottomSheet } from '@/components/BottomSheet';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { ArtThumb, SearchField } from '@/components/discovery';
@@ -176,17 +177,7 @@ export function ParivarHub() {
         <SkeletonLoader height={72} borderRadius={radius.xl} />
       ) : tab === 'discover' ? (
         <>
-          <View style={[styles.hero, { backgroundColor: colors.accentSoft }]}>
-            <View pointerEvents="none" style={styles.heroArt}>
-              <Art name="tulsi" width={120} />
-            </View>
-            <AppText variant="title" style={styles.heroText}>
-              {t('ui.parivarHeroTitle')}
-            </AppText>
-            <AppText variant="small" color="textSecondary" style={styles.heroText}>
-              {t('ui.parivarHeroSub')}
-            </AppText>
-          </View>
+          <DevotionalHero artworkKey="parivarHero" fallbackArt="tulsi" title={t('ui.parivarHeroTitle')} subtitle={t('ui.parivarHeroSub')} />
           <AppText variant="subtitle" accessibilityRole="header">
             {t('ui.parivarNear')}
           </AppText>

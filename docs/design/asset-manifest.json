@@ -1,0 +1,435 @@
+{
+  "version": 1,
+  "note": "Drop each file at its path, then run `npm run artwork:sync` in apps/mobile. No other code change is needed. status is informational; the sync script checks the real files.",
+  "shared": {
+    "artDirection": "Premium Indian devotional illustration inspired by traditional Braj miniature paintings, warm ivory and deep maroon harmony, muted antique gold, no text, no watermarks.",
+    "exportFormat": "WebP quality 80-85 (JPEG allowed for the existing hero)",
+    "density": "Sizes are for 3x phones. Provide the stated width and height exactly."
+  },
+  "slots": [
+    {
+      "slot": "heroRadhaKrishna",
+      "file": "hero-radha-krishna-miniature.jpg",
+      "path": "apps/mobile/assets/images/braj/hero-radha-krishna-miniature.jpg",
+      "width": 1500,
+      "height": 900,
+      "aspectRatio": "1500:900",
+      "format": "jpg",
+      "transparent": false,
+      "maxKB": 800,
+      "usage": [
+        "Home hero"
+      ],
+      "focalPoint": "right 55%: faces of Radha and Krishna",
+      "textSafeArea": "left 40%",
+      "description": "Owner-supplied painting already in the project.",
+      "status": "missing"
+    },
+    {
+      "slot": "passportCover",
+      "file": "passport-cover.webp",
+      "path": "apps/mobile/assets/illustrations/passport/passport-cover.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "1200:900",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 250,
+      "usage": [
+        "Passport cover card"
+      ],
+      "focalPoint": "centre: gold peacock-feather emblem",
+      "textSafeArea": "none (no text on the artwork)",
+      "description": "Closed maroon passport book on ivory silk.",
+      "status": "missing"
+    },
+    {
+      "slot": "shravanCover",
+      "file": "shravan-cover.webp",
+      "path": "apps/mobile/assets/illustrations/shravan/shravan-cover.webp",
+      "width": 1500,
+      "height": 900,
+      "aspectRatio": "1500:900",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 250,
+      "usage": [
+        "Shravan featured card",
+        "Shravan header"
+      ],
+      "focalPoint": "right 55%: Krishna with flute",
+      "textSafeArea": "left 40%",
+      "description": "Hero painting with dark negative space on the left.",
+      "status": "missing"
+    },
+    {
+      "slot": "parivarHero",
+      "file": "parivar-hero.webp",
+      "path": "apps/mobile/assets/illustrations/parivar/parivar-hero.webp",
+      "width": 1500,
+      "height": 900,
+      "aspectRatio": "1500:900",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 250,
+      "usage": [
+        "Parivar hero"
+      ],
+      "focalPoint": "right 55%: Radha and Krishna",
+      "textSafeArea": "left 40%",
+      "description": "Hero painting, devotees' warmth, lotus in the lower right.",
+      "status": "missing"
+    },
+    {
+      "slot": "sevaHero",
+      "file": "seva-hero.webp",
+      "path": "apps/mobile/assets/illustrations/seva/seva-hero.webp",
+      "width": 1500,
+      "height": 900,
+      "aspectRatio": "1500:900",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 250,
+      "usage": [
+        "Seva hero"
+      ],
+      "focalPoint": "right 55%: Krishna with a cow",
+      "textSafeArea": "left 40%",
+      "description": "Krishna gently embracing a cow in a green grove.",
+      "status": "missing"
+    },
+    {
+      "slot": "exploreHero",
+      "file": "explore-hero.webp",
+      "path": "apps/mobile/assets/illustrations/explore/explore-hero.webp",
+      "width": 1500,
+      "height": 900,
+      "aspectRatio": "1500:900",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 250,
+      "usage": [
+        "Explore header"
+      ],
+      "focalPoint": "right 50%: Radha and Krishna",
+      "textSafeArea": "left 50% and bottom 25%",
+      "description": "Light ivory-faded painting behind the title and search.",
+      "status": "missing"
+    },
+    {
+      "slot": "region.vrindavan",
+      "file": "vrindavan.webp",
+      "path": "apps/mobile/assets/illustrations/places/vrindavan.webp",
+      "width": 900,
+      "height": 600,
+      "aspectRatio": "900:600",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 120,
+      "usage": [
+        "Passport collection card",
+        "Explore region card"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Illustrative scene of a ghat with a temple spire and kadamba trees. Generic, not a specific real building.",
+      "status": "missing"
+    },
+    {
+      "slot": "region.govardhan",
+      "file": "govardhan.webp",
+      "path": "apps/mobile/assets/illustrations/places/govardhan.webp",
+      "width": 900,
+      "height": 600,
+      "aspectRatio": "900:600",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 120,
+      "usage": [
+        "Passport collection card",
+        "Explore region card"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Illustrative scene of a rocky green hill with a sacred pond. Generic, not a specific real building.",
+      "status": "missing"
+    },
+    {
+      "slot": "region.mathura",
+      "file": "mathura.webp",
+      "path": "apps/mobile/assets/illustrations/places/mathura.webp",
+      "width": 900,
+      "height": 600,
+      "aspectRatio": "900:600",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 120,
+      "usage": [
+        "Passport collection card",
+        "Explore region card"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Illustrative scene of a river-front ghat with arched pavilions. Generic, not a specific real building.",
+      "status": "missing"
+    },
+    {
+      "slot": "region.barsana",
+      "file": "barsana.webp",
+      "path": "apps/mobile/assets/illustrations/places/barsana.webp",
+      "width": 900,
+      "height": 600,
+      "aspectRatio": "900:600",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 120,
+      "usage": [
+        "Passport collection card",
+        "Explore region card"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Illustrative scene of a hilltop temple among peacocks. Generic, not a specific real building.",
+      "status": "missing"
+    },
+    {
+      "slot": "region.nandgaon",
+      "file": "nandgaon.webp",
+      "path": "apps/mobile/assets/illustrations/places/nandgaon.webp",
+      "width": 900,
+      "height": 600,
+      "aspectRatio": "900:600",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 120,
+      "usage": [
+        "Passport collection card",
+        "Explore region card"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Illustrative scene of a village temple with cows at dusk. Generic, not a specific real building.",
+      "status": "missing"
+    },
+    {
+      "slot": "story.giriraj",
+      "file": "story-giriraj.webp",
+      "path": "apps/mobile/assets/illustrations/shravan/story-giriraj.webp",
+      "width": 900,
+      "height": 900,
+      "aspectRatio": "900:900",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 100,
+      "usage": [
+        "Shravan story row",
+        "Shravan story details cover"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Square cover for the story 'Lifting of Govardhan'.",
+      "status": "missing"
+    },
+    {
+      "slot": "story.mansi-ganga",
+      "file": "story-mansi-ganga.webp",
+      "path": "apps/mobile/assets/illustrations/shravan/story-mansi-ganga.webp",
+      "width": 900,
+      "height": 900,
+      "aspectRatio": "900:900",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 100,
+      "usage": [
+        "Shravan story row",
+        "Shravan story details cover"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Square cover for the story 'Mansi Ganga'.",
+      "status": "missing"
+    },
+    {
+      "slot": "story.radha-kund",
+      "file": "story-radha-kund.webp",
+      "path": "apps/mobile/assets/illustrations/shravan/story-radha-kund.webp",
+      "width": 900,
+      "height": 900,
+      "aspectRatio": "900:900",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 100,
+      "usage": [
+        "Shravan story row",
+        "Shravan story details cover"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Square cover for the story 'Radha Kund and Shyam Kund'.",
+      "status": "missing"
+    },
+    {
+      "slot": "story.parikrama",
+      "file": "story-parikrama.webp",
+      "path": "apps/mobile/assets/illustrations/shravan/story-parikrama.webp",
+      "width": 900,
+      "height": 900,
+      "aspectRatio": "900:900",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 100,
+      "usage": [
+        "Shravan story row",
+        "Shravan story details cover"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Square cover for the story 'the spirit of parikrama'.",
+      "status": "missing"
+    },
+    {
+      "slot": "tile.journey",
+      "file": "tile-journey.webp",
+      "path": "apps/mobile/assets/illustrations/tiles/tile-journey.webp",
+      "width": 600,
+      "height": 600,
+      "aspectRatio": "600:600",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 80,
+      "usage": [
+        "Home module tile"
+      ],
+      "focalPoint": "lower-right quadrant",
+      "textSafeArea": "upper-left 55% stays plain",
+      "description": "Soft vignette of a winding path with trees, transparent background.",
+      "status": "missing"
+    },
+    {
+      "slot": "tile.sankalp",
+      "file": "tile-sankalp.webp",
+      "path": "apps/mobile/assets/illustrations/tiles/tile-sankalp.webp",
+      "width": 600,
+      "height": 600,
+      "aspectRatio": "600:600",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 80,
+      "usage": [
+        "Home module tile"
+      ],
+      "focalPoint": "lower-right quadrant",
+      "textSafeArea": "upper-left 55% stays plain",
+      "description": "Soft vignette of a wooden tulsi mala with a tassel, transparent background.",
+      "status": "missing"
+    },
+    {
+      "slot": "tile.shravan",
+      "file": "tile-shravan.webp",
+      "path": "apps/mobile/assets/illustrations/tiles/tile-shravan.webp",
+      "width": 600,
+      "height": 600,
+      "aspectRatio": "600:600",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 80,
+      "usage": [
+        "Home module tile"
+      ],
+      "focalPoint": "lower-right quadrant",
+      "textSafeArea": "upper-left 55% stays plain",
+      "description": "Soft vignette of a flute with a peacock feather, transparent background.",
+      "status": "missing"
+    },
+    {
+      "slot": "tile.passport",
+      "file": "tile-passport.webp",
+      "path": "apps/mobile/assets/illustrations/tiles/tile-passport.webp",
+      "width": 600,
+      "height": 600,
+      "aspectRatio": "600:600",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 80,
+      "usage": [
+        "Home module tile"
+      ],
+      "focalPoint": "lower-right quadrant",
+      "textSafeArea": "upper-left 55% stays plain",
+      "description": "Soft vignette of a carved temple arch, transparent background.",
+      "status": "missing"
+    },
+    {
+      "slot": "tile.parivar",
+      "file": "tile-parivar.webp",
+      "path": "apps/mobile/assets/illustrations/tiles/tile-parivar.webp",
+      "width": 600,
+      "height": 600,
+      "aspectRatio": "600:600",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 80,
+      "usage": [
+        "Home module tile"
+      ],
+      "focalPoint": "lower-right quadrant",
+      "textSafeArea": "upper-left 55% stays plain",
+      "description": "Soft vignette of devotees seated in a circle, transparent background.",
+      "status": "missing"
+    },
+    {
+      "slot": "tile.seva",
+      "file": "tile-seva.webp",
+      "path": "apps/mobile/assets/illustrations/tiles/tile-seva.webp",
+      "width": 600,
+      "height": 600,
+      "aspectRatio": "600:600",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 80,
+      "usage": [
+        "Home module tile"
+      ],
+      "focalPoint": "lower-right quadrant",
+      "textSafeArea": "upper-left 55% stays plain",
+      "description": "Soft vignette of a cow and calf resting, transparent background.",
+      "status": "missing"
+    },
+    {
+      "slot": "stamp.default",
+      "file": "stamp-default.webp",
+      "path": "apps/mobile/assets/illustrations/passport/stamp-default.webp",
+      "width": 400,
+      "height": 400,
+      "aspectRatio": "400:400",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 60,
+      "usage": [
+        "Passport stamp gallery"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Round gold and maroon temple stamp, no lettering.",
+      "status": "missing"
+    },
+    {
+      "slot": "decor.greeting",
+      "file": "greeting-silhouette.webp",
+      "path": "apps/mobile/assets/illustrations/patterns/greeting-silhouette.webp",
+      "width": 1200,
+      "height": 300,
+      "aspectRatio": "1200:300",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 60,
+      "usage": [
+        "Home greeting row"
+      ],
+      "focalPoint": "right third",
+      "textSafeArea": "left 50%",
+      "description": "Faint ivory-gold temple and tree silhouette strip.",
+      "status": "missing"
+    }
+  ]
+}

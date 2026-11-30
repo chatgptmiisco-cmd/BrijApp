@@ -7,8 +7,10 @@ import {
   Footprints,
   HeartHandshake,
   History,
+  Moon,
   Settings,
   Stamp,
+  Sun,
   Users,
   type LucideIcon,
 } from 'lucide-react-native';
@@ -41,8 +43,10 @@ import { useModuleEnabled } from '@/stores/server-flags-store';
 import { useYatraStore } from '@/stores/yatra-store';
 import { useEntering } from '@/theme/motion';
 import { APPROVED_HERO_ARTWORK } from '@/theme/images';
+import { artwork } from '@/theme/artwork';
+import { tileArtworkKey } from '@/theme/artwork-keys';
 import { useTheme } from '@/theme/ThemeProvider';
-import { decideHeroAction, planDashboard } from './home-state';
+import { decideHeroAction, greetingPeriod, planDashboard } from './home-state';
 
 /* ------------------------------------------------------------------------------------------ */
 /* Header                                                                                      */
@@ -56,7 +60,7 @@ function HomeHeader() {
     <View style={styles.header}>
       <View style={styles.brand} accessibilityRole="header">
         <Art name="brandMark" width={30} />
-        <AppText variant="subtitle" weight="bold" numberOfLines={1}>
+        <AppText variant="subtitle" display numberOfLines={1}>
           {t('common.appName')}
         </AppText>
       </View>
@@ -177,6 +181,7 @@ function Hero() {
         <View style={styles.heroTexts}>
           <AppText
             variant="headline"
+            display
             color="onHero"
             accessibilityRole="header"
             numberOfLines={1}
@@ -403,6 +408,28 @@ function Dashboard() {
 /* The six modules: asymmetric layout (two tiles, one wide card, two tiles, one slim row)       */
 /* ------------------------------------------------------------------------------------------ */
 
+/** Time-of-day greeting under the hero (local clock only; no location, no data). */
+function GreetingRow() {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const [hour] = useState(() => new Date().getHours());
+  const period = greetingPeriod(hour);
+  const Icon = period === 'evening' ? Moon : Sun;
+  return (
+    <View style={styles.greetRow} accessible accessibilityLabel={`${t(`ui.greet_${period}`)}. ${t('ui.greetSub')}`}>
+      <Icon size={30} color={colors.accent} strokeWidth={1.75} />
+      <View style={styles.greetText}>
+        <AppText variant="title" display>
+          {t(`ui.greet_${period}`)}
+        </AppText>
+        <AppText variant="small" color="textSecondary">
+          {t('ui.greetSub')}
+        </AppText>
+      </View>
+    </View>
+  );
+}
+
 function Modules() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -421,6 +448,7 @@ function Modules() {
           title={t('modules.yatra.name')}
           subtitle={t('ui.shortYatra')}
           icon={Footprints}
+          image={artwork(tileArtworkKey('journey'))}
           art="feather"
           tone="tint"
           onPress={go('yatra')}
@@ -429,6 +457,7 @@ function Modules() {
           title={t('modules.sankalp.name')}
           subtitle={t('ui.shortSankalp')}
           icon={Flower2}
+          image={artwork(tileArtworkKey('sankalp'))}
           art="lotus"
           tone="accent"
           onPress={go('sankalp')}
@@ -439,6 +468,7 @@ function Modules() {
         <ImmersiveCard
           title={t('modules.shravan.name')}
           subtitle={t('ui.shortShravan')}
+          image={artwork(tileArtworkKey('shravan'))}
           art="flute"
           variant="brand"
           height={128}
@@ -452,6 +482,7 @@ function Modules() {
           title={t('modules.passport.name')}
           subtitle={t('ui.shortPassport')}
           icon={Stamp}
+          image={artwork(tileArtworkKey('passport'))}
           art="templeArch"
           tone="accent"
           {...(passportOn && isPreviewModule('passport') ? { status: preview } : {})}
@@ -461,6 +492,7 @@ function Modules() {
           title={t('modules.parivar.name')}
           subtitle={t('ui.shortParivar')}
           icon={Users}
+          image={artwork(tileArtworkKey('parivar'))}
           art="tulsi"
           tone="tint"
           {...(parivarOn && isPreviewModule('parivar') ? { status: preview } : {})}
@@ -512,6 +544,7 @@ export function HomeScreen() {
       <Animated.View entering={enter(0)}>
         <Hero />
       </Animated.View>
+      <GreetingRow />
       <Dashboard />
       <View style={styles.sectionGap} />
       <SectionHeader title={t('ui.yourBraj')} />
@@ -528,6 +561,8 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   brand: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flex: 1 },
+  greetRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xs },
+  greetText: { flex: 1, gap: 2 },
   hero: { borderRadius: radius.xl, overflow: 'hidden', minHeight: 196 },
   heroImageWrap: { position: 'absolute', top: 0, right: 0, bottom: 0, width: '64%' },
   heroScene: { position: 'absolute', right: -4, bottom: -2 },
