@@ -193,10 +193,13 @@ export function PlaceCard({
   title,
   place,
   line,
+  trailing,
   onPress,
 }: {
   art: ArtName;
   image?: ImageSource | null;
+  /** Shown at the top right, above the chevron (for example a Visited tag). */
+  trailing?: ReactNode;
   /** The image is a round stamp or cut-out: drawn whole on a soft ground instead of cropped. */
   contain?: boolean;
   title: string;
@@ -244,7 +247,10 @@ export function PlaceCard({
           </AppText>
         ) : null}
       </View>
-      <View style={styles.chev}><ChevronRight size={18} color={colors.text} /></View>
+      <View style={styles.chevCol}>
+        {trailing ?? <View />}
+        <ChevronRight size={18} color={colors.text} />
+      </View>
     </PressableScale>
   );
 }
@@ -264,7 +270,7 @@ const styles = StyleSheet.create({
   placeThumb: { width: 104, minHeight: 76, alignSelf: 'stretch', borderRadius: 11, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   placeImageContain: { width: 70, height: 70 },
   placeText: { flex: 1, gap: spacing.xs, justifyContent: 'center' },
-  chev: { alignSelf: 'center' },
+  chevCol: { alignItems: 'flex-end', justifyContent: 'space-between', paddingVertical: 2 },
   placeLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   placeLineText: { flex: 1 },
 });
