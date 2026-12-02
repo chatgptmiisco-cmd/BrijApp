@@ -1,23 +1,26 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Building2, HandHeart, History, Package } from 'lucide-react-native';
-import { useMemo } from 'react';
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
+import { ArrowRight, Building2, Check, ChevronLeft, HandHeart, History, Package, type LucideIcon } from 'lucide-react-native';
+import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { radius, spacing } from '@mera-braj/design-tokens';
-import { ActionTile } from '@/components/ActionTile';
+import { mix, radius, spacing, withAlpha } from '@mera-braj/design-tokens';
 import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { Art } from '@/components/art/Art';
-import { DevotionalHero } from '@/components/DevotionalHero';
+import { IconButton } from '@/components/IconButton';
+import { SegmentedControl } from '@/components/SegmentedControl';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
-import { MediaRow } from '@/components/discovery';
+import { PlaceCard } from '@/components/discovery';
 import { ListRow } from '@/components/ListGroup';
 import { PressableScale } from '@/components/PressableScale';
 import { SkeletonLoader } from '@/components/Progress';
 import { EmptyState } from '@/components/States';
 import { StatusPill } from '@/components/StatusPill';
 import { useChoices, useContentList } from '@/core/content/content-service';
+import { artwork } from '@/theme/artwork';
 import { useTheme } from '@/theme/ThemeProvider';
 import { artForKey } from '@/features/shravan/story-view';
 import {
@@ -50,16 +53,48 @@ function VerifiedBadge({ ngo }: { ngo: NgoView }) {
   return ngo.verified ? <StatusPill label={t('ui.sevaVerified')} tone="success" /> : null;
 }
 
-function CampaignRow({ c, ngoName, onOpen }: { c: CampaignView; ngoName: string; onOpen: () => void }) {
+function CampaignRow({ c, ngoName, onOpen, interested = false }: { c: CampaignView; ngoName: string; onOpen: () => void; interested?: boolean }) {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const tag = interested ? t('ui.svInterestedTag') : c.type === 'goods' ? t('ui.svGoodsTag') : c.type === 'volunteer' ? t('ui.sevaVolunteer') : '';
   return (
-    <MediaRow
+    <PlaceCard
       art={artForKey(c.id, CAMPAIGN_ART)}
+      image={artwork('tile.seva')}
       title={c.title}
-      subtitle={[ngoName, c.sample ? t('ui.sevaDemo') : ''].filter((x) => x !== '').join(' · ')}
+      line={[ngoName, c.sample ? t('ui.sevaDemo') : ''].filter((x) => x !== '').join(' · ')}
       onPress={onOpen}
-      accessibilityLabel={`${c.title}. ${ngoName}`}
+      trailing={
+        tag !== '' ? (
+          <View style={[styles.tag, { backgroundColor: interested ? mix(colors.card, colors.success, 0.16) : colors.primarySoft }]}>
+            {interested ? <Check size={14} color={colors.success} strokeWidth={2.4} /> : null}
+            <AppText variant="caption" roboto weight="medium" color={interested ? 'success' : 'primary'} maxScale={1.2}>
+              {tag}
+            </AppText>
+          </View>
+        ) : undefined
+      }
     />
+  );
+}
+
+function SevaTile({ icon: Icon, title, sub, tone, onPress }: { icon: LucideIcon; title: string; sub: string; tone: 'blush' | 'sand'; onPress: () => void }) {
+  const { colors } = useTheme();
+  return (
+    <PressableScale
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${title}. ${sub}`}
+      style={[styles.sevaTile, { backgroundColor: tone === 'blush' ? colors.primarySoft : colors.accentSoft }]}
+    >
+      <Icon size={30} color={colors.primary} strokeWidth={2} />
+      <AppText variant="caption" display color="heading" align="center" numberOfLines={2} maxScale={1.25}>
+        {title}
+      </AppText>
+      <AppText variant="caption" roboto color="textSecondary" align="center" numberOfLines={3} maxScale={1.15}>
+        {sub}
+      </AppText>
+    </PressableScale>
   );
 }
 
@@ -68,65 +103,100 @@ function CampaignRow({ c, ngoName, onOpen }: { c: CampaignView; ngoName: string;
 export function SevaHub() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { colors } = useTheme();
-  const { ngos, campaigns, loaded } = useSevaData();
-  const featured = campaigns[0];
-  const rest = campaigns.slice(1);
+  const { theme, colors } = useTheme();
+  const { ngos, campaigns, interest, loaded } = useSevaData();
+  const [tab, setTab] = useState<'open' | 'mine'>('open');
   const ngoName = (id: string) => ngos.find((n) => n.id === id)?.name ?? '';
+  const mine = campaigns.filter((c) => interest.chosen.has(c.id));
+  const list = tab === 'open' ? campaigns : mine;
+  const deep = theme.gradients.brand[1];
+  const image = artwork('homeHero');
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('modules.seva.name')} back />
-      <DevotionalHero artworkKey="sevaHero" fallbackArt="lotus" title={t('ui.sevaHeroTitle')} subtitle={t('ui.sevaHeroSub')} />
+      <View style={styles.titleRow}>
+        <IconButton icon={ChevronLeft} size={24} accessibilityLabel={t('common.back')} onPress={() => router.back()} style={styles.backBtn} />
+        <View style={styles.grow}>
+          <AppText variant="headline" display color="text" accessibilityRole="header">
+            {t('modules.seva.name')}
+          </AppText>
+          <AppText variant="small" roboto color="textSecondary">
+            {t('ui.svSub')}
+          </AppText>
+        </View>
+      </View>
 
-      <View style={styles.grid}>
-        <View style={styles.gridRow}>
-          <ActionTile title={t('ui.sevaVolunteer')} icon={HandHeart} tone="tint" onPress={() => router.push(path('/seva/campaigns', { type: 'volunteer' }))} />
-          <ActionTile title={t('ui.sevaGoods')} icon={Package} tone="tint" onPress={() => router.push(path('/seva/campaigns', { type: 'goods' }))} />
+      <View style={styles.banner}>
+        <LinearGradient colors={theme.gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+        {image ? (
+          <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+            <Image source={image} contentFit="cover" contentPosition="right top" style={StyleSheet.absoluteFill} accessible={false} />
+            <LinearGradient colors={[deep, withAlpha(deep, 0.8), withAlpha(deep, 0)]} locations={[0.22, 0.42, 0.68]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} />
+          </View>
+        ) : null}
+        <View style={styles.bannerText}>
+          <AppText variant="headline" display italic color="onHero" accessibilityRole="header">
+            {t('ui.svBanner')}
+          </AppText>
+          <View style={styles.rule}>
+            <View style={styles.ruleLine} />
+            <View style={styles.ruleDiamond} />
+            <View style={styles.ruleLine} />
+          </View>
+          <AppText variant="small" serif color="onHero">
+            {t('ui.svBannerSub')}
+          </AppText>
         </View>
-        <View style={styles.gridRow}>
-          <ActionTile title={t('ui.sevaOrganisations')} icon={Building2} tone="tint" onPress={() => router.push(path('/seva/ngos'))} />
-          <ActionTile title={t('ui.sevaMine')} icon={History} tone="tint" onPress={() => router.push(path('/seva/mine'))} />
-        </View>
+      </View>
+
+      <View style={styles.tileRow}>
+        <SevaTile icon={HandHeart} title={t('ui.sevaVolunteer')} sub={t('ui.svVolSub')} tone="blush" onPress={() => router.push(path('/seva/campaigns', { type: 'volunteer' }))} />
+        <SevaTile icon={Package} title={t('ui.sevaGoods')} sub={t('ui.svGoodsSub')} tone="sand" onPress={() => router.push(path('/seva/campaigns', { type: 'goods' }))} />
+        <SevaTile icon={Building2} title={t('ui.sevaOrganisations')} sub={t('ui.svOrgSub')} tone="blush" onPress={() => router.push(path('/seva/ngos'))} />
+        <SevaTile icon={History} title={t('ui.sevaMine')} sub={t('ui.svMineSub')} tone="sand" onPress={() => router.push(path('/seva/mine'))} />
       </View>
 
       {campaigns.some((c) => c.sample) || ngos.some((n) => n.sample) ? <StatusPill label={t('ui.sevaPreviewShort')} tone="warning" /> : null}
 
-      <AppText variant="subtitle" accessibilityRole="header">
-        {t('ui.sevaOpportunities')}
-      </AppText>
+      <View style={styles.sectionHead}>
+        <AppText variant="subtitle" display color="heading" accessibilityRole="header" style={styles.grow}>
+          {t('ui.sevaOpportunities')}
+        </AppText>
+        <PressableScale onPress={() => router.push(path('/seva/campaigns'))} accessibilityRole="button" accessibilityLabel={t('ui.exploreViewAll')} style={styles.viewAll}>
+          <AppText variant="small" roboto weight="medium" color="primary">
+            {t('ui.exploreViewAll')}
+          </AppText>
+          <ArrowRight size={16} color={colors.primary} />
+        </PressableScale>
+      </View>
+      <SegmentedControl
+        accessibilityLabel={t('ui.sevaOpportunities')}
+        value={tab}
+        onChange={setTab}
+        options={[
+          { value: 'open', label: t('ui.svOpen', { n: campaigns.length }) },
+          { value: 'mine', label: t('ui.svMyInterest', { n: mine.length }) },
+        ]}
+      />
+
       {!loaded ? (
         <SkeletonLoader height={120} borderRadius={radius.xl} />
-      ) : !featured ? (
-        <AppText color="textSecondary">{t('ui.contentEmptyHint')}</AppText>
+      ) : list.length === 0 ? (
+        <AppText color="textSecondary">{tab === 'mine' ? t('ui.sevaMineEmptyBody') : t('ui.contentEmptyHint')}</AppText>
       ) : (
-        <>
-          <PressableScale
-            onPress={() => router.push(path('/seva/campaign', { id: featured.id }))}
-            accessibilityRole="button"
-            accessibilityLabel={`${featured.title}. ${ngoName(featured.ngoId)}`}
-            style={[styles.featured, { backgroundColor: colors.card }]}
-          >
-            <View style={[styles.featuredArt, { backgroundColor: colors.primarySoft }]}>
-              <Art name={artForKey(featured.id, CAMPAIGN_ART)} width={110} />
-            </View>
-            <AppText variant="caption" color="textSecondary">
-              {[ngoName(featured.ngoId), featured.sample ? t('ui.sevaDemo') : ''].filter((x) => x !== '').join(' · ')}
-            </AppText>
-            <AppText variant="bodyLarge" weight="bold">
-              {featured.title}
-            </AppText>
-            <AppText variant="small" color="textSecondary" numberOfLines={2}>
-              {featured.about}
-            </AppText>
-            <PrimaryButton label={t('ui.sevaViewOpportunity')} onPress={() => router.push(path('/seva/campaign', { id: featured.id }))} />
-          </PressableScale>
-          {rest.map((c) => (
-            <CampaignRow key={c.id} c={c} ngoName={ngoName(c.ngoId)} onOpen={() => router.push(path('/seva/campaign', { id: c.id }))} />
+        <View style={styles.list}>
+          {list.map((c) => (
+            <CampaignRow
+              key={c.id}
+              c={c}
+              ngoName={ngoName(c.ngoId)}
+              interested={interest.chosen.has(c.id)}
+              onOpen={() => router.push(path('/seva/campaign', { id: c.id }))}
+            />
           ))}
-        </>
+        </View>
       )}
-      <AppText variant="caption" color="textSecondary">
+      <AppText variant="caption" roboto color="textSecondary" align="center">
         {t('ui.sevaNoDonation')}
       </AppText>
     </AppScreen>
@@ -328,6 +398,20 @@ export function MySevaScreen() {
 }
 
 const styles = StyleSheet.create({
+  grow: { flex: 1, gap: 2 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  backBtn: { width: 46, height: 46, borderRadius: 23 },
+  banner: { height: 150, borderRadius: 20, overflow: 'hidden', justifyContent: 'center' },
+  bannerText: { paddingHorizontal: 20, gap: spacing.xs, maxWidth: '62%' },
+  rule: { flexDirection: 'row', alignItems: 'center', gap: 4, width: 130, marginVertical: 4 },
+  ruleLine: { flex: 1, height: StyleSheet.hairlineWidth * 2, backgroundColor: '#E6C885' },
+  ruleDiamond: { width: 6, height: 6, backgroundColor: '#E6C885', transform: [{ rotate: '45deg' }] },
+  tileRow: { flexDirection: 'row', gap: spacing.sm },
+  sevaTile: { flex: 1, alignItems: 'center', gap: 4, paddingTop: 14, paddingBottom: 12, paddingHorizontal: 4, borderRadius: 18 },
+  sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.xs },
+  viewAll: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 36 },
+  list: { gap: spacing.sm },
+  tag: { flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 28, paddingHorizontal: 11, borderRadius: radius.pill },
   hero: { borderRadius: radius.xxl, padding: spacing.xl, gap: spacing.xs, overflow: 'hidden', minHeight: 130, justifyContent: 'flex-end' },
   heroArt: { position: 'absolute', right: -10, top: -6, opacity: 0.85 },
   heroText: { maxWidth: '72%' },
