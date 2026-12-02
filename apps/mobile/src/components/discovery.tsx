@@ -66,11 +66,14 @@ export function FilterChips<T extends string>({
   value,
   onChange,
   label,
+  tall = false,
 }: {
   options: readonly { value: T; label: string }[];
   value: T;
   onChange: (v: T) => void;
   label: string;
+  /** Larger pills (44 high), as on the Shravan library. */
+  tall?: boolean;
 }) {
   const { colors } = useTheme();
   return (
@@ -88,7 +91,7 @@ export function FilterChips<T extends string>({
             onPress={() => onChange(o.value)}
             accessibilityRole="button"
             accessibilityState={{ selected }}
-            style={[styles.chip, { backgroundColor: selected ? colors.primary : colors.primarySoft }]}
+            style={[styles.chip, tall && styles.chipTall, { backgroundColor: selected ? colors.primary : colors.primarySoft }]}
           >
             <AppText variant="small" weight="semibold" color={selected ? 'onPrimary' : 'textSecondary'} numberOfLines={1}>
               {o.label}
@@ -252,6 +255,7 @@ const styles = StyleSheet.create({
   clear: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
   chips: { gap: spacing.sm, paddingVertical: 2 },
   chip: { minHeight: 36, borderRadius: radius.pill, paddingHorizontal: spacing.lg, alignItems: 'center', justifyContent: 'center' },
+  chipTall: { minHeight: 44, paddingHorizontal: spacing.xl },
   thumb: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   rowWrap: { paddingVertical: spacing.md, borderBottomWidth: StyleSheet.hairlineWidth },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },

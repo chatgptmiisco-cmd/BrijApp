@@ -1,23 +1,22 @@
 import { Image } from 'expo-image';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Clock3, Download, History, MapPin, Pause, Play, Square } from 'lucide-react-native';
-import { useEffect, useMemo, useState } from 'react';
-import { FlatList, ScrollView, StyleSheet, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Redirect, useCanGoBack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { BookOpen, ChevronLeft, ChevronRight, Clock3, History, Languages, Play, RotateCcw, Square } from 'lucide-react-native';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { LOCALES, resolveAudioLanguage, type Locale } from '@mera-braj/i18n';
-import { radius, spacing } from '@mera-braj/design-tokens';
-import { AppHeader } from '@/components/AppHeader';
+import { mix, radius, spacing, withAlpha } from '@mera-braj/design-tokens';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { Art } from '@/components/art/Art';
-import { DevotionalHero } from '@/components/DevotionalHero';
-import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { ArtThumb, FilterChips, MediaRow, SearchField } from '@/components/discovery';
 import { IconButton } from '@/components/IconButton';
 import { PressableScale } from '@/components/PressableScale';
 import { SkeletonLoader } from '@/components/Progress';
+import { SegmentedControl } from '@/components/SegmentedControl';
+import { SolidPin } from '@/components/SolidPin';
 import { EmptyState } from '@/components/States';
-import { StatusPill } from '@/components/StatusPill';
 import { useContentList } from '@/core/content/content-service';
 import { identityRepository } from '@/core/identity/identity-repository';
 import { getDatabase } from '@/core/storage/database';
@@ -69,132 +68,98 @@ function startStory(story: StoryView, lang: Locale) {
   });
 }
 
-function PlayCircle({ story, lang, size = 40 }: { story: StoryView; lang: Locale; size?: number }) {
+/** The most recent listening record (real time listened), re-read whenever the screen is shown. */
+function useLastListen(): ListenRecord | null {
+  const [last, setLast] = useState<ListenRecord | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      let cancelled = false;
+      void (async () => {
+        try {
+          const owner = await identityRepository.ensureActiveOwner();
+          const { db } = await getDatabase();
+          const list = await listRecentListens(db, owner.id, 1);
+          if (!cancelled) setLast(list[0] ?? null);
+        } catch (error) {
+          log.warn('could not read the last listen', error);
+        }
+      })();
+      return () => {
+        cancelled = true;
+      };
+    }, []),
+  );
+  return last;
+}
+
+/* ------------------------------------------------------------------ shared pieces */
+
+/** Back button, serif title and a one-line subtitle, with an optional trailing control. */
+function ShravanHeader({ title, subtitle, trailing }: { title: string; subtitle?: string; trailing?: React.ReactNode }) {
+  const router = useRouter();
+  const { t } = useTranslation();
+  const canGoBack = useCanGoBack();
+  return (
+    <View style={styles.header}>
+      {canGoBack ? <IconButton icon={ChevronLeft} size={24} accessibilityLabel={t('common.back')} onPress={() => router.back()} style={styles.headerButton} /> : null}
+      <View style={styles.grow}>
+        <AppText variant="title" display color="heading" accessibilityRole="header" numberOfLines={2}>
+          {title}
+        </AppText>
+        {subtitle ? (
+          <AppText variant="small" roboto color="textSecondary">
+            {subtitle}
+          </AppText>
+        ) : null}
+      </View>
+      {trailing}
+    </View>
+  );
+}
+
+function StoryThumb({ story, width = 96, height = 68, badge = true }: { story: StoryView; width?: number; height?: number; badge?: boolean }) {
+  const { colors } = useTheme();
+  const image = artwork(storyArtworkKey(story.id));
+  return (
+    <View style={[styles.thumb, { width, height, backgroundColor: colors.primarySoft }]}>
+      {image ? <Image source={image} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} /> : <Art name={story.art} width={Math.round(height * 0.8)} />}
+      {badge ? (
+        <View pointerEvents="none" style={[styles.badge, { backgroundColor: colors.card }]}>
+          <Play size={13} color={colors.primary} fill={colors.primary} />
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+function StoryRow({ story, onPress, last = false }: { story: StoryView; onPress: () => void; last?: boolean }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const playingId = usePlaybackStore((s) => s.current?.storyId);
-  const playing = playingId === story.id;
-  const Icon = playing ? Square : Play;
   return (
     <PressableScale
-      onPress={() => (playing ? void usePlaybackStore.getState().stop() : void startStory(story, lang))}
+      onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${playing ? t('ui.shravanStop') : t('ui.storiesListen')}: ${story.title}`}
-      style={[styles.circle, { width: size, height: size, borderRadius: size / 2, borderColor: colors.primary }]}
+      accessibilityLabel={`${story.title}. ${t('ui.shrAboutMin', { count: story.minutes })}`}
+      style={[styles.storyRow, !last && { borderBottomColor: colors.separator, borderBottomWidth: StyleSheet.hairlineWidth }]}
     >
-      <Icon size={size * 0.42} color={colors.primary} fill={colors.primary} />
+      <StoryThumb story={story} />
+      <View style={styles.grow}>
+        <AppText variant="bodyLarge" roboto weight="medium" numberOfLines={2}>
+          {story.title}
+        </AppText>
+        <View style={styles.metaRow}>
+          <Clock3 size={14} color={mix(colors.primary, '#000000', 0.25)} strokeWidth={2} />
+          <AppText variant="small" roboto color="textSecondary">
+            {t('ui.shrAboutMin', { count: story.minutes })}
+          </AppText>
+        </View>
+      </View>
+      <ChevronRight size={20} color={colors.text} />
     </PressableScale>
   );
 }
 
-/* ------------------------------------------------------------------ catalogue */
-
-export function ShravanCatalogue() {
-  const { t } = useTranslation();
-  const router = useRouter();
-  const { colors } = useTheme();
-  const { stories, loaded, lang } = useStoryViews();
-  const [query, setQuery] = useState('');
-  const [region, setRegion] = useState('');
-
-  const shown = filterStories(stories, query, region);
-  const featured = query === '' && region === '' ? shown[0] : undefined;
-  const rows = featured ? shown.slice(1) : shown;
-  const regionOptions = [{ value: '', label: t('ui.historyAll') }, ...regionsOf(stories).map((r) => ({ value: r, label: r }))];
-
-  const header = (
-    <View style={styles.headerBlock}>
-      <AppText color="textSecondary">{t('ui.shrSubtitle')}</AppText>
-      <SearchField value={query} onChangeText={setQuery} placeholder={t('ui.shrSearch')} clearLabel={t('ui.clearSearch')} />
-      {regionOptions.length > 2 ? (
-        <FilterChips options={regionOptions} value={region} onChange={setRegion} label={t('ui.shrRegions')} />
-      ) : null}
-      {stories.some((s) => s.sample) ? <StatusPill label={t('ui.shrSampleShort')} tone="warning" /> : null}
-      {featured ? (
-        <PressableScale
-          onPress={() => router.push({ pathname: '/shravan/[id]', params: { id: featured.id } } as never)}
-          accessibilityRole="button"
-          accessibilityLabel={`${t('ui.shrFeatured')}: ${featured.title}`}
-        >
-          <DevotionalHero
-            artworkKey={storyArtworkKey(featured.id) ?? 'shravanCover'}
-            fallbackArt="flute"
-            title={featured.title}
-            subtitle={`${featured.region} · ${t('ui.shrAboutMin', { count: featured.minutes })}`}
-            minHeight={196}
-          >
-            <View style={styles.featuredFoot}>
-              <View style={styles.grow}>
-                <StatusPill label={t('ui.shrFeatured')} tone="primary" />
-              </View>
-              <PlayCircleOnBrand story={featured} lang={lang} />
-            </View>
-          </DevotionalHero>
-        </PressableScale>
-      ) : null}
-      <AppText variant="subtitle" accessibilityRole="header">
-        {t('ui.shrExplore')}
-      </AppText>
-    </View>
-  );
-
-  return (
-    <AppScreen edges={['top']} scroll={false}>
-      <AppHeader
-        title={t('modules.shravan.name')}
-        back
-        trailing={
-          <View style={styles.trailing}>
-            <IconButton icon={History} accessibilityLabel={t('ui.shravanHistory')} onPress={() => router.push('/shravan/history' as never)} />
-            <IconButton icon={Download} accessibilityLabel={t('ui.shrDownloadsTitle')} onPress={() => router.push('/shravan/downloads' as never)} />
-          </View>
-        }
-      />
-      <FlatList
-        data={rows}
-        keyExtractor={(s) => s.id}
-        ListHeaderComponent={header}
-        contentContainerStyle={styles.listContent}
-        showsVerticalScrollIndicator={false}
-        renderItem={({ item }) => (
-          <MediaRow
-            art={item.art}
-            image={artwork(storyArtworkKey(item.id))}
-            title={item.title}
-            subtitle={`${item.region} · ${t('ui.shrAboutMin', { count: item.minutes })}`}
-            onPress={() => router.push({ pathname: '/shravan/[id]', params: { id: item.id } } as never)}
-            trailing={<PlayCircle story={item} lang={lang} />}
-          />
-        )}
-        ListEmptyComponent={
-          loaded ? (
-            <AppText color="textSecondary">{stories.length === 0 ? t('ui.contentEmptyHint') : t('ui.shrNoMatch')}</AppText>
-          ) : (
-            <SkeletonLoader height={64} borderRadius={radius.xl} />
-          )
-        }
-        ListFooterComponent={
-          <PressableScale
-            onPress={() => router.push('/shravan/location' as never)}
-            accessibilityRole="button"
-            accessibilityLabel={t('ui.shrLocationTitle')}
-            style={[styles.locationRow, { backgroundColor: colors.accentSoft }]}
-          >
-            <MapPin size={22} color={colors.primary} />
-            <View style={styles.grow}>
-              <AppText weight="semibold">{t('ui.shrLocationTitle')}</AppText>
-              <AppText variant="small" color="textSecondary">
-                {t('ui.shrLocationSub')}
-              </AppText>
-            </View>
-          </PressableScale>
-        }
-      />
-    </AppScreen>
-  );
-}
-
-function PlayCircleOnBrand({ story, lang }: { story: StoryView; lang: Locale }) {
+function PlayDisc({ story, lang, size = 58, onBrand = true }: { story: StoryView; lang: Locale; size?: number; onBrand?: boolean }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const playing = usePlaybackStore((s) => s.current?.storyId) === story.id;
@@ -204,167 +169,405 @@ function PlayCircleOnBrand({ story, lang }: { story: StoryView; lang: Locale }) 
       onPress={() => (playing ? void usePlaybackStore.getState().stop() : void startStory(story, lang))}
       accessibilityRole="button"
       accessibilityLabel={`${playing ? t('ui.shravanStop') : t('ui.storiesListen')}: ${story.title}`}
-      style={[styles.circle, styles.circleOnBrand, { backgroundColor: colors.card }]}
+      style={[styles.disc, { width: size, height: size, borderRadius: size / 2, backgroundColor: onBrand ? colors.card : colors.primary }]}
     >
-      <Icon size={18} color={colors.primary} fill={colors.primary} />
+      <Icon size={size * 0.44} color={onBrand ? colors.primary : colors.onPrimary} fill={onBrand ? colors.primary : colors.onPrimary} />
     </PressableScale>
   );
 }
 
-/* ------------------------------------------------------------------ details */
+/* ------------------------------------------------------------------ catalogue */
+
+function FeaturedStoryCard({ story, lang, onOpen }: { story: StoryView; lang: Locale; onOpen: () => void }) {
+  const { t } = useTranslation();
+  const { theme, colors } = useTheme();
+  const deep = theme.gradients.brand[1];
+  const image = artwork('homeHero');
+  return (
+    <PressableScale
+      onPress={onOpen}
+      accessibilityRole="button"
+      accessibilityLabel={`${t('ui.shrFeatured')}: ${story.title}`}
+      style={styles.featured}
+    >
+      <LinearGradient colors={theme.gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+      {image ? (
+        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+          <Image source={image} contentFit="cover" contentPosition="right top" style={StyleSheet.absoluteFill} accessible={false} />
+          <LinearGradient
+            colors={[deep, withAlpha(deep, 0.78), withAlpha(deep, 0)]}
+            locations={[0.12, 0.36, 0.66]}
+            start={{ x: 0, y: 0.5 }}
+            end={{ x: 1, y: 0.5 }}
+            style={StyleSheet.absoluteFill}
+          />
+          <LinearGradient colors={[withAlpha(deep, 0), deep]} locations={[0.5, 0.9]} style={StyleSheet.absoluteFill} />
+        </View>
+      ) : (
+        <View pointerEvents="none" style={styles.featuredArt}>
+          <Art name={story.art} width={170} onBrand />
+        </View>
+      )}
+      <View style={styles.featuredTop}>
+        <View style={[styles.regionPill, { borderColor: withAlpha(colors.onHero, 0.7), backgroundColor: withAlpha(deep, 0.35) }]}>
+          <Play size={0} color="transparent" />
+          <AppText variant="caption" roboto weight="medium" color="onHero">
+            {story.region}
+          </AppText>
+        </View>
+        <AppText variant="headline" display color="onHero" numberOfLines={3}>
+          {story.title}
+        </AppText>
+        <AppText variant="small" roboto color="onHero">
+          {`${t('ui.shrFeatured')} · ${t('ui.shrAboutMin', { count: story.minutes })}`}
+        </AppText>
+      </View>
+      <View style={styles.featuredBottom}>
+        <PlayDisc story={story} lang={lang} />
+        <AppText variant="small" roboto color="onHero" style={styles.grow}>
+          {`${t('ui.shrVoiceShort')}. ${t('ui.shrTapToListen')}`}
+        </AppText>
+      </View>
+    </PressableScale>
+  );
+}
+
+export function ShravanCatalogue() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { colors } = useTheme();
+  const { stories, loaded, lang } = useStoryViews();
+  const last = useLastListen();
+  const [query, setQuery] = useState('');
+  const [region, setRegion] = useState('');
+
+  const shown = filterStories(stories, query, region);
+  const featured = query === '' && region === '' ? shown[0] : undefined;
+  const rows = featured ? shown.slice(1) : shown;
+  const regionOptions = [{ value: '', label: t('ui.historyAll') }, ...regionsOf(stories).map((r) => ({ value: r, label: r }))];
+  const recentStory = last ? stories.find((s) => s.id === last.itemId) : undefined;
+  const open = (id: string) => router.push({ pathname: '/shravan/[id]', params: { id } } as never);
+
+  return (
+    <AppScreen edges={['top']}>
+      <ShravanHeader
+        title={t('modules.shravan.name')}
+        subtitle={t('ui.shrSubtitle')}
+        trailing={<IconButton icon={History} size={22} accessibilityLabel={t('ui.shravanHistory')} onPress={() => router.push('/shravan/history' as never)} style={styles.headerButton} />}
+      />
+
+      {!loaded ? <SkeletonLoader height={240} borderRadius={radius.xxl} /> : null}
+      {stories.length > 6 ? (
+        <SearchField pill value={query} onChangeText={setQuery} placeholder={t('ui.shrSearch')} clearLabel={t('ui.clearSearch')} />
+      ) : null}
+      {featured ? <FeaturedStoryCard story={featured} lang={lang} onOpen={() => open(featured.id)} /> : null}
+      {regionOptions.length > 2 ? <FilterChips tall options={regionOptions} value={region} onChange={setRegion} label={t('ui.shrRegions')} /> : null}
+
+      {recentStory && last ? (
+        <>
+          <AppText variant="subtitle" roboto weight="medium" accessibilityRole="header">
+            {t('ui.shrRecent')}
+          </AppText>
+          <PressableScale
+            onPress={() => open(recentStory.id)}
+            accessibilityRole="button"
+            accessibilityLabel={`${t('ui.shrRecent')}: ${recentStory.title}`}
+            style={[styles.card, styles.recent, { backgroundColor: colors.card }]}
+          >
+            <StoryThumb story={recentStory} />
+            <View style={styles.grow}>
+              <AppText variant="bodyLarge" roboto weight="medium" numberOfLines={2}>
+                {recentStory.title}
+              </AppText>
+              <View style={styles.metaRow}>
+                <Clock3 size={14} color={mix(colors.primary, '#000000', 0.25)} strokeWidth={2} />
+                <AppText variant="small" roboto color="textSecondary">
+                  {t('ui.shrListened', { time: clock(last.playedMs) })}
+                </AppText>
+              </View>
+            </View>
+            <PlayDisc story={recentStory} lang={lang} size={44} onBrand={false} />
+          </PressableScale>
+        </>
+      ) : null}
+
+      {rows.length > 0 ? (
+        <>
+          <AppText variant="subtitle" roboto weight="medium" accessibilityRole="header">
+            {t('ui.shrMoreBrij')}
+          </AppText>
+          <View style={[styles.card, { backgroundColor: colors.card }]}>
+            {rows.map((s, i) => (
+              <StoryRow key={s.id} story={s} last={i === rows.length - 1} onPress={() => open(s.id)} />
+            ))}
+          </View>
+        </>
+      ) : loaded ? (
+        <AppText color="textSecondary">{stories.length === 0 ? t('ui.contentEmptyHint') : t('ui.shrNoMatch')}</AppText>
+      ) : null}
+
+      <PressableScale
+        onPress={() => router.push('/shravan/location' as never)}
+        accessibilityRole="button"
+        accessibilityLabel={t('ui.shrLocationTitle')}
+        style={[styles.locationRow, { backgroundColor: colors.accentSoft }]}
+      >
+        <View style={[styles.locationDisc, { backgroundColor: colors.card }]}>
+          <SolidPin size={24} hole={colors.card} />
+        </View>
+        <View style={styles.grow}>
+          <AppText variant="bodyLarge" roboto weight="medium">
+            {t('ui.shrLocationTitle')}
+          </AppText>
+          <AppText variant="small" roboto color="textSecondary">
+            {t('ui.shrLocationSub')}
+          </AppText>
+        </View>
+        <ChevronRight size={20} color={colors.text} />
+      </PressableScale>
+      {stories.some((s) => s.sample) ? (
+        <AppText variant="caption" roboto color="textSecondary" align="center">
+          {t('ui.shrSampleShort')}
+        </AppText>
+      ) : null}
+    </AppScreen>
+  );
+}
+
+/* ------------------------------------------------------------------ details (also the player) */
+
+type DetailTab = 'about' | 'text' | 'related';
+
+function Fact({ icon, text }: { icon: 'pin' | 'clock' | 'book'; text: string }) {
+  const { colors } = useTheme();
+  return (
+    <View style={styles.fact}>
+      <View style={[styles.factDisc, { backgroundColor: colors.primarySoft }]}>
+        {icon === 'pin' ? (
+          <SolidPin size={15} hole={colors.primarySoft} />
+        ) : icon === 'clock' ? (
+          <Clock3 size={15} color={mix(colors.primary, '#000000', 0.25)} strokeWidth={2} />
+        ) : (
+          <BookOpen size={15} color={mix(colors.primary, '#000000', 0.25)} strokeWidth={2} />
+        )}
+      </View>
+      <AppText variant="small" roboto numberOfLines={2} style={styles.grow}>
+        {text}
+      </AppText>
+    </View>
+  );
+}
 
 export function StoryDetailsScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { colors } = useTheme();
+  const { theme, colors } = useTheme();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const base = useStoryViews();
   const [pickedLang, setPickedLang] = useState<Locale | null>(null);
+  const [langOpen, setLangOpen] = useState(false);
+  const [tab, setTab] = useState<DetailTab>('about');
   const lang = pickedLang ?? base.lang;
   const { stories, loaded } = useStoryViews(lang);
   const story = stories.find((s) => s.id === id);
-  const [showText, setShowText] = useState(false);
-  const playingId = usePlaybackStore((s) => s.current?.storyId);
+  const current = usePlaybackStore((s) => s.current);
+  const elapsed = useElapsed(current?.startedMs ?? null);
   const available = usePlaybackStore((s) => s.available)();
 
   if (!story) {
     return (
       <AppScreen edges={['top', 'bottom']}>
-        <AppHeader title={t('modules.shravan.name')} back />
+        <ShravanHeader title={t('modules.shravan.name')} />
         {loaded ? <EmptyState art="flute" title={t('ui.shrNotFound')} body="" /> : <SkeletonLoader height={200} borderRadius={radius.xl} />}
       </AppScreen>
     );
   }
-  const playing = playingId === story.id;
+  const playing = current?.storyId === story.id;
+  const deep = theme.gradients.brand[1];
+  const hero = artwork('homeHero');
+  const open = (sid: string) => router.push({ pathname: '/shravan/[id]', params: { id: sid } } as never);
+  const sameRegion = stories.filter((s) => s.id !== story.id && s.region === story.region);
+  const others = stories.filter((s) => s.id !== story.id);
+  const thumb = artwork(storyArtworkKey(story.id));
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('modules.shravan.name')} back />
-      <View style={[styles.cover, { backgroundColor: colors.primarySoft }]}>
-        {artwork(storyArtworkKey(story.id)) ? (
-          <Image source={artwork(storyArtworkKey(story.id))} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
-        ) : (
-          <Art name={story.art} width={150} />
-        )}
-      </View>
-      <View style={styles.block}>
-        <AppText variant="caption" weight="semibold" color="textSecondary" style={styles.upper}>
-          {story.region}
-        </AppText>
-        <AppText variant="title" accessibilityRole="header">
-          {story.title}
-        </AppText>
-        <View style={styles.metaRow}>
-          <Clock3 size={14} color={colors.textSecondary} />
-          <AppText variant="small" color="textSecondary">
-            {t('ui.shrAboutMin', { count: story.minutes })}
+      <ShravanHeader title={t('modules.shravan.name')} subtitle={t('ui.shrSubtitle')} />
+
+      <View>
+        <View style={styles.banner}>
+          <LinearGradient colors={theme.gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+          {hero ? (
+            <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+              <Image source={hero} contentFit="cover" contentPosition="right top" style={StyleSheet.absoluteFill} accessible={false} />
+              <LinearGradient
+                colors={[deep, withAlpha(deep, 0.5), withAlpha(deep, 0)]}
+                locations={[0.06, 0.3, 0.55]}
+                start={{ x: 0, y: 0.5 }}
+                end={{ x: 1, y: 0.5 }}
+                style={StyleSheet.absoluteFill}
+              />
+            </View>
+          ) : (
+            <View pointerEvents="none" style={styles.featuredArt}>
+              <Art name={story.art} width={170} onBrand />
+            </View>
+          )}
+          <View style={[styles.audioTag, { backgroundColor: withAlpha(deep, 0.62) }]}>
+            <AppText variant="caption" roboto weight="medium" color="onHero">
+              {t('ui.shrAudioStory')}
+            </AppText>
+          </View>
+        </View>
+
+        <View style={[styles.detailCard, { backgroundColor: colors.card, borderColor: colors.separator }]}>
+          <AppText variant="caption" roboto weight="medium" color="primary" style={styles.upper}>
+            {story.region}
           </AppText>
-          {story.sample ? <StatusPill label={t('ui.storiesSampleTag')} tone="warning" /> : null}
+          <AppText variant="title" display color="heading" accessibilityRole="header">
+            {story.title}
+          </AppText>
+          <AppText variant="small" roboto color="textSecondary">
+            {`${t('ui.shrAboutMin', { count: story.minutes })}. ${t('ui.shrVoiceNote')}`}
+          </AppText>
+
+          {available ? (
+            <>
+              <View style={styles.controls}>
+                <PressableScale
+                  onPress={() => void startStory(story, lang)}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('ui.shrPlayAgain')}
+                  style={[styles.pill, { backgroundColor: colors.primarySoft }]}
+                >
+                  <RotateCcw size={17} color={colors.primary} strokeWidth={2} />
+                  <AppText variant="small" roboto weight="medium" color="primary" numberOfLines={1} maxScale={1.2}>
+                    {t('ui.shrPlayAgain')}
+                  </AppText>
+                </PressableScale>
+                <View style={[styles.ring, { backgroundColor: mix(colors.primarySoft, '#F6C6C0', 0.3) }]}>
+                  <PlayDisc story={story} lang={lang} size={62} onBrand={false} />
+                </View>
+                <PressableScale
+                  onPress={() => setLangOpen((v) => !v)}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('ui.shrLanguage')}
+                  accessibilityState={{ expanded: langOpen }}
+                  style={[styles.pill, { backgroundColor: colors.primarySoft }]}
+                >
+                  <Languages size={17} color={colors.primary} strokeWidth={2} />
+                  <AppText variant="small" roboto weight="medium" color="primary" numberOfLines={1} maxScale={1.2}>
+                    {LANGUAGE_NATIVE_NAMES[lang]}
+                  </AppText>
+                </PressableScale>
+              </View>
+              {playing ? (
+                <AppText variant="small" roboto color="textSecondary" align="center" accessibilityLiveRegion="none">
+                  {t('ui.shrPlayingNow', { time: clock(elapsed) })}
+                </AppText>
+              ) : null}
+              {langOpen ? (
+                <FilterChips
+                  label={t('ui.shrLanguage')}
+                  value={lang}
+                  onChange={(l) => setPickedLang(l)}
+                  options={LOCALES.map((l) => ({ value: l, label: LANGUAGE_NATIVE_NAMES[l] }))}
+                />
+              ) : null}
+            </>
+          ) : (
+            <AppText variant="small" color="textSecondary">
+              {t('ui.storiesNoSpeechModule')}
+            </AppText>
+          )}
         </View>
       </View>
 
-      <FilterChips
-        label={t('ui.shrLanguage')}
-        value={lang}
-        onChange={(l) => setPickedLang(l)}
-        options={LOCALES.map((l) => ({ value: l, label: LANGUAGE_NATIVE_NAMES[l] }))}
+      <SegmentedControl
+        accessibilityLabel={t('modules.shravan.name')}
+        value={tab}
+        onChange={setTab}
+        options={[
+          { value: 'about', label: t('ui.shrTabAbout') },
+          { value: 'text', label: t('ui.shrTranscript') },
+          { value: 'related', label: t('ui.shrTabRelated') },
+        ]}
       />
 
-      {available ? (
-        playing ? (
-          <View style={styles.row}>
-            <View style={styles.grow}>
-              <PrimaryButton label={t('ui.shrOpenPlayer')} onPress={() => router.push('/shravan/player' as never)} />
+      {tab === 'about' ? (
+        <>
+          <View style={[styles.card, styles.about, { backgroundColor: colors.card, borderColor: colors.separator }]}>
+            <View style={[styles.aboutThumb, { backgroundColor: colors.primarySoft }]}>
+              {thumb ? <Image source={thumb} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} /> : <Art name={story.art} width={70} />}
             </View>
-            <SecondaryButton label={t('ui.shravanStop')} onPress={() => void usePlaybackStore.getState().stop()} />
+            <View style={[styles.divider, { backgroundColor: colors.separator }]} />
+            <View style={styles.facts}>
+              <Fact icon="pin" text={story.region} />
+              <Fact icon="clock" text={t('ui.shrAboutMin', { count: story.minutes })} />
+              <Fact icon="book" text={t('ui.shrVoiceShort')} />
+            </View>
+          </View>
+          {sameRegion.length > 0 ? (
+            <>
+              <View style={styles.sectionHead}>
+                <AppText variant="subtitle" display color="heading" accessibilityRole="header" style={styles.grow}>
+                  {t('ui.shrMoreFrom', { name: story.region })}
+                </AppText>
+              </View>
+              <View style={[styles.card, { backgroundColor: colors.card }]}>
+                {sameRegion.map((s, i) => (
+                  <StoryRow key={s.id} story={s} last={i === sameRegion.length - 1} onPress={() => open(s.id)} />
+                ))}
+              </View>
+            </>
+          ) : null}
+          {story.sample ? (
+            <AppText variant="caption" roboto color="textSecondary">
+              {t('ui.storiesSampleNote')}
+            </AppText>
+          ) : null}
+        </>
+      ) : null}
+
+      {tab === 'text' ? (
+        <View style={[styles.card, styles.textCard, { backgroundColor: colors.card, borderColor: colors.separator }]}>
+          <AppText roboto>{story.body}</AppText>
+        </View>
+      ) : null}
+
+      {tab === 'related' ? (
+        others.length > 0 ? (
+          <View style={[styles.card, { backgroundColor: colors.card }]}>
+            {others.map((s, i) => (
+              <StoryRow key={s.id} story={s} last={i === others.length - 1} onPress={() => open(s.id)} />
+            ))}
           </View>
         ) : (
-          <PrimaryButton
-            label={t('ui.storiesListen')}
-            icon={<Play size={20} color={colors.onPrimary} />}
-            onPress={() => void startStory(story, lang)}
-          />
+          <AppText color="textSecondary">{t('ui.shrNoMatch')}</AppText>
         )
-      ) : (
-        <AppText variant="small" color="textSecondary">
-          {t('ui.storiesNoSpeechModule')}
-        </AppText>
-      )}
-      <AppText variant="caption" color="textSecondary">
-        {t('ui.shrVoiceNote')}
-      </AppText>
-
-      <SecondaryButton label={showText ? t('ui.shrHideStory') : t('ui.shrReadStory')} onPress={() => setShowText((v) => !v)} />
-      {showText ? <AppText>{story.body}</AppText> : null}
+      ) : null}
     </AppScreen>
   );
 }
 
 /* ------------------------------------------------------------------ full player */
 
+/** The story screen is the player now; this route only forwards to it (or explains that nothing plays). */
 export function FullPlayerScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { colors } = useTheme();
   const current = usePlaybackStore((s) => s.current);
-  const { stories } = useStoryViews(current?.lang);
-  const elapsed = useElapsed(current?.startedMs ?? null);
-  const story = stories.find((s) => s.id === current?.storyId);
 
-  if (!current) {
-    return (
-      <AppScreen edges={['top', 'bottom']}>
-        <AppHeader title={t('ui.shrNowPlaying')} back />
-        <EmptyState
-          art="flute"
-          title={t('ui.shrNothingPlaying')}
-          body={t('ui.shrNothingPlayingBody')}
-          action={{ label: t('ui.shrBrowse'), primary: true, onPress: () => router.replace('/shravan' as never) }}
-        />
-      </AppScreen>
-    );
-  }
-
+  if (current) return <Redirect href={{ pathname: '/shravan/[id]', params: { id: current.storyId } } as never} />;
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('ui.shrNowPlaying')} back />
-      <View style={[styles.cover, styles.coverTall, { backgroundColor: colors.primary }]}>
-        <Art name={story?.art ?? 'flute'} width={170} onBrand />
-      </View>
-      <View style={styles.block}>
-        <AppText variant="title" accessibilityRole="header">
-          {current.title}
-        </AppText>
-        <AppText variant="small" color="textSecondary">
-          {`${current.region} · ${LANGUAGE_NATIVE_NAMES[current.lang]}`}
-        </AppText>
-        <AppText variant="headline" accessibilityLiveRegion="none">
-          {clock(elapsed)}
-        </AppText>
-        <AppText variant="caption" color="textSecondary">
-          {t('ui.shrVoiceNote')}
-        </AppText>
-      </View>
-      <View style={styles.row}>
-        <View style={styles.grow}>
-          <SecondaryButton
-            label={t('ui.shravanStop')}
-            icon={<Square size={18} color={colors.primary} />}
-            onPress={() => void usePlaybackStore.getState().stop()}
-          />
-        </View>
-        {story ? (
-          <View style={styles.grow}>
-            <PrimaryButton label={t('ui.shrPlayAgain')} icon={<Play size={18} color={colors.onPrimary} />} onPress={() => void startStory(story, current.lang)} />
-          </View>
-        ) : null}
-      </View>
-      {story ? (
-        <ScrollView style={styles.transcript}>
-          <AppText variant="subtitle">{t('ui.shrTranscript')}</AppText>
-          <AppText>{story.body}</AppText>
-        </ScrollView>
-      ) : null}
+      <ShravanHeader title={t('ui.shrNowPlaying')} />
+      <EmptyState
+        art="flute"
+        title={t('ui.shrNothingPlaying')}
+        body={t('ui.shrNothingPlayingBody')}
+        action={{ label: t('ui.shrBrowse'), primary: true, onPress: () => router.replace('/shravan' as never) }}
+      />
     </AppScreen>
   );
 }
@@ -396,7 +599,7 @@ export function ListeningHistoryScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('ui.shravanHistory')} back />
+      <ShravanHeader title={t('ui.shravanHistory')} />
       {rows === null ? (
         <SkeletonLoader height={64} borderRadius={radius.xl} />
       ) : rows.length === 0 ? (
@@ -408,6 +611,7 @@ export function ListeningHistoryScreen() {
             <MediaRow
               key={r.id}
               art={story?.art ?? 'flute'}
+              image={story ? artwork(storyArtworkKey(story.id)) : null}
               title={story?.title ?? r.itemId}
               subtitle={`${new Date(r.startedAt).toLocaleDateString()} · ${clock(r.playedMs)}${r.completed ? ' ✓' : ''}`}
             />
@@ -422,7 +626,7 @@ export function DownloadsScreen() {
   const { t } = useTranslation();
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('ui.shrDownloadsTitle')} back />
+      <ShravanHeader title={t('ui.shrDownloadsTitle')} />
       <EmptyState art="flute" title={t('ui.shrDownloadsTitle')} body={t('ui.shrDownloadsEmpty')} />
     </AppScreen>
   );
@@ -432,7 +636,7 @@ export function LocationShravanScreen() {
   const { t } = useTranslation();
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('ui.shrLocationTitle')} back />
+      <ShravanHeader title={t('ui.shrLocationTitle')} />
       <EmptyState art="hills" title={t('ui.shrLocationTitle')} body={t('ui.shrLocationBody')} />
     </AppScreen>
   );
@@ -440,27 +644,29 @@ export function LocationShravanScreen() {
 
 /* ------------------------------------------------------------------ mini player */
 
-/** Persistent strip while a story is playing: title, elapsed time, stop. Tapping opens the full player. */
+/** Floating bar while a story is playing: story picture, title, time played and stop. Tapping opens the story. */
 export function MiniPlayerBar() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { colors } = useTheme();
+  const { theme, colors } = useTheme();
   const current = usePlaybackStore((s) => s.current);
   const elapsed = useElapsed(current?.startedMs ?? null);
   if (!current) return null;
+  const image = artwork(storyArtworkKey(current.storyId));
   return (
     <PressableScale
-      onPress={() => router.push('/shravan/player' as never)}
+      onPress={() => router.push({ pathname: '/shravan/[id]', params: { id: current.storyId } } as never)}
       accessibilityRole="button"
       accessibilityLabel={`${t('ui.shrNowPlaying')}: ${current.title}`}
-      style={[styles.mini, { backgroundColor: colors.primary }]}
+      style={styles.mini}
     >
-      <ArtThumb art="flute" size={36} tone="card" rounded={radius.md} />
+      <LinearGradient colors={theme.gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+      <ArtThumb art="flute" image={image} size={44} tone="card" rounded={radius.md} />
       <View style={styles.grow}>
-        <AppText variant="small" weight="bold" color="onPrimary" numberOfLines={1} maxScale={1.3}>
+        <AppText variant="small" roboto weight="medium" color="onHero" numberOfLines={1} maxScale={1.3}>
           {current.title}
         </AppText>
-        <AppText variant="caption" color="onPrimary" maxScale={1.3}>
+        <AppText variant="caption" roboto color="onHero" maxScale={1.3}>
           {`${t('ui.shrNowPlaying')} · ${clock(elapsed)}`}
         </AppText>
       </View>
@@ -468,32 +674,56 @@ export function MiniPlayerBar() {
         onPress={() => void usePlaybackStore.getState().stop()}
         accessibilityRole="button"
         accessibilityLabel={t('ui.shravanStop')}
-        style={styles.miniStop}
+        style={[styles.miniStop, { backgroundColor: colors.card }]}
       >
-        <Pause size={20} color={colors.onPrimary} />
+        <Square size={17} color={colors.primary} fill={colors.primary} />
       </PressableScale>
     </PressableScale>
   );
 }
 
 const styles = StyleSheet.create({
-  headerBlock: { gap: spacing.md, paddingBottom: spacing.sm },
-  listContent: { paddingBottom: spacing.xl, gap: 0 },
-  trailing: { flexDirection: 'row', gap: spacing.xs },
   grow: { flex: 1 },
-  row: { flexDirection: 'row', gap: spacing.sm, alignItems: 'center' },
-  upper: { textTransform: 'uppercase', letterSpacing: 0.6 },
-  featured: { borderRadius: radius.xxl, padding: spacing.xl, gap: spacing.sm, overflow: 'hidden', minHeight: 170, justifyContent: 'flex-end' },
-  featuredArt: { position: 'absolute', right: -20, top: -10 },
-  featuredFoot: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  circle: { alignItems: 'center', justifyContent: 'center', borderWidth: 1.5 },
-  circleOnBrand: { width: 44, height: 44, borderRadius: 22, borderWidth: 0 },
-  locationRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, borderRadius: radius.xl, padding: spacing.lg, marginTop: spacing.lg },
-  cover: { borderRadius: radius.xxl, height: 170, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  coverTall: { height: 230 },
-  block: { gap: spacing.xs },
-  metaRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },
-  transcript: { maxHeight: 260 },
-  mini: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 56, borderRadius: radius.lg, paddingHorizontal: spacing.md },
-  miniStop: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  headerButton: { width: 46, height: 46, borderRadius: 23 },
+  card: { borderRadius: 18, paddingHorizontal: 10, overflow: 'hidden' },
+  recent: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: 10 },
+  storyRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: 8 },
+  metaRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs + 1, marginTop: 4 },
+  thumb: { borderRadius: 11, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  badge: { position: 'absolute', width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  disc: { alignItems: 'center', justifyContent: 'center' },
+  featured: { height: 262, borderRadius: radius.xxl, overflow: 'hidden', justifyContent: 'space-between' },
+  featuredArt: { position: 'absolute', right: -10, top: 10 },
+  featuredTop: { paddingTop: spacing.lg, paddingHorizontal: 18, gap: spacing.sm, alignItems: 'flex-start', maxWidth: '64%' },
+  regionPill: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: radius.pill, paddingVertical: 4, paddingHorizontal: 12 },
+  featuredBottom: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: 18, paddingBottom: 18 },
+  locationRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, borderRadius: 18, padding: spacing.md },
+  locationDisc: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
+  banner: { height: 196, borderRadius: radius.xxl, overflow: 'hidden' },
+  audioTag: { position: 'absolute', top: 14, right: 14, borderRadius: radius.pill, paddingVertical: 6, paddingHorizontal: 14 },
+  detailCard: { marginTop: -34, borderRadius: radius.xxl, borderWidth: StyleSheet.hairlineWidth, padding: 18, gap: spacing.xs + 2 },
+  upper: { textTransform: 'uppercase', letterSpacing: 1 },
+  controls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: spacing.md },
+  ring: { width: 76, height: 76, borderRadius: 38, alignItems: 'center', justifyContent: 'center' },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 44, paddingHorizontal: spacing.md, borderRadius: radius.pill, maxWidth: 124 },
+  about: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: 10, borderWidth: StyleSheet.hairlineWidth },
+  aboutThumb: { width: 112, height: 92, borderRadius: 12, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  divider: { width: StyleSheet.hairlineWidth, alignSelf: 'stretch' },
+  facts: { flex: 1, gap: spacing.sm + 2 },
+  fact: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm + 2 },
+  factDisc: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+  sectionHead: { flexDirection: 'row', alignItems: 'center', marginTop: spacing.xs },
+  textCard: { padding: spacing.lg, borderWidth: StyleSheet.hairlineWidth },
+  mini: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    minHeight: 64,
+    borderRadius: 20,
+    paddingLeft: 10,
+    paddingRight: 14,
+    overflow: 'hidden',
+  },
+  miniStop: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
 });
