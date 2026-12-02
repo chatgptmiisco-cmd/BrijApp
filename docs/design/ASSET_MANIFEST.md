@@ -46,3 +46,8 @@ Sizes are for a 3x phone screen; export WebP, quality 80-85, and keep each file 
 ## Where to drop files
 
 `assets/illustrations/<area>/<name>.webp`, then set the slot in `theme/artwork.ts`. Large heroes should be loaded with `expo-image` (already used) so they are cached.
+
+
+## Round 3 update: starter artwork pack integrated (2026-11-30)
+The pack in `Downloads/UI Assets` was copied to `apps/mobile/assets/illustrations/` and mapped in `asset-manifest.json` (39 slots, 32 with a file). Icons, stamps and borders had their cream backgrounds made transparent (script-processed, same pixels otherwise). The `radha-krishna-hero.webp` hero is used for Home and Explore; the earlier owner painting file is kept as the fallback (`heroRadhaKrishna`).
+Draft (low resolution crops, replace before release): passportCover, shravanCover, parivarHero, sevaHero, yatraBanner, onboardingLandscape, story.*, tile.*, stamp.*, icon.*, deco.*. Missing: region.vrindavan, govardhan, mathura, barsana, nandgaon (900x600); story.parikrama (900x900); stamp.default (400x400) and stamps for the other eight places. Prompts: ASSET_GENERATION_PROMPTS.md.

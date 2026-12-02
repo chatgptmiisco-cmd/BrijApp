@@ -5,14 +5,15 @@ import {
   lineHeightFor,
   type FontSizeToken,
   type FontWeightToken,
+  mix,
   type ThemeColors,
 } from '@mera-braj/design-tokens';
 import { usesTallScript } from '@mera-braj/i18n';
-import { displayFontFamily, displaySizeFactor, fontFamilyFor } from '@/theme/fonts';
+import { displayFontFamily, displaySizeFactor, fontFamilyFor, robotoFamily, serifBodyFamily } from '@/theme/fonts';
 import { useTheme } from '@/theme/ThemeProvider';
 
 export type TextColorRole =
-  'text' | 'textSecondary' | 'primary' | 'onPrimary' | 'onHero' | 'error' | 'success' | 'warning';
+  'text' | 'heading' | 'textSecondary' | 'primary' | 'onPrimary' | 'onHero' | 'error' | 'success' | 'warning';
 
 export interface AppTextProps extends Omit<TextProps, 'style' | 'allowFontScaling'> {
   variant?: FontSizeToken;
@@ -21,6 +22,12 @@ export interface AppTextProps extends Omit<TextProps, 'style' | 'allowFontScalin
   align?: TextStyle['textAlign'];
   /** Editorial serif heading face (titles and greetings only; never for numbers, buttons or controls). */
   display?: boolean;
+  /** Italic for the display face (Latin languages only; the greeting). */
+  italic?: boolean;
+  /** Serif body face for short descriptive lines (Latin languages only; other scripts keep their own family). */
+  serif?: boolean;
+  /** Roboto face (Explore screen); Latin languages only. */
+  roboto?: boolean;
   /** Upper bound for the applied scale (tight layouts such as the tab bar use ~1.2). */
   maxScale?: number;
   style?: StyleProp<TextStyle>;
@@ -58,6 +65,9 @@ export function AppText({
   color = 'text',
   align,
   display = false,
+  italic = false,
+  serif = false,
+  roboto = false,
   maxScale,
   style,
   ...rest
@@ -73,8 +83,11 @@ export function AppText({
       allowFontScaling={false}
       style={[
         {
-          color: colors[color as keyof ThemeColors],
-          fontFamily: display ? displayFontFamily(language) : fontFamilyFor(language, resolvedWeight),
+          color: color === 'heading' ? mix(colors.text, colors.primary, 0.55) : colors[color as keyof ThemeColors],
+          fontFamily: display
+            ? displayFontFamily(language, italic)
+            : (roboto ? robotoFamily(language, resolvedWeight) : serif ? serifBodyFamily(language, resolvedWeight) : null) ??
+              fontFamilyFor(language, resolvedWeight),
           fontSize: size,
           lineHeight: lineHeightFor(size, usesTallScript(language)),
           textAlign: align,

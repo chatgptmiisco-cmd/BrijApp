@@ -1,15 +1,21 @@
 /**
  * Names of the devotional artwork slots the screens can show. Pure (no image imports) so it can be tested.
- * The full specification of every slot (file, path, size, focal point, text-safe area) is in
- * docs/design/asset-manifest.json; a test keeps the two lists identical.
+ * The full specification of every slot is in docs/design/asset-manifest.json; a test keeps the lists identical.
  */
 export const ARTWORK_KEYS = [
   'heroRadhaKrishna',
+  'homeHero',
+  'exploreHero',
+  'exploreHeader',
+  'featuredRoute',
+  'place.banke-bihari',
+  'place.kusum-sarovar',
   'passportCover',
   'shravanCover',
   'parivarHero',
   'sevaHero',
-  'exploreHero',
+  'yatraBanner',
+  'onboardingLandscape',
   'region.vrindavan',
   'region.govardhan',
   'region.mathura',
@@ -25,8 +31,23 @@ export const ARTWORK_KEYS = [
   'tile.passport',
   'tile.parivar',
   'tile.seva',
+  'stamp.banke-bihari',
+  'stamp.daan-ghati',
+  'stamp.krishna-janmabhoomi',
+  'stamp.mansi-ganga',
   'stamp.default',
-  'decor.greeting',
+  'icon.peacock-feather',
+  'icon.flute',
+  'icon.lotus',
+  'icon.tulsi',
+  'icon.mala',
+  'icon.temple-arch',
+  'icon.hills',
+  'deco.greeting',
+  'icon.lotus-pink',
+  'deco.brij-silhouette',
+  'deco.floral-border',
+  'deco.lotus-divider',
 ] as const;
 
 export type ArtworkKey = (typeof ARTWORK_KEYS)[number];
@@ -47,5 +68,23 @@ export function storyArtworkKey(storyId: string): ArtworkKey | null {
 
 export function tileArtworkKey(module: string): ArtworkKey | null {
   const key = `tile.${module}`;
+  return isKey(key) ? key : null;
+}
+
+const STAMPS: Readonly<Record<string, ArtworkKey>> = {
+  'mansi-ganga': 'stamp.mansi-ganga',
+  'dan-ghati': 'stamp.daan-ghati',
+  'banke-bihari': 'stamp.banke-bihari',
+  janmabhoomi: 'stamp.krishna-janmabhoomi',
+};
+
+/** The stamp artwork for a place id such as `sample-place-banke-bihari`, or null when that place has no stamp of its own yet. */
+export function stampArtworkKey(placeId: string): ArtworkKey | null {
+  return STAMPS[placeId.replace(/^sample-place-/, '')] ?? null;
+}
+
+/** The photograph slot for a place id such as `sample-place-banke-bihari`, or null when no photograph has been supplied. */
+export function placeArtworkKey(placeId: string): ArtworkKey | null {
+  const key = `place.${placeId.replace(/^sample-place-/, '')}`;
   return isKey(key) ? key : null;
 }

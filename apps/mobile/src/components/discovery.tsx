@@ -1,5 +1,5 @@
 import { Image, type ImageSource } from 'expo-image';
-import { Search, X } from 'lucide-react-native';
+import { ChevronRight, Search, X } from 'lucide-react-native';
 import { type ReactNode } from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { radius, spacing, fontSizes } from '@mera-braj/design-tokens';
@@ -7,6 +7,7 @@ import { AppText } from '@/components/AppText';
 import { Art } from '@/components/art/Art';
 import { type ArtName } from '@/components/art/svg';
 import { PressableScale } from '@/components/PressableScale';
+import { SolidPin } from '@/components/SolidPin';
 import { fontFamilyFor } from '@/theme/fonts';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -21,16 +22,26 @@ export function SearchField({
   onChangeText,
   placeholder,
   clearLabel,
+  pill = false,
 }: {
   value: string;
   onChangeText: (v: string) => void;
   placeholder: string;
   clearLabel: string;
+  /** Outlined white pill (Explore) instead of the soft tinted field. */
+  pill?: boolean;
 }) {
   const { colors, language } = useTheme();
   return (
-    <View style={[styles.search, { backgroundColor: colors.primarySoft }]}>
-      <Search size={18} color={colors.textSecondary} />
+    <View
+      style={[
+        styles.search,
+        pill
+          ? { backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1, borderRadius: radius.pill, minHeight: 50 }
+          : { backgroundColor: colors.primarySoft },
+      ]}
+    >
+      <Search size={pill ? 20 : 18} color={pill ? colors.primary : colors.textSecondary} />
       <TextInput
         value={value}
         onChangeText={onChangeText}
@@ -168,6 +179,73 @@ export function MediaRow({
   );
 }
 
+/**
+ * Destination / story card: a rounded thumbnail, serif title, one line (place with pin, or story length)
+ * and a chevron, on a soft white card. A real image when a file exists, the vector illustration otherwise.
+ */
+export function PlaceCard({
+  art,
+  image,
+  contain = false,
+  title,
+  place,
+  line,
+  onPress,
+}: {
+  art: ArtName;
+  image?: ImageSource | null;
+  /** The image is a round stamp or cut-out: drawn whole on a soft ground instead of cropped. */
+  contain?: boolean;
+  title: string;
+  /** Region name shown with a map pin. */
+  place?: string;
+  /** Plain second line (for example the story length). */
+  line?: string;
+  onPress: () => void;
+}) {
+  const { colors } = useTheme();
+  return (
+    <PressableScale
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={[title, place, line].filter((x) => x).join(', ')}
+      style={[styles.placeCard, { backgroundColor: colors.card }]}
+    >
+      <View style={[styles.placeThumb, { backgroundColor: contain || !image ? colors.primarySoft : 'transparent' }]}>
+        {image ? (
+          <Image
+            source={image}
+            style={contain ? styles.placeImageContain : StyleSheet.absoluteFill}
+            contentFit={contain ? 'contain' : 'cover'}
+            accessible={false}
+          />
+        ) : (
+          <Art name={art} width={60} />
+        )}
+      </View>
+      <View style={styles.placeText}>
+        <AppText variant="bodyLarge" roboto weight="medium" color="text" numberOfLines={2}>
+          {title}
+        </AppText>
+        {place ? (
+          <View style={styles.placeLine}>
+            <SolidPin size={14} hole={colors.card} />
+            <AppText variant="small" roboto color="text" numberOfLines={1} style={styles.placeLineText}>
+              {place}
+            </AppText>
+          </View>
+        ) : null}
+        {line ? (
+          <AppText variant="small" roboto color="textSecondary" numberOfLines={2}>
+            {line}
+          </AppText>
+        ) : null}
+      </View>
+      <View style={styles.chev}><ChevronRight size={18} color={colors.text} /></View>
+    </PressableScale>
+  );
+}
+
 const styles = StyleSheet.create({
   search: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48, borderRadius: radius.lg, paddingHorizontal: spacing.md },
   searchInput: { flex: 1, minHeight: 44, paddingVertical: 0 },
@@ -178,4 +256,11 @@ const styles = StyleSheet.create({
   rowWrap: { paddingVertical: spacing.md, borderBottomWidth: StyleSheet.hairlineWidth },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   rowText: { flex: 1, gap: 2 },
+  placeCard: { flexDirection: 'row', alignItems: 'stretch', gap: spacing.md, paddingVertical: 7, paddingLeft: 7, paddingRight: spacing.md, borderRadius: 17 },
+  placeThumb: { width: 104, minHeight: 76, alignSelf: 'stretch', borderRadius: 11, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  placeImageContain: { width: 70, height: 70 },
+  placeText: { flex: 1, gap: spacing.xs, justifyContent: 'center' },
+  chev: { alignSelf: 'center' },
+  placeLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  placeLineText: { flex: 1 },
 });

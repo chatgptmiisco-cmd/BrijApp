@@ -6,7 +6,7 @@ import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-nativ
 import Animated, { useAnimatedStyle, withSpring, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { radius, spacing } from '@mera-braj/design-tokens';
+import { mix, radius, spacing } from '@mera-braj/design-tokens';
 import { ActivityDock } from '@/components/ActivityDock';
 import { AppText } from '@/components/AppText';
 import { haptic } from '@/core/haptics';
@@ -23,11 +23,12 @@ const ICONS: Record<TabName, LucideIcon> = {
   profile: UserRound,
 };
 
-const BAR_HEIGHT = 58;
-const PILL_WIDTH = 52;
-const PILL_HEIGHT = 30;
-const CENTER_SIZE = 46;
-const CENTER_LIFT = 12;
+const BAR_HEIGHT = 66;
+const PILL_WIDTH = 66;
+const PILL_HEIGHT = 54;
+const ICON_ROW = 28;
+const CENTER_SIZE = 50;
+const CENTER_LIFT = 24;
 
 function isTabName(name: string): name is TabName {
   return name in ICONS;
@@ -75,6 +76,7 @@ export function CustomTabBar({ state, emitter, navigateToTab }: BottomTabBarProp
           {
             backgroundColor: colors.tabBar,
             borderTopColor: colors.separator,
+            shadowColor: colors.text,
             paddingBottom: insets.bottom,
             height: BAR_HEIGHT + insets.bottom,
           },
@@ -83,7 +85,7 @@ export function CustomTabBar({ state, emitter, navigateToTab }: BottomTabBarProp
         {itemWidth > 0 ? (
           <Animated.View
             pointerEvents="none"
-            style={[styles.pill, { backgroundColor: colors.primarySoft }, pillStyle]}
+            style={[styles.pill, { backgroundColor: mix(colors.primarySoft, '#F6C6C0', 0.3) }, pillStyle]}
           />
         ) : null}
 
@@ -128,7 +130,7 @@ export function CustomTabBar({ state, emitter, navigateToTab }: BottomTabBarProp
                     focused && { borderColor: colors.primarySoft },
                   ]}
                 >
-                  <Icon size={22} color={colors.onPrimary} strokeWidth={2.2} />
+                  <Icon size={24} color={colors.onPrimary} strokeWidth={2.2} />
                 </LinearGradient>
               ) : (
                 <View style={styles.iconWrap}>
@@ -141,6 +143,7 @@ export function CustomTabBar({ state, emitter, navigateToTab }: BottomTabBarProp
               )}
               <AppText
                 variant="nav"
+                serif
                 weight={focused ? 'bold' : 'medium'}
                 color={focused ? 'primary' : 'textSecondary'}
                 numberOfLines={1}
@@ -161,24 +164,30 @@ const styles = StyleSheet.create({
   bar: {
     flexDirection: 'row',
     borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
     alignItems: 'flex-start',
-    paddingTop: spacing.xs + 2,
+    paddingTop: spacing.xs,
+    shadowOpacity: 0.08,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: -3 },
+    elevation: 8,
   },
   pill: {
     position: 'absolute',
-    top: spacing.xs + 2,
+    top: spacing.xs,
     width: PILL_WIDTH,
     height: PILL_HEIGHT,
-    borderRadius: radius.pill,
+    borderRadius: radius.lg,
   },
-  item: { flex: 1, alignItems: 'center', minHeight: 48, gap: 1 },
-  iconWrap: { height: PILL_HEIGHT, justifyContent: 'center' },
+  item: { flex: 1, alignItems: 'center', minHeight: PILL_HEIGHT, paddingTop: 7, gap: 2 },
+  iconWrap: { height: ICON_ROW, justifyContent: 'center' },
   center: {
     width: CENTER_SIZE,
     height: CENTER_SIZE,
     borderRadius: CENTER_SIZE / 2,
     marginTop: -CENTER_LIFT,
-    marginBottom: 1,
+    marginBottom: 0,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 3,

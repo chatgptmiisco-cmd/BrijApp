@@ -1,107 +1,53 @@
 {
-  "version": 1,
-  "note": "Drop each file at its path, then run `npm run artwork:sync` in apps/mobile. No other code change is needed. status is informational; the sync script checks the real files.",
+  "version": 2,
+  "note": "Drop each file at its path, then run `npm run artwork:sync` in apps/mobile. status: approved = final, draft = starter-pack crop (low resolution, replace for release), missing = no file yet (vector fallback). Several slots intentionally share one file.",
   "shared": {
-    "artDirection": "Premium Indian devotional illustration inspired by traditional Braj miniature paintings, warm ivory and deep maroon harmony, muted antique gold, no text, no watermarks.",
-    "exportFormat": "WebP quality 80-85 (JPEG allowed for the existing hero)",
-    "density": "Sizes are for 3x phones. Provide the stated width and height exactly."
+    "artDirection": "Premium Indian devotional illustration inspired by Braj miniature paintings, ivory and deep maroon, antique gold, no text.",
+    "exportFormat": "WebP quality 80-85",
+    "density": "Sizes are for 3x phones."
   },
   "slots": [
     {
       "slot": "heroRadhaKrishna",
       "file": "hero-radha-krishna-miniature.jpg",
       "path": "apps/mobile/assets/images/braj/hero-radha-krishna-miniature.jpg",
-      "width": 1500,
-      "height": 900,
-      "aspectRatio": "1500:900",
+      "width": 1971,
+      "height": 1971,
+      "aspectRatio": "1971:1971",
       "format": "jpg",
       "transparent": false,
       "maxKB": 800,
       "usage": [
+        "Previous owner-approved Home painting, kept as fallback"
+      ],
+      "focalPoint": "right 55%",
+      "textSafeArea": "left 40%",
+      "description": "Owner-supplied painting.",
+      "status": "approved"
+    },
+    {
+      "slot": "homeHero",
+      "file": "radha-krishna-hero.webp",
+      "path": "apps/mobile/assets/illustrations/banners/radha-krishna-hero.webp",
+      "width": 1500,
+      "height": 900,
+      "aspectRatio": "1500:900",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 250,
+      "usage": [
         "Home hero"
       ],
-      "focalPoint": "right 55%: faces of Radha and Krishna",
-      "textSafeArea": "left 40%",
-      "description": "Owner-supplied painting already in the project.",
-      "status": "missing"
-    },
-    {
-      "slot": "passportCover",
-      "file": "passport-cover.webp",
-      "path": "apps/mobile/assets/illustrations/passport/passport-cover.webp",
-      "width": 1200,
-      "height": 900,
-      "aspectRatio": "1200:900",
-      "format": "webp",
-      "transparent": false,
-      "maxKB": 250,
-      "usage": [
-        "Passport cover card"
-      ],
-      "focalPoint": "centre: gold peacock-feather emblem",
-      "textSafeArea": "none (no text on the artwork)",
-      "description": "Closed maroon passport book on ivory silk.",
-      "status": "missing"
-    },
-    {
-      "slot": "shravanCover",
-      "file": "shravan-cover.webp",
-      "path": "apps/mobile/assets/illustrations/shravan/shravan-cover.webp",
-      "width": 1500,
-      "height": 900,
-      "aspectRatio": "1500:900",
-      "format": "webp",
-      "transparent": false,
-      "maxKB": 250,
-      "usage": [
-        "Shravan featured card",
-        "Shravan header"
-      ],
-      "focalPoint": "right 55%: Krishna with flute",
-      "textSafeArea": "left 40%",
-      "description": "Hero painting with dark negative space on the left.",
-      "status": "missing"
-    },
-    {
-      "slot": "parivarHero",
-      "file": "parivar-hero.webp",
-      "path": "apps/mobile/assets/illustrations/parivar/parivar-hero.webp",
-      "width": 1500,
-      "height": 900,
-      "aspectRatio": "1500:900",
-      "format": "webp",
-      "transparent": false,
-      "maxKB": 250,
-      "usage": [
-        "Parivar hero"
-      ],
-      "focalPoint": "right 55%: Radha and Krishna",
-      "textSafeArea": "left 40%",
-      "description": "Hero painting, devotees' warmth, lotus in the lower right.",
-      "status": "missing"
-    },
-    {
-      "slot": "sevaHero",
-      "file": "seva-hero.webp",
-      "path": "apps/mobile/assets/illustrations/seva/seva-hero.webp",
-      "width": 1500,
-      "height": 900,
-      "aspectRatio": "1500:900",
-      "format": "webp",
-      "transparent": false,
-      "maxKB": 250,
-      "usage": [
-        "Seva hero"
-      ],
-      "focalPoint": "right 55%: Krishna with a cow",
-      "textSafeArea": "left 40%",
-      "description": "Krishna gently embracing a cow in a green grove.",
-      "status": "missing"
+      "focalPoint": "right 55%: faces of Krishna and Radha",
+      "textSafeArea": "left 45% (plain maroon)",
+      "description": "Radha-Krishna painting with a maroon field on the left for text.",
+      "status": "approved",
+      "productionSize": "1500x900 (already)"
     },
     {
       "slot": "exploreHero",
-      "file": "explore-hero.webp",
-      "path": "apps/mobile/assets/illustrations/explore/explore-hero.webp",
+      "file": "radha-krishna-hero.webp",
+      "path": "apps/mobile/assets/illustrations/banners/radha-krishna-hero.webp",
       "width": 1500,
       "height": 900,
       "aspectRatio": "1500:900",
@@ -111,10 +57,201 @@
       "usage": [
         "Explore header"
       ],
-      "focalPoint": "right 50%: Radha and Krishna",
-      "textSafeArea": "left 50% and bottom 25%",
-      "description": "Light ivory-faded painting behind the title and search.",
-      "status": "missing"
+      "focalPoint": "right 50%",
+      "textSafeArea": "left 45%",
+      "description": "Same hero, faded into ivory.",
+      "status": "approved",
+      "productionSize": "1500x900 (already)"
+    },
+    {
+      "slot": "exploreHeader",
+      "file": "explore-header.webp",
+      "path": "apps/mobile/assets/illustrations/banners/explore-header.webp",
+      "width": 720,
+      "height": 636,
+      "aspectRatio": "720:636",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 250,
+      "usage": [
+        "Explore header"
+      ],
+      "focalPoint": "right 55%: faces",
+      "textSafeArea": "left 45%",
+      "description": "Radha-Krishna painting under branches, soft left and bottom edges (cut from the supplied Explore reference; draft).",
+      "status": "draft",
+      "productionSize": "1600x1300 transparent"
+    },
+    {
+      "slot": "featuredRoute",
+      "file": "featured-route-govardhan.webp",
+      "path": "apps/mobile/assets/illustrations/banners/featured-route-govardhan.webp",
+      "width": 528,
+      "height": 548,
+      "aspectRatio": "528:548",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 250,
+      "usage": [
+        "Explore featured card"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "left 35%",
+      "description": "Hill and lake landscape (cut from the supplied Explore reference; draft).",
+      "status": "draft",
+      "productionSize": "1200x900"
+    },
+    {
+      "slot": "place.banke-bihari",
+      "file": "photo-banke-bihari.webp",
+      "path": "apps/mobile/assets/illustrations/places/photo-banke-bihari.webp",
+      "width": 416,
+      "height": 296,
+      "aspectRatio": "416:296",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 250,
+      "usage": [
+        "Explore place card"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Temple courtyard (cut from the supplied reference; draft, replace with a licensed photograph).",
+      "status": "draft",
+      "productionSize": "900x600"
+    },
+    {
+      "slot": "place.kusum-sarovar",
+      "file": "photo-kusum-sarovar.webp",
+      "path": "apps/mobile/assets/illustrations/places/photo-kusum-sarovar.webp",
+      "width": 416,
+      "height": 312,
+      "aspectRatio": "416:312",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 250,
+      "usage": [
+        "Explore place card"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Pavilions by a pond (draft).",
+      "status": "draft",
+      "productionSize": "900x600"
+    },
+    {
+      "slot": "passportCover",
+      "file": "passport.webp",
+      "path": "apps/mobile/assets/illustrations/banners/passport.webp",
+      "width": 202,
+      "height": 158,
+      "aspectRatio": "202:158",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 250,
+      "usage": [
+        "Passport cover"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Old paper with temple sketches and stamps (draft crop).",
+      "status": "draft",
+      "productionSize": "1200x900"
+    },
+    {
+      "slot": "shravanCover",
+      "file": "shravan.webp",
+      "path": "apps/mobile/assets/illustrations/banners/shravan.webp",
+      "width": 186,
+      "height": 200,
+      "aspectRatio": "186:200",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 250,
+      "usage": [
+        "Shravan featured card"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Flute and peacock feather on maroon cloth (draft crop).",
+      "status": "draft",
+      "productionSize": "1500x900 with maroon left side"
+    },
+    {
+      "slot": "parivarHero",
+      "file": "parivar.webp",
+      "path": "apps/mobile/assets/illustrations/banners/parivar.webp",
+      "width": 257,
+      "height": 158,
+      "aspectRatio": "257:158",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 250,
+      "usage": [
+        "Parivar hero"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Devotees walking to a temple gate (draft crop).",
+      "status": "draft",
+      "productionSize": "1500x900"
+    },
+    {
+      "slot": "sevaHero",
+      "file": "seva.webp",
+      "path": "apps/mobile/assets/illustrations/tiles/seva.webp",
+      "width": 212,
+      "height": 155,
+      "aspectRatio": "212:155",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 250,
+      "usage": [
+        "Seva hero"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Cow and calf in a grove (draft crop).",
+      "status": "draft",
+      "productionSize": "1500x900"
+    },
+    {
+      "slot": "yatraBanner",
+      "file": "yatra-parikrama.webp",
+      "path": "apps/mobile/assets/illustrations/banners/yatra-parikrama.webp",
+      "width": 230,
+      "height": 200,
+      "aspectRatio": "230:200",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 250,
+      "usage": [
+        "Yatra setup banner"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Devotees walking a parikrama path (draft crop).",
+      "status": "draft",
+      "productionSize": "1500x900"
+    },
+    {
+      "slot": "onboardingLandscape",
+      "file": "onboarding-brij-landscape.webp",
+      "path": "apps/mobile/assets/illustrations/banners/onboarding-brij-landscape.webp",
+      "width": 341,
+      "height": 202,
+      "aspectRatio": "341:202",
+      "format": "webp",
+      "transparent": false,
+      "maxKB": 250,
+      "usage": [
+        "Welcome and onboarding"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Sunset landscape with a temple by a river (draft crop).",
+      "status": "draft",
+      "productionSize": "1500x1800 portrait"
     },
     {
       "slot": "region.vrindavan",
@@ -127,12 +264,12 @@
       "transparent": false,
       "maxKB": 120,
       "usage": [
-        "Passport collection card",
-        "Explore region card"
+        "Passport collections",
+        "Explore regions"
       ],
       "focalPoint": "centre",
       "textSafeArea": "none",
-      "description": "Illustrative scene of a ghat with a temple spire and kadamba trees. Generic, not a specific real building.",
+      "description": "Illustrative a ghat with a temple spire. Generic.",
       "status": "missing"
     },
     {
@@ -146,12 +283,12 @@
       "transparent": false,
       "maxKB": 120,
       "usage": [
-        "Passport collection card",
-        "Explore region card"
+        "Passport collections",
+        "Explore regions"
       ],
       "focalPoint": "centre",
       "textSafeArea": "none",
-      "description": "Illustrative scene of a rocky green hill with a sacred pond. Generic, not a specific real building.",
+      "description": "Illustrative a rocky green hill with a pond. Generic.",
       "status": "missing"
     },
     {
@@ -165,12 +302,12 @@
       "transparent": false,
       "maxKB": 120,
       "usage": [
-        "Passport collection card",
-        "Explore region card"
+        "Passport collections",
+        "Explore regions"
       ],
       "focalPoint": "centre",
       "textSafeArea": "none",
-      "description": "Illustrative scene of a river-front ghat with arched pavilions. Generic, not a specific real building.",
+      "description": "Illustrative a river-front ghat. Generic.",
       "status": "missing"
     },
     {
@@ -184,12 +321,12 @@
       "transparent": false,
       "maxKB": 120,
       "usage": [
-        "Passport collection card",
-        "Explore region card"
+        "Passport collections",
+        "Explore regions"
       ],
       "focalPoint": "centre",
       "textSafeArea": "none",
-      "description": "Illustrative scene of a hilltop temple among peacocks. Generic, not a specific real building.",
+      "description": "Illustrative a hilltop temple. Generic.",
       "status": "missing"
     },
     {
@@ -203,75 +340,78 @@
       "transparent": false,
       "maxKB": 120,
       "usage": [
-        "Passport collection card",
-        "Explore region card"
+        "Passport collections",
+        "Explore regions"
       ],
       "focalPoint": "centre",
       "textSafeArea": "none",
-      "description": "Illustrative scene of a village temple with cows at dusk. Generic, not a specific real building.",
+      "description": "Illustrative a village temple with cows. Generic.",
       "status": "missing"
     },
     {
       "slot": "story.giriraj",
-      "file": "story-giriraj.webp",
-      "path": "apps/mobile/assets/illustrations/shravan/story-giriraj.webp",
-      "width": 900,
-      "height": 900,
-      "aspectRatio": "900:900",
+      "file": "giriraj.webp",
+      "path": "apps/mobile/assets/illustrations/stories/giriraj.webp",
+      "width": 180,
+      "height": 171,
+      "aspectRatio": "180:171",
       "format": "webp",
       "transparent": false,
-      "maxKB": 100,
+      "maxKB": 250,
       "usage": [
-        "Shravan story row",
-        "Shravan story details cover"
+        "Shravan rows",
+        "Shravan details"
       ],
       "focalPoint": "centre",
       "textSafeArea": "none",
-      "description": "Square cover for the story 'Lifting of Govardhan'.",
-      "status": "missing"
+      "description": "Story cover: Lifting of Govardhan (draft crop).",
+      "status": "draft",
+      "productionSize": "900x900"
     },
     {
       "slot": "story.mansi-ganga",
-      "file": "story-mansi-ganga.webp",
-      "path": "apps/mobile/assets/illustrations/shravan/story-mansi-ganga.webp",
-      "width": 900,
-      "height": 900,
-      "aspectRatio": "900:900",
+      "file": "mansi-ganga.webp",
+      "path": "apps/mobile/assets/illustrations/stories/mansi-ganga.webp",
+      "width": 181,
+      "height": 171,
+      "aspectRatio": "181:171",
       "format": "webp",
       "transparent": false,
-      "maxKB": 100,
+      "maxKB": 250,
       "usage": [
-        "Shravan story row",
-        "Shravan story details cover"
+        "Shravan rows",
+        "Shravan details"
       ],
       "focalPoint": "centre",
       "textSafeArea": "none",
-      "description": "Square cover for the story 'Mansi Ganga'.",
-      "status": "missing"
+      "description": "Story cover: Mansi Ganga (draft crop).",
+      "status": "draft",
+      "productionSize": "900x900"
     },
     {
       "slot": "story.radha-kund",
-      "file": "story-radha-kund.webp",
-      "path": "apps/mobile/assets/illustrations/shravan/story-radha-kund.webp",
-      "width": 900,
-      "height": 900,
-      "aspectRatio": "900:900",
+      "file": "radha-kund.webp",
+      "path": "apps/mobile/assets/illustrations/stories/radha-kund.webp",
+      "width": 178,
+      "height": 171,
+      "aspectRatio": "178:171",
       "format": "webp",
       "transparent": false,
-      "maxKB": 100,
+      "maxKB": 250,
       "usage": [
-        "Shravan story row",
-        "Shravan story details cover"
+        "Shravan rows",
+        "Shravan details"
       ],
       "focalPoint": "centre",
       "textSafeArea": "none",
-      "description": "Square cover for the story 'Radha Kund and Shyam Kund'.",
-      "status": "missing"
+      "description": "Story cover: Radha Kund (draft crop).",
+      "status": "draft",
+      "productionSize": "900x900"
     },
     {
       "slot": "story.parikrama",
-      "file": "story-parikrama.webp",
-      "path": "apps/mobile/assets/illustrations/shravan/story-parikrama.webp",
+      "file": "parikrama.webp",
+      "path": "apps/mobile/assets/illustrations/stories/parikrama.webp",
       "width": 900,
       "height": 900,
       "aspectRatio": "900:900",
@@ -279,126 +419,208 @@
       "transparent": false,
       "maxKB": 100,
       "usage": [
-        "Shravan story row",
-        "Shravan story details cover"
+        "Shravan rows",
+        "Shravan details"
       ],
       "focalPoint": "centre",
       "textSafeArea": "none",
-      "description": "Square cover for the story 'the spirit of parikrama'.",
+      "description": "Story cover: the spirit of parikrama.",
       "status": "missing"
     },
     {
       "slot": "tile.journey",
-      "file": "tile-journey.webp",
-      "path": "apps/mobile/assets/illustrations/tiles/tile-journey.webp",
-      "width": 600,
-      "height": 600,
-      "aspectRatio": "600:600",
+      "file": "journey.webp",
+      "path": "apps/mobile/assets/illustrations/tiles/blend/journey.webp",
+      "width": 384,
+      "height": 456,
+      "aspectRatio": "384:456",
       "format": "webp",
       "transparent": true,
-      "maxKB": 80,
+      "maxKB": 250,
       "usage": [
-        "Home module tile"
+        "Home tile"
       ],
-      "focalPoint": "lower-right quadrant",
-      "textSafeArea": "upper-left 55% stays plain",
-      "description": "Soft vignette of a winding path with trees, transparent background.",
-      "status": "missing"
+      "focalPoint": "bottom-right",
+      "textSafeArea": "upper-left plain",
+      "description": "Winding path and trees, cut from the supplied Home reference (draft, low resolution); edges feathered.",
+      "status": "draft",
+      "productionSize": "600x600 transparent"
     },
     {
       "slot": "tile.sankalp",
-      "file": "tile-sankalp.webp",
-      "path": "apps/mobile/assets/illustrations/tiles/tile-sankalp.webp",
-      "width": 600,
-      "height": 600,
-      "aspectRatio": "600:600",
+      "file": "sankalp.webp",
+      "path": "apps/mobile/assets/illustrations/tiles/blend/sankalp.webp",
+      "width": 306,
+      "height": 408,
+      "aspectRatio": "306:408",
       "format": "webp",
       "transparent": true,
-      "maxKB": 80,
+      "maxKB": 250,
       "usage": [
-        "Home module tile"
+        "Home tile"
       ],
-      "focalPoint": "lower-right quadrant",
-      "textSafeArea": "upper-left 55% stays plain",
-      "description": "Soft vignette of a wooden tulsi mala with a tassel, transparent background.",
-      "status": "missing"
+      "focalPoint": "bottom-right",
+      "textSafeArea": "upper-left plain",
+      "description": "Mala, tassel and leaves, cut from the supplied Home reference (draft); edges feathered.",
+      "status": "draft",
+      "productionSize": "600x600 transparent"
     },
     {
       "slot": "tile.shravan",
-      "file": "tile-shravan.webp",
-      "path": "apps/mobile/assets/illustrations/tiles/tile-shravan.webp",
-      "width": 600,
-      "height": 600,
-      "aspectRatio": "600:600",
+      "file": "shravan.webp",
+      "path": "apps/mobile/assets/illustrations/tiles/blend/shravan.webp",
+      "width": 312,
+      "height": 318,
+      "aspectRatio": "312:318",
       "format": "webp",
       "transparent": true,
-      "maxKB": 80,
+      "maxKB": 250,
       "usage": [
-        "Home module tile"
+        "Home tile"
       ],
-      "focalPoint": "lower-right quadrant",
-      "textSafeArea": "upper-left 55% stays plain",
-      "description": "Soft vignette of a flute with a peacock feather, transparent background.",
-      "status": "missing"
+      "focalPoint": "bottom-right",
+      "textSafeArea": "upper-left plain",
+      "description": "Peacock feather and flute on maroon, cut from the supplied Home reference (draft); edges feathered.",
+      "status": "draft",
+      "productionSize": "600x600 transparent"
     },
     {
       "slot": "tile.passport",
-      "file": "tile-passport.webp",
-      "path": "apps/mobile/assets/illustrations/tiles/tile-passport.webp",
-      "width": 600,
-      "height": 600,
-      "aspectRatio": "600:600",
+      "file": "passport.webp",
+      "path": "apps/mobile/assets/illustrations/tiles/blend/passport.webp",
+      "width": 318,
+      "height": 480,
+      "aspectRatio": "318:480",
       "format": "webp",
       "transparent": true,
-      "maxKB": 80,
+      "maxKB": 250,
       "usage": [
-        "Home module tile"
+        "Home tile"
       ],
-      "focalPoint": "lower-right quadrant",
-      "textSafeArea": "upper-left 55% stays plain",
-      "description": "Soft vignette of a carved temple arch, transparent background.",
-      "status": "missing"
+      "focalPoint": "bottom-right",
+      "textSafeArea": "upper-left plain",
+      "description": "Sandstone gateway, cut from the supplied Home reference (draft); edges feathered.",
+      "status": "draft",
+      "productionSize": "600x600 transparent"
     },
     {
       "slot": "tile.parivar",
-      "file": "tile-parivar.webp",
-      "path": "apps/mobile/assets/illustrations/tiles/tile-parivar.webp",
-      "width": 600,
-      "height": 600,
-      "aspectRatio": "600:600",
+      "file": "parivar.webp",
+      "path": "apps/mobile/assets/illustrations/tiles/blend/parivar.webp",
+      "width": 430,
+      "height": 310,
+      "aspectRatio": "430:310",
       "format": "webp",
       "transparent": true,
-      "maxKB": 80,
+      "maxKB": 250,
       "usage": [
-        "Home module tile"
+        "Parivar tile"
       ],
-      "focalPoint": "lower-right quadrant",
-      "textSafeArea": "upper-left 55% stays plain",
-      "description": "Soft vignette of devotees seated in a circle, transparent background.",
-      "status": "missing"
+      "focalPoint": "bottom-right",
+      "textSafeArea": "upper-left plain",
+      "description": "Satsang; edges feathered.",
+      "status": "draft",
+      "productionSize": "600x600 transparent"
     },
     {
       "slot": "tile.seva",
-      "file": "tile-seva.webp",
-      "path": "apps/mobile/assets/illustrations/tiles/tile-seva.webp",
-      "width": 600,
-      "height": 600,
-      "aspectRatio": "600:600",
+      "file": "seva.webp",
+      "path": "apps/mobile/assets/illustrations/tiles/blend/seva.webp",
+      "width": 408,
+      "height": 300,
+      "aspectRatio": "408:300",
       "format": "webp",
       "transparent": true,
-      "maxKB": 80,
+      "maxKB": 250,
       "usage": [
-        "Home module tile"
+        "Home Seva row"
       ],
-      "focalPoint": "lower-right quadrant",
-      "textSafeArea": "upper-left 55% stays plain",
-      "description": "Soft vignette of a cow and calf resting, transparent background.",
-      "status": "missing"
+      "focalPoint": "right",
+      "textSafeArea": "left plain",
+      "description": "Cow and calf (UI chevron removed), cut from the supplied Home reference (draft); edges feathered.",
+      "status": "draft",
+      "productionSize": "1000x500 transparent"
+    },
+    {
+      "slot": "stamp.banke-bihari",
+      "file": "banke-bihari.webp",
+      "path": "apps/mobile/assets/illustrations/stamps/banke-bihari.webp",
+      "width": 132,
+      "height": 133,
+      "aspectRatio": "132:133",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 60,
+      "usage": [
+        "Passport stamps"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Round stamp, Banke Bihari (illustrative, not an official mark).",
+      "status": "draft",
+      "productionSize": "400x400"
+    },
+    {
+      "slot": "stamp.daan-ghati",
+      "file": "daan-ghati.webp",
+      "path": "apps/mobile/assets/illustrations/stamps/daan-ghati.webp",
+      "width": 131,
+      "height": 133,
+      "aspectRatio": "131:133",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 60,
+      "usage": [
+        "Passport stamps"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Round stamp, Daan Ghati (illustrative, not an official mark).",
+      "status": "draft",
+      "productionSize": "400x400"
+    },
+    {
+      "slot": "stamp.krishna-janmabhoomi",
+      "file": "krishna-janmabhoomi.webp",
+      "path": "apps/mobile/assets/illustrations/stamps/krishna-janmabhoomi.webp",
+      "width": 131,
+      "height": 133,
+      "aspectRatio": "131:133",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 60,
+      "usage": [
+        "Passport stamps"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Round stamp, Krishna Janmabhoomi (illustrative, not an official mark).",
+      "status": "draft",
+      "productionSize": "400x400"
+    },
+    {
+      "slot": "stamp.mansi-ganga",
+      "file": "mansi-ganga.webp",
+      "path": "apps/mobile/assets/illustrations/stamps/mansi-ganga.webp",
+      "width": 132,
+      "height": 133,
+      "aspectRatio": "132:133",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 60,
+      "usage": [
+        "Passport stamps"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Round stamp, Mansi Ganga (illustrative, not an official mark).",
+      "status": "draft",
+      "productionSize": "400x400"
     },
     {
       "slot": "stamp.default",
       "file": "stamp-default.webp",
-      "path": "apps/mobile/assets/illustrations/passport/stamp-default.webp",
+      "path": "apps/mobile/assets/illustrations/stamps/stamp-default.webp",
       "width": 400,
       "height": 400,
       "aspectRatio": "400:400",
@@ -406,30 +628,244 @@
       "transparent": true,
       "maxKB": 60,
       "usage": [
-        "Passport stamp gallery"
+        "Passport stamps for places without their own stamp"
       ],
       "focalPoint": "centre",
       "textSafeArea": "none",
-      "description": "Round gold and maroon temple stamp, no lettering.",
+      "description": "Generic round stamp.",
       "status": "missing"
     },
     {
-      "slot": "decor.greeting",
-      "file": "greeting-silhouette.webp",
-      "path": "apps/mobile/assets/illustrations/patterns/greeting-silhouette.webp",
-      "width": 1200,
-      "height": 300,
-      "aspectRatio": "1200:300",
+      "slot": "icon.peacock-feather",
+      "file": "peacock-feather.webp",
+      "path": "apps/mobile/assets/illustrations/icons/peacock-feather.webp",
+      "width": 126,
+      "height": 103,
+      "aspectRatio": "126:103",
       "format": "webp",
       "transparent": true,
-      "maxKB": 60,
+      "maxKB": 250,
       "usage": [
-        "Home greeting row"
+        "Cards, empty states, headers"
       ],
-      "focalPoint": "right third",
-      "textSafeArea": "left 50%",
-      "description": "Faint ivory-gold temple and tree silhouette strip.",
-      "status": "missing"
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Peacock feather (transparent).",
+      "status": "draft",
+      "productionSize": "512x512"
+    },
+    {
+      "slot": "icon.flute",
+      "file": "flute.webp",
+      "path": "apps/mobile/assets/illustrations/icons/flute.webp",
+      "width": 170,
+      "height": 96,
+      "aspectRatio": "170:96",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 250,
+      "usage": [
+        "Cards, empty states, headers"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Flute (transparent).",
+      "status": "draft",
+      "productionSize": "512x512"
+    },
+    {
+      "slot": "icon.lotus",
+      "file": "lotus.webp",
+      "path": "apps/mobile/assets/illustrations/icons/lotus.webp",
+      "width": 114,
+      "height": 102,
+      "aspectRatio": "114:102",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 250,
+      "usage": [
+        "Cards, empty states, headers"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Lotus (transparent).",
+      "status": "draft",
+      "productionSize": "512x512"
+    },
+    {
+      "slot": "icon.tulsi",
+      "file": "tulsi.webp",
+      "path": "apps/mobile/assets/illustrations/icons/tulsi.webp",
+      "width": 107,
+      "height": 102,
+      "aspectRatio": "107:102",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 250,
+      "usage": [
+        "Cards, empty states, headers"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Tulsi (transparent).",
+      "status": "draft",
+      "productionSize": "512x512"
+    },
+    {
+      "slot": "icon.mala",
+      "file": "mala.webp",
+      "path": "apps/mobile/assets/illustrations/icons/mala.webp",
+      "width": 111,
+      "height": 101,
+      "aspectRatio": "111:101",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 250,
+      "usage": [
+        "Cards, empty states, headers"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Mala (transparent).",
+      "status": "draft",
+      "productionSize": "512x512"
+    },
+    {
+      "slot": "icon.temple-arch",
+      "file": "temple-arch.webp",
+      "path": "apps/mobile/assets/illustrations/icons/temple-arch.webp",
+      "width": 124,
+      "height": 101,
+      "aspectRatio": "124:101",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 250,
+      "usage": [
+        "Cards, empty states, headers"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Temple arch (transparent).",
+      "status": "draft",
+      "productionSize": "512x512"
+    },
+    {
+      "slot": "icon.hills",
+      "file": "hills.webp",
+      "path": "apps/mobile/assets/illustrations/icons/hills.webp",
+      "width": 154,
+      "height": 102,
+      "aspectRatio": "154:102",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 250,
+      "usage": [
+        "Cards, empty states, headers"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Vrindavan hills (transparent).",
+      "status": "draft",
+      "productionSize": "512x512"
+    },
+    {
+      "slot": "deco.greeting",
+      "file": "greeting-skyline.webp",
+      "path": "apps/mobile/assets/illustrations/decorative/greeting-skyline.webp",
+      "width": 975,
+      "height": 378,
+      "aspectRatio": "975:378",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 250,
+      "usage": [
+        "Home greeting row",
+        "Latest journey card"
+      ],
+      "focalPoint": "right",
+      "textSafeArea": "left plain",
+      "description": "Warm beige temple and tree skyline cut from the supplied Home reference (draft, low resolution).",
+      "status": "draft",
+      "productionSize": "1200x300 transparent"
+    },
+    {
+      "slot": "icon.lotus-pink",
+      "file": "lotus-pink.webp",
+      "path": "apps/mobile/assets/illustrations/icons/lotus-pink.webp",
+      "width": 480,
+      "height": 276,
+      "aspectRatio": "480:276",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 250,
+      "usage": [
+        "Home progress card"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Pink lotus cut from the supplied Home reference (draft).",
+      "status": "draft",
+      "productionSize": "512x512 transparent"
+    },
+    {
+      "slot": "deco.brij-silhouette",
+      "file": "brij-silhouette.webp",
+      "path": "apps/mobile/assets/illustrations/decorative/brij-silhouette.webp",
+      "width": 536,
+      "height": 80,
+      "aspectRatio": "536:80",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 250,
+      "usage": [
+        "Greeting row",
+        "Dividers"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Brij skyline silhouette (transparent).",
+      "status": "draft",
+      "productionSize": "2x wider"
+    },
+    {
+      "slot": "deco.floral-border",
+      "file": "floral-border.webp",
+      "path": "apps/mobile/assets/illustrations/decorative/floral-border.webp",
+      "width": 356,
+      "height": 78,
+      "aspectRatio": "356:78",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 250,
+      "usage": [
+        "Greeting row",
+        "Dividers"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Floral border (transparent).",
+      "status": "draft",
+      "productionSize": "2x wider"
+    },
+    {
+      "slot": "deco.lotus-divider",
+      "file": "lotus-divider.webp",
+      "path": "apps/mobile/assets/illustrations/decorative/lotus-divider.webp",
+      "width": 255,
+      "height": 79,
+      "aspectRatio": "255:79",
+      "format": "webp",
+      "transparent": true,
+      "maxKB": 250,
+      "usage": [
+        "Greeting row",
+        "Dividers"
+      ],
+      "focalPoint": "centre",
+      "textSafeArea": "none",
+      "description": "Lotus divider (transparent).",
+      "status": "draft",
+      "productionSize": "2x wider"
     }
   ]
 }

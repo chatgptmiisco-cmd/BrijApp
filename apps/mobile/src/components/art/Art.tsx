@@ -16,6 +16,8 @@ const ASPECT: Record<ArtName, number> = {
   heroHills: 360 / 160,
   heroScene: 300 / 170,
   brandMark: 1,
+  pathScene: 220 / 180,
+  malaLeaves: 200 / 180,
 };
 
 /** Illustration colours from the active theme. `onBrand` is for art drawn over the brand gradient. */

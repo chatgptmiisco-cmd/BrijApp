@@ -30,7 +30,7 @@ import { useYatraStore } from '@/stores/yatra-store';
 import { useTheme } from '@/theme/ThemeProvider';
 import { artForKey } from '@/features/shravan/story-view';
 import { artwork } from '@/theme/artwork';
-import { regionArtworkKey } from '@/theme/artwork-keys';
+import { regionArtworkKey, stampArtworkKey } from '@/theme/artwork-keys';
 import { computeProgress, type PassportProgress } from './passport-progress';
 import { QrScannerPreview } from './QrScannerPreview';
 import { VisitsSection } from './VisitsSection';
@@ -133,10 +133,11 @@ function PassportStat({ icon: Icon, value, label }: { icon: LucideIcon; value: s
   );
 }
 
-function StampCircle({ name, collected }: { name: string; collected: boolean }) {
+function StampCircle({ id, name, collected }: { id: string; name: string; collected: boolean }) {
   const { colors } = useTheme();
   const Icon = collected ? Stamp : Landmark;
-  const stampImage = artwork('stamp.default');
+  const ownStamp = artwork(stampArtworkKey(id));
+  const stampImage = ownStamp ?? (collected ? artwork('stamp.default') : null);
   return (
     <View style={styles.stamp} accessible accessibilityLabel={`${name}${collected ? '' : ''}`}>
       <View
@@ -147,8 +148,9 @@ function StampCircle({ name, collected }: { name: string; collected: boolean }) 
             : { backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1, opacity: 0.7 },
         ]}
       >
-        {stampImage && collected ? (
-          <Image source={stampImage} style={styles.stampImage} contentFit="contain" accessible={false} />
+        {stampImage ? (
+          // a place's own stamp is shown faded until it is collected, so collected and not yet collected differ
+          <Image source={stampImage} style={[styles.stampImage, !collected && styles.stampPending]} contentFit="contain" accessible={false} />
         ) : (
           <Icon size={26} color={collected ? colors.primary : colors.textSecondary} />
         )}
@@ -232,7 +234,7 @@ export function PassportHome() {
           </AppText>
           <View style={styles.stampGrid}>
             {places.slice(0, 9).map((p) => (
-              <StampCircle key={p.id} name={p.name} collected={progress.firstVisit.has(p.id)} />
+              <StampCircle key={p.id} id={p.id} name={p.name} collected={progress.firstVisit.has(p.id)} />
             ))}
           </View>
         </>
@@ -387,7 +389,8 @@ const styles = StyleSheet.create({
   collectionHead: { gap: spacing.sm },
   stampGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
   stamp: { width: 88, alignItems: 'center', gap: 4 },
-  stampImage: { width: 56, height: 56 },
+  stampImage: { width: 60, height: 60 },
+  stampPending: { opacity: 0.3 },
   stampDisc: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },
   placeCover: { borderRadius: radius.xxl, height: 160, alignItems: 'center', justifyContent: 'center' },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
