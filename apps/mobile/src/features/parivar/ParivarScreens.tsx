@@ -1,10 +1,12 @@
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { ChevronDown, MapPin, Users } from 'lucide-react-native';
+import { Calendar, Check, ChevronDown, ChevronLeft, ChevronRight, HeartHandshake, MapPin, Users, type LucideIcon } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { intlLocaleFor } from '@mera-braj/i18n';
-import { radius, spacing } from '@mera-braj/design-tokens';
+import { mix, radius, spacing, withAlpha } from '@mera-braj/design-tokens';
 import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
@@ -13,6 +15,7 @@ import { DevotionalHero } from '@/components/DevotionalHero';
 import { BottomSheet } from '@/components/BottomSheet';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { ArtThumb, SearchField } from '@/components/discovery';
+import { IconButton } from '@/components/IconButton';
 import { ListRow } from '@/components/ListGroup';
 import { PressableScale } from '@/components/PressableScale';
 import { SkeletonLoader } from '@/components/Progress';
@@ -22,6 +25,7 @@ import { StatusPill } from '@/components/StatusPill';
 import { useChoices, useContentList } from '@/core/content/content-service';
 import { localDateOf } from '@/features/sankalp/dates';
 import { deviceTimeZone } from '@/stores/sankalp-store';
+import { artwork } from '@/theme/artwork';
 import { useTheme } from '@/theme/ThemeProvider';
 import {
   citiesOf,
@@ -129,12 +133,12 @@ function EventCard({ e, onOpen }: { e: EventView; onOpen: () => void }) {
 
 type Tab = 'discover' | 'mine' | 'events';
 
-export function ParivarHub() {
+function ParivarLists({ initialTab, onBack }: { initialTab: Tab; onBack: () => void }) {
   const { t } = useTranslation();
   const router = useRouter();
   const { colors } = useTheme();
   const { communities, events, joins, loaded } = useParivarData();
-  const [tab, setTab] = useState<Tab>('discover');
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [query, setQuery] = useState('');
   const [city, setCity] = useState('');
   const [citySheet, setCitySheet] = useState(false);
@@ -149,7 +153,12 @@ export function ParivarHub() {
 
   return (
     <AppScreen edges={['top']}>
-      <AppHeader title={t('modules.parivar.name')} />
+      <View style={styles.titleRow}>
+        <IconButton icon={ChevronLeft} size={24} accessibilityLabel={t('common.back')} onPress={onBack} style={styles.backBtn} />
+        <AppText variant="title" display color="heading" accessibilityRole="header" style={styles.grow}>
+          {t('modules.parivar.name')}
+        </AppText>
+      </View>
       <PressableScale
         onPress={() => setCitySheet(true)}
         accessibilityRole="button"
@@ -236,6 +245,196 @@ export function ParivarHub() {
       </BottomSheet>
     </AppScreen>
   );
+}
+
+
+/* ------------------------------------------------------------------ home (the approved Parivar screen) */
+
+function Tile({ icon: Icon, title, sub, onPress }: { icon: LucideIcon; title: string; sub: string; onPress: () => void }) {
+  const { colors } = useTheme();
+  return (
+    <PressableScale
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${title}. ${sub}`}
+      style={[styles.tile, { backgroundColor: mix(colors.accentSoft, colors.primarySoft, 0.4) }]}
+    >
+      <Icon size={30} color={colors.primary} strokeWidth={2} />
+      <AppText variant="small" display color="heading" align="center" numberOfLines={2} maxScale={1.3}>
+        {title}
+      </AppText>
+      <AppText variant="caption" roboto color="textSecondary" align="center" numberOfLines={3} maxScale={1.2}>
+        {sub}
+      </AppText>
+    </PressableScale>
+  );
+}
+
+function GroupRow({ c, joined, last, onOpen, onToggle }: { c: CommunityView; joined: boolean; last: boolean; onOpen: () => void; onToggle: () => void }) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const pic = artwork('tile.parivar');
+  return (
+    <PressableScale
+      onPress={onOpen}
+      accessibilityRole="button"
+      accessibilityLabel={`${c.name}. ${c.city}`}
+      style={[styles.groupRow, !last && { borderBottomColor: colors.separator, borderBottomWidth: StyleSheet.hairlineWidth }]}
+    >
+      <View style={[styles.avatar, { backgroundColor: colors.accentSoft }]}>
+        {pic ? <Image source={pic} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} /> : <Art name="tulsi" width={36} />}
+      </View>
+      <View style={styles.grow}>
+        <AppText variant="bodyLarge" roboto weight="medium" numberOfLines={3}>
+          {c.name}
+        </AppText>
+        <View style={styles.cityLine}>
+          <MapPin size={15} color={colors.primary} strokeWidth={2} />
+          <AppText variant="small" roboto color="textSecondary" numberOfLines={1} style={styles.grow}>
+            {c.sample ? `${c.city} · ${t('ui.parivarDemo')}` : c.city}
+          </AppText>
+        </View>
+      </View>
+      <PressableScale
+        onPress={onToggle}
+        accessibilityRole="button"
+        accessibilityLabel={joined ? t('ui.parivarJoined') : t('ui.parivarJoin')}
+        style={[styles.joinBtn, joined ? { backgroundColor: mix(colors.primarySoft, colors.primary, 0.1) } : { borderColor: colors.primary, borderWidth: 1.5 }]}
+      >
+        {joined ? <Check size={16} color={colors.primary} strokeWidth={2.4} /> : null}
+        <AppText variant="small" roboto weight="medium" color="primary" numberOfLines={1} maxScale={1.2}>
+          {joined ? t('ui.parivarJoinedShort') : t('ui.parivarJoinShort')}
+        </AppText>
+      </PressableScale>
+    </PressableScale>
+  );
+}
+
+function ParivarHome({ onGroups, onEvents }: { onGroups: () => void; onEvents: () => void }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { theme, colors } = useTheme();
+  const { communities, events, joins, loaded } = useParivarData();
+  const deep = theme.gradients.brand[1];
+  const image = artwork('homeHero');
+  const mine = [...communities].sort((a, b) => Number(joins.chosen.has(b.id)) - Number(joins.chosen.has(a.id))).slice(0, 4);
+  const nextEvent = events[0];
+  const month = (d: string) => d;
+
+  return (
+    <AppScreen edges={['top']}>
+      <View style={styles.titleRow}>
+        <View style={[styles.titleDisc, { backgroundColor: colors.accentSoft }]}>
+          <Users size={24} color={colors.text} strokeWidth={2} />
+        </View>
+        <AppText variant="headline" display color="text" accessibilityRole="header" style={styles.grow}>
+          {t('modules.parivar.name')}
+        </AppText>
+      </View>
+      <AppText variant="small" roboto color="textSecondary">
+        {t('ui.pvSub')}
+      </AppText>
+
+      <View style={styles.banner}>
+        <LinearGradient colors={theme.gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+        {image ? (
+          <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+            <Image source={image} contentFit="cover" contentPosition="right top" style={StyleSheet.absoluteFill} accessible={false} />
+            <LinearGradient colors={[deep, withAlpha(deep, 0.8), withAlpha(deep, 0)]} locations={[0.22, 0.42, 0.68]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} />
+          </View>
+        ) : null}
+        <View style={styles.bannerText}>
+          <AppText variant="headline" display color="onHero">
+            {t('modules.parivar.name')}
+          </AppText>
+          <AppText variant="small" serif color="onHero">
+            {t('ui.pvBanner')}
+          </AppText>
+        </View>
+      </View>
+
+      <View style={styles.tiles}>
+        <Tile icon={Users} title={t('ui.pvTileGroups')} sub={t('ui.pvTileGroupsSub')} onPress={onGroups} />
+        <Tile icon={Calendar} title={t('ui.pvTileEvents')} sub={t('ui.pvTileEventsSub')} onPress={onEvents} />
+        <Tile icon={HeartHandshake} title={t('ui.pvTileSeva')} sub={t('ui.pvTileSevaSub')} onPress={() => router.push('/seva' as never)} />
+      </View>
+
+      {!loaded ? (
+        <SkeletonLoader height={120} borderRadius={radius.xl} />
+      ) : (
+        <>
+          <View style={styles.sectionHead}>
+            <AppText variant="subtitle" display color="heading" accessibilityRole="header" style={styles.grow}>
+              {t('ui.pvMine')}
+            </AppText>
+            <PressableScale onPress={onGroups} accessibilityRole="button" accessibilityLabel={t('ui.exploreViewAll')} style={styles.viewAll}>
+              <AppText variant="small" roboto weight="medium" color="primary">
+                {t('ui.exploreViewAll')}
+              </AppText>
+              <ChevronRight size={16} color={colors.primary} />
+            </PressableScale>
+          </View>
+          {communities.length === 0 ? (
+            <AppText color="textSecondary">{t('ui.contentEmptyHint')}</AppText>
+          ) : (
+            <View style={[styles.listCard, { backgroundColor: colors.card }]}>
+              {mine.map((c, i) => (
+                <GroupRow
+                  key={c.id}
+                  c={c}
+                  joined={joins.chosen.has(c.id)}
+                  last={i === mine.length - 1}
+                  onOpen={() => router.push({ pathname: '/community/[id]', params: { id: c.id } } as never)}
+                  onToggle={() => void joins.toggle(c.id)}
+                />
+              ))}
+            </View>
+          )}
+
+          {nextEvent ? (
+            <>
+              <View style={styles.sectionHead}>
+                <AppText variant="subtitle" display color="heading" accessibilityRole="header" style={styles.grow}>
+                  {t('ui.pvUpdates')}
+                </AppText>
+                <PressableScale onPress={onEvents} accessibilityRole="button" accessibilityLabel={t('ui.exploreViewAll')} style={styles.viewAll}>
+                  <AppText variant="small" roboto weight="medium" color="primary">
+                    {t('ui.exploreViewAll')}
+                  </AppText>
+                  <ChevronRight size={16} color={colors.primary} />
+                </PressableScale>
+              </View>
+              <PressableScale
+                onPress={() => router.push({ pathname: '/event/[id]', params: { id: nextEvent.id } } as never)}
+                accessibilityRole="button"
+                accessibilityLabel={`${nextEvent.title}. ${month(nextEvent.date)}`}
+                style={[styles.card, { backgroundColor: colors.card }]}
+              >
+                <View style={[styles.eventDisc, { backgroundColor: colors.primarySoft }]}>
+                  <Calendar size={26} color={colors.primary} strokeWidth={2} />
+                </View>
+                <View style={styles.grow}>
+                  <AppText variant="bodyLarge" roboto weight="medium" numberOfLines={2}>
+                    {nextEvent.title}
+                  </AppText>
+                  <AppText variant="small" roboto color="textSecondary" numberOfLines={2}>
+                    {[nextEvent.date, nextEvent.where].filter((x) => x !== '').join(' · ')}
+                  </AppText>
+                </View>
+                <ChevronRight size={20} color={colors.text} />
+              </PressableScale>
+            </>
+          ) : null}
+        </>
+      )}
+    </AppScreen>
+  );
+}
+
+export function ParivarHub() {
+  const [view, setView] = useState<'home' | Tab>('home');
+  if (view === 'home') return <ParivarHome onGroups={() => setView('mine')} onEvents={() => setView('events')} />;
+  return <ParivarLists initialTab={view} onBack={() => setView('home')} />;
 }
 
 /* ------------------------------------------------------------------ community details */
@@ -349,6 +548,21 @@ export function EventDetailsScreen() {
 }
 
 const styles = StyleSheet.create({
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  titleDisc: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
+  backBtn: { width: 46, height: 46, borderRadius: 23 },
+  banner: { height: 142, borderRadius: 20, overflow: 'hidden', justifyContent: 'center' },
+  bannerText: { paddingHorizontal: 20, gap: spacing.sm, maxWidth: '60%' },
+  tiles: { flexDirection: 'row', gap: spacing.sm + 2 },
+  tile: { flex: 1, alignItems: 'center', gap: 4, paddingTop: 14, paddingBottom: 12, paddingHorizontal: 6, borderRadius: 18 },
+  sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.xs },
+  viewAll: { flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 36 },
+  listCard: { borderRadius: 18, paddingHorizontal: 12 },
+  groupRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md + 2, paddingVertical: 10 },
+  avatar: { width: 48, height: 48, borderRadius: 24, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  cityLine: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 4 },
+  joinBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, minWidth: 76, justifyContent: 'center', paddingHorizontal: spacing.lg, borderRadius: radius.pill },
+  eventDisc: { width: 54, height: 54, borderRadius: 27, alignItems: 'center', justifyContent: 'center' },
   grow: { flex: 1, gap: 2 },
   upper: { textTransform: 'uppercase' },
   cityRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 44 },
