@@ -12,8 +12,8 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AccessibilityInfo, ScrollView, StyleSheet, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { resolveAudioLanguage } from '@mera-braj/i18n';
 import { mix, radius, screenPadding, spacing } from '@mera-braj/design-tokens';
@@ -28,7 +28,7 @@ import { StatusPill } from '@/components/StatusPill';
 import { useContentList } from '@/core/content/content-service';
 import { pickLocalized } from '@/core/content/content-types';
 import { previewFeaturesEnabled } from '@/core/config/feature-flags';
-import { artForKey, regionsOf, toStoryView } from '@/features/shravan/story-view';
+import { artForKey, regionsOf, toStoryView, type StoryView } from '@/features/shravan/story-view';
 import { usePreferencesStore } from '@/stores/preferences-store';
 import { artwork } from '@/theme/artwork';
 import { placeArtworkKey, regionArtworkKey, stampArtworkKey, storyArtworkKey } from '@/theme/artwork-keys';
@@ -36,6 +36,11 @@ import { useTheme } from '@/theme/ThemeProvider';
 
 const PLACE_ART = ['templeArch', 'hills', 'lotus', 'tulsi'] as const;
 const MAX_ROWS = 6;
+const CAROUSEL_GAP = 12;
+const AUTO_MS = 4500;
+interface ScrollerInstance {
+  scrollTo: (options: { x: number; animated?: boolean }) => void;
+}
 
 interface Category {
   readonly key: string;
@@ -73,6 +78,115 @@ function ExploreHeader({ title, subtitle }: { title: string; subtitle: string })
   );
 }
 
+const FEATURED_MAX = 3;
+
+/** One featured story: pill, title, line and a Listen button over the story painting. */
+function FeaturedSlide({ story, width, onOpen }: { story: StoryView; width: number; onOpen: () => void }) {
+  const { t } = useTranslation();
+  const { theme, colors } = useTheme();
+  const deep = theme.gradients.brand[0];
+  const image = artwork(storyArtworkKey(story.id));
+  return (
+    <PressableScale
+      onPress={onOpen}
+      accessibilityRole="button"
+      accessibilityLabel={`${t('ui.shrFeatured')}: ${story.title}`}
+      style={[styles.featured, { width }]}
+    >
+      <LinearGradient colors={[deep, theme.gradients.brand[1]]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+      {image ? <FadedArt source={image} surface={deep} anchor="fill" width="62%" /> : null}
+      <View style={styles.featuredBody}>
+        <View style={[styles.featuredPill, { backgroundColor: colors.card }]}>
+          <Star size={13} color={colors.accent} fill={colors.accent} strokeWidth={2} />
+          <AppText variant="caption" roboto weight="medium" color="heading" numberOfLines={1} maxScale={1.15}>
+            {t('ui.shrFeatured')}
+          </AppText>
+        </View>
+        <AppText variant="subtitle" display color="onHero" numberOfLines={2} maxScale={1.2}>
+          {story.title}
+        </AppText>
+        <AppText variant="small" roboto color="onHero" numberOfLines={2} maxScale={1.15}>
+          {`${story.region} · ${t('ui.shrAboutMin', { count: story.minutes })}`}
+        </AppText>
+        <View style={[styles.featuredButton, { backgroundColor: colors.card }]}>
+          <AppText variant="small" roboto weight="medium" color="heading" maxScale={1.15}>
+            {t('ui.storiesListen')}
+          </AppText>
+          <ArrowRight size={15} color={colors.primary} strokeWidth={2} />
+        </View>
+      </View>
+    </PressableScale>
+  );
+}
+
+/** Swipeable featured stories with page dots (the dots show only when there is more than one). */
+function FeaturedCarousel({ stories, onOpen }: { stories: readonly StoryView[]; onOpen: (id: string) => void }) {
+  const { colors } = useTheme();
+  const { width: windowWidth } = useWindowDimensions();
+  const [index, setIndex] = useState(0);
+  const scroller = useRef<ScrollerInstance>(null);
+  const touching = useRef(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const width = windowWidth - screenPadding * 2;
+  const step = width + CAROUSEL_GAP;
+  const count = stories.length;
+
+  useEffect(() => {
+    void AccessibilityInfo.isReduceMotionEnabled().then(setReduceMotion);
+    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduceMotion);
+    return () => sub.remove();
+  }, []);
+
+  // Moves to the next card every few seconds; stops while a finger is on it and for reduced motion.
+  useEffect(() => {
+    if (count < 2 || reduceMotion) return undefined;
+    const timer = setInterval(() => {
+      if (touching.current) return;
+      setIndex((current) => {
+        const next = (current + 1) % count;
+        scroller.current?.scrollTo({ x: next * step, animated: true });
+        return next;
+      });
+    }, AUTO_MS);
+    return () => clearInterval(timer);
+  }, [count, reduceMotion, step]);
+  const onEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const i = Math.round(e.nativeEvent.contentOffset.x / step);
+    setIndex(Math.max(0, Math.min(stories.length - 1, i)));
+  };
+  return (
+    <View>
+      <ScrollView
+        ref={scroller as never}
+        horizontal
+        onScrollBeginDrag={() => {
+          touching.current = true;
+        }}
+        onScrollEndDrag={() => {
+          touching.current = false;
+        }}
+        showsHorizontalScrollIndicator={false}
+        decelerationRate="fast"
+        snapToInterval={step}
+        snapToAlignment="start"
+        onMomentumScrollEnd={onEnd}
+        contentContainerStyle={styles.carouselTrack}
+      >
+        {stories.map((s) => (
+          <FeaturedSlide key={s.id} story={s} width={width} onOpen={() => onOpen(s.id)} />
+        ))}
+      </ScrollView>
+      {stories.length > 1 ? (
+        <View style={styles.dots} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          {stories.map((s, i) => (
+            <View key={s.id} style={[styles.dot, { backgroundColor: i === index ? colors.primary : mix(colors.border, colors.primarySoft, 0.4) }]} />
+          ))}
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
 function SectionRow({ icon, title, onViewAll, viewAll }: { icon: 'pin' | LucideIcon; title: string; onViewAll: () => void; viewAll: string }) {
   const { colors } = useTheme();
   const Icon = icon === 'pin' ? null : icon;
@@ -106,7 +220,7 @@ function SectionRow({ icon, title, onViewAll, viewAll }: { icon: 'pin' | LucideI
 export function ExploreScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { theme, colors, language } = useTheme();
+  const { colors, language } = useTheme();
   const audioPref = usePreferencesStore((s) => s.audioLanguage);
   const showContent = previewFeaturesEnabled();
   const places = useContentList('place');
@@ -141,12 +255,13 @@ export function ExploreScreen() {
   );
   const regions = [...new Set([...placeViews.map((p) => p.region), ...regionsOf(storyViews)].filter((r) => r !== ''))];
   const nothing = shownPlaces.length === 0 && shownStories.length === 0;
-  const featured = shownStories[0];
-  const featuredImage = featured ? artwork(storyArtworkKey(featured.id)) : null;
-  const deep = theme.gradients.brand[0];
+  // Only stories that have their own painting lead the carousel, so every card shows a different picture
+  // that belongs to its story. A story without a painting is never given someone else's.
+  const withArt = shownStories.filter((s) => artwork(storyArtworkKey(s.id)) !== null);
+  const featuredStories = (withArt.length > 0 ? withArt : shownStories).slice(0, FEATURED_MAX);
 
   return (
-    <AppScreen>
+    <AppScreen gap={14}>
       <ExploreHeader title={t('ui.exploreHeroTitle')} subtitle={t('ui.exploreSubtitle')} />
 
       <View style={styles.searchRow}>
@@ -205,38 +320,8 @@ export function ExploreScreen() {
         <StatusPill label={t('ui.exploreSampleShort')} tone="warning" />
       ) : null}
 
-      {featured ? (
-        <View>
-          <PressableScale
-            onPress={() => router.push({ pathname: '/shravan/[id]', params: { id: featured.id } } as never)}
-            accessibilityRole="button"
-            accessibilityLabel={`${t('ui.shrFeatured')}: ${featured.title}`}
-            style={styles.featured}
-          >
-            <LinearGradient colors={[deep, theme.gradients.brand[1]]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-            {featuredImage ? <FadedArt source={featuredImage} surface={deep} anchor="fill" width="54%" /> : null}
-            <View style={styles.featuredBody}>
-              <View style={[styles.featuredPill, { backgroundColor: colors.card }]}>
-                <Star size={13} color={colors.accent} fill={colors.accent} strokeWidth={2} />
-                <AppText variant="caption" roboto weight="medium" color="heading">
-                  {t('ui.shrFeatured')}
-                </AppText>
-              </View>
-              <AppText variant="title" display color="onHero" numberOfLines={2}>
-                {featured.title}
-              </AppText>
-              <AppText variant="small" roboto color="onHero" numberOfLines={2}>
-                {`${featured.region} · ${t('ui.shrAboutMin', { count: featured.minutes })}`}
-              </AppText>
-              <View style={[styles.featuredButton, { backgroundColor: colors.card }]}>
-                <AppText variant="small" roboto weight="medium" color="heading">
-                  {t('ui.storiesListen')}
-                </AppText>
-                <ArrowRight size={15} color={colors.primary} strokeWidth={2} />
-              </View>
-            </View>
-          </PressableScale>
-        </View>
+      {featuredStories.length > 0 ? (
+        <FeaturedCarousel stories={featuredStories} onOpen={(id) => router.push({ pathname: '/shravan/[id]', params: { id } } as never)} />
       ) : null}
 
       {nothing ? (
@@ -301,8 +386,11 @@ const styles = StyleSheet.create({
   sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.xs },
   viewAll: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs + 2, minHeight: 34, paddingHorizontal: spacing.md + 2, borderRadius: radius.pill },
   list: { gap: spacing.sm },
-  featured: { height: 158, borderRadius: 22, overflow: 'hidden', justifyContent: 'center' },
-  featuredBody: { paddingVertical: 14, paddingHorizontal: spacing.lg, gap: 6, alignItems: 'flex-start', maxWidth: '66%' },
+  carouselTrack: { gap: CAROUSEL_GAP },
+  featured: { minHeight: 158, borderRadius: 22, overflow: 'hidden', justifyContent: 'center' },
+  featuredBody: { paddingVertical: 16, paddingHorizontal: spacing.lg, gap: 6, alignItems: 'flex-start', width: '68%' },
   featuredPill: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: radius.pill, paddingVertical: 4, paddingLeft: 9, paddingRight: 12 },
-  featuredButton: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 36, paddingHorizontal: spacing.lg, borderRadius: radius.pill, marginTop: 2 },
+  featuredButton: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 38, paddingHorizontal: spacing.lg, borderRadius: radius.pill, marginTop: 4 },
+  dots: { flexDirection: 'row', justifyContent: 'center', gap: 6, marginTop: 10 },
+  dot: { width: 8, height: 8, borderRadius: 4 },
 });

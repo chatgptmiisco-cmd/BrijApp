@@ -249,7 +249,7 @@ export function ShravanCatalogue() {
   const open = (id: string) => router.push({ pathname: '/shravan/[id]', params: { id } } as never);
 
   return (
-    <AppScreen edges={['top']}>
+    <AppScreen edges={['top']} gap={14}>
       <ShravanHeader
         title={t('modules.shravan.name')}
         subtitle={t('ui.shrSubtitle')}
@@ -376,7 +376,7 @@ export function StoryDetailsScreen() {
 
   if (!story) {
     return (
-      <AppScreen edges={['top', 'bottom']}>
+      <AppScreen edges={['top', 'bottom']} gap={14}>
         <ShravanHeader title={t('modules.shravan.name')} />
         {loaded ? <EmptyState art="flute" title={t('ui.shrNotFound')} body="" /> : <SkeletonLoader height={200} borderRadius={radius.xl} />}
       </AppScreen>
@@ -391,7 +391,7 @@ export function StoryDetailsScreen() {
   const thumb = artwork(storyArtworkKey(story.id));
 
   return (
-    <AppScreen edges={['top', 'bottom']}>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
       <ShravanHeader title={t('modules.shravan.name')} subtitle={t('ui.shrSubtitle')} />
 
       <View>
@@ -560,7 +560,7 @@ export function FullPlayerScreen() {
 
   if (current) return <Redirect href={{ pathname: '/shravan/[id]', params: { id: current.storyId } } as never} />;
   return (
-    <AppScreen edges={['top', 'bottom']}>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
       <ShravanHeader title={t('ui.shrNowPlaying')} />
       <EmptyState
         art="flute"
@@ -598,7 +598,7 @@ export function ListeningHistoryScreen() {
   }, []);
 
   return (
-    <AppScreen edges={['top', 'bottom']}>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
       <ShravanHeader title={t('ui.shravanHistory')} />
       {rows === null ? (
         <SkeletonLoader height={64} borderRadius={radius.xl} />
@@ -625,7 +625,7 @@ export function ListeningHistoryScreen() {
 export function DownloadsScreen() {
   const { t } = useTranslation();
   return (
-    <AppScreen edges={['top', 'bottom']}>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
       <ShravanHeader title={t('ui.shrDownloadsTitle')} />
       <EmptyState art="flute" title={t('ui.shrDownloadsTitle')} body={t('ui.shrDownloadsEmpty')} />
     </AppScreen>
@@ -635,7 +635,7 @@ export function DownloadsScreen() {
 export function LocationShravanScreen() {
   const { t } = useTranslation();
   return (
-    <AppScreen edges={['top', 'bottom']}>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
       <ShravanHeader title={t('ui.shrLocationTitle')} />
       <EmptyState art="hills" title={t('ui.shrLocationTitle')} body={t('ui.shrLocationBody')} />
     </AppScreen>

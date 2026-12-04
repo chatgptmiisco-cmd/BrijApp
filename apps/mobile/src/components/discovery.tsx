@@ -246,9 +246,9 @@ export function PlaceCard({
             {line}
           </AppText>
         ) : null}
+        {trailing ? <View style={styles.placeTrailing}>{trailing}</View> : null}
       </View>
-      <View style={styles.chevCol}>
-        {trailing ?? <View />}
+      <View style={[styles.chevCol, styles.chevColCenter]}>
         <ChevronRight size={18} color={colors.text} />
       </View>
     </PressableScale>
@@ -271,6 +271,8 @@ const styles = StyleSheet.create({
   placeImageContain: { width: 70, height: 70 },
   placeText: { flex: 1, gap: spacing.xs, justifyContent: 'center' },
   chevCol: { alignItems: 'flex-end', justifyContent: 'space-between', paddingVertical: 2 },
+  placeTrailing: { alignSelf: 'flex-start', marginTop: 2 },
+  chevColCenter: { justifyContent: 'center' },
   placeLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   placeLineText: { flex: 1 },
 });

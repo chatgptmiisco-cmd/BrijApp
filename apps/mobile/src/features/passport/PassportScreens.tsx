@@ -122,13 +122,17 @@ function PassportStat({ icon: Icon, value, label }: { icon: LucideIcon; value: s
   const { colors } = useTheme();
   return (
     <View style={styles.stat} accessible accessibilityLabel={`${label}: ${value}`}>
-      <Icon size={20} color={colors.primary} />
-      <AppText variant="bodyLarge" weight="bold" numberOfLines={1} maxScale={1.3}>
-        {value}
-      </AppText>
-      <AppText variant="caption" color="textSecondary" numberOfLines={2} align="center" maxScale={1.3}>
-        {label}
-      </AppText>
+      <View style={[styles.statDisc, { backgroundColor: colors.primarySoft }]}>
+        <Icon size={19} color={colors.primary} />
+      </View>
+      <View style={styles.statText}>
+        <AppText variant="bodyLarge" roboto weight="bold" numberOfLines={1} maxScale={1.25}>
+          {value}
+        </AppText>
+        <AppText variant="caption" roboto color="textSecondary" numberOfLines={2} maxScale={1.25}>
+          {label}
+        </AppText>
+      </View>
     </View>
   );
 }
@@ -179,7 +183,7 @@ export function PassportHome() {
   const allPlaces = () => router.push('/passport/collection' as never);
 
   return (
-    <AppScreen edges={['top', 'bottom']}>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
       <View style={styles.header}>
         <IconButton icon={ChevronLeft} size={24} accessibilityLabel={t('common.back')} onPress={() => router.back()} style={styles.headerButton} />
         <View style={styles.grow}>
@@ -317,7 +321,7 @@ export function CollectionScreen() {
   const image = artwork('homeHero');
 
   return (
-    <AppScreen edges={['top', 'bottom']}>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
       <View style={styles.header}>
         <IconButton icon={ChevronLeft} size={24} accessibilityLabel={t('common.back')} onPress={() => router.back()} style={styles.headerButton} />
         <AppText variant="title" display color="heading" accessibilityRole="header" numberOfLines={2} style={styles.grow}>
@@ -415,7 +419,7 @@ export function PlaceDetailsScreen() {
   const mine = visits.filter((v) => v.placeId === id);
 
   return (
-    <AppScreen edges={['top', 'bottom']}>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
       <AppHeader title={t('ui.placesTitle')} back />
       {loading ? (
         <SkeletonLoader height={160} borderRadius={radius.xl} />
@@ -466,7 +470,7 @@ export function PlaceDetailsScreen() {
 export function PassportHistoryScreen() {
   const { t } = useTranslation();
   return (
-    <AppScreen edges={['top', 'bottom']}>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
       <AppHeader title={t('ui.passportHistory')} back />
       <VisitsSection />
     </AppScreen>
@@ -476,7 +480,7 @@ export function PassportHistoryScreen() {
 export function PassportScanScreen() {
   const { t } = useTranslation();
   return (
-    <AppScreen edges={['top', 'bottom']}>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
       <AppHeader title={t('ui.qrScan')} back />
       <QrScannerPreview />
     </AppScreen>
@@ -492,15 +496,17 @@ const styles = StyleSheet.create({
   coverFrame: { position: 'absolute', top: 6, left: 6, right: 6, bottom: 6, borderRadius: 17, borderWidth: 1, borderColor: 'rgba(230,200,133,0.7)' },
   coverText: { paddingHorizontal: 22, paddingVertical: 18, gap: spacing.sm, maxWidth: '62%' },
   statsStrip: { flexDirection: 'row', alignItems: 'stretch', borderRadius: radius.xl, paddingVertical: spacing.md },
-  stat: { flex: 1, alignItems: 'center', gap: 2, paddingHorizontal: spacing.xs },
+  stat: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8 },
+  statDisc: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
+  statText: { flex: 1 },
   statDivider: { width: StyleSheet.hairlineWidth },
   sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.xs },
   viewAll: { flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 36 },
   regionDots: { flexDirection: 'row', justifyContent: 'space-between' },
   regionDot: { width: 64, alignItems: 'center', gap: spacing.xs + 2 },
   dot: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  regionCards: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm + 2 },
-  regionCard: { width: '31.5%', flexGrow: 1, borderRadius: 18, overflow: 'hidden', paddingBottom: spacing.md },
+  regionCards: { flexDirection: 'row', flexWrap: 'wrap', columnGap: '3.5%', rowGap: spacing.sm + 2 },
+  regionCard: { width: '31%', borderRadius: 18, overflow: 'hidden', paddingBottom: spacing.md },
   regionPic: { height: 84, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   regionStamp: { width: 70, height: 70 },
   regionBody: { paddingHorizontal: 10, paddingTop: 8, gap: 4 },

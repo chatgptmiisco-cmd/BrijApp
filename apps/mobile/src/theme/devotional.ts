@@ -14,3 +14,18 @@ export const TILE_WASH = {
   maroon: ['#9C2538', '#801F31'],
   row: '#FDF5E9',
 } as const;
+
+/** Two-stop wash for a soft tile: the approved light-theme colours, or palette-derived ones in dark themes. */
+export function tileWash(
+  tone: 'blush' | 'sand' | 'parchment',
+  colors: { primarySoft: string; accentSoft: string },
+  isDark: boolean,
+  mixer: (a: string, b: string, t: number) => string,
+): readonly [string, string] {
+  if (!isDark) return TILE_WASH[tone];
+  return tone === 'blush'
+    ? [mixer(colors.primarySoft, '#F6C6C0', 0.4), mixer(colors.primarySoft, '#FFFFFF', 0.7)]
+    : tone === 'sand'
+      ? [mixer(colors.accentSoft, '#FFF1D8', 0.5), mixer(colors.accentSoft, '#D8B66A', 0.35)]
+      : [mixer(colors.accentSoft, '#FFF4EA', 0.55), mixer(colors.accentSoft, '#E7D4BC', 0.4)];
+}

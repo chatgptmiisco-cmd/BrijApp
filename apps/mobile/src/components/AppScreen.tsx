@@ -7,7 +7,7 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
-import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
 import { screenPadding, spacing } from '@mera-braj/design-tokens';
 import { OfflineBanner } from '@/components/OfflineBanner';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -25,6 +25,8 @@ interface AppScreenProps {
   refreshing?: boolean;
   showOfflineBanner?: boolean;
   contentStyle?: StyleProp<ViewStyle>;
+  /** Vertical space between the screen's direct children. */
+  gap?: number;
 }
 
 /** Themed, safe-area-aware screen scaffold with optional pull-to-refresh and offline banner. */
@@ -37,17 +39,27 @@ export function AppScreen({
   refreshing = false,
   showOfflineBanner = true,
   contentStyle,
+  gap,
 }: AppScreenProps) {
   const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
   const padding = padded ? styles.padded : undefined;
+  // A scrolling screen lets its content run to the bottom of the display and pads the end
+  // by the system-bar height, instead of clipping the list above an empty strip.
+  const bottomInScroll = scroll && edges.includes('bottom');
+  const safeEdges = bottomInScroll ? edges.filter((e) => e !== 'bottom') : edges;
+  const extra: ViewStyle = {
+    ...(gap !== undefined ? { gap } : null),
+    ...(bottomInScroll ? { paddingBottom: (padded ? spacing.xxl : 0) + insets.bottom } : null),
+  };
 
   return (
-    <SafeAreaView edges={edges} style={[styles.fill, { backgroundColor: colors.background }]}>
+    <SafeAreaView edges={safeEdges} style={[styles.fill, { backgroundColor: colors.background }]}>
       {showOfflineBanner && <OfflineBanner />}
       {scroll ? (
         <ScrollView
           style={styles.fill}
-          contentContainerStyle={[padding, contentStyle]}
+          contentContainerStyle={[padding, extra, contentStyle]}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
@@ -66,7 +78,7 @@ export function AppScreen({
           {children}
         </ScrollView>
       ) : (
-        <View style={[styles.fill, padding, contentStyle]}>{children}</View>
+        <View style={[styles.fill, padding, gap !== undefined ? { gap } : null, contentStyle]}>{children}</View>
       )}
     </SafeAreaView>
   );

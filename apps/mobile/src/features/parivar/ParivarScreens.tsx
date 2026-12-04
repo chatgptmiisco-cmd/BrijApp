@@ -11,6 +11,7 @@ import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { Art } from '@/components/art/Art';
+import { tileWash } from '@/theme/devotional';
 import { DevotionalHero } from '@/components/DevotionalHero';
 import { BottomSheet } from '@/components/BottomSheet';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
@@ -152,11 +153,11 @@ function ParivarLists({ initialTab, onBack }: { initialTab: Tab; onBack: () => v
   const openEvent = (id: string) => router.push({ pathname: '/event/[id]', params: { id } } as never);
 
   return (
-    <AppScreen edges={['top']}>
+    <AppScreen edges={['top']} gap={14}>
       <View style={styles.titleRow}>
         <IconButton icon={ChevronLeft} size={24} accessibilityLabel={t('common.back')} onPress={onBack} style={styles.backBtn} />
         <AppText variant="title" display color="heading" accessibilityRole="header" style={styles.grow}>
-          {t('modules.parivar.name')}
+          {t('ui.pvTitle')}
         </AppText>
       </View>
       <PressableScale
@@ -171,7 +172,7 @@ function ParivarLists({ initialTab, onBack }: { initialTab: Tab; onBack: () => v
       </PressableScale>
       <SearchField value={query} onChangeText={setQuery} placeholder={t('ui.parivarSearch')} clearLabel={t('ui.clearSearch')} />
       <SegmentedControl
-        accessibilityLabel={t('modules.parivar.name')}
+        accessibilityLabel={t('ui.pvTitle')}
         value={tab}
         onChange={setTab}
         options={[
@@ -187,7 +188,7 @@ function ParivarLists({ initialTab, onBack }: { initialTab: Tab; onBack: () => v
       ) : tab === 'discover' ? (
         <>
           <DevotionalHero artworkKey="parivarHero" fallbackArt="tulsi" title={t('ui.parivarHeroTitle')} subtitle={t('ui.parivarHeroSub')} />
-          <AppText variant="subtitle" accessibilityRole="header">
+          <AppText variant="subtitle" display color="heading" accessibilityRole="header">
             {t('ui.parivarNear')}
           </AppText>
           {filtered.length === 0 ? (
@@ -199,7 +200,7 @@ function ParivarLists({ initialTab, onBack }: { initialTab: Tab; onBack: () => v
           )}
           {shownEvents.length > 0 ? (
             <>
-              <AppText variant="subtitle" accessibilityRole="header">
+              <AppText variant="subtitle" display color="heading" accessibilityRole="header">
                 {t('ui.parivarUpcoming')}
               </AppText>
               {shownEvents.slice(0, 2).map((e) => (
@@ -251,14 +252,15 @@ function ParivarLists({ initialTab, onBack }: { initialTab: Tab; onBack: () => v
 /* ------------------------------------------------------------------ home (the approved Parivar screen) */
 
 function Tile({ icon: Icon, title, sub, onPress }: { icon: LucideIcon; title: string; sub: string; onPress: () => void }) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   return (
     <PressableScale
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${title}. ${sub}`}
-      style={[styles.tile, { backgroundColor: mix(colors.accentSoft, colors.primarySoft, 0.4) }]}
+      style={styles.tile}
     >
+      <LinearGradient colors={tileWash('blush', colors, isDark, mix)} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
       <Icon size={30} color={colors.primary} strokeWidth={2} />
       <AppText variant="small" display color="heading" align="center" numberOfLines={2} maxScale={1.3}>
         {title}
@@ -322,13 +324,13 @@ function ParivarHome({ onGroups, onEvents }: { onGroups: () => void; onEvents: (
   const month = (d: string) => d;
 
   return (
-    <AppScreen edges={['top']}>
+    <AppScreen edges={['top']} gap={14}>
       <View style={styles.titleRow}>
         <View style={[styles.titleDisc, { backgroundColor: colors.accentSoft }]}>
           <Users size={24} color={colors.text} strokeWidth={2} />
         </View>
         <AppText variant="headline" display color="text" accessibilityRole="header" style={styles.grow}>
-          {t('modules.parivar.name')}
+          {t('ui.pvTitle')}
         </AppText>
       </View>
       <AppText variant="small" roboto color="textSecondary">
@@ -345,7 +347,7 @@ function ParivarHome({ onGroups, onEvents }: { onGroups: () => void; onEvents: (
         ) : null}
         <View style={styles.bannerText}>
           <AppText variant="headline" display color="onHero">
-            {t('modules.parivar.name')}
+            {t('ui.pvTitle')}
           </AppText>
           <AppText variant="small" serif color="onHero">
             {t('ui.pvBanner')}
@@ -450,8 +452,8 @@ export function CommunityDetailsScreen() {
   const joined = id ? joins.chosen.has(id) : false;
 
   return (
-    <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('modules.parivar.name')} back />
+    <AppScreen edges={['top', 'bottom']} gap={14}>
+      <AppHeader title={t('ui.pvTitle')} back />
       {!loaded ? (
         <SkeletonLoader height={160} borderRadius={radius.xl} />
       ) : !c ? (
@@ -477,7 +479,7 @@ export function CommunityDetailsScreen() {
           <AppText variant="caption" color="textSecondary">
             {t('ui.parivarLocalOnly')}
           </AppText>
-          <AppText variant="subtitle" accessibilityRole="header">
+          <AppText variant="subtitle" display color="heading" accessibilityRole="header">
             {t('ui.parivarUpcoming')}
           </AppText>
           {mine.length === 0 ? (
@@ -507,7 +509,7 @@ export function EventDetailsScreen() {
   const going = id ? rsvps.chosen.has(id) : false;
 
   return (
-    <AppScreen edges={['top', 'bottom']}>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
       <AppHeader title={t('ui.eventsTitle')} back />
       {!loaded ? (
         <SkeletonLoader height={160} borderRadius={radius.xl} />
@@ -554,7 +556,7 @@ const styles = StyleSheet.create({
   banner: { height: 142, borderRadius: 20, overflow: 'hidden', justifyContent: 'center' },
   bannerText: { paddingHorizontal: 20, gap: spacing.sm, maxWidth: '60%' },
   tiles: { flexDirection: 'row', gap: spacing.sm + 2 },
-  tile: { flex: 1, alignItems: 'center', gap: 4, paddingTop: 14, paddingBottom: 12, paddingHorizontal: 6, borderRadius: 18 },
+  tile: { flex: 1, overflow: 'hidden', alignItems: 'center', gap: 4, paddingTop: 14, paddingBottom: 12, paddingHorizontal: 6, borderRadius: 18 },
   sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.xs },
   viewAll: { flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 36 },
   listCard: { borderRadius: 18, paddingHorizontal: 12 },

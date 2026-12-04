@@ -5,6 +5,7 @@ import { ArrowRight, Building2, Check, ChevronLeft, HandHeart, History, Package,
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { tileWash } from '@/theme/devotional';
 import { mix, radius, spacing, withAlpha } from '@mera-braj/design-tokens';
 import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
@@ -60,7 +61,6 @@ function CampaignRow({ c, ngoName, onOpen, interested = false }: { c: CampaignVi
   return (
     <PlaceCard
       art={artForKey(c.id, CAMPAIGN_ART)}
-      image={artwork('tile.seva')}
       title={c.title}
       line={[ngoName, c.sample ? t('ui.sevaDemo') : ''].filter((x) => x !== '').join(' · ')}
       onPress={onOpen}
@@ -79,14 +79,15 @@ function CampaignRow({ c, ngoName, onOpen, interested = false }: { c: CampaignVi
 }
 
 function SevaTile({ icon: Icon, title, sub, tone, onPress }: { icon: LucideIcon; title: string; sub: string; tone: 'blush' | 'sand'; onPress: () => void }) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   return (
     <PressableScale
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${title}. ${sub}`}
-      style={[styles.sevaTile, { backgroundColor: tone === 'blush' ? colors.primarySoft : colors.accentSoft }]}
+      style={styles.sevaTile}
     >
+      <LinearGradient colors={tileWash(tone, colors, isDark, mix)} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
       <Icon size={30} color={colors.primary} strokeWidth={2} />
       <AppText variant="caption" display color="heading" align="center" numberOfLines={2} maxScale={1.25}>
         {title}
@@ -113,7 +114,7 @@ export function SevaHub() {
   const image = artwork('homeHero');
 
   return (
-    <AppScreen edges={['top', 'bottom']}>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
       <View style={styles.titleRow}>
         <IconButton icon={ChevronLeft} size={24} accessibilityLabel={t('common.back')} onPress={() => router.back()} style={styles.backBtn} />
         <View style={styles.grow}>
@@ -210,7 +211,7 @@ export function NgoDirectoryScreen() {
   const router = useRouter();
   const { ngos, loaded } = useSevaData();
   return (
-    <AppScreen edges={['top', 'bottom']}>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
       <AppHeader title={t('ui.sevaOrganisations')} back />
       {!loaded ? (
         <SkeletonLoader height={72} borderRadius={radius.xl} />
@@ -241,7 +242,7 @@ export function NgoProfileScreen() {
   const mine = ngo ? campaignsOfNgo(campaigns, ngo.id) : [];
 
   return (
-    <AppScreen edges={['top', 'bottom']}>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
       <AppHeader title={t('ui.sevaOrganisations')} back />
       {!loaded ? (
         <SkeletonLoader height={160} borderRadius={radius.xl} />
@@ -293,7 +294,7 @@ export function CampaignListScreen() {
   const list = campaignsOfType(campaigns, kind);
   const title = kind === 'goods' ? t('ui.sevaGoods') : kind === 'volunteer' ? t('ui.sevaVolunteer') : t('ui.sevaOpportunities');
   return (
-    <AppScreen edges={['top', 'bottom']}>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
       <AppHeader title={title} back />
       {!loaded ? (
         <SkeletonLoader height={72} borderRadius={radius.xl} />
@@ -324,7 +325,7 @@ export function CampaignDetailsScreen() {
   const interested = id ? interest.chosen.has(id) : false;
 
   return (
-    <AppScreen edges={['top', 'bottom']}>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
       <AppHeader title={t('ui.campaignsTitle')} back />
       {!loaded ? (
         <SkeletonLoader height={160} borderRadius={radius.xl} />
@@ -372,7 +373,7 @@ export function MySevaScreen() {
   const { ngos, campaigns, interest, loaded } = useSevaData();
   const mine = campaigns.filter((c) => interest.chosen.has(c.id));
   return (
-    <AppScreen edges={['top', 'bottom']}>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
       <AppHeader title={t('ui.sevaMine')} back />
       {!loaded ? (
         <SkeletonLoader height={72} borderRadius={radius.xl} />
@@ -407,7 +408,7 @@ const styles = StyleSheet.create({
   ruleLine: { flex: 1, height: StyleSheet.hairlineWidth * 2, backgroundColor: '#E6C885' },
   ruleDiamond: { width: 6, height: 6, backgroundColor: '#E6C885', transform: [{ rotate: '45deg' }] },
   tileRow: { flexDirection: 'row', gap: spacing.sm },
-  sevaTile: { flex: 1, alignItems: 'center', gap: 4, paddingTop: 14, paddingBottom: 12, paddingHorizontal: 4, borderRadius: 18 },
+  sevaTile: { overflow: 'hidden', flex: 1, alignItems: 'center', gap: 4, paddingTop: 14, paddingBottom: 12, paddingHorizontal: 4, borderRadius: 18 },
   sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.xs },
   viewAll: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 36 },
   list: { gap: spacing.sm },
