@@ -387,7 +387,7 @@ export function YatraScreen() {
 
   return (
     <AppScreen>
-      <LargeTitle title={t('modules.yatra.name')} />
+      <LargeTitle title={t('modules.yatra.name')} icon={Footprints} />
       <Animated.View entering={enter(0)}>
         {open ? (
           <ActiveJourney session={open} foregroundOnly={foregroundOnly} />

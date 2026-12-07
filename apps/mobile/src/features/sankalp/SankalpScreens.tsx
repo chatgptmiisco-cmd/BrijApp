@@ -146,7 +146,7 @@ export function SankalpHomeScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('modules.sankalp.name')} back />
+      <AppHeader title={t('modules.sankalp.name')} icon={Flower2} />
       <AppText variant="small" color="textSecondary" style={styles.note}>
         {t('sankalp.privacyNote')}
       </AppText>
@@ -321,7 +321,7 @@ export function NewSankalpScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('sankalp.formTitle')} back />
+      <AppHeader title={t('sankalp.formTitle')} />
 
       {step === 'pick' ? (
         <View style={styles.form}>
@@ -484,7 +484,7 @@ export function SankalpDetailScreen() {
   if (!goal || !progress) {
     return (
       <AppScreen edges={['top', 'bottom']}>
-        <AppHeader title={t('modules.sankalp.name')} back />
+        <AppHeader title={t('modules.sankalp.name')} icon={Flower2} />
         {loading ? null : <EmptyState icon={Flower2} title={t('sankalp.notFound')} body="" />}
       </AppScreen>
     );
@@ -503,7 +503,7 @@ export function SankalpDetailScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={goal.title} back />
+      <AppHeader title={goal.title} />
 
       <SpiritualCard tone={progress.done ? 'tinted' : 'accent'} style={styles.center}>
         <ProgressRing

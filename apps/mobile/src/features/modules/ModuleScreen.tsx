@@ -39,7 +39,7 @@ export function ModuleScreen({ module, back = false, children }: ModuleScreenPro
 
   return (
     <AppScreen edges={back ? ['top', 'bottom'] : ['top']}>
-      <AppHeader title={t(`modules.${module}.name`)} back={back} />
+      <AppHeader title={t(`modules.${module}.name`)} />
       {enabled && children ? (
         children
       ) : (

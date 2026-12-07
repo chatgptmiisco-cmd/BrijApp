@@ -91,7 +91,7 @@ export function PrivacyScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('privacy.title')} back />
+      <AppHeader title={t('privacy.title')} />
       <AppText color="textSecondary">{t('privacy.subtitle')}</AppText>
       <View style={styles.list}>
         <ListGroup>

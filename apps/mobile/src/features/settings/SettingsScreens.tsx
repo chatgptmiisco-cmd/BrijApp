@@ -34,7 +34,7 @@ export function SettingsScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('settings.title')} back />
+      <AppHeader title={t('settings.title')} />
 
       <View style={styles.groups}>
         <ListGroup title={t('settings.appearance')}>
@@ -119,7 +119,7 @@ export function ThemeScreen() {
   const setThemeChoice = usePreferencesStore((s) => s.setThemeChoice);
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('settings.theme.title')} back />
+      <AppHeader title={t('settings.theme.title')} />
       <AppText color="textSecondary" variant="small" style={styles.subtitle}>
         {t('settings.theme.subtitle')}
       </AppText>
@@ -134,7 +134,7 @@ export function LanguageScreen() {
   const setLanguage = usePreferencesStore((s) => s.setLanguage);
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('settings.language.title')} back />
+      <AppHeader title={t('settings.language.title')} />
       <AppText color="textSecondary" variant="small" style={styles.subtitle}>
         {t('settings.language.subtitle')}
       </AppText>
@@ -150,7 +150,7 @@ export function AudioLanguageScreen() {
   const setAudioLanguage = usePreferencesStore((s) => s.setAudioLanguage);
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('ui.audioLanguageTitle')} back />
+      <AppHeader title={t('ui.audioLanguageTitle')} />
       <AppText color="textSecondary" variant="small" style={styles.subtitle}>
         {t('ui.audioLanguageHint')}
       </AppText>

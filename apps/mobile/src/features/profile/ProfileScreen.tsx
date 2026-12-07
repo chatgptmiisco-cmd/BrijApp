@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
-import { Bug, Info, Settings, ShieldCheck } from 'lucide-react-native';
+import { Bug, Info, Settings, ShieldCheck, UserRound } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
@@ -42,7 +42,7 @@ export function ProfileScreen() {
 
   return (
     <AppScreen>
-      <LargeTitle title={t('profile.title')} />
+      <LargeTitle title={t('profile.title')} icon={UserRound} />
       <Animated.View entering={enter(0)}>
         <AccountHeader />
       </Animated.View>

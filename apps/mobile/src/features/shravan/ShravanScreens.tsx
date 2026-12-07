@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Redirect, useCanGoBack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { BookOpen, ChevronLeft, ChevronRight, Clock3, History, Languages, Play, RotateCcw, Square } from 'lucide-react-native';
+import { Redirect, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { BookOpen, Headphones, ChevronRight, Clock3, History, Languages, Play, RotateCcw, Square, type LucideIcon } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -9,6 +9,7 @@ import { LOCALES, resolveAudioLanguage, type Locale } from '@mera-braj/i18n';
 import { mix, radius, spacing, withAlpha } from '@mera-braj/design-tokens';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
+import { TitleBadge } from '@/components/TitleBadge';
 import { Art } from '@/components/art/Art';
 import { ArtThumb, FilterChips, MediaRow, SearchField } from '@/components/discovery';
 import { IconButton } from '@/components/IconButton';
@@ -95,13 +96,10 @@ function useLastListen(): ListenRecord | null {
 /* ------------------------------------------------------------------ shared pieces */
 
 /** Back button, serif title and a one-line subtitle, with an optional trailing control. */
-function ShravanHeader({ title, subtitle, trailing }: { title: string; subtitle?: string; trailing?: React.ReactNode }) {
-  const router = useRouter();
-  const { t } = useTranslation();
-  const canGoBack = useCanGoBack();
+function ShravanHeader({ title, subtitle, trailing, icon }: { title: string; subtitle?: string; trailing?: React.ReactNode; icon?: LucideIcon }) {
   return (
     <View style={styles.header}>
-      {canGoBack ? <IconButton icon={ChevronLeft} size={24} accessibilityLabel={t('common.back')} onPress={() => router.back()} style={styles.headerButton} /> : null}
+            {icon ? <TitleBadge icon={icon} /> : null}
       <View style={styles.grow}>
         <AppText variant="title" display color="heading" accessibilityRole="header" numberOfLines={2}>
           {title}
@@ -251,6 +249,7 @@ export function ShravanCatalogue() {
   return (
     <AppScreen edges={['top']} gap={14} stickyFirst>
       <ShravanHeader
+        icon={Headphones}
         title={t('modules.shravan.name')}
         subtitle={t('ui.shrSubtitle')}
         trailing={<IconButton icon={History} size={22} accessibilityLabel={t('ui.shravanHistory')} onPress={() => router.push('/shravan/history' as never)} style={styles.headerButton} />}
@@ -377,7 +376,7 @@ export function StoryDetailsScreen() {
   if (!story) {
     return (
       <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
-        <ShravanHeader title={t('modules.shravan.name')} />
+        <ShravanHeader icon={Headphones} title={t('modules.shravan.name')} />
         {loaded ? <EmptyState art="flute" title={t('ui.shrNotFound')} body="" /> : <SkeletonLoader height={200} borderRadius={radius.xl} />}
       </AppScreen>
     );
@@ -392,7 +391,7 @@ export function StoryDetailsScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
-      <ShravanHeader title={t('modules.shravan.name')} subtitle={t('ui.shrSubtitle')} />
+      <ShravanHeader icon={Headphones} title={t('modules.shravan.name')} subtitle={t('ui.shrSubtitle')} />
 
       <View>
         <View style={styles.banner}>

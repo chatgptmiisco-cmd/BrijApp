@@ -1,22 +1,22 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Calendar, Check, ChevronDown, ChevronLeft, ChevronRight, HeartHandshake, MapPin, Users, type LucideIcon } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Calendar, Check, ChevronDown, ChevronRight, HeartHandshake, MapPin, Users, type LucideIcon } from 'lucide-react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { BackHandler, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { intlLocaleFor } from '@mera-braj/i18n';
 import { mix, radius, spacing, withAlpha } from '@mera-braj/design-tokens';
 import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
+import { TitleBadge } from '@/components/TitleBadge';
 import { Art } from '@/components/art/Art';
 import { tileWash } from '@/theme/devotional';
 import { DevotionalHero } from '@/components/DevotionalHero';
 import { BottomSheet } from '@/components/BottomSheet';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { ArtThumb, SearchField } from '@/components/discovery';
-import { IconButton } from '@/components/IconButton';
 import { ListRow } from '@/components/ListGroup';
 import { PressableScale } from '@/components/PressableScale';
 import { SkeletonLoader } from '@/components/Progress';
@@ -140,6 +140,14 @@ function ParivarLists({ initialTab, onBack }: { initialTab: Tab; onBack: () => v
   const { colors } = useTheme();
   const { communities, events, joins, loaded } = useParivarData();
   const [tab, setTab] = useState<Tab>(initialTab);
+  // The round back button is gone from the header, so the device back action returns to Parivar home.
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      onBack();
+      return true;
+    });
+    return () => sub.remove();
+  }, [onBack]);
   const [query, setQuery] = useState('');
   const [city, setCity] = useState('');
   const [citySheet, setCitySheet] = useState(false);
@@ -155,7 +163,6 @@ function ParivarLists({ initialTab, onBack }: { initialTab: Tab; onBack: () => v
   return (
     <AppScreen edges={['top']} gap={14} stickyFirst>
       <View style={styles.titleRow}>
-        <IconButton icon={ChevronLeft} size={24} accessibilityLabel={t('common.back')} onPress={onBack} style={styles.backBtn} />
         <AppText variant="title" display color="heading" accessibilityRole="header" style={styles.grow}>
           {t('ui.pvTitle')}
         </AppText>
@@ -326,10 +333,8 @@ function ParivarHome({ onGroups, onEvents }: { onGroups: () => void; onEvents: (
   return (
     <AppScreen edges={['top']} gap={14} stickyFirst>
       <View style={styles.titleRow}>
-        <View style={[styles.titleDisc, { backgroundColor: colors.accentSoft }]}>
-          <Users size={24} color={colors.text} strokeWidth={2} />
-        </View>
-        <AppText variant="headline" display color="text" accessibilityRole="header" style={styles.grow}>
+        <TitleBadge icon={Users} />
+        <AppText variant="headline" display color="heading" accessibilityRole="header" style={styles.grow}>
           {t('ui.pvTitle')}
         </AppText>
       </View>
@@ -453,7 +458,7 @@ export function CommunityDetailsScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']} gap={14}>
-      <AppHeader title={t('ui.pvTitle')} back />
+      <AppHeader title={t('ui.pvTitle')} />
       {!loaded ? (
         <SkeletonLoader height={160} borderRadius={radius.xl} />
       ) : !c ? (
@@ -510,7 +515,7 @@ export function EventDetailsScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']} gap={14}>
-      <AppHeader title={t('ui.eventsTitle')} back />
+      <AppHeader title={t('ui.eventsTitle')} />
       {!loaded ? (
         <SkeletonLoader height={160} borderRadius={radius.xl} />
       ) : !e ? (
@@ -551,7 +556,6 @@ export function EventDetailsScreen() {
 
 const styles = StyleSheet.create({
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  titleDisc: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
   backBtn: { width: 46, height: 46, borderRadius: 23 },
   banner: { height: 142, borderRadius: 20, overflow: 'hidden', justifyContent: 'center' },
   bannerText: { paddingHorizontal: 20, gap: spacing.sm, maxWidth: '60%' },

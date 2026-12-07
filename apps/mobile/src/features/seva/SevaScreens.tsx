@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ArrowRight, Building2, Check, ChevronLeft, HandHeart, History, Package, type LucideIcon } from 'lucide-react-native';
+import { ArrowRight, Building2, Check, HandHeart, HeartHandshake, History, Package, type LucideIcon } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -10,8 +10,8 @@ import { mix, radius, spacing, withAlpha } from '@mera-braj/design-tokens';
 import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
+import { TitleBadge } from '@/components/TitleBadge';
 import { Art } from '@/components/art/Art';
-import { IconButton } from '@/components/IconButton';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { PlaceCard } from '@/components/discovery';
@@ -116,9 +116,9 @@ export function SevaHub() {
   return (
     <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
       <View style={styles.titleRow}>
-        <IconButton icon={ChevronLeft} size={24} accessibilityLabel={t('common.back')} onPress={() => router.back()} style={styles.backBtn} />
+        <TitleBadge icon={HeartHandshake} />
         <View style={styles.grow}>
-          <AppText variant="headline" display color="text" accessibilityRole="header">
+          <AppText variant="headline" display color="heading" accessibilityRole="header">
             {t('modules.seva.name')}
           </AppText>
           <AppText variant="small" roboto color="textSecondary">
@@ -212,7 +212,7 @@ export function NgoDirectoryScreen() {
   const { ngos, loaded } = useSevaData();
   return (
     <AppScreen edges={['top', 'bottom']} gap={14}>
-      <AppHeader title={t('ui.sevaOrganisations')} back />
+      <AppHeader title={t('ui.sevaOrganisations')} />
       {!loaded ? (
         <SkeletonLoader height={72} borderRadius={radius.xl} />
       ) : ngos.length === 0 ? (
@@ -243,7 +243,7 @@ export function NgoProfileScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']} gap={14}>
-      <AppHeader title={t('ui.sevaOrganisations')} back />
+      <AppHeader title={t('ui.sevaOrganisations')} />
       {!loaded ? (
         <SkeletonLoader height={160} borderRadius={radius.xl} />
       ) : !ngo ? (
@@ -295,7 +295,7 @@ export function CampaignListScreen() {
   const title = kind === 'goods' ? t('ui.sevaGoods') : kind === 'volunteer' ? t('ui.sevaVolunteer') : t('ui.sevaOpportunities');
   return (
     <AppScreen edges={['top', 'bottom']} gap={14}>
-      <AppHeader title={title} back />
+      <AppHeader title={title} />
       {!loaded ? (
         <SkeletonLoader height={72} borderRadius={radius.xl} />
       ) : list.length === 0 ? (
@@ -326,7 +326,7 @@ export function CampaignDetailsScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']} gap={14}>
-      <AppHeader title={t('ui.campaignsTitle')} back />
+      <AppHeader title={t('ui.campaignsTitle')} />
       {!loaded ? (
         <SkeletonLoader height={160} borderRadius={radius.xl} />
       ) : !c ? (
@@ -374,7 +374,7 @@ export function MySevaScreen() {
   const mine = campaigns.filter((c) => interest.chosen.has(c.id));
   return (
     <AppScreen edges={['top', 'bottom']} gap={14}>
-      <AppHeader title={t('ui.sevaMine')} back />
+      <AppHeader title={t('ui.sevaMine')} />
       {!loaded ? (
         <SkeletonLoader height={72} borderRadius={radius.xl} />
       ) : mine.length === 0 ? (

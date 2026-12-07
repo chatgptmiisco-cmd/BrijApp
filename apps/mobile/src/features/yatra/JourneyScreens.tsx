@@ -213,7 +213,7 @@ export function JourneyHistoryScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']} scroll={false}>
-      <AppHeader title={t('yatra.historyTitle')} back />
+      <AppHeader title={t('yatra.historyTitle')} />
       {!loaded ? (
         <View style={styles.skeletons}>
           <SkeletonLoader height={64} borderRadius={radius.xl} />
@@ -317,7 +317,7 @@ export function JourneyDetailScreen() {
   if (!session) {
     return (
       <AppScreen edges={['top', 'bottom']}>
-        <AppHeader title={t('yatra.detailTitle')} back />
+        <AppHeader title={t('yatra.detailTitle')} />
         <EmptyState icon={Footprints} title={t('yatra.notFound')} body="" />
       </AppScreen>
     );
@@ -340,7 +340,7 @@ export function JourneyDetailScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('yatra.detailTitle')} back />
+      <AppHeader title={t('yatra.detailTitle')} />
       <SpiritualCard tone="accent">
         <View style={styles.pillRow}>
           <SourceBadge session={session} />
@@ -494,7 +494,7 @@ export function ManualJourneyScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('yatra.manualTitle')} back />
+      <AppHeader title={t('yatra.manualTitle')} />
       <AppText variant="small" color="textSecondary">
         {t('yatra.manualNote')}
       </AppText>

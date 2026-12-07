@@ -1,35 +1,22 @@
-import { useCanGoBack, useRouter } from 'expo-router';
-import { ChevronLeft } from 'lucide-react-native';
+import { type LucideIcon } from 'lucide-react-native';
 import { type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useTranslation } from 'react-i18next';
 import { spacing } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
-import { IconButton } from '@/components/IconButton';
+import { TitleBadge } from '@/components/TitleBadge';
 
 interface AppHeaderProps {
   title: string;
-  /** Show a back button when there is somewhere to go back to. */
-  back?: boolean;
   trailing?: ReactNode;
+  /** Optional round icon badge between the back button and the title. */
+  icon?: LucideIcon;
 }
 
 /** Stack-screen header: a small round back button and a 24-unit title. */
-export function AppHeader({ title, back = false, trailing }: AppHeaderProps) {
-  const router = useRouter();
-  const { t } = useTranslation();
-  const canGoBack = useCanGoBack();
-  const canShowBack = back && canGoBack;
-
+export function AppHeader({ title, trailing, icon }: AppHeaderProps) {
   return (
     <View style={styles.row}>
-      {canShowBack ? (
-        <IconButton
-          icon={ChevronLeft}
-          accessibilityLabel={t('common.back')}
-          onPress={() => router.back()}
-        />
-      ) : null}
+      {icon ? <TitleBadge icon={icon} /> : null}
       <AppText variant="title" display accessibilityRole="header" style={styles.title} numberOfLines={2}>
         {title}
       </AppText>
@@ -46,13 +33,17 @@ export function LargeTitle({
   title,
   subtitle,
   trailing,
+  icon,
 }: {
   title: string;
   subtitle?: string;
   trailing?: ReactNode;
+  /** Optional round icon badge before the title. */
+  icon?: LucideIcon;
 }) {
   return (
-    <View style={styles.large}>
+    <View style={[styles.large, icon ? styles.largeIcon : null]}>
+      {icon ? <TitleBadge icon={icon} /> : null}
       <View style={styles.largeText}>
         <AppText variant="headline" display accessibilityRole="header" numberOfLines={2}>
           {title}
@@ -77,5 +68,6 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     marginBottom: spacing.lg,
   },
+  largeIcon: { alignItems: 'center' },
   largeText: { flex: 1, gap: spacing.xxs },
 });

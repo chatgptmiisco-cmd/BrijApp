@@ -2,7 +2,7 @@ import { randomUUID } from 'expo-crypto';
 import { Image } from 'expo-image';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { BadgeCheck, Check, ChevronLeft, ChevronRight, Circle, CircleCheck, Footprints, MapPin, Plus, QrCode, type LucideIcon } from 'lucide-react-native';
+import { BadgeCheck, Check, ChevronRight, Circle, CircleCheck, Footprints, MapPin, Plus, QrCode, Stamp, type LucideIcon } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +10,7 @@ import { mix, radius, spacing, withAlpha } from '@mera-braj/design-tokens';
 import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
+import { TitleBadge } from '@/components/TitleBadge';
 import { Art } from '@/components/art/Art';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { FilterChips, PlaceCard } from '@/components/discovery';
@@ -185,7 +186,7 @@ export function PassportHome() {
   return (
     <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
       <View style={styles.header}>
-        <IconButton icon={ChevronLeft} size={24} accessibilityLabel={t('common.back')} onPress={() => router.back()} style={styles.headerButton} />
+        <TitleBadge icon={Stamp} />
         <View style={styles.grow}>
           <AppText variant="title" display color="heading" accessibilityRole="header" numberOfLines={2}>
             {t('modules.passport.name')}
@@ -323,7 +324,6 @@ export function CollectionScreen() {
   return (
     <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
       <View style={styles.header}>
-        <IconButton icon={ChevronLeft} size={24} accessibilityLabel={t('common.back')} onPress={() => router.back()} style={styles.headerButton} />
         <AppText variant="title" display color="heading" accessibilityRole="header" numberOfLines={2} style={styles.grow}>
           {t('modules.passport.name')}
         </AppText>
@@ -420,7 +420,7 @@ export function PlaceDetailsScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']} gap={14}>
-      <AppHeader title={t('ui.placesTitle')} back />
+      <AppHeader title={t('ui.placesTitle')} />
       {loading ? (
         <SkeletonLoader height={160} borderRadius={radius.xl} />
       ) : !place ? (
@@ -471,7 +471,7 @@ export function PassportHistoryScreen() {
   const { t } = useTranslation();
   return (
     <AppScreen edges={['top', 'bottom']} gap={14}>
-      <AppHeader title={t('ui.passportHistory')} back />
+      <AppHeader title={t('ui.passportHistory')} />
       <VisitsSection />
     </AppScreen>
   );
@@ -481,7 +481,7 @@ export function PassportScanScreen() {
   const { t } = useTranslation();
   return (
     <AppScreen edges={['top', 'bottom']} gap={14}>
-      <AppHeader title={t('ui.qrScan')} back />
+      <AppHeader title={t('ui.qrScan')} />
       <QrScannerPreview />
     </AppScreen>
   );

@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import {
   ArrowRight,
   Calendar,
+  Compass,
   Headphones,
   HeartHandshake,
   Landmark,
@@ -20,6 +21,7 @@ import { resolveAudioLanguage } from '@mera-braj/i18n';
 import { mix, radius, screenPadding, spacing } from '@mera-braj/design-tokens';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
+import { TitleBadge } from '@/components/TitleBadge';
 import { FadedArt } from '@/components/FadedArt';
 import { FilterChips, PlaceCard, SearchField } from '@/components/discovery';
 import { PressableScale } from '@/components/PressableScale';
@@ -106,15 +108,19 @@ function ExploreHeader({ title, subtitle, progress }: { title: string; subtitle:
       ) : null}
       <Animated.View style={[StyleSheet.absoluteFill, open]} pointerEvents="none">
         <View style={styles.headerText}>
-          <AppText variant="headline" display color="heading" accessible={false}>
-            {title}
-          </AppText>
-          <AppText variant="small" roboto color="textSecondary">
+          <View style={styles.headerTitleRow}>
+            <TitleBadge icon={Compass} />
+            <AppText variant="headline" display color="heading" accessible={false} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={styles.headerTitle}>
+              {title}
+            </AppText>
+          </View>
+          <AppText variant="small" roboto color="textSecondary" style={styles.headerSub}>
             {subtitle}
           </AppText>
         </View>
       </Animated.View>
       <Animated.View style={[styles.headerCollapsed, closed]} pointerEvents="none">
+        <TitleBadge icon={Compass} size={36} />
         <AppText variant="title" display color="heading" numberOfLines={1} accessible={false}>
           {title}
         </AppText>
@@ -431,10 +437,13 @@ export function ExploreScreen() {
 const styles = StyleSheet.create({
   grow: { flex: 1 },
   header: { flex: 1, justifyContent: 'center' },
-  headerCollapsed: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, justifyContent: 'center', paddingHorizontal: screenPadding },
+  headerCollapsed: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, flexDirection: 'row', alignItems: 'center', gap: spacing.sm + 2, justifyContent: 'flex-start', paddingHorizontal: screenPadding },
   srOnly: { position: 'absolute', width: 1, height: 1, opacity: 0 },
   headerImage: { position: 'absolute', top: 0, right: 0, height: 176, aspectRatio: 720 / 636 },
-  headerText: { paddingHorizontal: screenPadding, gap: spacing.sm, maxWidth: '56%' },
+  headerTitleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm + 2 },
+  headerTitle: { flexShrink: 1 },
+  headerText: { paddingHorizontal: screenPadding, gap: spacing.sm },
+  headerSub: { maxWidth: '64%' },
   searchRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm + 2 },
   filterButton: { width: 46, height: 46, borderRadius: 15, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   cats: { flexDirection: 'row', justifyContent: 'space-between' },
