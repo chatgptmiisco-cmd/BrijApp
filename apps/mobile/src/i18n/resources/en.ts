@@ -371,6 +371,7 @@ const en = {
     logOut: 'Log out',
     logOutTitle: 'Log out?',
     logOutBody: 'Your journeys and sankalps stay saved on this phone. You can log in again any time.',
+    logOutFailed: 'Could not log out. Please try again.',
     logOutBlocked: 'A journey is being recorded. Finish or save it before logging out.',
     profileRow: 'Log in or create account',
     profileRowHint: 'Phone, email or Google',

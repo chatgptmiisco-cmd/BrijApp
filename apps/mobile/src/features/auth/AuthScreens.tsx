@@ -93,11 +93,11 @@ function useSubmitNotice() {
       const result = await call();
       if (!result.ok) {
         const key: Record<string, string> = {
-          'not-registered': 'auth.errNotRegistered', 'already-registered': 'auth.errAlreadyRegistered',  'rate-limited': 'auth.errRateLimited', network: 'auth.errNetwork',
-          'wrong-code': 'auth.errWrongCode', deactivated: 'auth.errDeactivated', 'journey-open': 'auth.errJourneyOpen',
+          'not-registered': 'auth.errNotRegistered',   'rate-limited': 'auth.errRateLimited', network: 'auth.errNetwork',
+          'wrong-code': 'auth.errWrongCode', 'journey-open': 'auth.errJourneyOpen',
           invalid: 'auth.errPhone',
         };
-        const minutes = Math.max(1, Math.ceil((result.retryAfterSeconds ?? 600) / 60));
+        const minutes = 10;
         setNotice(t(key[result.reason] ?? 'auth.unavailable', { minutes }));
       }
       return result;
@@ -315,9 +315,9 @@ function EmailForm() {
 export function VerifyCodeScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const params = useLocalSearchParams<{ phone?: string; remember?: string; mode?: string; name?: string; email?: string }>();
+  const params = useLocalSearchParams<{ phone?: string; remember?: string; mode?: string; name?: string }>();
   const isSignup = params.mode === 'signup' && typeof params.name === 'string' && params.name.length > 0;
-  const profile = isSignup ? { name: params.name as string, ...(params.email ? { email: params.email } : {}) } : undefined;
+  const profile = isSignup ? { name: params.name as string } : undefined;
   const remember = params.remember !== '0';
   const phone = typeof params.phone === 'string' ? params.phone : '';
   const [code, setCode] = useState('');
@@ -375,17 +375,15 @@ export function SignupScreen() {
   const router = useRouter();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
   const [agree, setAgree] = useState(false);
   const [focus, setFocus] = useState<FieldKey>(null);
-  const [errors, setErrors] = useState<Partial<Record<'name' | 'phone' | 'email' | 'terms', string>>>({});
+  const [errors, setErrors] = useState<Partial<Record<'name' | 'phone' | 'terms', string>>>({});
   const { notice, busy, run } = useSubmitNotice();
 
   const submit = async () => {
     const next: typeof errors = {};
     if (name.trim().length === 0) next.name = t('auth.errName');
     if (!isValidIndianMobile(phone)) next.phone = t('auth.errPhone');
-    if (email.trim().length > 0 && !isValidEmail(email)) next.email = t('auth.errEmail');
     if (!agree) next.terms = t('auth.errTerms');
     setErrors(next);
     const e164 = toE164India(phone);
@@ -394,7 +392,7 @@ export function SignupScreen() {
     if (result.ok) {
       router.push({
         pathname: '/verify',
-        params: { phone: e164, remember: '1', mode: 'signup', name: name.trim(), email: email.trim() },
+        params: { phone: e164, remember: '1', mode: 'signup', name: name.trim() },
       } as never);
     }
   };
@@ -432,21 +430,6 @@ export function SignupScreen() {
         error={errors.phone}
         focused={focus === 'phone'}
         onFocus={() => setFocus('phone')}
-        onBlur={() => setFocus(null)}
-      />
-      <Field
-        label={t('auth.email')}
-        tag={t('auth.optional')}
-        value={email}
-        onChangeText={setEmail}
-        icon={Mail}
-        placeholder="name@example.com"
-        keyboardType="email-address"
-        autoComplete="email"
-        textContentType="emailAddress"
-        error={errors.email}
-        focused={focus === 'email'}
-        onFocus={() => setFocus('email')}
         onBlur={() => setFocus(null)}
       />
       <View style={styles.termsBox}>

@@ -375,6 +375,7 @@ const hinglish: Resources = {
     logOut: 'Log out',
     logOutTitle: 'Log out karein?',
     logOutBody: 'Aapki yatrayein aur sankalp isi phone mein saved rahenge. Aap kabhi bhi phir log in kar sakte hain.',
+    logOutFailed: 'Log out nahi ho saka. Kripya phir koshish karein.',
     logOutBlocked: 'Ek yatra record ho rahi hai. Log out se pehle use poora karein ya save karein.',
     profileRow: 'Log in karein ya account banayein',
     profileRowHint: 'Phone, email ya Google',

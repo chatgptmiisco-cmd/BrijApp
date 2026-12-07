@@ -2,6 +2,7 @@ import { identityRepository } from '@/core/identity/identity-repository';
 import { ownerLifecycle } from '@/core/identity/owner-lifecycle';
 import { getOpenSession } from '@/features/yatra/yatra-persistence';
 import { getDatabase } from '@/core/storage/database';
+import { getSupabase } from '@/core/sync/supabase-client';
 import { credentialStore } from './secure-credentials';
 import { planSignIn, planSignOut } from './owner-switch';
 import { type OtpSession } from './otp-api';
@@ -53,15 +54,16 @@ export const accountSession = {
 
   async signOut(): Promise<AccountChange> {
     const current = await identityRepository.ensureActiveOwner();
-    const guestId = await identityRepository.getDeviceGuestOwnerId();
-    const plan = planSignOut({ current, deviceGuestOwnerId: guestId ?? '' });
-    if (plan.reason === 'already-guest') return { ok: true };
-    if (!guestId) return { ok: false, reason: 'storage' };
+    if (current.kind === 'guest') return { ok: true };
     if (await journeyIsOpen(current.id)) return { ok: false, reason: 'journey-open' };
     try {
+      const guestId = await identityRepository.ensureDeviceGuestOwnerId();
+      const plan = planSignOut({ current, deviceGuestOwnerId: guestId });
+      if (plan.reason === 'already-guest') return { ok: true };
       await ownerLifecycle.runTeardowns({ fromOwnerId: current.id, toOwnerId: plan.toOwnerId, reason: 'sign-out' });
       await credentialStore.removeAll(current.id);
       memorySession = null;
+      void getSupabase()?.auth.signOut({ scope: 'local' }).catch(() => undefined);
       await identityRepository.activateOwner(plan.toOwnerId, 'guest');
       return { ok: true };
     } catch {
