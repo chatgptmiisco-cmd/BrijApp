@@ -60,11 +60,11 @@ test('navigation labels match the owner-specified wording', () => {
   assert.equal(hi.modules.yatra.name, 'मेरी ब्रज यात्रा');
 });
 
-test('Gujarati is complete: Gujarati script only (plus GPS/km/QR/OTP/Wi-Fi), never Devanagari', () => {
+test('Gujarati is complete: Gujarati script only (plus GPS/km/QR/OTP/Wi-Fi/Google), never Devanagari', () => {
   const guAll = flatten(gu as unknown as Tree);
   const gujarati = /[઀-૿]/;
   const devanagari = /[ऀ-ॿ]/;
-  const allowedLatin = ['GPS', 'km', 'QR', 'OTP', 'Wi-Fi'];
+  const allowedLatin = ['GPS', 'km', 'QR', 'OTP', 'Wi-Fi', 'Google'];
   for (const [key, value] of guAll) {
     assert.ok(!devanagari.test(value), `gu.${key} contains Devanagari`);
     let rest = value.replace(/\{\{\s*\w+\s*\}\}/g, '');

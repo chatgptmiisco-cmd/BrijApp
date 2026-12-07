@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
-import { Bug, Info, Settings, ShieldCheck, UserRound } from 'lucide-react-native';
+import { Bug, Info, LogIn, Settings, ShieldCheck, UserRound } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
@@ -50,6 +50,12 @@ export function ProfileScreen() {
       <View style={styles.groups}>
         <Animated.View entering={enter(1)}>
           <ListGroup title={t('ui.profilePreferences')}>
+            <ListRow
+              icon={LogIn}
+              title={t('auth.profileRow')}
+              subtitle={t('auth.profileRowHint')}
+              onPress={() => router.push('/login' as never)}
+            />
             <ListRow
               icon={Settings}
               title={t('profile.settings')}
