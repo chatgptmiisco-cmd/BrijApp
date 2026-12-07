@@ -2,9 +2,11 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Eye, EyeOff, Lock, Mail, Phone, UserRound } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { mix } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
+import { useMotion } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
 import {
   AuthFrame,
@@ -101,9 +103,8 @@ function useSubmitNotice() {
   return { notice, busy, run, clear: () => setNotice(null) };
 }
 
-function SwitchTabs({ active }: { active: 'phone' | 'email' }) {
+function SwitchTabs({ active, onChange }: { active: LoginMode; onChange: (mode: LoginMode) => void }) {
   const { t } = useTranslation();
-  const router = useRouter();
   return (
     <Segmented
       label={t('auth.tabsLabel')}
@@ -112,16 +113,49 @@ function SwitchTabs({ active }: { active: 'phone' | 'email' }) {
         { key: 'phone', label: t('auth.tabPhone'), icon: Phone },
         { key: 'email', label: t('auth.tabEmail'), icon: Mail },
       ]}
-      onChange={(key) => router.replace((key === 'phone' ? '/login' : '/login-email') as never)}
+      onChange={(key) => onChange(key === 'email' ? 'email' : 'phone')}
     />
   );
+}
+
+type LoginMode = 'phone' | 'email';
+
+/**
+ * One screen for both ways to log in. Switching tabs only swaps the form below the switch, with a
+ * short cross-fade, so the banner never reloads and there is no navigation flash between two pages.
+ */
+function LoginScreen({ initial }: { initial: LoginMode }) {
+  const { t } = useTranslation();
+  const { reduced } = useMotion();
+  const [mode, setMode] = useState<LoginMode>(initial);
+  return (
+    <AuthFrame>
+      <AuthHeading title={t('auth.welcomeBack')} lead={t('auth.loginLead')} />
+      <SwitchTabs active={mode} onChange={setMode} />
+      <Animated.View
+        key={mode}
+        entering={reduced ? undefined : FadeIn.duration(180)}
+        style={styles.formStack}
+      >
+        {mode === 'phone' ? <PhoneForm /> : <EmailForm />}
+      </Animated.View>
+    </AuthFrame>
+  );
+}
+
+export function LoginPhoneScreen() {
+  return <LoginScreen initial="phone" />;
+}
+
+export function LoginEmailScreen() {
+  return <LoginScreen initial="email" />;
 }
 
 /* ------------------------------------------------------------------------------------------ */
 /* Log in: phone number and one-time code                                                      */
 /* ------------------------------------------------------------------------------------------ */
 
-export function LoginPhoneScreen() {
+function PhoneForm() {
   const { t } = useTranslation();
   const router = useRouter();
   const [phone, setPhone] = useState('');
@@ -142,9 +176,7 @@ export function LoginPhoneScreen() {
   };
 
   return (
-    <AuthFrame>
-      <AuthHeading title={t('auth.welcomeBack')} lead={t('auth.loginLead')} />
-      <SwitchTabs active="phone" />
+    <>
       <Field
         label={t('auth.mobile')}
         value={formatIndianMobile(phone)}
@@ -176,7 +208,7 @@ export function LoginPhoneScreen() {
         <LinkText onPress={() => router.push('/signup' as never)}>{t('auth.createLink')}</LinkText>
       </View>
       <PrivateNote />
-    </AuthFrame>
+    </>
   );
 }
 
@@ -184,7 +216,7 @@ export function LoginPhoneScreen() {
 /* Log in: email and password                                                                  */
 /* ------------------------------------------------------------------------------------------ */
 
-export function LoginEmailScreen() {
+function EmailForm() {
   const { t } = useTranslation();
   const router = useRouter();
   const [email, setEmail] = useState('');
@@ -214,9 +246,7 @@ export function LoginEmailScreen() {
   };
 
   return (
-    <AuthFrame>
-      <AuthHeading title={t('auth.welcomeBack')} lead={t('auth.loginLead')} />
-      <SwitchTabs active="email" />
+    <>
       <Field
         label={t('auth.email')}
         value={email}
@@ -250,10 +280,12 @@ export function LoginEmailScreen() {
         onBlur={() => setFocus(null)}
       />
       <View style={styles.rememberRow}>
-        <CheckRow checked={remember} onToggle={() => setRemember((v) => !v)} accessibilityLabel={t('auth.remember')}>
-          <AppText variant="small">{t('auth.remember')}</AppText>
-        </CheckRow>
-        <AppText variant="small" weight="medium" color="primary" onPress={forgot} accessibilityRole="link">
+        <View style={styles.rememberLeft}>
+          <CheckRow checked={remember} onToggle={() => setRemember((v) => !v)} accessibilityLabel={t('auth.remember')}>
+            <AppText variant="small">{t('auth.remember')}</AppText>
+          </CheckRow>
+        </View>
+        <AppText variant="small" weight="medium" color="primary" onPress={forgot} accessibilityRole="link" style={styles.forgot}>
           {t('auth.forgot')}
         </AppText>
       </View>
@@ -268,7 +300,7 @@ export function LoginEmailScreen() {
         <LinkText onPress={() => router.push('/signup' as never)}>{t('auth.createLink')}</LinkText>
       </View>
       <PrivateNote />
-    </AuthFrame>
+    </>
   );
 }
 
@@ -487,7 +519,10 @@ export function SignupScreen() {
 }
 
 const styles = StyleSheet.create({
+  formStack: { gap: 14 },
   cc: { paddingRight: 10, borderRightWidth: 1.5, minHeight: 28, justifyContent: 'center' },
+  rememberLeft: { flex: 1 },
+  forgot: { flexShrink: 0 },
   rememberRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   footRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' },
   privateRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
