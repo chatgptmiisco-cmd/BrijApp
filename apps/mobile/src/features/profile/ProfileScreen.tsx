@@ -148,6 +148,7 @@ export function ProfileScreen() {
               icon={Info}
               title={t('common.appName')}
               value={t('common.version', { version: Constants.expoConfig?.version ?? '' })}
+              onPress={() => router.push('/settings/about' as never)}
             />
           </ListGroup>
         </Animated.View>
@@ -163,6 +164,7 @@ export function ProfileScreen() {
             label={t('auth.logOut')}
             icon={<LogOut size={20} color={colors.primary} strokeWidth={2} />}
             onPress={() => setConfirmOut(true)}
+            style={styles.logoutButton}
           />
         </Animated.View>
       ) : null}
@@ -203,6 +205,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   name: { paddingHorizontal: spacing.md },
-  logout: { marginTop: spacing.xl, gap: spacing.sm },
+  logout: { marginTop: spacing.xl, gap: spacing.sm, alignItems: 'center' },
+  logoutButton: { alignSelf: 'center', paddingHorizontal: spacing.xl, backgroundColor: 'transparent' },
   groups: { gap: spacing.xl, marginTop: spacing.xl },
 });

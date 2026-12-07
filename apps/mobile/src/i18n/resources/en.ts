@@ -78,6 +78,15 @@ const en = {
     offlineBanner: 'You are offline. Saved content is still available.',
     emptyTitle: 'Nothing here yet',
   },
+  about: {
+    title: 'About',
+    inside: 'What is inside',
+    intro: 'Mera Brij is a companion for people who love Brij. Record your pilgrimages, hear stories of the places you pass, keep your own spiritual commitments, and take part in service, all in your own language.',
+    privacyTitle: 'Your information',
+    privacyHead: 'Private by default',
+    privacyBody: 'Your journeys, sankalps and photos stay on your phone unless you choose otherwise. Tap to see your choices.',
+    madeFor: 'Made for the people of Brij and everyone who carries Brij in their heart.',
+  },
   profile: {
     editProfile: 'Edit profile',
     changePhoto: 'Change photo',

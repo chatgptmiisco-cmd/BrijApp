@@ -78,6 +78,15 @@ const hinglish: Resources = {
     offlineBanner: 'Aap offline hain. Saheji hui samagri abhi bhi uplabdh hai.',
     emptyTitle: 'Yahan abhi kuch nahin hai',
   },
+  about: {
+    title: 'App ke baare mein',
+    inside: 'Isme kya hai',
+    intro: 'Mera Brij un sabka saathi hai jo Brij se prem karte hain. Apni yatrayein record karein, raah ke sthanon ki kathayein sunein, apne adhyatmik sankalp nibhayein aur seva mein bhaag lein, sab apni bhasha mein.',
+    privacyTitle: 'Aapki jaankari',
+    privacyHead: 'Default roop se private',
+    privacyBody: 'Aapki yatrayein, sankalp aur photo aapke phone mein hi rehte hain, jab tak aap kuch aur na chunein. Apne vikalp dekhne ke liye tap karein.',
+    madeFor: 'Brij ke logon aur har us vyakti ke liye jo Brij ko apne hriday mein rakhta hai.',
+  },
   profile: {
     editProfile: 'Profile badlein',
     changePhoto: 'Photo badlein',
