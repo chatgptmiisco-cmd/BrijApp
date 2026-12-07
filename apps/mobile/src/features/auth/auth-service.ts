@@ -1,28 +1,50 @@
 /**
- * The single seam between the sign-in screens and an account backend.
+ * The seam between the sign-in screens and the account server.
  *
- * Not connected yet. Phone OTP needs an SMS provider that has not been chosen (see
- * docs/KNOWN_LIMITATIONS.md), and Google, password sign-in and reset need the Phase 03 account work:
- * secure session storage, owner switching through `ownerLifecycle`, guest-data merge with explicit
- * confirmation, and server-side rate limits. Until those exist every call reports `unavailable`
- * instead of pretending to succeed, and the screens say so plainly. Nothing is sent anywhere.
+ * Phone one-time-code login and sign-up are connected (core/auth/otp-api.ts) to Kundali AI's WhatsApp
+ * OTP service, used as is (owner decision). The server address comes from EXPO_PUBLIC_AUTH_API_BASE_URL;
+ * without it every call reports "unavailable". Email + password and Google are not connected: they
+ * report `unavailable` and send nothing.
  */
-export type AuthResult = { readonly ok: true } | { readonly ok: false; readonly reason: 'unavailable' | 'invalid' };
+import { authApiBaseUrl } from '@/core/auth/auth-config';
+import { accountSession } from '@/core/auth/account-session';
+import { createOtpApi } from '@/core/auth/otp-api';
+import { useIdentityStore } from '@/stores/identity-store';
+
+export type AuthFailure =
+  | 'unavailable' | 'invalid' | 'not-registered' | 'already-registered' | 'rate-limited' | 'network'
+  | 'wrong-code' | 'deactivated' | 'journey-open' | 'storage';
+export type AuthResult =
+  | { readonly ok: true }
+  | { readonly ok: false; readonly reason: AuthFailure; readonly retryAfterSeconds?: number };
 
 const UNAVAILABLE: AuthResult = { ok: false, reason: 'unavailable' };
+const otpApi = createOtpApi({ baseUrl: authApiBaseUrl });
 
 export const authService = {
-  /** Start phone sign-in: send a one-time code to an E.164 number. */
-  sendOtp(_e164Phone: string): Promise<AuthResult> {
-    return Promise.resolve(UNAVAILABLE);
+  async sendOtp(e164Phone: string, intent: 'login' | 'signup' = 'login'): Promise<AuthResult> {
+    const r = await otpApi.requestOtp(e164Phone, intent);
+    if (r.ok) return { ok: true };
+    const reason = r.reason === 'invalid-phone' ? 'invalid' : r.reason;
+    return r.retryAfterSeconds ? { ok: false, reason, retryAfterSeconds: r.retryAfterSeconds } : { ok: false, reason };
   },
-  verifyOtp(_e164Phone: string, _code: string): Promise<AuthResult> {
-    return Promise.resolve(UNAVAILABLE);
+
+  /** `profile` (sign-up only) is sent with the code; the server applies it only to a new account. */
+  async verifyOtp(
+    e164Phone: string,
+    code: string,
+    remember: boolean,
+    profile?: { name: string; email?: string },
+  ): Promise<AuthResult> {
+    const r = await otpApi.verifyOtp(e164Phone, code, profile);
+    if (!r.ok) return { ok: false, reason: r.reason };
+    const change = await accountSession.signIn(r.session, remember);
+    if (!change.ok) return { ok: false, reason: change.reason };
+    await useIdentityStore.getState().hydrate(); // owner changed: reload owner-scoped stores
+    return { ok: true };
   },
+
   signInWithEmail(_email: string, _password: string): Promise<AuthResult> {
-    return Promise.resolve(UNAVAILABLE);
-  },
-  signUp(_input: { name: string; e164Phone: string; email: string; password: string }): Promise<AuthResult> {
     return Promise.resolve(UNAVAILABLE);
   },
   signInWithGoogle(): Promise<AuthResult> {

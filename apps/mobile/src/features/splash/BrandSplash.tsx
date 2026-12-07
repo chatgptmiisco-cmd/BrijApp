@@ -90,7 +90,7 @@ export function BrandSplash() {
   useEffect(() => {
     const id = setTimeout(() => {
       markSplashShown();
-      router.replace((onboardingCompleted ? '/home' : '/welcome') as never);
+      router.replace('/' as never); // the entry route decides: welcome, login or home
     }, reduced ? 900 : 2600);
     return () => clearTimeout(id);
   }, [reduced, onboardingCompleted, router]);

@@ -18,10 +18,10 @@ export default function StartStep() {
       title={t('onboarding.startTitle')}
       subtitle={t('onboarding.startBody')}
       illustration={<Art name="lotus" width={96} />}
-      ctaLabel={t('onboarding.guestCta')}
+      ctaLabel={t('common.continue')}
       onCta={() => {
         completeOnboarding();
-        router.replace('/home');
+        router.replace('/');
       }}
     >
       {null}

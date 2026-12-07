@@ -15,6 +15,7 @@ import { useConsentStore } from '@/stores/consent-store';
 import { useIdentityStore } from '@/stores/identity-store';
 import { useSankalpStore } from '@/stores/sankalp-store';
 import { useServerFlagsStore } from '@/stores/server-flags-store';
+import { accountSession } from '@/core/auth/account-session';
 import { useYatraStore } from '@/stores/yatra-store';
 import { usePreferencesStore } from '@/stores/preferences-store';
 import { useAppFonts } from '@/theme/fonts';
@@ -46,6 +47,7 @@ function AppRoot() {
     // Order matters: preferences open the database (and run migrations); identity needs it next.
     void (async () => {
       await usePreferencesStore.getState().hydrate();
+      await accountSession.reconcileAtStart();
       await useIdentityStore.getState().hydrate();
       // Server kill switches; a failure keeps cached or local values (never fails open).
       void useServerFlagsStore.getState().refresh();

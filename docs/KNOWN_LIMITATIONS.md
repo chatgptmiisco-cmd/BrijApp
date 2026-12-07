@@ -143,3 +143,13 @@ and background audio behaviour will be validated on real devices in Phase 05/16 
 - Artwork is still mostly vector; only one painting exists. No screenshot comparison with the references has been done. Several reference features are intentionally absent (see docs/design/DESIGN_SYSTEM.md).
 
 - Explore shows no distances, routes or map. The new maroon is not yet in the native splash screen or notification accent (native rebuild). Visual match with the references is unverified.
+
+## Phone one-time-code login
+- Implemented client-side and NOT tested against the live server or on a device; unit tests use a mocked network only. No code has been sent to a real phone.
+- By owner decision it reuses Kundali AI's WhatsApp OTP server (`EXPO_PUBLIC_AUTH_API_BASE_URL`, https only, git-ignored `apps/mobile/.env`). Brij accounts therefore live in that product's database and WhatsApp sender, which conflicts with PRODUCT_SPEC AUTH-03 (Supabase Auth or a reviewed equivalent, Brij-owned). Brij does not control that server's availability, rate limits or privacy terms. A `dev_code` in its responses is ignored.
+- Login refuses a number with no account ("sign up first"); sign-up (name, mobile, optional email) refuses an existing number ("log in instead"). The password field was dropped. Email+password, Google and password reset are not connected and say "unavailable". The Terms checkbox links to the Privacy screen; there is no separate Terms document.
+- Signing in switches to a separate local owner. Journeys, sankalps and other guest data stay under the guest owner and are NOT merged or shown after login; they return on log out. The confirmed guest-merge screen is not built.
+- Only the refresh token and user id are kept in the secure store (only if "Remember me" is on); they are not used to refresh, expiry is not detected, and cloud sync still runs as anonymous.
+- Login and log out are refused while a journey is being recorded.
+- New hi/hinglish/gu strings need native-speaker review.
+- Owner decision (no guest role): the app now requires a signed-in account. After the splash (and first-run onboarding) a signed-out person goes to Login; the tab screens redirect there too. This reverses PRODUCT_SPEC's browse-as-guest rule. Because sign-up is not connected yet, a person with no existing Kundali AI account cannot get into the app. A hidden local guest container still exists internally only to hold pre-login data; it is never offered to the user.

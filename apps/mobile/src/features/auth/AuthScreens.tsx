@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
-import { mix } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
 import { useMotion } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -26,9 +25,7 @@ import {
   indianMobileDigits,
   isValidEmail,
   isValidIndianMobile,
-  MIN_PASSWORD_LENGTH,
   OTP_LENGTH,
-  passwordStrength,
   RESEND_SECONDS,
   toE164India,
 } from './auth-logic';
@@ -94,7 +91,15 @@ function useSubmitNotice() {
     setNotice(null);
     try {
       const result = await call();
-      if (!result.ok) setNotice(t('auth.unavailable'));
+      if (!result.ok) {
+        const key: Record<string, string> = {
+          'not-registered': 'auth.errNotRegistered', 'already-registered': 'auth.errAlreadyRegistered',  'rate-limited': 'auth.errRateLimited', network: 'auth.errNetwork',
+          'wrong-code': 'auth.errWrongCode', deactivated: 'auth.errDeactivated', 'journey-open': 'auth.errJourneyOpen',
+          invalid: 'auth.errPhone',
+        };
+        const minutes = Math.max(1, Math.ceil((result.retryAfterSeconds ?? 600) / 60));
+        setNotice(t(key[result.reason] ?? 'auth.unavailable', { minutes }));
+      }
       return result;
     } finally {
       setBusy(false);
@@ -172,7 +177,7 @@ function PhoneForm() {
     }
     setError(undefined);
     const result = await run(() => authService.sendOtp(e164));
-    if (result.ok) router.push({ pathname: '/verify', params: { phone: e164 } } as never);
+    if (result.ok) router.push({ pathname: '/verify', params: { phone: e164, remember: remember ? '1' : '0' } } as never);
   };
 
   return (
@@ -230,7 +235,6 @@ function EmailForm() {
   const submit = async () => {
     const next: { email?: string; password?: string } = {};
     if (!isValidEmail(email)) next.email = t('auth.errEmail');
-    if (password.length < MIN_PASSWORD_LENGTH) next.password = t('auth.errPassword');
     setErrors(next);
     if (next.email || next.password) return;
     await run(() => authService.signInWithEmail(email.trim(), password));
@@ -311,7 +315,10 @@ function EmailForm() {
 export function VerifyCodeScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const params = useLocalSearchParams<{ phone?: string }>();
+  const params = useLocalSearchParams<{ phone?: string; remember?: string; mode?: string; name?: string; email?: string }>();
+  const isSignup = params.mode === 'signup' && typeof params.name === 'string' && params.name.length > 0;
+  const profile = isSignup ? { name: params.name as string, ...(params.email ? { email: params.email } : {}) } : undefined;
+  const remember = params.remember !== '0';
   const phone = typeof params.phone === 'string' ? params.phone : '';
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | undefined>();
@@ -330,13 +337,14 @@ export function VerifyCodeScreen() {
       return;
     }
     setError(undefined);
-    await run(() => authService.verifyOtp(phone, code));
+    const result = await run(() => authService.verifyOtp(phone, code, remember, profile));
+    if (result.ok) router.replace('/home' as never);
   };
 
   const shownPhone = phone.startsWith('+91') ? `+91 ${formatIndianMobile(phone.slice(3))}` : phone;
   const resend = () => {
     setLeft(RESEND_SECONDS);
-    void run(() => authService.sendOtp(phone));
+    void run(() => authService.sendOtp(phone, isSignup ? 'signup' : 'login'));
   };
 
   return (
@@ -361,34 +369,6 @@ export function VerifyCodeScreen() {
   );
 }
 
-/* ------------------------------------------------------------------------------------------ */
-/* Sign up: name, mobile number, optional email, password                                      */
-/* ------------------------------------------------------------------------------------------ */
-
-function StrengthMeter({ password }: { password: string }) {
-  const { t } = useTranslation();
-  const { colors } = useTheme();
-  const level = passwordStrength(password);
-  const fill = '#B88A2E';
-  const hint = level >= 4 ? t('auth.strengthStrong') : level >= 2 ? t('auth.strengthOk') : t('auth.strengthWeak');
-  return (
-    <View style={styles.meterBox}>
-      <View style={styles.meter} accessible accessibilityLabel={hint}>
-        {[1, 2, 3, 4].map((i) => (
-          <View
-            key={i}
-            style={[styles.meterBar, { backgroundColor: i <= level ? fill : mix(colors.border, colors.background, 0.3) }]}
-          />
-        ))}
-      </View>
-      {password.length > 0 ? (
-        <AppText variant="small" color="textSecondary" style={styles.meterHint}>
-          {hint}
-        </AppText>
-      ) : null}
-    </View>
-  );
-}
 
 export function SignupScreen() {
   const { t } = useTranslation();
@@ -396,11 +376,9 @@ export function SignupScreen() {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [shown, setShown] = useState(false);
   const [agree, setAgree] = useState(false);
   const [focus, setFocus] = useState<FieldKey>(null);
-  const [errors, setErrors] = useState<Partial<Record<'name' | 'phone' | 'email' | 'password' | 'terms', string>>>({});
+  const [errors, setErrors] = useState<Partial<Record<'name' | 'phone' | 'email' | 'terms', string>>>({});
   const { notice, busy, run } = useSubmitNotice();
 
   const submit = async () => {
@@ -408,12 +386,17 @@ export function SignupScreen() {
     if (name.trim().length === 0) next.name = t('auth.errName');
     if (!isValidIndianMobile(phone)) next.phone = t('auth.errPhone');
     if (email.trim().length > 0 && !isValidEmail(email)) next.email = t('auth.errEmail');
-    if (password.length < MIN_PASSWORD_LENGTH) next.password = t('auth.errPassword');
     if (!agree) next.terms = t('auth.errTerms');
     setErrors(next);
     const e164 = toE164India(phone);
     if (Object.keys(next).length > 0 || !e164) return;
-    await run(() => authService.signUp({ name: name.trim(), e164Phone: e164, email: email.trim(), password }));
+    const result = await run(() => authService.sendOtp(e164, 'signup'));
+    if (result.ok) {
+      router.push({
+        pathname: '/verify',
+        params: { phone: e164, remember: '1', mode: 'signup', name: name.trim(), email: email.trim() },
+      } as never);
+    }
   };
 
   const openPrivacy = () => router.push('/settings/privacy' as never);
@@ -466,24 +449,6 @@ export function SignupScreen() {
         onFocus={() => setFocus('email')}
         onBlur={() => setFocus(null)}
       />
-      <View>
-        <Field
-          label={t('auth.password')}
-          value={password}
-          onChangeText={setPassword}
-          icon={Lock}
-          placeholder={t('auth.passwordNewPh')}
-          secureTextEntry={!shown}
-          autoComplete="new-password"
-          textContentType="newPassword"
-          trailing={<PasswordEye shown={shown} onToggle={() => setShown((v) => !v)} />}
-          error={errors.password}
-          focused={focus === 'password'}
-          onFocus={() => setFocus('password')}
-          onBlur={() => setFocus(null)}
-        />
-        <StrengthMeter password={password} />
-      </View>
       <View style={styles.termsBox}>
         <CheckRow checked={agree} onToggle={() => setAgree((v) => !v)} size={22} accessibilityLabel={`${t('auth.agreeStart')} ${t('auth.terms')} ${t('auth.agreeAnd')} ${t('auth.privacyPolicy')}`}>
           <AppText variant="small" color="textSecondary">
