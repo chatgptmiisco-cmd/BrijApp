@@ -153,7 +153,7 @@ function ParivarLists({ initialTab, onBack }: { initialTab: Tab; onBack: () => v
   const openEvent = (id: string) => router.push({ pathname: '/event/[id]', params: { id } } as never);
 
   return (
-    <AppScreen edges={['top']} gap={14}>
+    <AppScreen edges={['top']} gap={14} stickyFirst>
       <View style={styles.titleRow}>
         <IconButton icon={ChevronLeft} size={24} accessibilityLabel={t('common.back')} onPress={onBack} style={styles.backBtn} />
         <AppText variant="title" display color="heading" accessibilityRole="header" style={styles.grow}>
@@ -324,7 +324,7 @@ function ParivarHome({ onGroups, onEvents }: { onGroups: () => void; onEvents: (
   const month = (d: string) => d;
 
   return (
-    <AppScreen edges={['top']} gap={14}>
+    <AppScreen edges={['top']} gap={14} stickyFirst>
       <View style={styles.titleRow}>
         <View style={[styles.titleDisc, { backgroundColor: colors.accentSoft }]}>
           <Users size={24} color={colors.text} strokeWidth={2} />

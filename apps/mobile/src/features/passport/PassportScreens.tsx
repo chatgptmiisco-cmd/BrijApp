@@ -183,7 +183,7 @@ export function PassportHome() {
   const allPlaces = () => router.push('/passport/collection' as never);
 
   return (
-    <AppScreen edges={['top', 'bottom']} gap={14}>
+    <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
       <View style={styles.header}>
         <IconButton icon={ChevronLeft} size={24} accessibilityLabel={t('common.back')} onPress={() => router.back()} style={styles.headerButton} />
         <View style={styles.grow}>
@@ -321,7 +321,7 @@ export function CollectionScreen() {
   const image = artwork('homeHero');
 
   return (
-    <AppScreen edges={['top', 'bottom']} gap={14}>
+    <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
       <View style={styles.header}>
         <IconButton icon={ChevronLeft} size={24} accessibilityLabel={t('common.back')} onPress={() => router.back()} style={styles.headerButton} />
         <AppText variant="title" display color="heading" accessibilityRole="header" numberOfLines={2} style={styles.grow}>

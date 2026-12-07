@@ -26,7 +26,6 @@ import { radius, spacing, withAlpha } from '@mera-braj/design-tokens';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { Art } from '@/components/art/Art';
-import { SecondaryButton } from '@/components/Buttons';
 import { SpiritualCard } from '@/components/Cards';
 import { IconButton } from '@/components/IconButton';
 import { FadedArt } from '@/components/FadedArt';
@@ -350,26 +349,81 @@ function LatestJourneyCard({ journey }: { journey: SessionRow }) {
   );
 }
 
-/** One compact welcome (never several empty sections), shown only when there is truly nothing yet. */
-function WelcomeCard() {
+/**
+ * Before anything is saved, the same two cards as the filled dashboard (Naam jap, Latest journey) are
+ * shown in their starting state. They carry no numbers beyond the template's own target (0 of 108), no
+ * fake journey and no fake dates; each opens the screen where the first one is created.
+ */
+function WelcomeCards() {
   const { t } = useTranslation();
   const router = useRouter();
-  const lotus = artwork('icon.lotus');
+  const { colors } = useTheme();
+  const enter = useEntering();
+  const lotus = artwork('icon.lotus-pink');
+  const skyline = artwork('deco.brij-silhouette');
   return (
-    <SpiritualCard tone="accent">
-      <View style={styles.cardRow}>
-        {lotus ? <Image source={lotus} contentFit="contain" style={styles.welcomeLotus} accessible={false} /> : <Art name="lotus" width={52} />}
-        <View style={styles.grow}>
-          <AppText variant="bodyLarge" display numberOfLines={2}>
-            {t('sankalp.emptyTitle')}
-          </AppText>
-          <AppText variant="small" color="textSecondary" numberOfLines={3}>
-            {t('sankalp.emptyBody')}
-          </AppText>
-        </View>
-      </View>
-      <SecondaryButton size="sm" label={t('sankalp.newCta')} onPress={() => router.push('/sankalp/new')} />
-    </SpiritualCard>
+    <>
+      <Animated.View entering={enter(0)}>
+        <SpiritualCard
+          onPress={() => router.push('/sankalp/new')}
+          accessibilityLabel={`${t('ui.naamJap')}: ${t('sankalp.tplJap')}`}
+          accessibilityHint={t('sankalp.emptyTitle')}
+        >
+          {lotus ? <Image source={lotus} contentFit="contain" contentPosition="bottom right" style={styles.cardLotus} accessible={false} /> : null}
+          <View style={styles.cardRow}>
+            <View style={styles.ringBox}>
+              <ProgressRing value={0} size={84} strokeWidth={7} label={t('sankalp.tplJap')} />
+              <View pointerEvents="none" style={styles.ringCentre}>
+                <Footprints size={20} color={colors.primary} strokeWidth={2} />
+                <AppText variant="caption" weight="semibold" maxScale={1.2} numberOfLines={1}>
+                  0/108
+                </AppText>
+              </View>
+            </View>
+            <View style={styles.grow}>
+              <AppText variant="caption" serif weight="medium" color="textSecondary" numberOfLines={1}>
+                {t('ui.naamJap')}
+              </AppText>
+              <AppText variant="bodyLarge" display color="heading" numberOfLines={2}>
+                {t('sankalp.tplJap')}
+              </AppText>
+              <AppText variant="small" serif color="textSecondary" numberOfLines={2} style={styles.rightGap}>
+                {t('sankalp.emptyTitle')}
+              </AppText>
+              <View style={styles.barBox}>
+                <ProgressBar value={0} label={t('sankalp.tplJap')} />
+              </View>
+            </View>
+            <ChevronRight size={20} color={colors.text} />
+          </View>
+        </SpiritualCard>
+      </Animated.View>
+      <Animated.View entering={enter(1)}>
+        <SpiritualCard
+          onPress={() => router.push('/yatra')}
+          accessibilityLabel={`${t('ui.latestJourney')}: ${t('ui.historyEmptyTitle')}`}
+          accessibilityHint={t('home.startParikrama')}
+        >
+          {skyline ? <Image source={skyline} contentFit="contain" contentPosition="bottom right" style={styles.cardSkyline} accessible={false} /> : null}
+          <View style={styles.cardRow}>
+            <View style={[styles.well, { backgroundColor: colors.primarySoft }]}>
+              <History size={26} color={colors.primary} strokeWidth={2} />
+            </View>
+            <View style={styles.grow}>
+              <AppText variant="caption" serif weight="medium" color="textSecondary" numberOfLines={1}>
+                {t('ui.latestJourney')}
+              </AppText>
+              <AppText variant="bodyLarge" display color="heading" numberOfLines={2}>
+                {t('ui.historyEmptyTitle')}
+              </AppText>
+              <View style={styles.facts}>
+                <Fact icon={Footprints} text={t('home.startParikrama')} />
+              </View>
+            </View>
+          </View>
+        </SpiritualCard>
+      </Animated.View>
+    </>
   );
 }
 
@@ -414,9 +468,7 @@ function Dashboard() {
   return (
     <View style={styles.dashboard}>
       {plan.showWelcome ? (
-        <Animated.View entering={enter(0)}>
-          <WelcomeCard />
-        </Animated.View>
+        <WelcomeCards />
       ) : (
         cards.map((card, i) => (
           <Animated.View key={card.key} entering={enter(i)}>
@@ -555,7 +607,7 @@ export function HomeScreen() {
   );
 
   return (
-    <AppScreen>
+    <AppScreen stickyFirst>
       <HomeHeader />
       <Animated.View entering={enter(0)}>
         <Hero />
@@ -607,7 +659,6 @@ const styles = StyleSheet.create({
   barBox: { paddingRight: 56, paddingTop: 6 },
   ringBox: { width: 84, height: 84, alignItems: 'center', justifyContent: 'center' },
   ringCentre: { position: 'absolute', alignItems: 'center', gap: 1 },
-  welcomeLotus: { width: 64, height: 58 },
   well: { width: 56, height: 56, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   facts: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, paddingTop: 2 },
   fact: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, ScrollView, StyleSheet, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import Animated, { Extrapolation, interpolate, useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { resolveAudioLanguage } from '@mera-braj/i18n';
 import { mix, radius, screenPadding, spacing } from '@mera-braj/design-tokens';
@@ -58,22 +59,69 @@ const CATEGORIES: readonly Category[] = [
   { key: 'seva', icon: HeartHandshake, labelKey: 'ui.exploreSeva', href: '/seva' },
 ];
 
-/** Header: the painting at the top right (its own soft edges), serif title and a short line at the left. */
-function ExploreHeader({ title, subtitle }: { title: string; subtitle: string }) {
+const HEADER_EXPANDED = 176;
+const HEADER_COLLAPSED = 56;
+
+/**
+ * Header: the painting at the top right (its own soft edges), serif title and a short line at the
+ * left. On scroll it collapses to the page name alone, like the other tab pages.
+ */
+function ExploreHeader({ title, subtitle, progress }: { title: string; subtitle: string; progress: SharedValue<number> }) {
   const image = artwork('exploreHeader');
+  // Eased curves (not linear) so the two states hand over softly: the open header drifts up, shrinks and
+  // fades with the painting trailing slower; the page name rises into place just after.
+  const open = useAnimatedStyle(() => {
+    const p = progress.value;
+    return {
+      opacity: interpolate(p, [0, 0.55], [1, 0], Extrapolation.CLAMP),
+      transform: [
+        { translateY: interpolate(p, [0, 1], [0, -18], Extrapolation.CLAMP) },
+        { scale: interpolate(p, [0, 1], [1, 0.94], Extrapolation.CLAMP) },
+      ],
+    };
+  });
+  const art = useAnimatedStyle(() => {
+    const p = progress.value;
+    return {
+      opacity: interpolate(p, [0, 0.7], [1, 0], Extrapolation.CLAMP),
+      transform: [{ translateY: interpolate(p, [0, 1], [0, -8], Extrapolation.CLAMP) }],
+    };
+  });
+  const closed = useAnimatedStyle(() => {
+    const p = progress.value;
+    return {
+      opacity: interpolate(p, [0.45, 0.95], [0, 1], Extrapolation.CLAMP),
+      transform: [
+        { translateY: interpolate(p, [0.45, 1], [10, 0], Extrapolation.CLAMP) },
+        { scale: interpolate(p, [0.45, 1], [0.96, 1], Extrapolation.CLAMP) },
+      ],
+    };
+  });
   return (
     <View style={styles.header}>
       {image ? (
-        <Image source={image} contentFit="cover" contentPosition="right top" style={styles.headerImage} accessible={false} />
+        <Animated.View style={[styles.headerImage, art]} pointerEvents="none">
+          <Image source={image} contentFit="cover" contentPosition="right top" style={StyleSheet.absoluteFill} accessible={false} />
+        </Animated.View>
       ) : null}
-      <View style={styles.headerText}>
-        <AppText variant="headline" display color="heading" accessibilityRole="header">
+      <Animated.View style={[StyleSheet.absoluteFill, open]} pointerEvents="none">
+        <View style={styles.headerText}>
+          <AppText variant="headline" display color="heading" accessible={false}>
+            {title}
+          </AppText>
+          <AppText variant="small" roboto color="textSecondary">
+            {subtitle}
+          </AppText>
+        </View>
+      </Animated.View>
+      <Animated.View style={[styles.headerCollapsed, closed]} pointerEvents="none">
+        <AppText variant="title" display color="heading" numberOfLines={1} accessible={false}>
           {title}
         </AppText>
-        <AppText variant="small" roboto color="textSecondary">
-          {subtitle}
-        </AppText>
-      </View>
+      </Animated.View>
+      <AppText accessibilityRole="header" style={styles.srOnly}>
+        {title}
+      </AppText>
     </View>
   );
 }
@@ -261,9 +309,16 @@ export function ExploreScreen() {
   const featuredStories = (withArt.length > 0 ? withArt : shownStories).slice(0, FEATURED_MAX);
 
   return (
-    <AppScreen gap={14}>
-      <ExploreHeader title={t('ui.exploreHeroTitle')} subtitle={t('ui.exploreSubtitle')} />
-
+    <AppScreen
+      gap={14}
+      collapsing={{
+        expanded: HEADER_EXPANDED,
+        collapsed: HEADER_COLLAPSED,
+        render: (progress) => (
+          <ExploreHeader title={t('ui.exploreHeroTitle')} subtitle={t('ui.exploreSubtitle')} progress={progress} />
+        ),
+      }}
+    >
       <View style={styles.searchRow}>
         <View style={styles.grow}>
           <SearchField pill value={query} onChangeText={setQuery} placeholder={t('ui.exploreSearch')} clearLabel={t('ui.clearSearch')} />
@@ -375,7 +430,9 @@ export function ExploreScreen() {
 
 const styles = StyleSheet.create({
   grow: { flex: 1 },
-  header: { marginHorizontal: -screenPadding, height: 176, justifyContent: 'center' },
+  header: { flex: 1, justifyContent: 'center' },
+  headerCollapsed: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, justifyContent: 'center', paddingHorizontal: screenPadding },
+  srOnly: { position: 'absolute', width: 1, height: 1, opacity: 0 },
   headerImage: { position: 'absolute', top: 0, right: 0, height: 176, aspectRatio: 720 / 636 },
   headerText: { paddingHorizontal: screenPadding, gap: spacing.sm, maxWidth: '56%' },
   searchRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm + 2 },

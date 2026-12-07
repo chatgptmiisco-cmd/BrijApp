@@ -114,7 +114,7 @@ export function SevaHub() {
   const image = artwork('homeHero');
 
   return (
-    <AppScreen edges={['top', 'bottom']} gap={14}>
+    <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
       <View style={styles.titleRow}>
         <IconButton icon={ChevronLeft} size={24} accessibilityLabel={t('common.back')} onPress={() => router.back()} style={styles.backBtn} />
         <View style={styles.grow}>
