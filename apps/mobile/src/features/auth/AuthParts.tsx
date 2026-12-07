@@ -1,10 +1,10 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { ArrowRight, Check, type LucideIcon } from 'lucide-react-native';
-import { useRef, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import {
+  Keyboard,
   KeyboardAvoidingView,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -17,6 +17,7 @@ import Svg, { Path } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { mix, spacing } from '@mera-braj/design-tokens';
+import { BrijSpinner } from '@/components/BrijLoader';
 import { AppText, useTextScale } from '@/components/AppText';
 import { PressableScale } from '@/components/PressableScale';
 import { artwork } from '@/theme/artwork';
@@ -45,9 +46,13 @@ export function AuthFrame({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const hero = artwork('homeHero');
+  const keyboardOpen = useKeyboardOpen();
+  const [cta, setCta] = useState<ReactNode>(null);
   return (
+    <CtaSlot.Provider value={{ keyboardOpen, setCta }}>
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      // Android draws edge to edge, so the window does not shrink for the keyboard: pad on both platforms
+      behavior="padding"
       style={[styles.fill, { backgroundColor: colors.background }]}
     >
       <ScrollView
@@ -113,7 +118,51 @@ export function AuthFrame({ children }: { children: ReactNode }) {
         </View>
         <View style={styles.body}>{children}</View>
       </ScrollView>
+      {keyboardOpen && cta ? (
+        <View style={[styles.ctaBar, { backgroundColor: colors.background, borderTopColor: colors.separator }]}>{cta}</View>
+      ) : null}
     </KeyboardAvoidingView>
+    </CtaSlot.Provider>
+  );
+}
+
+/** True while the on-screen keyboard is showing. */
+function useKeyboardOpen(): boolean {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const show = Keyboard.addListener('keyboardDidShow', () => setOpen(true));
+    const hide = Keyboard.addListener('keyboardDidHide', () => setOpen(false));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+  return open;
+}
+
+const CtaSlot = createContext<{ keyboardOpen: boolean; setCta: (node: ReactNode) => void }>({
+  keyboardOpen: false,
+  setCta: () => undefined,
+});
+
+/**
+ * The screen's main button. While the keyboard is open it is shown in a bar just above the keyboard
+ * (so it can always be tapped while typing); the in-page copy keeps its place but is hidden then.
+ */
+export function PrimaryCta({ label, onPress, loading }: { label: string; onPress: () => void; loading?: boolean }) {
+  const { keyboardOpen, setCta } = useContext(CtaSlot);
+  const press = useRef(onPress);
+  useEffect(() => {
+    press.current = onPress;
+  });
+  useEffect(() => {
+    setCta(keyboardOpen ? <GradientButton label={label} onPress={() => press.current()} loading={loading ?? false} /> : null);
+    return () => setCta(null);
+  }, [keyboardOpen, label, loading, setCta]);
+  return (
+    <View style={keyboardOpen ? styles.ctaHidden : null} pointerEvents={keyboardOpen ? 'none' : 'auto'} accessibilityElementsHidden={keyboardOpen} importantForAccessibility={keyboardOpen ? 'no-hide-descendants' : 'auto'}>
+      <GradientButton label={label} onPress={onPress} loading={loading ?? false} />
+    </View>
   );
 }
 
@@ -345,10 +394,16 @@ export function GradientButton({
       style={[styles.cta, { shadowColor: colors.primary, opacity: disabled ? 0.55 : 1 }]}
     >
       <LinearGradient colors={theme.gradients.primary} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[StyleSheet.absoluteFill, styles.ctaFill]} />
-      <AppText variant="bodyLarge" weight="medium" color="onPrimary" numberOfLines={2} align="center">
-        {label}
-      </AppText>
-      <ArrowRight size={20} color={colors.onPrimary} strokeWidth={2.2} />
+      {loading ? (
+        <BrijSpinner size={24} color={colors.onPrimary} accent="#F3D58B" />
+      ) : (
+        <>
+          <AppText variant="bodyLarge" weight="medium" color="onPrimary" numberOfLines={2} align="center">
+            {label}
+          </AppText>
+          <ArrowRight size={20} color={colors.onPrimary} strokeWidth={2.2} />
+        </>
+      )}
     </PressableScale>
   );
 }
@@ -468,6 +523,8 @@ export function OtpBoxes({
 }
 
 const styles = StyleSheet.create({
+  ctaBar: { paddingHorizontal: 20, paddingTop: 10, paddingBottom: 10, borderTopWidth: StyleSheet.hairlineWidth },
+  ctaHidden: { opacity: 0 },
   fill: { flex: 1 },
   hd: { position: 'relative' },
   banner: {

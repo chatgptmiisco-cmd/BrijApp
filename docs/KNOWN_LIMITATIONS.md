@@ -154,3 +154,6 @@ and background audio behaviour will be validated on real devices in Phase 05/16 
 - Login and log out are refused while a journey is being recorded.
 - New hi/hinglish/gu strings need native-speaker review.
 - Owner decision (no guest role): the app now requires a signed-in account. After the splash (and first-run onboarding) a signed-out person goes to Login; the tab screens redirect there too. This reverses PRODUCT_SPEC's browse-as-guest rule. Because sign-up is not connected yet, a person with no existing Kundali AI account cannot get into the app. A hidden local guest container still exists internally only to hold pre-login data; it is never offered to the user.
+
+## Profile name and photo
+- The name and profile photo are kept only on this phone (name in local preferences, photo as a 512 px JPEG with metadata removed in the app's document folder, per account owner). They are not uploaded or synced and are lost if the app data is cleared. The phone number cannot be edited (it is the login). The default picture is a painted sunrise, lotus and feather, not a photo of a person. Not verified on a device; new hi/hinglish/gu strings need native-speaker review.

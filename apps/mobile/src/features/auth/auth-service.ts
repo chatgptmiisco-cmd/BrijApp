@@ -38,16 +38,23 @@ export const authService = {
     if (!r.ok) return { ok: false, reason: r.reason };
     const change = await accountSession.signIn(r.session, remember);
     if (!change.ok) return { ok: false, reason: change.reason };
-    if (profile?.name) {
-      // Best effort: the account exists either way; the name can be set again later.
-      try {
-        await getSupabase()?.from('profiles').update({ display_name: profile.name.slice(0, 80) }).eq('id', r.session.userId);
-      } catch {
-        /* ignored */
+    // The name lives in the person's own Supabase profile row. Typed at sign-up: save it there. Logging
+    // in: read it back, so a name given at sign-up shows on this phone too.
+    let name = profile?.name;
+    try {
+      const table = getSupabase()?.from('profiles');
+      if (table && name) {
+        await table.update({ display_name: name.slice(0, 80) }).eq('id', r.session.userId);
+      } else if (table) {
+        const { data } = await table.select('display_name').eq('id', r.session.userId).maybeSingle();
+        const saved = (data as { display_name?: string | null } | null)?.display_name;
+        if (saved) name = saved;
       }
+    } catch {
+      /* best effort: the account exists either way and the name can be added in Edit profile */
     }
     try {
-      await accountProfile.save(r.session.userId, { phone: e164Phone, ...(profile?.name ? { name: profile.name } : {}) });
+      await accountProfile.save(r.session.userId, { phone: e164Phone, ...(name ? { name } : {}) });
     } catch {
       /* the profile card just shows less */
     }

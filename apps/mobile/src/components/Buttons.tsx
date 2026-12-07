@@ -1,8 +1,9 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { type ReactNode } from 'react';
-import { ActivityIndicator, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { radius, spacing } from '@mera-braj/design-tokens';
 import { AppText, type TextColorRole } from '@/components/AppText';
+import { BrijSpinner } from '@/components/BrijLoader';
 import { PressableScale } from '@/components/PressableScale';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -37,7 +38,7 @@ function Content({
   color: TextColorRole;
   spinner: string;
 }) {
-  if (loading) return <ActivityIndicator color={spinner} />;
+  if (loading) return <BrijSpinner color={spinner} />;
   return (
     <View style={styles.content}>
       {icon}

@@ -1,52 +1,73 @@
 import Constants from 'expo-constants';
-import { useRouter } from 'expo-router';
-import { Info, LogIn, LogOut, Settings, ShieldCheck, UserRound } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { Camera, Info, LogIn, LogOut, Settings, ShieldCheck, UserPen, UserRound } from 'lucide-react-native';
+import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { radius, spacing } from '@mera-braj/design-tokens';
 import { LargeTitle } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
+import { LoadingOverlay } from '@/components/BrijLoader';
 import { AppText } from '@/components/AppText';
 import { SecondaryButton } from '@/components/Buttons';
-import { Art } from '@/components/art/Art';
 import { ConfirmationDialog } from '@/components/ConfirmationDialog';
 import { accountSession } from '@/core/auth/account-session';
 import { useIdentityStore } from '@/stores/identity-store';
 import { ListGroup, ListRow } from '@/components/ListGroup';
-import { StatusPill } from '@/components/StatusPill';
+import { Avatar } from '@/components/Avatar';
+import { PressableScale } from '@/components/PressableScale';
+import { avatarUri } from './avatar-service';
 import { accountProfile, type AccountProfile } from '@/core/identity/account-profile';
 import { formatIndianMobile } from '@/features/auth/auth-logic';
 import { useEntering } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
 
-/** Account card: avatar, name (if given at sign-up), the phone number they signed in with, and status. */
-function AccountHeader({ profile }: { profile: AccountProfile | null }) {
+/** Account card: picture, name, phone number and an Edit profile button. */
+function AccountHeader({ profile, ownerId, onEdit }: { profile: AccountProfile | null; ownerId: string | null; onEdit: () => void }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const phone = profile?.phone ?? null;
   const shown = phone?.startsWith('+91') ? `+91 ${formatIndianMobile(phone.slice(3))}` : phone;
+  const photo = ownerId ? avatarUri(ownerId, profile?.photo ?? null) : null;
   return (
     <View style={[styles.header, { backgroundColor: colors.primarySoft }]}>
-      <View style={[styles.avatar, { backgroundColor: colors.card }]}>
-        <Art name="brandMark" width={44} />
-      </View>
-      <View style={styles.headerText}>
-        {profile?.name ? (
-          <AppText variant="title" numberOfLines={1}>
-            {profile.name}
-          </AppText>
-        ) : null}
-        {shown ? (
-          <AppText variant={profile?.name ? 'small' : 'headline'} color={profile?.name ? 'textSecondary' : 'text'} numberOfLines={1}>
-            {shown}
-          </AppText>
-        ) : null}
-        <View style={styles.pillRow}>
-          <StatusPill label={t('auth.signedIn')} tone="primary" />
+      <PressableScale
+        onPress={onEdit}
+        accessibilityRole="button"
+        accessibilityLabel={t('profile.changePhoto')}
+        style={styles.avatarWrap}
+      >
+        <View style={[styles.avatarRing, { borderColor: colors.card }]}>
+          <Avatar size={96} uri={photo} seed={ownerId ?? 'brij'} />
         </View>
-      </View>
+        <View style={[styles.camera, { backgroundColor: colors.primary, borderColor: colors.card }]}>
+          <Camera size={14} color={colors.onPrimary} strokeWidth={2.2} />
+        </View>
+      </PressableScale>
+
+      {profile?.name ? (
+        <AppText variant="title" align="center" numberOfLines={2} style={styles.name}>
+          {profile.name}
+        </AppText>
+      ) : (
+        <PressableScale onPress={onEdit} accessibilityRole="button" accessibilityLabel={t('profile.addName')}>
+          <AppText variant="title" align="center" color="primary" style={styles.name}>
+            {t('profile.addName')}
+          </AppText>
+        </PressableScale>
+      )}
+      {shown ? (
+        <AppText variant="body" color="textSecondary" align="center" numberOfLines={1}>
+          {shown}
+        </AppText>
+      ) : null}
+      <SecondaryButton
+        size="sm"
+        label={t('profile.editProfile')}
+        icon={<UserPen size={18} color={colors.primary} strokeWidth={2} />}
+        onPress={onEdit}
+      />
     </View>
   );
 }
@@ -59,14 +80,18 @@ export function ProfileScreen() {
   const signedIn = useIdentityStore((s) => s.kind === 'account');
   const ownerId = useIdentityStore((s) => s.ownerId);
   const [profile, setProfile] = useState<AccountProfile | null>(null);
-  useEffect(() => {
-    if (!ownerId || !signedIn) return;
-    void accountProfile.load(ownerId).then(setProfile).catch(() => undefined);
-  }, [ownerId, signedIn]);
+  useFocusEffect(
+    useCallback(() => {
+      if (!ownerId || !signedIn) return;
+      void accountProfile.load(ownerId).then(setProfile).catch(() => undefined);
+    }, [ownerId, signedIn]),
+  );
   const [confirmOut, setConfirmOut] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   const [outNotice, setOutNotice] = useState<string | null>(null);
   const logOut = async () => {
     setConfirmOut(false);
+    setLoggingOut(true);
     try {
       const r = await accountSession.signOut();
       if (r.ok) {
@@ -78,6 +103,8 @@ export function ProfileScreen() {
       }
     } catch {
       setOutNotice(t('auth.logOutFailed'));
+    } finally {
+      setLoggingOut(false);
     }
   };
 
@@ -86,7 +113,7 @@ export function ProfileScreen() {
     <AppScreen>
       <LargeTitle title={t('profile.title')} icon={UserRound} />
       <Animated.View entering={enter(0)}>
-        <AccountHeader profile={signedIn ? profile : null} />
+        <AccountHeader profile={signedIn ? profile : null} ownerId={ownerId} onEdit={() => router.push('/settings/profile' as never)} />
       </Animated.View>
 
       <View style={styles.groups}>
@@ -140,6 +167,7 @@ export function ProfileScreen() {
         </Animated.View>
       ) : null}
     </AppScreen>
+      <LoadingOverlay visible={loggingOut} label={t('auth.loggingOut')} />
       <ConfirmationDialog
         visible={confirmOut}
         title={t('auth.logOutTitle')}
@@ -155,21 +183,26 @@ export function ProfileScreen() {
 
 const styles = StyleSheet.create({
   header: {
-    flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.lg,
+    gap: spacing.sm,
     borderRadius: radius.xl,
-    padding: spacing.lg,
+    paddingVertical: spacing.xl,
+    paddingHorizontal: spacing.lg,
   },
-  avatar: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
+  avatarWrap: { marginBottom: spacing.xs },
+  avatarRing: { borderWidth: 4, borderRadius: 60, padding: 0 },
+  camera: {
+    position: 'absolute',
+    right: 0,
+    bottom: 2,
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  headerText: { flex: 1, gap: spacing.xs },
-  pillRow: { flexDirection: 'row', marginTop: spacing.xs },
+  name: { paddingHorizontal: spacing.md },
   logout: { marginTop: spacing.xl, gap: spacing.sm },
   groups: { gap: spacing.xl, marginTop: spacing.xl },
 });

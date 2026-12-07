@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { AppText } from '@/components/AppText';
+import { LoadingOverlay } from '@/components/BrijLoader';
 import { useMotion } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
 import {
@@ -13,7 +14,7 @@ import {
   CheckRow,
   Field,
   GoogleButton,
-  GradientButton,
+  PrimaryCta,
   Notice,
   OrDivider,
   OtpBoxes,
@@ -182,6 +183,7 @@ function PhoneForm() {
 
   return (
     <>
+      <LoadingOverlay visible={busy} label={t('auth.sendingCode')} />
       <Field
         label={t('auth.mobile')}
         value={formatIndianMobile(phone)}
@@ -203,7 +205,7 @@ function PhoneForm() {
         <AppText variant="small">{t('auth.remember')}</AppText>
       </CheckRow>
       {notice ? <Notice text={notice} /> : null}
-      <GradientButton label={t('auth.sendOtp')} onPress={() => void submit()} loading={busy} />
+      <PrimaryCta label={t('auth.sendOtp')} onPress={() => void submit()} loading={busy} />
       <OrDivider label={t('auth.or')} />
       <GoogleButton label={t('auth.google')} onPress={() => void run(() => authService.signInWithGoogle())} />
       <View style={styles.footRow}>
@@ -251,6 +253,7 @@ function EmailForm() {
 
   return (
     <>
+      <LoadingOverlay visible={busy} label={t('auth.pleaseWait')} />
       <Field
         label={t('auth.email')}
         value={email}
@@ -294,7 +297,7 @@ function EmailForm() {
         </AppText>
       </View>
       {notice ? <Notice text={notice} /> : null}
-      <GradientButton label={t('auth.logIn')} onPress={() => void submit()} loading={busy} />
+      <PrimaryCta label={t('auth.logIn')} onPress={() => void submit()} loading={busy} />
       <OrDivider label={t('auth.or')} />
       <GoogleButton label={t('auth.google')} onPress={() => void run(() => authService.signInWithGoogle())} />
       <View style={styles.footRow}>
@@ -349,6 +352,7 @@ export function VerifyCodeScreen() {
 
   return (
     <AuthFrame>
+      <LoadingOverlay visible={busy} label={t('auth.verifying')} />
       <AuthHeading title={t('auth.codeTitle')} lead={t('auth.codeLead', { phone: shownPhone })} />
       <OtpBoxes value={code} onChange={setCode} label={t('auth.codeLabel')} error={error} />
       <View style={styles.center}>
@@ -361,7 +365,7 @@ export function VerifyCodeScreen() {
         )}
       </View>
       {notice ? <Notice text={notice} /> : null}
-      <GradientButton label={t('auth.verify')} onPress={() => void submit()} loading={busy} />
+      <PrimaryCta label={t('auth.verify')} onPress={() => void submit()} loading={busy} />
       <View style={styles.center}>
         <LinkText onPress={() => router.replace('/login' as never)}>{t('auth.changeNumber')}</LinkText>
       </View>
@@ -401,6 +405,7 @@ export function SignupScreen() {
 
   return (
     <AuthFrame>
+      <LoadingOverlay visible={busy} label={t('auth.sendingCode')} />
       <AuthHeading title={t('auth.signupTitle')} lead={t('auth.signupLead')} />
       <Field
         label={t('auth.fullName')}
@@ -453,7 +458,7 @@ export function SignupScreen() {
         ) : null}
       </View>
       {notice ? <Notice text={notice} /> : null}
-      <GradientButton label={t('auth.createAccount')} onPress={() => void submit()} loading={busy} />
+      <PrimaryCta label={t('auth.createAccount')} onPress={() => void submit()} loading={busy} />
       <OrDivider label={t('auth.or')} />
       <GoogleButton label={t('auth.google')} onPress={() => void run(() => authService.signInWithGoogle())} />
       <View style={styles.footRow}>

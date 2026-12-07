@@ -10,6 +10,8 @@ import Animated, {
   type SharedValue,
 } from 'react-native-reanimated';
 import {
+  KeyboardAvoidingView,
+  Platform,
   RefreshControl,
   StyleSheet,
   View,
@@ -109,6 +111,13 @@ export function AppScreen({
   return (
     <SafeAreaView edges={safeEdges} style={[styles.fill, { backgroundColor: colors.background }]}>
       {showOfflineBanner && <OfflineBanner />}
+      {/* Android draws edge to edge, so the window does not shrink for the keyboard: pad for it here.
+          iOS scroll screens adjust their own insets (automaticallyAdjustKeyboardInsets). */}
+      <KeyboardAvoidingView
+        style={styles.fill}
+        behavior="padding"
+        enabled={Platform.OS === 'android' || !scroll}
+      >
       {scroll ? (
         <View style={styles.fill}>
         <Animated.ScrollView
@@ -167,6 +176,7 @@ export function AppScreen({
       ) : (
         <View style={[styles.fill, padding, gap !== undefined ? { gap } : null, contentStyle]}>{children}</View>
       )}
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
