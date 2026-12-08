@@ -2,12 +2,14 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ConfigErrorScreen } from '@/components/ConfigErrorScreen';
 import { ToastProvider } from '@/components/Toast';
 import { envResult } from '@/core/config/env';
 import '@/core/location/location-task'; // registers the background task at module scope
+import { presenceService } from '@/core/presence/presence-service';
 import { createLogger } from '@/core/telemetry/logger';
 import { yatraRecorder } from '@/features/yatra/yatra-recorder';
 import '@/i18n';
@@ -71,9 +73,23 @@ function AppRoot() {
       void yatraRecorder
         .recover()
         .catch((error: unknown) => log.error('journey recovery failed', error))
-        .finally(() => void useYatraStore.getState().refresh());
+        .finally(() => {
+          void useYatraStore.getState().refresh();
+          // After the journey check (which stops an orphaned task), bring always-on location back if
+          // the person switched it on.
+          void presenceService.ensure();
+        });
     }
   }, [ownerId]);
+
+  // Coming back to the app: if always-on location is on but something stopped it, restart it.
+  useEffect(() => {
+    if (ownerKind !== 'account') return undefined;
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void presenceService.ensure();
+    });
+    return () => sub.remove();
+  }, [ownerKind, ownerId]);
 
   useEffect(() => {
     if (fonts.error) log.error('font loading failed; using system fonts', fonts.error);
@@ -136,6 +152,7 @@ function RootStack() {
         <Stack.Screen name="journey" />
         <Stack.Screen name="seva" />
         <Stack.Screen name="settings" />
+        <Stack.Screen name="nearby" />
       </Stack.Protected>
     </Stack>
   );

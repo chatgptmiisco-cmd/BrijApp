@@ -79,6 +79,7 @@ test('empty database migrates to latest and records history', async () => {
     'local_segments',
     'local_sessions',
     'local_visits',
+    'presence_daily',
     'sankalp_definitions',
     'sankalp_events',
     'schema_migrations',

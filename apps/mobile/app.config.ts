@@ -100,7 +100,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       {
         // iOS permission text is English-only for now (localised InfoPlist strings are Phase 15).
         locationAlwaysAndWhenInUsePermission:
-          'Mera Brij uses your location only while you record a journey, to measure distance. If you allow it, recording can continue while your phone is locked.',
+          'Mera Brij uses your location while you record a journey, and, only if you turn on "Nearby places and distance" in Profile, all the time, also when the app is closed, to add up the distance you cover and suggest places in the town you are in.',
         locationWhenInUsePermission:
           'Mera Brij uses your location while you record a journey, to measure distance.',
         isIosBackgroundLocationEnabled: true,

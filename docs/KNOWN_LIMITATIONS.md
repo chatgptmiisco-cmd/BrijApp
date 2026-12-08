@@ -165,3 +165,39 @@ and background audio behaviour will be validated on real devices in Phase 05/16 
 - Not built: restoring data on a new phone or after reinstall (nothing is read back), deleting cloud data when "Delete my data" is used, account deletion, conflict handling between two phones. A rejected item is parked as "needs attention" and not shown in the UI yet.
 - Data made before sign-in stays under the old guest owner and is not uploaded (no merge flow).
 - Consent removed (owner decision 2026-12-08): there is NO "save to my account" consent step any more (prompt and Privacy switch removed; the app sends without checking). This reverses the earlier privacy design and PRODUCT_SPEC AUTH-04 for cloud data, including route points. Server side: migration `20261208100000_cloud_save_without_consent_gate.sql` makes `has_consent('cloud_backup')` mean "signed in". It is written but was NOT applied to the project at the time of writing (apply with `npx supabase db push --remote`); until it is applied the database still refuses uploads that have no consent record. Analytics/marketing consent is unchanged. Legal review of storing location data without a consent step is the owner's responsibility.
+
+## Always-on location: nearby places and daily distance (2026-12-08)
+
+Owner request: track location all the time, also with the app closed, to add up distance and suggest the
+places of the town the person is in. Built as an opt-in switch (Profile > Nearby places and distance),
+off until the signed-in person turns it on after reading the explanation on that screen.
+
+- **Not tested on any phone.** The background task, the foreground-service notification and the OS
+  permission flow behave differently across Android versions and makers' battery settings. Nothing here
+  claims it survives them. Real-device testing is required (drive/walk with the screen locked and the app
+  swiped away; repeat on at least one Xiaomi/Oppo/Vivo/Samsung phone).
+- **"App closed" means swiped away, not force-stopped, and not after a restart.** While it is on, Android
+  shows a permanent notification (required for a foreground service). If the person force-stops the app,
+  or the phone restarts, nothing runs again until the app is opened once (the app restarts it on launch
+  and whenever it comes to the front). Android 14 and many makers also limit background work.
+- **Town centres and radii are approximate** (`core/presence/regions.ts`), written from general knowledge,
+  not surveyed or checked on site. They only choose which town's suggestions to show.
+- **Temple lists (added 2026-12-08):** the owner's 44 Braj towns are in `core/presence/braj-towns.ts`, with
+  a built-in temple list for the towns where I was confident of the names (names only, English and Hindi;
+  Gujarati and Hinglish show the English name). Many small towns have an EMPTY list because no name was
+  confident enough: that means "not added", not "none". All temple names and all town centres were written
+  from general knowledge and are NOT reviewed by a local person; the app says so on the page. Only 15 towns
+  have a centre, so only those can be recognised from the phone's location; the rest appear on the Braj towns
+  page only. Places added to the place library (samples only in preview builds) are merged in.
+- **What is kept:** distance per day, the town, and one overwritten "last position". No route, no trail.
+  All of it stays on the phone: it is NOT uploaded to Supabase and is not restored on a new phone yet. It is
+  included in "Download my data" and removed by "Delete my data".
+- **Distance** uses hypothesis thresholds (`core/presence/distance.ts`): poor fixes ignored, gaps over 30
+  minutes and speeds over about 200 km/h add nothing. It will differ from a Yatra recording and has not been
+  compared with real trips.
+- **Store/privacy:** continuous background location needs the Google Play background-location declaration
+  and an in-app prominent disclosure (the explanation on the settings screen is meant to serve as this, but
+  it has not been reviewed against the current policy), a matching privacy policy, and the iOS "Always"
+  purpose string (updated in app.config.ts; needs a native rebuild). Battery use is higher.
+- **Unsolved by design:** if a journey is interrupted while the app is in the background the always-on
+  task is not restarted until the app returns to the front.

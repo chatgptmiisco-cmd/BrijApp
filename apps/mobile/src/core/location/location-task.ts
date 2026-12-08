@@ -1,6 +1,7 @@
 import type { LocationObject } from 'expo-location';
 import * as TaskManager from 'expo-task-manager';
 import { createLogger } from '@/core/telemetry/logger';
+import { ingestPresence } from '@/core/presence/presence-service';
 import { ingestLocations, toFixes } from '@/features/yatra/yatra-recorder';
 import { LOCATION_TASK, leaseRegistry } from './location-coordinator';
 import { publishFixes } from './fix-bus';
@@ -26,6 +27,8 @@ TaskManager.defineTask<{ locations?: LocationObject[] }>(LOCATION_TASK, async ({
   try {
     // The durable Yatra write comes first; optional consumers (Shravan, Passport) only afterwards.
     await ingestLocations(locations);
+    // The opt-in always-on purpose (daily distance, nearby town). Its own isolation: never throws.
+    await ingestPresence(locations);
     const failures = await publishFixes(leaseRegistry, generation, toFixes(locations));
     if (failures.length > 0) log.warn('a location consumer failed', failures.map((f) => f.purpose));
   } catch (e) {

@@ -28,6 +28,8 @@ export interface OwnerExport {
   readonly passportVisits: readonly Record<string, unknown>[];
   readonly sankalps: readonly Record<string, unknown>[];
   readonly sankalpEvents: readonly Record<string, unknown>[];
+  /** Distance covered per day from the always-on location (no route is ever kept). */
+  readonly presenceDaily: readonly Record<string, unknown>[];
   /** Set only when the points were left out to fit the system share sheet: how many were omitted. */
   readonly journeyPointsOmitted?: number;
 }
@@ -90,6 +92,9 @@ export async function exportOwnerData(
     sankalpEvents: await all(
       `SELECT id, goal_id, delta, local_date, timezone, occurred_at, provenance, correction_of, source_type, source_id
          FROM sankalp_events WHERE owner_id = ? ORDER BY occurred_at, id`,
+    ),
+    presenceDaily: await all(
+      `SELECT local_date, distance_m FROM presence_daily WHERE owner_id = ? ORDER BY local_date`,
     ),
   };
 }

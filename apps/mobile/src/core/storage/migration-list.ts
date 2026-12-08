@@ -353,4 +353,20 @@ CREATE TABLE local_choices (
 );
 `,
   },
+  {
+    version: 14,
+    name: 'presence_daily_distance',
+    // Always-on location (opt-in): ONLY the distance covered per local day. No route and no points are
+    // kept; the single "last known position" used to measure the next step lives in local_preferences
+    // and is overwritten each time. Removed with the owner (cascade) and with Delete my data.
+    sql: `
+CREATE TABLE presence_daily (
+  owner_id   TEXT NOT NULL REFERENCES local_owners (id) ON DELETE CASCADE,
+  local_date TEXT NOT NULL CHECK (local_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+  distance_m REAL NOT NULL DEFAULT 0 CHECK (distance_m >= 0),
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (owner_id, local_date)
+);
+`,
+  },
 ];

@@ -23,6 +23,7 @@ import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { intlLocaleFor } from '@mera-braj/i18n';
 import { radius, spacing, withAlpha } from '@mera-braj/design-tokens';
+import { NearbyCard } from '@/features/presence/NearbyCard';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { Art } from '@/components/art/Art';
@@ -614,6 +615,7 @@ export function HomeScreen() {
       </Animated.View>
       <GreetingRow />
       <Dashboard />
+      <NearbyCard />
       <SectionHeader title={t('ui.yourBraj')} />
       <Modules />
     </AppScreen>
