@@ -1,3 +1,4 @@
+import { requestSync } from '@/core/sync/cloud-sync';
 import { i18n } from '@/i18n';
 import { isValidReminderTime } from '@/features/sankalp/reminders';
 import { reminderPermission, syncReminders } from '@/features/sankalp/reminders-service';
@@ -188,6 +189,7 @@ export const useSankalpStore = create<SankalpState>()((set, get) => {
       try {
         await sankalpRepository.createGoal(owner, goal); // durable before it appears
         await get().load(owner);
+        requestSync();
         return { ok: true, id: goal.id };
       } catch (error) {
         log.error('could not create sankalp', error);
@@ -269,6 +271,7 @@ export const useSankalpStore = create<SankalpState>()((set, get) => {
       adjustProgress(goalId, amount); // instant feedback…
       try {
         await enqueue(() => sankalpRepository.appendEvent(owner, event)); // …confirmed by a durable write
+        requestSync();
         return true;
       } catch (error) {
         log.error('could not record entry; rolling back', error);

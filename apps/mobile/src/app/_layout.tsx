@@ -15,6 +15,7 @@ import { useConsentStore } from '@/stores/consent-store';
 import { useIdentityStore } from '@/stores/identity-store';
 import { useSankalpStore } from '@/stores/sankalp-store';
 import { useServerFlagsStore } from '@/stores/server-flags-store';
+import { startCloudSyncLoop } from '@/core/sync/cloud-sync';
 import { accountSession } from '@/core/auth/account-session';
 import { useYatraStore } from '@/stores/yatra-store';
 import { usePreferencesStore } from '@/stores/preferences-store';
@@ -53,6 +54,13 @@ function AppRoot() {
       void useServerFlagsStore.getState().refresh();
     })();
   }, []);
+
+  // Save to the signed-in person's account: once an account owner is active, and keep going.
+  const ownerKind = useIdentityStore((s) => s.kind);
+  useEffect(() => {
+    if (ownerKind !== 'account' || !ownerId) return undefined;
+    return startCloudSyncLoop();
+  }, [ownerKind, ownerId]);
 
   // Consent belongs to the active owner; reload whenever the owner changes.
   useEffect(() => {

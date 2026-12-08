@@ -24,6 +24,7 @@ import { SkeletonLoader } from '@/components/Progress';
 import { StatusPill } from '@/components/StatusPill';
 import { ConfirmationDialog } from '@/components/ConfirmationDialog';
 import { FormInput } from '@/components/FormInput';
+import { requestSync } from '@/core/sync/cloud-sync';
 import { PressableScale } from '@/components/PressableScale';
 import { EmptyState } from '@/components/States';
 import { useToast } from '@/components/Toast';
@@ -135,6 +136,7 @@ export function JourneyReviewScreen() {
       );
       haptic.success();
       await refresh();
+      requestSync();
       router.replace('/yatra');
     } catch {
       toast.show(t('yatra.saveError'), 'error');
@@ -484,6 +486,7 @@ export function ManualJourneyScreen() {
       });
       haptic.success();
       await refresh();
+      requestSync();
       router.back();
     } catch {
       toast.show(t('yatra.saveError'), 'error');

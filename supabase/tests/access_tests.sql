@@ -31,26 +31,11 @@ begin
   perform set_config('request.jwt.claims', json_build_object('sub', alice, 'role', 'authenticated')::text, true);
   set local role authenticated;
 
-  -- No consent yet => cloud backup insert must be refused by RLS.
-  denied := false;
-  begin
-    insert into public.yatra_sessions (id, user_id, name, source, started_at, timezone)
-    values (sess, alice, 'No consent walk', 'gps', now(), 'Asia/Kolkata');
-  exception when others then
-    -- Must be refused by the ROW policy, not by a missing table grant.
-    assert sqlerrm like '%row-level security%', 'wrong denial reason: ' || sqlerrm;
-    denied := true;
-  end;
-  assert denied, 'session insert without cloud_backup consent must be denied';
-  raise notice 'PASS backup blocked without consent';
-
-  -- Grant consent (append-only ledger), then insert works.
-  insert into public.consent_events (id, user_id, purpose, action, notice_version, source, occurred_at)
-  values ('00000000-0000-4000-8000-0000000e0001', alice, 'cloud_backup', 'grant', 'draft-1', 'test', now() - interval '1 minute');
-  assert public.has_consent('cloud_backup'), 'consent grant must be effective';
+  -- Owner decision 2026-12-08: a signed-in user's own data is saved without a consent gate
+  -- (migration 20261208100000). The insert works with no consent record, for the user's own rows only.
   insert into public.yatra_sessions (id, user_id, name, source, started_at, timezone)
-  values (sess, alice, 'Consented walk', 'gps', now(), 'Asia/Kolkata');
-  raise notice 'PASS backup allowed with consent';
+  values (sess, alice, 'Saved walk', 'gps', now(), 'Asia/Kolkata');
+  raise notice 'PASS own data can be saved without a consent record';
 
   -- Cannot write rows owned by someone else.
   denied := false;

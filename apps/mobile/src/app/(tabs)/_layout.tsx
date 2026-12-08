@@ -10,6 +10,7 @@ export default function TabsLayout() {
   const signedIn = useIdentityStore((s) => s.kind === 'account');
   if (hydrated && !signedIn) return <Redirect href="/login" />;
   return (
+    <>
     <Tabs
       tabBar={(props) => <CustomTabBar {...props} />}
       screenOptions={{ headerShown: false, animation: 'fade' }}
@@ -20,5 +21,6 @@ export default function TabsLayout() {
       <Tabs.Screen name="parivar" />
       <Tabs.Screen name="profile" />
     </Tabs>
+    </>
   );
 }
