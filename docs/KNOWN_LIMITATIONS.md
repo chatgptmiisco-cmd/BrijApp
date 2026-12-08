@@ -189,6 +189,20 @@ off until the signed-in person turns it on after reading the explanation on that
   from general knowledge and are NOT reviewed by a local person; the app says so on the page. Only 15 towns
   have a centre, so only those can be recognised from the phone's location; the rest appear on the Braj towns
   page only. Places added to the place library (samples only in preview builds) are merged in.
+- **Brij Towns pages (2026-12-08):** Explore has a Brij Towns row, one banner (the town you are in, or the
+  Brij Towns invitation), "Places in <town>" and "Sacred Places Near You" (places of the nearest towns, never
+  the current one). Pages: `/brij-towns`, `/town`, `/nearby`, `/temple`. There are NO photographs: every town and
+  place gets a painted picture drawn in code (`components/TownArt.tsx`), chosen from its name, so the same
+  name always gets the same picture and two places can look alike. Real photos would need to be supplied.
+  The Explore banner's destination ("Govardhan Parikrama, 21 km") exists only for Govardhan
+  (`core/presence/routes.ts`): the commonly quoted length, written from general knowledge and not checked or
+  surveyed; "Explore Route" just opens Yatra (no route line or map). Other towns show no destination.
+  Explore no longer lists stories or library places (they have their own pages).
+  Distances in "Sacred Places Near You" are between TOWN CENTRES (approximate) and are shown as "About N km",
+  not as the distance from the phone. The banner has no "destination / route" line because no routes exist as
+  content. "I visited" on a place of the built-in list saves a self-recorded Passport visit with an id like
+  `c:vrindavan:banke-bihari-temple`; those visits do not count towards the library-based Passport progress.
+  Not yet checked on a device.
 - **What is kept:** distance per day, the town, and one overwritten "last position". No route, no trail.
   All of it stays on the phone: it is NOT uploaded to Supabase and is not restored on a new phone yet. It is
   included in "Download my data" and removed by "Delete my data".

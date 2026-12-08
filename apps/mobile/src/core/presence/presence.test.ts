@@ -58,7 +58,7 @@ test('regionAt recognises the towns, picks none far away and the nearest when ne
   assert.ok(!sameRegion(null, 'Mathura'));
 });
 
-test('the Braj towns list has all 44 towns, unique, and every recognised town resolves to itself', () => {
+test('the Brij towns list has all 44 towns, unique, and every recognised town resolves to itself', () => {
   assert.equal(BRIJ_TOWNS.length, 44);
   assert.equal(new Set(BRIJ_TOWNS.map((x) => x.id.toLowerCase())).size, 44);
   const count = (s: string) => BRIJ_TOWNS.filter((x) => x.state === s).length;

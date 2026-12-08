@@ -3,7 +3,7 @@ import { BRIJ_TOWNS } from './braj-towns.ts';
 
 /**
  * The towns the app can recognise from a location, so it can suggest places for the town the person
- * is in. Derived from the Braj towns list: only towns with a confident centre are included.
+ * is in. Derived from the Brij towns list: only towns with a confident centre are included.
  * `id` is the town's id (it matches the `region` field of places in the content library, ignoring case).
  *
  * !! The centres and radii are APPROXIMATE, written by the developer from general knowledge. They are

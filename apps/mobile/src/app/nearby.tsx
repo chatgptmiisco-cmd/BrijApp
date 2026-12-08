@@ -1,3 +1,3 @@
-import { NearbyScreen } from '@/features/presence/PresenceScreens';
+import { NearbyScreen } from '@/features/presence/TownScreens';
 
 export default NearbyScreen;

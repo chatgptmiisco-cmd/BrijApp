@@ -1,12 +1,12 @@
 /**
- * The towns and cities of Braj (the owner's list of 44) with the well-known temples and sacred places
+ * The towns and cities of Brij (the owner's list of 44) with the well-known temples and sacred places
  * of each. Names only: no timings, distances, descriptions or claims about any place.
  *
  * !! Data status: the town names come from the owner. The temple names and the town centres were
  * written by the developer from general knowledge and have NOT been reviewed by a local person.
  * A town with an empty `temples` list means no name was confident enough to list, NOT that it has none.
  * A town without `centre` cannot be recognised from the phone's location (no confident coordinates);
- * it is still listed and its places still show when opened from the Braj towns page.
+ * it is still listed and its places still show when opened from the Brij towns page.
  */
 
 export type BrijState = 'Uttar Pradesh' | 'Rajasthan' | 'Haryana';
@@ -32,7 +32,7 @@ const t = (en: string, hi: string): Temple => ({ en, hi });
 const c = (latitude: number, longitude: number, radiusM: number) => ({ latitude, longitude, radiusM });
 
 export const BRIJ_TOWNS: readonly BrijTown[] = [
-  // ---- Uttar Pradesh: core Braj ----
+  // ---- Uttar Pradesh: core Brij ----
   {
     id: 'Mathura', state: 'Uttar Pradesh', en: 'Mathura', hi: 'मथुरा', gu: 'મથુરા', centre: c(27.4924, 77.6737, 5000),
     temples: [
@@ -114,7 +114,7 @@ export const BRIJ_TOWNS: readonly BrijTown[] = [
   { id: 'Jaint', state: 'Uttar Pradesh', en: 'Jaint', hi: 'जैंत', gu: 'જૈંત', temples: [] },
   { id: 'Kotvan', state: 'Uttar Pradesh', en: 'Kotvan', hi: 'कोटवन', gu: 'કોટવન', temples: [] },
   { id: 'Paigaon', state: 'Uttar Pradesh', en: 'Paigaon', hi: 'पैगांव', gu: 'પૈગાંવ', temples: [] },
-  // ---- Rajasthan: Braj region ----
+  // ---- Rajasthan: Brij region ----
   {
     id: 'Bharatpur', state: 'Rajasthan', en: 'Bharatpur', hi: 'भरतपुर', gu: 'ભરતપુર', centre: c(27.2152, 77.4891, 5000),
     temples: [t('Ganga Maharani Temple', 'गंगा महारानी मंदिर'), t('Laxman Temple', 'लक्ष्मण मंदिर')],
@@ -132,7 +132,7 @@ export const BRIJ_TOWNS: readonly BrijTown[] = [
   { id: 'Bahaj', state: 'Rajasthan', en: 'Bahaj', hi: 'बहज', gu: 'બહજ', temples: [] },
   { id: 'Poonchhari', state: 'Rajasthan', en: 'Poonchhari', hi: 'पूंछरी', gu: 'પૂંછરી', temples: [t('Poonchhari ka Lautha', 'पूंछरी का लौठा')] },
   { id: 'Paramdara', state: 'Rajasthan', en: 'Paramdara', hi: 'परमदरा', gu: 'પરમદરા', temples: [] },
-  // ---- Haryana: Braj region ----
+  // ---- Haryana: Brij region ----
   { id: 'Hodal', state: 'Haryana', en: 'Hodal', hi: 'होडल', gu: 'હોડલ', centre: c(27.8920, 77.3670, 3500), temples: [] },
   { id: 'Punahana', state: 'Haryana', en: 'Punahana', hi: 'पुन्हाना', gu: 'પુન્હાના', temples: [] },
   { id: 'Hasanpur', state: 'Haryana', en: 'Hasanpur', hi: 'हसनपुर', gu: 'હસનપુર', temples: [] },

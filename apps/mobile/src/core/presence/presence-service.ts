@@ -1,6 +1,6 @@
 import * as Location from 'expo-location';
 import type { LocationObject } from 'expo-location';
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { identityRepository } from '@/core/identity/identity-repository';
 import { leaseRegistry, locationCoordinator } from '@/core/location/location-coordinator';
 import { optionalModules } from '@/core/native/optional-modules';
@@ -89,6 +89,57 @@ export async function ingestPresence(locations: readonly LocationObject[]): Prom
   }
 }
 
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+// When the app last came to the front. Android needs a moment after that before it lets a foreground service start
+// ("cannot be started when the application is in the background" otherwise), and `AppState` says "active" earlier.
+let lastActiveAt = Date.now();
+AppState.addEventListener('change', (state) => {
+  if (state === 'active') lastActiveAt = Date.now();
+});
+const SETTLE_MS = 1500;
+
+/** Resolves true once the app is in the foreground and has been for a moment, false after the timeout. */
+async function waitForForeground(timeoutMs: number): Promise<boolean> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (AppState.currentState === 'active') {
+      const settle = SETTLE_MS - (Date.now() - lastActiveAt);
+      if (settle > 0) await sleep(settle);
+      if (AppState.currentState === 'active') return true;
+    } else {
+      await sleep(500);
+    }
+  }
+  return false;
+}
+
+let starting: Promise<boolean> | null = null;
+
+/**
+ * Start the always-on task, one start at a time (switching on and the "app came back" check can both ask), only while
+ * the app is in front, retrying a few times with growing pauses because Android may still refuse in the first seconds.
+ */
+function startWithRetry(): Promise<boolean> {
+  if (starting) return starting;
+  starting = (async () => {
+    const pauses = [0, 1500, 3000, 6000, 12000];
+    for (let attempt = 0; attempt < pauses.length; attempt += 1) {
+      if (pauses[attempt]) await sleep(pauses[attempt] ?? 0);
+      if (!(await waitForForeground(60_000))) return false;
+      try {
+        return await acquire();
+      } catch (error) {
+        log.warn('start of always-on location failed, will retry', { attempt: attempt + 1, error });
+      }
+    }
+    return false;
+  })().finally(() => {
+    starting = null;
+  });
+  return starting;
+}
+
 export type EnableResult =
   | 'ok'
   | 'not-signed-in'
@@ -135,7 +186,13 @@ export const presenceService = {
       void reminderPermission(true);
       const { db } = await getDatabase();
       await setPresenceEnabled(db, owner.id, true, new Date().toISOString());
-      if (!(await acquire())) return 'failed';
+      // Android refuses to start a foreground service while the app is in the background, and the
+      // "Allow all the time" step sends the person to Settings: wait for the app to be back in front.
+      const started = await startWithRetry();
+      if (!started) {
+        await setPresenceEnabled(db, owner.id, false, new Date().toISOString());
+        return 'failed';
+      }
       return 'ok';
     } catch (error) {
       log.error('could not switch on always-on location', error);
@@ -167,7 +224,7 @@ export const presenceService = {
         await setPresenceEnabled(db, owner.id, false, new Date().toISOString());
         return;
       }
-      await acquire();
+      await startWithRetry();
     } catch (error) {
       log.warn('could not restore always-on location', error);
     }

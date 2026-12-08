@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { Camera, Info, LogIn, LogOut, MapPin, Navigation, Settings, ShieldCheck, UserPen, UserRound } from 'lucide-react-native';
+import { Camera, Info, LogIn, LogOut, Navigation, Settings, ShieldCheck, UserPen, UserRound } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -141,12 +141,6 @@ export function ProfileScreen() {
                 onPress={() => router.push('/settings/location-tracking' as never)}
               />
             ) : null}
-            <ListRow
-              icon={MapPin}
-              title={t('presence.townsTitle')}
-              subtitle={t('presence.townsRowHint')}
-              onPress={() => router.push('/settings/braj-towns' as never)}
-            />
             <ListRow
               icon={ShieldCheck}
               title={t('privacy.title')}

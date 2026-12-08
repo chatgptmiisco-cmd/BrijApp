@@ -6,7 +6,7 @@ import Svg, { Circle, Defs, Ellipse, Path, RadialGradient, Stop } from 'react-na
 const FEATHER = require('../../assets/images/splash-icon.png') as number;
 const GOLD = '#E6C885';
 
-/** Four warm "Braj sky" palettes; one is picked from the person's id so each profile looks its own. */
+/** Four warm "Brij sky" palettes; one is picked from the person's id so each profile looks its own. */
 const SKIES: readonly (readonly [string, string, string])[] = [
   ['#5E1222', '#B03348', '#F2A3B3'], // dusk rose
   ['#3B1B54', '#8A3F7A', '#F5B88A'], // twilight and saffron

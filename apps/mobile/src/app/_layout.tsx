@@ -153,6 +153,9 @@ function RootStack() {
         <Stack.Screen name="seva" />
         <Stack.Screen name="settings" />
         <Stack.Screen name="nearby" />
+        <Stack.Screen name="brij-towns" />
+        <Stack.Screen name="town" />
+        <Stack.Screen name="temple" />
       </Stack.Protected>
     </Stack>
   );
