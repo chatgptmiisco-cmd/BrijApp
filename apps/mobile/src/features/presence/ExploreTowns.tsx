@@ -68,6 +68,32 @@ function TownBubbles({ query, state }: { query: string; state: BrijState | '' })
   );
 }
 
+/** Tells the person how to switch on the location these sections need (or that they are outside the towns). */
+function LocationHint({ summary }: { summary: PresenceSummary | null }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { colors } = useTheme();
+  if (!summary) return null;
+  const off = !summary.enabled;
+  const text = off
+    ? t('presence.turnOnHint', { where: `${t('profile.title')} → ${t('presence.rowTitle')}` })
+    : t('presence.notInTownHint');
+  return (
+    <PressableScale
+      onPress={() => router.push('/settings/location-tracking' as never)}
+      accessibilityRole="button"
+      accessibilityLabel={text}
+      style={[styles.hint, { backgroundColor: colors.card, borderColor: colors.border }]}
+    >
+      <SolidPin size={20} hole={colors.card} />
+      <AppText variant="small" roboto color="textSecondary" style={styles.hintText}>
+        {text}
+      </AppText>
+      <ChevronRight size={18} color={colors.text} strokeWidth={2} />
+    </PressableScale>
+  );
+}
+
 /**
  * One banner: the town the person is in, its destination (when the town has a well-known parikrama) and
  * buttons to the route (Yatra, where a walk is recorded) and to the town's places; or the Brij Towns
@@ -169,22 +195,26 @@ function TownBanner({ summary }: { summary: PresenceSummary | null }) {
         ) : (
           <>
             <AppText variant="title" display color="onHero">
-              {t('presence.townsTitle')}
+              {t('presence.liveTitle')}
             </AppText>
             <AppText variant="small" roboto color="onHero" maxScale={1.15}>
-              {t('presence.townsBannerLine')}
+              {summary && summary.enabled
+                ? t('presence.notInTownHint')
+                : t('presence.turnOnHint', { where: `${t('profile.title')} → ${t('presence.rowTitle')}` })}
             </AppText>
-            <PressableScale
-              onPress={go}
-              accessibilityRole="button"
-              accessibilityLabel={t('presence.exploreTowns')}
-              style={[styles.button, { backgroundColor: colors.card }]}
-            >
-              <AppText variant="small" roboto weight="medium" color="heading" maxScale={1.15}>
-                {t('presence.exploreTowns')}
-              </AppText>
-              <ArrowRight size={15} color={colors.primary} strokeWidth={2} />
-            </PressableScale>
+            {summary && !summary.enabled ? (
+              <PressableScale
+                onPress={() => router.push('/settings/location-tracking' as never)}
+                accessibilityRole="button"
+                accessibilityLabel={t('presence.turnOn')}
+                style={[styles.button, { backgroundColor: colors.card }]}
+              >
+                <AppText variant="small" roboto weight="medium" color="heading" maxScale={1.15}>
+                  {t('presence.turnOn')}
+                </AppText>
+                <ArrowRight size={15} color={colors.primary} strokeWidth={2} />
+              </PressableScale>
+            ) : null}
           </>
         )}
       </View>
@@ -200,7 +230,16 @@ function PlacesRail({ summary }: { summary: PresenceSummary | null }) {
   const town = summary?.enabled ? townById(summary.region) : undefined;
   const items = useTownPlaces(town);
   const open = useOpenPlace(town);
-  if (!town || items.length === 0) return null;
+  if (!town) {
+    if (!summary) return null;
+    return (
+      <View style={styles.block}>
+        <SectionRow icon="pin" title={t('presence.placesInYourTown')} viewAll={t('presence.townsTitle')} onViewAll={() => router.push('/brij-towns' as never)} />
+        <LocationHint summary={summary} />
+      </View>
+    );
+  }
+  if (items.length === 0) return null;
   const name = townName(town, language);
   return (
     <View style={styles.block}>
@@ -276,7 +315,15 @@ function SacredNearYou({ summary }: { summary: PresenceSummary | null }) {
   const { language } = useTheme();
   const favourites = useFavourites();
   const here = summary?.enabled ? townById(summary.region) : undefined;
-  if (!here) return null;
+  if (!here) {
+    if (!summary) return null;
+    return (
+      <View style={styles.block}>
+        <SectionRow icon="pin" title={t('presence.sacredNear')} viewAll={t('presence.townsTitle')} onViewAll={() => router.push('/brij-towns' as never)} />
+        <LocationHint summary={summary} />
+      </View>
+    );
+  }
   const places = nearbyPlaces(here.id);
   if (places.length === 0) return null;
   return (
@@ -348,6 +395,8 @@ const styles = StyleSheet.create({
   railPic: { height: 84 },
   railName: { paddingHorizontal: 10, paddingTop: 8 },
   list: { gap: spacing.sm + 2 },
+  hint: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm + 2, padding: 14, borderRadius: 16, borderWidth: 1 },
+  hintText: { flex: 1 },
   nearRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: 8, paddingRight: 12, borderRadius: 16 },
   nearPic: { width: 76, height: 72, borderRadius: 12, overflow: 'hidden' },
   nearBody: { flex: 1, gap: 4 },

@@ -215,3 +215,17 @@ off until the signed-in person turns it on after reading the explanation on that
   purpose string (updated in app.config.ts; needs a native rebuild). Battery use is higher.
 - **Unsolved by design:** if a journey is interrupted while the app is in the background the always-on
   task is not restarted until the app returns to the front.
+
+## Naam Jap page (2026-12-08)
+
+- The jap goal page follows design board 18: name picker (Radha, Krishna, Ram, Shiv, Hanuman), the glowing name on the
+  big button, tap animation (ring, floating name and a lotus/bow/spark), gold beads when a mala completes, a stats
+  card, one Undo button, a day-by-day history and the calendar. All motion stops with the phone's "remove animations"
+  setting. Not yet checked on a device.
+- The chosen name is saved per goal in the owner's local preferences (`jap.name.<goal id>`), only on the phone; it is
+  not synced and is not removed when only the goal is deleted (it goes with "Delete my data"). A goal that never had
+  a name chosen uses the name in its title (for example "Ram ...") and otherwise Radha.
+- Krishna, Shiv and Hanuman colours and the Ram/Radha palettes are the developer's choice, not owner-approved
+  designs. The board's pulsing "next bead" and the pencil button in the page header are not built (Edit name and
+  target is in the list at the bottom).
+- Hindi, Hinglish and Gujarati strings added for this page have not been reviewed by a native speaker.
