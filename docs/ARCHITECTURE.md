@@ -297,11 +297,35 @@ The six pillars are the intended unified product. The first public release may i
 
 ### 2.2 Explicit exclusions until separately approved
 
-- Turn-by-turn temple navigation, generic Gita/bhajan/video library, AI astrologer, AI guru, ritual advice or doctrinal verification.
+- Turn-by-turn temple navigation, generic Gita/video library, a public catalogue or streaming service of bhajans or commercial devotional songs (the owner-approved private Mera Bhajan studio in 2.3 is NOT such a library), AI astrologer, AI guru, ritual advice or doctrinal verification.
 - Public live tracking, automatic friend suggestions based on precise location, contact-book imports, unrestricted direct messages, public follower counts, public donation totals or leaderboards.
 - Marketplace, paid membership, transport booking, official temple integration, international donations, cash handling, pooled wallet, cryptocurrency, automated religious certification.
 - Child accounts, public family profiles, advertising SDKs, cross-app identity matching, biometric identification.
 - Medical/emergency dispatch or guaranteed safety monitoring. Display verified official emergency information only after local validation.
+
+
+### 2.3 Approved amendment (2026-12-09): Mera Bhajan, a private personal bhajan studio
+
+The owner explicitly approved **Mera Bhajan (मेरा भजन)**: a private, personal devotional recording and AI music creation studio. It resolves the earlier conflict with the "bhajan library" exclusion in 2.2, which still applies to everything outside this definition.
+
+**In scope.** A signed-in or guest person may record or upload their OWN devotional singing, keep it in a private personal library, have it turned into (a) their own voice with generated instrumental accompaniment, or (b) a clearly labelled AI-sung version, listen, download, and explicitly share their own recordings and generated songs.
+
+**Not in scope (still excluded).** A public catalogue of commercial devotional songs; a streaming platform; a collection of copyrighted music by external artists; a public social feed of bhajans; imitation of identifiable real singers; persistent voice cloning; use of recordings for model training without separate explicit consent.
+
+**Rules.** Recordings stay on the phone until the person gives informed consent to upload them for generation (what is sent, which provider processes it, why, retention, how to delete). Everything is private by default and owner-only; staff cannot browse recordings. Generated AI singing is always labelled as AI-generated. A mode or option is shown only when a working engine supports it. Quotas and spending limits apply. Heavy audio processing runs in a separate worker, never inside the mobile app or Supabase Edge Functions. No payments are introduced. This amendment adds a feature to the product; the six module pillars and all other exclusions are unchanged.
+
+
+### 2.4 Mera Bhajan architecture: Supabase backend and external serverless workers
+
+**Supabase is the only general-purpose backend.** It holds authentication, the PostgreSQL database, private Storage (bucket `bhajans`, owner-only folders, signed URLs), row-level security, the consent record (`bhajan_ai`), generation jobs, quotas, cost tracking, generated-output metadata, per-mode kill switches (`feature_flags`: `bhajan.mode_a`, `bhajan.mode_b`), Edge Functions and Realtime job status. No Python backend, FastAPI app, Redis, second database or permanently running server is added.
+
+**Modal is used only as serverless compute** for audio processing and AI inference, and holds no application data. Two independent apps, each scaling to zero and each deployable and switchable on its own: `mera-bhajan-mode-a` (CPU: cleaning, accompaniment from the singer's performance, mixing, mastering) and `mera-bhajan-mode-b` (one GPU: ACE-Step 1.5 cover). The code is `services/bhajan-worker/` (the same code runs locally for debugging: `python -m bhajan_worker.cli`). Each app also exposes one tiny trigger endpoint that only starts a job and returns.
+
+**Flow.** (1) The app uploads the recording to `bhajans/<user_id>/<bhajan_id>/` after the person gives `bhajan_ai` consent. (2) Edge Function `bhajan-generate` authenticates the caller, checks the mode switch, validates the input and that the file exists, registers the recording and calls `create_bhajan_job` (ownership, consent, idempotency key, daily quota in one SQL function). (3) It asks the mode's Modal trigger to start the job and returns `202` at once; it never waits for generation. (4) The Modal function claims the job atomically by id (`bhajan_worker_claim`), reads the recording, processes it, uploads the MP3 to the same private bucket and calls `bhajan_worker_complete` (or `bhajan_worker_fail`). (5) The app watches its job and output rows through Supabase Realtime and plays or downloads the result through short-lived signed URLs.
+
+**Reliability.** Idempotent job creation; one atomic claim so a duplicate dispatch does nothing; stage updates that never override a cancel request; bounded retries (2); 30-minute stall recovery and re-dispatch of undelivered jobs by Edge Function `bhajan-sweep` (run every 5 minutes); execution timeouts on the Modal functions; failed jobs keep an error category; the source recording is never deleted by a failure.
+
+**Secrets.** The Supabase service-role key and the worker shared secret live only in Modal secrets and Supabase secrets. The mobile app holds neither, and neither Modal credentials nor the service-role key ever reach it. Audio, lyrics and file names are never logged.
 
 ### 2.3 Proposed assumptions
 

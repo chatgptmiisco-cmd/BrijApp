@@ -34,3 +34,11 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 npm-debug.log*
+services/bhajan-worker/out/
+__pycache__/
+.pytest_cache/
+
+# Production backups contain private user data: never commit (they are written outside the repo by default)
+backups/
+*-backups/
+mera-braj-backups/

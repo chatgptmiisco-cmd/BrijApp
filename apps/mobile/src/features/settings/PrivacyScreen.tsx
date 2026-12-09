@@ -12,6 +12,7 @@ import { ConfirmationDialog } from '@/components/ConfirmationDialog';
 import { useToast } from '@/components/Toast';
 import { isGranted, type ConsentPurpose } from '@/core/consent/consent';
 import { identityRepository } from '@/core/identity/identity-repository';
+import { deleteAllBhajanFiles } from '@/features/bhajan/bhajan-files';
 import { deleteOwnerData, exportForSharing, exportOwnerData } from '@/core/privacy/local-data';
 import { shareExportFile } from '@/core/privacy/export-file';
 import { deleteAllPhotoFiles } from '@/features/yatra/photo-service';
@@ -68,6 +69,7 @@ export function PrivacyScreen() {
         return;
       }
       deleteAllPhotoFiles(owner.id); // the photo files of the deleted owner
+      deleteAllBhajanFiles(owner.id); // the recordings of the deleted owner
       // Everything keyed to the old owner is gone: clear in-memory copies and start a fresh guest.
       useYatraStore.getState().reset();
       await useIdentityStore.getState().hydrate();

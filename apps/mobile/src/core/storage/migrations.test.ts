@@ -66,6 +66,8 @@ test('empty database migrates to latest and records history', async () => {
   assert.equal(result.currentVersion, MIGRATIONS.length);
   assert.deepEqual(tables(db.raw), [
     'device_preferences',
+    'local_bhajan_jobs',
+    'local_bhajans',
     'local_choices',
     'local_consent_events',
     'local_content',
@@ -327,4 +329,26 @@ test('sankalp ledger: append-only, cascade delete, duplicate-source guard, nonze
   db.raw.prepare("DELETE FROM sankalp_definitions WHERE id = 'g1'").run();
   const left = db.raw.prepare('SELECT count(*) AS n FROM sankalp_events').get() as { n: number };
   assert.equal(left.n, 0, 'deleting a goal removes its private events');
+});
+
+test('v16 keeps existing consent history, accepts bhajan_ai, stays append-only, and adds the job table', async () => {
+  const db = nodeDb();
+  await runMigrations(db, MIGRATIONS.slice(0, 15), () => new Date('2026-12-09T00:00:00Z'));
+  db.raw.exec(`INSERT INTO local_owners (id, kind, created_at) VALUES ('o1', 'account', 'x');
+    INSERT INTO local_consent_events (id, owner_id, purpose, action, notice_version, source, occurred_at)
+    VALUES ('c1', 'o1', 'analytics', 'grant', 'draft-1', 'settings', '2026-12-01T00:00:00Z');`);
+  assert.throws(() => db.raw.exec(`INSERT INTO local_consent_events (id, owner_id, purpose, action, notice_version, source, occurred_at)
+    VALUES ('c0', 'o1', 'bhajan_ai', 'grant', 'draft-1', 'x', 't')`), 'v15 must not accept bhajan_ai');
+  await runMigrations(db, MIGRATIONS, () => new Date('2026-12-10T00:00:00Z'));
+  const kept = db.raw.prepare("SELECT id, purpose, sync_state FROM local_consent_events").all();
+  assert.deepEqual(kept.map((r) => ({ ...r })), [{ id: 'c1', purpose: 'analytics', sync_state: 'LOCAL_ONLY' }]);
+  db.raw.exec(`INSERT INTO local_consent_events (id, owner_id, purpose, action, notice_version, source, occurred_at)
+    VALUES ('c2', 'o1', 'bhajan_ai', 'grant', 'draft-1', 'bhajan_studio', '2026-12-10T00:00:00Z')`);
+  assert.throws(() => db.raw.exec("UPDATE local_consent_events SET action = 'withdraw' WHERE id = 'c2'"), /append-only/);
+  assert.throws(() => db.raw.exec("INSERT INTO local_consent_events (id, owner_id, purpose, action, notice_version, source, occurred_at) VALUES ('c3','o1','bogus','grant','v','s','t')"));
+  db.raw.exec(`INSERT INTO local_bhajans (id, owner_id, title, file_name, duration_ms, source, created_at, updated_at) VALUES ('b1','o1','t','b1.m4a',1000,'recorded','x','x');
+    INSERT INTO local_bhajan_jobs (id, owner_id, bhajan_id, mode, idempotency_key, phase, created_at, updated_at) VALUES ('j1','o1','b1','own_voice','key-12345678','UPLOADING','x','x');`);
+  assert.throws(() => db.raw.exec("INSERT INTO local_bhajan_jobs (id, owner_id, bhajan_id, mode, idempotency_key, phase, created_at, updated_at) VALUES ('j2','o1','b1','bogus','key-12345678','UPLOADING','x','x')"));
+  db.raw.exec("DELETE FROM local_bhajans WHERE id = 'b1'");
+  assert.equal(db.raw.prepare('SELECT count(*) AS n FROM local_bhajan_jobs').get()?.n, 0, 'jobs go with their bhajan');
 });

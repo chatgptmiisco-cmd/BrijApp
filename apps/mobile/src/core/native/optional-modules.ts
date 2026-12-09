@@ -48,6 +48,9 @@ export const optionalModules = {
   fileSystem: guarded(() => require('expo-file-system') as typeof import('expo-file-system')),
   sharing: guarded(() => require('expo-sharing') as typeof import('expo-sharing')),
   audio: guarded(() => require('expo-audio') as typeof import('expo-audio')),
+  documentPicker: guarded(
+    () => require('expo-document-picker') as typeof import('expo-document-picker'),
+  ),
   camera: guarded(() => require('expo-camera') as typeof import('expo-camera')),
   speech: guarded(() => {
     // Probe first: requiring the JS of a module whose native half is missing logs a red error in dev builds.

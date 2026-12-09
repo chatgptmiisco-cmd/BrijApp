@@ -369,4 +369,78 @@ CREATE TABLE presence_daily (
 );
 `,
   },
+  {
+    version: 15,
+    name: 'bhajan_drafts',
+    // Mera Bhajan: the person's own recordings and their chosen settings, saved on this phone only.
+    // file_name is a name inside the app's private bhajans folder (never a path). Removed with the
+    // owner (cascade) and with Delete my data.
+    sql: `
+CREATE TABLE local_bhajans (
+  id          TEXT PRIMARY KEY NOT NULL,
+  owner_id    TEXT NOT NULL REFERENCES local_owners (id) ON DELETE CASCADE,
+  title       TEXT NOT NULL CHECK (length(title) BETWEEN 1 AND 120),
+  file_name   TEXT NOT NULL CHECK (length(file_name) BETWEEN 1 AND 80 AND file_name NOT LIKE '%/%'),
+  duration_ms INTEGER NOT NULL CHECK (duration_ms >= 0),
+  source      TEXT NOT NULL CHECK (source IN ('recorded', 'uploaded')),
+  settings    TEXT NOT NULL DEFAULT '{}',
+  lyrics      TEXT,
+  favourite   INTEGER NOT NULL DEFAULT 0 CHECK (favourite IN (0, 1)),
+  created_at  TEXT NOT NULL,
+  updated_at  TEXT NOT NULL
+);
+CREATE INDEX idx_local_bhajans_owner ON local_bhajans (owner_id, created_at DESC);
+`,
+  },
+  {
+    version: 16,
+    name: 'bhajan_generation_jobs',
+    // Mera Bhajan generation. (1) The consent ledger accepts the new purpose 'bhajan_ai' (SQLite cannot widen a
+    // CHECK in place, so the table is rebuilt with its rows, index and append-only trigger). (2) One row per
+    // generation request, written BEFORE anything is sent so a restart can resume with the same idempotency key.
+    // server_job_id is the id from the server once the request was accepted; output_file is a copy of the finished
+    // song inside the private bhajans folder. Removed with the owner and with Delete my data.
+    sql: `
+CREATE TABLE local_consent_events_v16 (
+  id             TEXT PRIMARY KEY NOT NULL,
+  owner_id       TEXT NOT NULL REFERENCES local_owners (id) ON DELETE CASCADE,
+  purpose        TEXT NOT NULL CHECK (purpose IN ('analytics', 'marketing', 'cloud_backup', 'hometown_sharing', 'bhajan_ai')),
+  action         TEXT NOT NULL CHECK (action IN ('grant', 'withdraw')),
+  notice_version TEXT NOT NULL CHECK (length(notice_version) > 0),
+  source         TEXT NOT NULL CHECK (length(source) > 0),
+  occurred_at    TEXT NOT NULL,
+  sync_state     TEXT NOT NULL DEFAULT 'LOCAL_ONLY'
+                 CHECK (sync_state IN ('LOCAL_ONLY', 'PENDING', 'SYNCING', 'SYNCED', 'RETRYABLE_ERROR', 'ACTION_REQUIRED'))
+);
+INSERT INTO local_consent_events_v16 (id, owner_id, purpose, action, notice_version, source, occurred_at, sync_state)
+  SELECT id, owner_id, purpose, action, notice_version, source, occurred_at, sync_state FROM local_consent_events;
+DROP TABLE local_consent_events;
+ALTER TABLE local_consent_events_v16 RENAME TO local_consent_events;
+CREATE INDEX idx_local_consent_owner_time ON local_consent_events (owner_id, occurred_at);
+CREATE TRIGGER local_consent_events_immutable
+BEFORE UPDATE OF id, owner_id, purpose, action, notice_version, source, occurred_at ON local_consent_events
+BEGIN
+  SELECT RAISE(ABORT, 'consent events are append-only');
+END;
+
+CREATE TABLE local_bhajan_jobs (
+  id               TEXT PRIMARY KEY NOT NULL,
+  owner_id         TEXT NOT NULL REFERENCES local_owners (id) ON DELETE CASCADE,
+  bhajan_id        TEXT NOT NULL REFERENCES local_bhajans (id) ON DELETE CASCADE,
+  mode             TEXT NOT NULL CHECK (mode IN ('own_voice', 'ai_voice')),
+  idempotency_key  TEXT NOT NULL CHECK (length(idempotency_key) BETWEEN 8 AND 80),
+  phase            TEXT NOT NULL CHECK (phase IN ('UPLOADING', 'SUBMITTING', 'TRACKING', 'DONE')),
+  status           TEXT NOT NULL DEFAULT 'QUEUED',
+  server_job_id    TEXT,
+  error_code       TEXT,
+  output_path      TEXT,
+  output_file      TEXT CHECK (output_file IS NULL OR output_file NOT LIKE '%/%'),
+  output_ms        INTEGER,
+  is_ai            INTEGER NOT NULL DEFAULT 0 CHECK (is_ai IN (0, 1)),
+  created_at       TEXT NOT NULL,
+  updated_at       TEXT NOT NULL
+);
+CREATE INDEX idx_local_bhajan_jobs_bhajan ON local_bhajan_jobs (owner_id, bhajan_id, created_at DESC);
+`,
+  },
 ];

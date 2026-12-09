@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useRouter, type Href } from 'expo-router';
 import {
   ChevronRight,
   Clock,
@@ -10,6 +10,7 @@ import {
   HeartHandshake,
   History,
   MapPin,
+  Mic,
   Moon,
   Settings,
   Stamp,
@@ -486,9 +487,22 @@ function Dashboard() {
 /* centre tab, so it is not repeated as a tile.                                                */
 /* ------------------------------------------------------------------------------------------ */
 
-function SevaRow({ title, subtitle, onPress }: { title: string; subtitle: string; onPress: () => void }) {
+function SevaRow({
+  title,
+  subtitle,
+  onPress,
+  icon: Icon = HeartHandshake,
+  plain,
+}: {
+  title: string;
+  subtitle: string;
+  onPress: () => void;
+  icon?: LucideIcon;
+  /** No painting (rows that have none). */
+  plain?: boolean;
+}) {
   const { colors, isDark } = useTheme();
-  const image = artwork(tileArtworkKey('seva'));
+  const image = plain ? null : artwork(tileArtworkKey('seva'));
   return (
     <PressableScale
       onPress={onPress}
@@ -501,7 +515,7 @@ function SevaRow({ title, subtitle, onPress }: { title: string; subtitle: string
     >
       {image ? <FadedArt source={image} surface={colors.card} anchor="fill" object width="36%" /> : null}
       <View style={[styles.sevaDisc, { backgroundColor: colors.primarySoft }]}>
-        <HeartHandshake size={26} color={colors.primary} strokeWidth={2} />
+        <Icon size={26} color={colors.primary} strokeWidth={2} />
       </View>
       <View style={styles.sevaText}>
         <AppText variant="bodyLarge" display color="heading" numberOfLines={2}>
@@ -578,6 +592,16 @@ function Modules() {
           title={t('modules.seva.name')}
           subtitle={t('ui.shortSeva')}
           onPress={go('seva')}
+        />
+      </Animated.View>
+
+      <Animated.View entering={enter(3)}>
+        <SevaRow
+          title={t('bhajan.title')}
+          subtitle={t('bhajan.sub')}
+          icon={Mic}
+          plain
+          onPress={() => router.push('/bhajan' as Href)}
         />
       </Animated.View>
     </View>

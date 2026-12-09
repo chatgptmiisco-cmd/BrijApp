@@ -16,6 +16,8 @@ export const CONSENT_PURPOSES = [
   'cloud_backup',
   /** Showing the user's chosen hometown on a community profile. */
   'hometown_sharing',
+  /** Sending a recording to the studio (AI processing) to make a song. Per request flow, never bundled. */
+  'bhajan_ai',
 ] as const;
 export type ConsentPurpose = (typeof CONSENT_PURPOSES)[number];
 
@@ -44,6 +46,7 @@ export const NO_CONSENT: ConsentState = {
   marketing: false,
   cloud_backup: false,
   hometown_sharing: false,
+  bhajan_ai: false,
 };
 
 /**

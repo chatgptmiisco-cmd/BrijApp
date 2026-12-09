@@ -229,3 +229,112 @@ off until the signed-in person turns it on after reading the explanation on that
   designs. The board's pulsing "next bead" and the pencil button in the page header are not built (Edit name and
   target is in the list at the bottom).
 - Hindi, Hinglish and Gujarati strings added for this page have not been reviewed by a native speaker.
+
+## Mera Bhajan (2026-12-08, owner-requested)
+
+**Scope conflict (RESOLVED 2026-12-09: owner approved; PRODUCT_SPEC.md and ARCHITECTURE.md section 2.3 amended).** `docs/PRODUCT_SPEC.md` and `docs/ARCHITECTURE.md` list a generic
+"bhajan library" as out of scope and fix the product at six modules. The owner asked for Mera Bhajan, a personal
+recording studio, as a feature of the app. It is built as a row on Home (not a seventh module tile) and is the
+person's OWN recordings only, not a library of other people's bhajans.
+
+**What works on the phone (not yet run on a device):**
+- Recording with pause/resume, real level bars from the recorder, a quiet/loud hint from real metering, a 3 minute
+  limit, preview, and pausing when the app goes to the background. Leaving the screen mid-recording keeps what was
+  sung as a draft.
+- Adding an existing audio file (checked by decoding it; at most 3 minutes and 40 MB).
+- Saved on this phone only (`local_bhajans` table + private `bhajans` folder). Rename, favourite, share the original
+  recording, delete, and removal with "Delete my data". My Bhajans with search and filters.
+- 16 styles and 18 instruments, "AI chooses the instruments", voice clean-up level, AI voice type and lyrics, all
+  saved with the recording. Four languages. Needs a NEW native build (microphone permission and the document picker).
+
+**What does NOT exist (do not describe as working):**
+- Making a song. Mode A (own voice with instruments) and Mode B (AI singing) need a studio worker (audio analysis,
+  accompaniment, mixing) and, for Mode B, a licensed AI singing provider. None is built or connected; the
+  "Make my bhajan" button is disabled and the screen says so. No provider was evaluated, no prices were verified
+  and no song was ever generated or listened to, so no quality or cost figure exists.
+- `supabase/migrations/20261208200000_mera_bhajan_studio.sql` holds the planned server tables (jobs state machine,
+  outputs, lyrics, quota, owner-only access). It is NOT applied or used by the app.
+- Not built: waveform of saved songs, stems/remix, notifications, uploads to a server, admin screens, the
+  "recommended styles" shelf on the home screen, melody-fidelity options (shown only when an engine really supports
+  them).
+- A recording is never sent anywhere. Before any upload exists, a consent screen and a privacy review are required.
+
+## Mera Bhajan generation, Phase 2 status (2026-12-09)
+
+See `docs/MERA_BHAJAN_PROVIDERS.md` (comparison, licences, costs) and `services/bhajan-worker/`.
+- **Mode A (own voice + instruments) runs for real on this laptop's CPU** (`python -m bhajan_worker.cli mode-a`).
+  It was only run on a SYNTHETIC test voice (no authorised real recording exists here) and **nobody has listened to
+  the result**. Instruments are procedurally synthesised, not real samples; expect them to sound simple. Free-tempo
+  singing gets no percussion. The tonic (Sa) estimate is unreliable on short tunes; the report flags it and a stated
+  tonic overrides it. Pitch correction and timing correction are NOT implemented (the voice is cleaned, not re-tuned).
+- **Mode B (AI singing) has NOT been run.** The ACE-Step 1.5 adapter and Modal deploy script are written from
+  documentation only and untested: no GPU here and no hosted endpoint. Melody preservation is unproven.
+- The Supabase migrations (`20261208200000`, `20261209100000`) are NOT applied anywhere and were not run against a
+  database. The mobile "Make my bhajan" button is NOT connected; nothing is uploaded; the consent screen is not built.
+- Not built: HTTP worker service, job runner loop calling `claim_bhajan_job`, Whisper/HeartTranscriptor lyric
+  transcription, Demucs separation, notifications, admin controls, cost accounting.
+
+### Mera Bhajan architecture update (2026-12-09, later)
+Supabase is the only backend; Modal is serverless compute only (ARCHITECTURE.md 2.4, docs/MERA_BHAJAN_DEPLOY.md).
+- Built and tested here: the Python job runner (claim, process, validate, upload, complete/fail, retries, cancel,
+  duplicate dispatch) against an in-memory Supabase stand-in: 9 tests pass.
+- Written but NOT RUN (no Supabase project/CLI, Deno, Postgres, Docker or Modal account here): the three SQL
+  migrations (they parse with a PostgreSQL parser, but were never executed, so RLS, storage policies, the
+  guard trigger and the worker functions are unproven), the Edge Functions `bhajan-generate` and `bhajan-sweep`
+  (TypeScript syntax-checked only), and the Modal apps for Mode A and Mode B.
+- The mobile app is still NOT connected: no upload, no consent screen, no Realtime status. The consent purpose
+  `bhajan_ai` exists only in the new server migration, not in the app's local consent ledger.
+- Realtime and signed URLs rely on Supabase behaviour that has not been exercised.
+
+### Mera Bhajan on Modal: first real run (2026-12-09)
+RAN on Modal (workspace chatgpt-miisco, CPU 2 cores / 4 GiB): the Mode A image builds (28 s) and the pipeline runs on the
+SYNTHETIC demo voice: 34.7 s for 40 s of audio, output checks ok (-16 LUFS, no clipping, accompaniment 14.8 dB under the
+voice), 1.2 MB MP3. Estimated compute about ₹0.1 (list price; not an invoice). Still NOT run: the Supabase-connected
+`modal_mode_a.py`/`modal_mode_b.py` apps, any GPU/ACE-Step run, and anything with a real recording. Correction: this
+Modal account shows only $1 (not $30) of free credit until a payment method is added; $1 covers roughly 50 short Mode B tests.
+
+### Mera Bhajan Phase 4 status (2026-12-10) — supersedes the older "not connected / not run" lines above where they conflict
+- **Executed (evidence):** the 4 Mera Bhajan migrations ran against the real production-labelled Supabase project inside a
+  transaction that cannot commit (`supabase/tests/bhajan_rollback_validation.sql`): 60 checks passed, 0 failed, and the
+  schema, row counts, policies, flags and migration list were identical before and after. The same checks plus 33 more
+  (real concurrent claims, lease/fencing, the real worker runner) pass on a local PostgreSQL 16. **Nothing is applied
+  permanently**; production needs the owner's explicit approval (docs/MERA_BHAJAN_DEPLOY.md has the diff, backup, rollback).
+- **Found by executing:** this project's default privileges give `anon`/`authenticated`/`service_role` TRUNCATE, REFERENCES,
+  TRIGGER and MAINTAIN on every new `public` table (TRUNCATE ignores row-level security). The new tables now revoke them.
+  The EXISTING tables have the same default grants; that is outside this change and left for the owner to decide.
+- **Backups:** `supabase backups list` shows no backup (`backups: []`, PITR off). The "recoverable backup before permanent
+  deployment" requirement is NOT satisfied yet.
+- **Not verified on the real stack (blocked on approval/secrets):** Edge Functions, Storage signed-URL expiry, Realtime,
+  the Modal worker against real Supabase, any real-recording run, Mode B inference, and the app on a device. The mobile
+  client (consent sheet, private upload with progress, request, Realtime + polling, restart recovery, cancel, retry, player,
+  share) is implemented and its flow is unit-tested against a fake backend (17 tests); it has NOT run against the real backend.
+  The XHR upload to a signed Storage URL (progress) is the least certain piece until a device test.
+- Generation stays OFF everywhere: server flags `bhajan.mode_a`, `bhajan.mode_b`, `bhajan.public` ship off and the allowlist
+  ships empty; the app additionally offers generation only in development/preview builds.
+- Mode A offers the app's 16 styles; the synthesiser renders tanpura, harmonium, bansuri, tabla, dholak, manjira, kartal,
+  mridangam and pakhawaj. Other instruments (sitar, sarangi, veena, santoor, violin, guitar, piano, bells, chorus) are listed
+  in the job report as `not_rendered`, not faked.
+- "Delete my data" removes the phone copies (recordings and songs). Server copies (private bucket files and rows) are not
+  deleted by it yet.
+- Modal: workspace `chatgpt-miisco`, billed cost $0.00; the smoke run consumed about $0.0028 of metered usage. The CLI does
+  not expose the plan name or credit balance (dashboard only). No payment method was added and no plan was changed.
+
+### Mera Bhajan: backup, privilege audit, Mode B preparation (2026-12-10, later)
+- A read-only logical backup of production was taken and restore-tested in an isolated local PostgreSQL (34 files, checksums,
+  row counts, per-table hashes and 5 catalog families all match). It is NOT a managed/PITR backup, contains no Storage file bytes
+  (there were none), and is stored outside the repo. Details: docs/MERA_BHAJAN_DEPLOY.md section 2.
+- Existing-table privilege audit: docs/DB_PRIVILEGE_AUDIT_2026-12-10.md (low today, latent hazard). Remediation is proposed there,
+  NOT applied, and is separate from Mera Bhajan.
+- ACE-Step adapter corrected to the documented API (status 0/1/2, `result` JSON string, `file` is a ready `/v1/audio?...` path,
+  `batch_size` 1, `use_random_seed`, `audio_format` wav, default checkpoint `acestep-v15-turbo` with 8 steps). Still NOT run against a
+  real server. Model card says `license: mit` and "commercial purposes"; that sentence is a card statement, not a licence term, and
+  no download size is published. The README states VRAM as "less than 4GB"; larger checkpoints need more, so measure on the L4.
+
+### Mera Bhajan deployed to production (2026-12-10)
+Applied with the owner's explicit approval after a refreshed, restore-tested backup and a 60/60 rollback validation: the 4
+migrations (flags OFF, allowlist empty, 3 private-storage policies, new tables carry no TRUNCATE/REFERENCES/TRIGGER grants).
+Edge Functions `bhajan-generate` (JWT on) and `bhajan-sweep` (secret header) are deployed; Modal Mode A is deployed and its trigger
+authenticates (401 without or with a wrong secret, 400 for a bad job id, 200 for a valid one). The recovery sweep runs from a Modal
+scheduled function (validated once, not yet scheduled). Until the owner saves the real Supabase worker key, the Modal secret
+`mera-bhajan-supabase` holds a PLACEHOLDER and the worker cannot authenticate to Supabase (jobs would fail). No generation has been
+run; no real recording was accessed.

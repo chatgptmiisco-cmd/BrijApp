@@ -111,14 +111,16 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-sqlite',
     'expo-secure-store',
     // --- Native modules for the remaining modules (added 2026-11-27, owner-approved). Least privilege:
-    // none of them asks for the microphone, and push (remote) notifications are NOT enabled yet.
+    // only Mera Bhajan asks for the microphone (while recording), and push (remote) notifications are NOT enabled yet.
     [
       // Brij Shravan: story playback only (no recording). Background playback keeps audio going with
       // the screen locked and lets lock-screen controls work.
       'expo-audio',
       {
-        microphonePermission: false,
-        recordAudioAndroid: false,
+        // Mera Bhajan records the person's own singing, only while they press Record.
+        microphonePermission:
+          'Mera Brij uses the microphone only while you record your own bhajan. Recordings stay on this phone unless you choose to make a song from them.',
+        recordAudioAndroid: true,
         enableBackgroundPlayback: true,
         enableBackgroundRecording: false,
       },

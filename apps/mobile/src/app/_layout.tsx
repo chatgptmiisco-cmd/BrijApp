@@ -11,6 +11,7 @@ import { envResult } from '@/core/config/env';
 import '@/core/location/location-task'; // registers the background task at module scope
 import { presenceService } from '@/core/presence/presence-service';
 import { createLogger } from '@/core/telemetry/logger';
+import { bhajanEngine } from '@/features/bhajan/bhajan-runtime';
 import { yatraRecorder } from '@/features/yatra/yatra-recorder';
 import '@/i18n';
 import { useConsentStore } from '@/stores/consent-store';
@@ -61,6 +62,8 @@ function AppRoot() {
   const ownerKind = useIdentityStore((s) => s.kind);
   useEffect(() => {
     if (ownerKind !== 'account' || !ownerId) return undefined;
+    // Mera Bhajan: pick unfinished song requests back up after a restart (a no-op when there are none).
+    void bhajanEngine.resume(ownerId);
     return startCloudSyncLoop();
   }, [ownerKind, ownerId]);
 
@@ -151,6 +154,7 @@ function RootStack() {
         <Stack.Screen name="sankalp" />
         <Stack.Screen name="journey" />
         <Stack.Screen name="seva" />
+        <Stack.Screen name="bhajan" />
         <Stack.Screen name="settings" />
         <Stack.Screen name="nearby" />
         <Stack.Screen name="brij-towns" />
