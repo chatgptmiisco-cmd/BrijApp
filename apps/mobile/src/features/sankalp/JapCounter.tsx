@@ -38,6 +38,7 @@ import {
   type JapMotif,
   type JapName,
 } from './jap-names';
+import { JapSoundControls, useJapSound } from './JapSoundControls';
 import { MalaRing } from './MalaRing';
 import { completedMala, malaProgress } from './sankalp-logic';
 
@@ -138,7 +139,8 @@ interface JapCounterProps {
  * the big round button shows that name with a soft glow; each tap sends a ring outwards and floats the name and a
  * small shape up. Every tap is applied instantly and appended to the durable ledger (serialised, in order); if a
  * write fails the count is rolled back and the user is told, so the number on screen is never one that was not
- * saved. All motion stops when the phone's "remove animations" setting is on. No sound, no forced vibration.
+ * saved. All motion stops when the phone's "remove animations" setting is on. Each tap says the name once (the person's own
+ * recording or the phone's voice; can be switched off); no forced vibration.
  */
 export function JapCounter({ goalId, goalTitle, total, lifetime, disabled }: JapCounterProps) {
   const { t } = useTranslation();
@@ -149,6 +151,7 @@ export function JapCounter({ goalId, goalTitle, total, lifetime, disabled }: Jap
   const undoLast = useSankalpStore((s) => s.undoLast);
   const { reduced, spring } = useMotion();
   const { name, choose } = useJapName(goalId, goalTitle);
+  const sound = useJapSound(name);
 
   const [celebrate, setCelebrate] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -191,6 +194,7 @@ export function JapCounter({ goalId, goalTitle, total, lifetime, disabled }: Jap
 
   const onTap = () => {
     haptic.light();
+    sound.play();
     if (!reduced) {
       tap.set(0);
       tap.set(withTiming(1, { duration: 1400, easing: Easing.out(Easing.quad) }));
@@ -338,6 +342,8 @@ export function JapCounter({ goalId, goalTitle, total, lifetime, disabled }: Jap
         <View style={[styles.divider, { backgroundColor: colors.separator }]} />
         <Stat value={lifetime} label={t('sankalp.statLifetime')} />
       </View>
+
+      <JapSoundControls name={name} sound={sound} disabled={disabled} />
 
       <PressableScale
         onPress={() => {

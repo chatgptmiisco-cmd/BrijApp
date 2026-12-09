@@ -34,8 +34,8 @@ const APP_ENV = resolveAppEnv(process.env.EXPO_PUBLIC_APP_ENV, process.env.EAS_B
  * read from any environment variable or .env file: EAS CLI reads them from this file to find the project.
  * Find them with `npx eas-cli project:info`. The app `slug` must match the EAS project slug.
  */
-const EAS_PROJECT_ID = 'ec4da5c6-95ef-4fb7-bbfb-d370a34231f4';
-const EAS_OWNER = 'miiscoapp';
+const EAS_PROJECT_ID = 'f7052a97-0191-416b-8fec-f2f82578129d';
+const EAS_OWNER = 'miiscolab';
 
 const CAMERA_PURPOSE =
   'Mera Brij uses the camera only to scan an official check-in QR code at a place you visit.';
@@ -103,13 +103,21 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
           'Mera Brij uses your location while you record a journey, and, only if you turn on "Nearby places and distance" in Profile, all the time, also when the app is closed, to add up the distance you cover and suggest places in the town you are in.',
         locationWhenInUsePermission:
           'Mera Brij uses your location while you record a journey, to measure distance.',
+        // Legacy iOS key, same promise as above (otherwise iOS shows a generic placeholder).
+        locationAlwaysPermission:
+          'Mera Brij uses your location while you record a journey and, only if you turn on "Nearby places and distance" in Profile, also when the app is closed.',
+        // Not used: no step counting or motion sensing, so no motion prompt/permission.
+        motionUsagePermission: false,
+        locationFullAccuracyPermission:
+          'Mera Brij uses your precise location to measure the distance you walk and to check in at the right place.',
         isIosBackgroundLocationEnabled: true,
         isAndroidBackgroundLocationEnabled: true,
         isAndroidForegroundServiceEnabled: true,
       },
     ],
     'expo-sqlite',
-    'expo-secure-store',
+    // Stores the sign-in session. No biometric lock is used, so no Face ID permission is declared.
+    ['expo-secure-store', { faceIDPermission: false }],
     // --- Native modules for the remaining modules (added 2026-11-27, owner-approved). Least privilege:
     // only Mera Bhajan asks for the microphone (while recording), and push (remote) notifications are NOT enabled yet.
     [
@@ -134,7 +142,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         // Must match expo-camera below: if the picker plugin REMOVED the camera permission, QR scanning
         // could never ask for it. The picker is only ever used for the photo library, never the camera.
         cameraPermission: CAMERA_PURPOSE,
-        microphonePermission: false,
+        // NOT false: `false` makes this plugin BLOCK android.permission.RECORD_AUDIO in the merged manifest
+        // (tools:node="remove"), which overrides expo-audio and left Mera Bhajan with no microphone permission.
+        // The picker never records video/audio; this only keeps the permission that Mera Bhajan needs.
+        microphonePermission:
+          'Mera Brij uses the microphone only while you record your own bhajan. Recordings stay on this phone unless you choose to make a song from them.',
       },
     ],
     [
