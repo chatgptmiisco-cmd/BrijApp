@@ -1,0 +1,2765 @@
+[
+{
+"target_id": "DOC-1243",
+"target_type": "documented_place_no_coordinates",
+"name": "Rajgarh old town and temples",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Rajgarh",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:31",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 163",
+"claim_class": "historical_record",
+"place_printed": "Rajgarh old town and temples",
+"settlement": "Rajgarh",
+"text": "Powlett says old Rajgarh stood half a mile east of the present town, founded by Raja Bagh Singh Bargujar in S. 202, and the present town grew under the fort Partap Singh built about 100 years earlier; temples and a Dadupanthi monastery are noted.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Date \"S. 202\" as printed; OCR uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1244",
+"target_type": "documented_place_no_coordinates",
+"name": "Rajgarh temples and Dadupanthi monastery",
+"name_hi": "",
+"category": "temple",
+"area": "Rajgarh",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:32",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 163",
+"claim_class": "historical_record",
+"place_printed": "Rajgarh temples and Dadupanthi monastery",
+"settlement": "Rajgarh",
+"text": "Powlett notes the palace frescoes in the Rajgarh fort, temples worthy of note, and a wealthy monastery of Dadupanthis whose monks receive mendicants hospitably.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1245",
+"target_type": "documented_place_no_coordinates",
+"name": "Balwant Singh palace, fort and dam at Tijara",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Tijara",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:34",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 132",
+"claim_class": "historical_record",
+"place_printed": "Balwant Singh palace, fort and dam at Tijara",
+"settlement": "Tijara",
+"text": "Powlett says Balwant Singh (ruler of Tijara 1826-45) lived first in a palace beside the town, then began a fort on a hill east of the town with a masonry dam forming a lake, built partly from Alawalpur ruins and left unfinished at his death in 1845.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1826",
+"1845"
+],
+"builders_patrons": [
+"Balwant Singh"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1246",
+"target_type": "documented_place_no_coordinates",
+"name": "Tijara hills (Khanzada strongholds, hill road)",
+"name_hi": "",
+"category": "sacred_hill",
+"area": "Tijara",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:36",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 132",
+"claim_class": "historical_record",
+"place_printed": "Tijara hills (Khanzada strongholds, hill road)",
+"settlement": "Tijara",
+"text": "Powlett describes the Tijarah hills as a double range along the north-east border, under 1350 feet, once famous; a road along the flat summits joined Khanzada strongholds such as Indor and Kotila, with a causeway from Kotila by Dhakpuri.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1247",
+"target_type": "documented_place_no_coordinates",
+"name": "Shahbad (Khanzada tombs)",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Shahbad",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:37",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 133",
+"claim_class": "historical_record",
+"place_printed": "Shahbad (Khanzada tombs)",
+"settlement": "Shahbad",
+"text": "Shahbad, about two miles west of Tijara, has large tombs of its ancient Khanzada possessors and was founded by a Khanzada from Tijara.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Key line approximate."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1248",
+"target_type": "documented_place_no_coordinates",
+"name": "Bhindusi (Bhindihi) mosques, tomb and Salar ka makan",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Bhindusi",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:38",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 133",
+"claim_class": "historical_record",
+"place_printed": "Bhindusi (Bhindihi) mosques, tomb and Salar ka makan",
+"settlement": "Bhindusi",
+"text": "Powlett says Bhindusi (printed Bhindihi), seven miles from Tijara, has old mosques and a reputed old tomb, and on its border a Salar ka makan whose fakir brought a brick from Mecca a century earlier and was granted two villages.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Village name OCR \"Bhindihi\"/\"Bhindusi\"; confirm."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1249",
+"target_type": "documented_place_no_coordinates",
+"name": "Baghor and Malikpuri ruins",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Baghor",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:39",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 133",
+"claim_class": "historical_record",
+"place_printed": "Baghor and Malikpuri ruins",
+"settlement": "Baghor",
+"text": "Within the Baghor boundary, five miles south-east of Tijara, lie the ruins of the Khanzada stronghold Malikpuri, once important.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1250",
+"target_type": "documented_place_no_coordinates",
+"name": "Nimli (tomb, mosque, old masonry)",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Nimli",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:40",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 133",
+"claim_class": "historical_record",
+"place_printed": "Nimli (tomb, mosque, old masonry)",
+"settlement": "Nimli",
+"text": "Nimli, seven miles from Tijara on the Firozpur road, has a tomb, a mosque and many old masonry buildings and is the chief village of the Gorwal Meos.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1251",
+"target_type": "documented_place_no_coordinates",
+"name": "Sarehta (old mosque with Hindu pillars)",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Sarehta",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:41",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 134",
+"claim_class": "archaeological",
+"place_printed": "Sarehta (old mosque with Hindu pillars)",
+"settlement": "Sarehta",
+"text": "Powlett describes a curious old mosque at Sarehta, four miles east of Tijara, whose pillars appear to come from an older Hindu building and which has narrow tapering gateway bastions.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1252",
+"target_type": "documented_place_no_coordinates",
+"name": "Damdamma and Gehrol (ruined fortified town)",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Damdamma",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:42",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 134",
+"claim_class": "historical_record",
+"place_printed": "Damdamma and Gehrol (ruined fortified town)",
+"settlement": "Damdamma",
+"text": "Damdamma contains the ruins of a fortified town, Gehrol, once occupied by Khanzadas at the foot of the path to Kotila, with stone causeways on the path thought to be imperial works.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1253",
+"target_type": "documented_place_no_coordinates",
+"name": "Mandka (Saiyad village, half-built fort)",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Mandka",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:43",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 134",
+"claim_class": "historical_record",
+"place_printed": "Mandka (Saiyad village, half-built fort)",
+"settlement": "Mandka",
+"text": "Mandka, seven miles west of Tijara, is the only Saiyad village in the tahsil; Faizulla Khan Khanzada began a fort there, destroying twenty-two Saiyad havelis.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1254",
+"target_type": "documented_place_no_coordinates",
+"name": "Alasit old mosque, Tapokra",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Alasit",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:44",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 135",
+"claim_class": "historical_record",
+"place_printed": "Alasit old mosque, Tapokra",
+"settlement": "Alasit",
+"text": "Alasit, a mile south of Tapokra, is named for its old mosque, said to have been built by Pathans over 500 years earlier.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Key line approximate."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1255",
+"target_type": "documented_place_no_coordinates",
+"name": "Jewano mosque, fort and old dam",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Jewano",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:45",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 135",
+"claim_class": "historical_record",
+"place_printed": "Jewano mosque, fort and old dam",
+"settlement": "Jewano",
+"text": "Jewano, five miles north-east of Tapokra, has a mosque and Khanzada relics, a fort built by a Gasera Rajput, and the site of a great dam of 1753 swept away by a flood.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1753"
+],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1256",
+"target_type": "documented_place_no_coordinates",
+"name": "Bambohra mosque and Idgah",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Bambohra",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:46",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 137",
+"claim_class": "historical_record",
+"place_printed": "Bambohra mosque and Idgah",
+"settlement": "Bambohra",
+"text": "At Bambohra, on the pass road to Ulwur, the Dehli amil Kazi Haiyati built a mosque and Idgah, and his family still lived there.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "OCR \"Bambolira\" for Bambohra."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1257",
+"target_type": "documented_place_no_coordinates",
+"name": "Kishengarh fort (Suraj Mal), Kishaneswa and Bihariji temples",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Kishengarh (Kishangarh Bas)",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:47",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 137",
+"claim_class": "historical_record",
+"place_printed": "Kishengarh fort (Suraj Mal), Kishaneswa and Bihariji temples",
+"settlement": "Kishengarh (Kishangarh Bas)",
+"text": "Powlett says Suraj Mal began Kishengarh fort in S. 1805 (A.D. 1748); his officer Kishen Singh built a small lingam temple called Kishaneswa near the moat, and a Bihariji temple was built and endowed inside the fort, with earthen outer and masonry inner ramparts.",
+"quote": "",
+"entities": {
+"deities": [
+"Bihariji"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1748"
+],
+"builders_patrons": [
+"Suraj Mal",
+"Kishen Singh"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1258",
+"target_type": "documented_place_no_coordinates",
+"name": "Kishaneswa and Bihariji temples, Kishengarh",
+"name_hi": "",
+"category": "temple",
+"area": "Kishengarh",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:48",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 137",
+"claim_class": "historical_record",
+"place_printed": "Kishaneswa and Bihariji temples, Kishengarh",
+"settlement": "Kishengarh",
+"text": "Powlett records a lingam temple called Kishaneswa built near the proposed moat of Kishengarh, and a temple to Bihariji endowed within the fort.",
+"quote": "",
+"entities": {
+"deities": [
+"Shiva",
+"Bihariji"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1259",
+"target_type": "documented_place_no_coordinates",
+"name": "Muradganj and Mughal tombs, Kishengarh",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Kishengarh",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:49",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 137",
+"claim_class": "historical_record",
+"place_printed": "Muradganj and Mughal tombs, Kishengarh",
+"settlement": "Kishengarh",
+"text": "Powlett says the Mughals Mirza Murad Beg and Abdulla Beg held Kishengarh from 1769 for sixteen years, built the ruined bazaar Muradganj, and two of their tombs remain; their battery stood on Tankaheri hill.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1769"
+],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1260",
+"target_type": "documented_place_no_coordinates",
+"name": "Ghasaoli fort and Govindgarh fort",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Govindgarh",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:50",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 143",
+"claim_class": "historical_record",
+"place_printed": "Ghasaoli fort and Govindgarh fort",
+"settlement": "Govindgarh",
+"text": "Powlett says Nawab Zulfikar Khan's Khanzada seat, the fort of Ghasaoli, was destroyed about 1803 and became a grass preserve, and that Bakhtawar Singh built the present Govindgarh fort in S. 1862, remarkable for its moat.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1803",
+"1805"
+],
+"builders_patrons": []
+},
+"conflict_note": "Page 143 reconstructed from nearest markers (142, 144)."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1261",
+"target_type": "documented_place_no_coordinates",
+"name": "Mandan Hindu shrine and slate fort",
+"name_hi": "",
+"category": "temple",
+"area": "Mandan",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:51",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 142",
+"claim_class": "historical_record",
+"place_printed": "Mandan Hindu shrine and slate fort",
+"settlement": "Mandan",
+"text": "Mandan, sixteen miles north-east of Bahror, has a fort of slate on the hill above and a Hindu shrine conspicuous above the town.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1262",
+"target_type": "documented_place_no_coordinates",
+"name": "Mata sati chhattri and well, Ramgarh",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Ramgarh",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:52",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 145",
+"claim_class": "historical_record",
+"place_printed": "Mata sati chhattri and well, Ramgarh",
+"settlement": "Ramgarh",
+"text": "Powlett says a chhattri and well south of Ramgarh town, called maha sati, mark where Jodhi ji, widow of Padam Singh, became sati.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Name \"mdha satti\" read as maha sati."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1263",
+"target_type": "documented_place_no_coordinates",
+"name": "Alaora tank and twelve-pillared tomb",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Alaora",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:53",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 145",
+"claim_class": "historical_record",
+"place_printed": "Alaora tank and twelve-pillared tomb",
+"settlement": "Alaora",
+"text": "Near Alaora, four miles east of Ramgarh, lie a once-fine tank said to have been made by a Rani and the ruins of an elegant twelve-pillared Musalman tomb praised in a local song.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "OCR \"Aldora\"/\"Alaora\"."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1264",
+"target_type": "documented_place_no_coordinates",
+"name": "Nogawan dargah",
+"name_hi": "",
+"category": "temple",
+"area": "Nogawan",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:54",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 153",
+"claim_class": "historical_record",
+"place_printed": "Nogawan dargah",
+"settlement": "Nogawan",
+"text": "Nogawan, seven miles north-east of Ramgarh, has fallen columns and old gardens and a dargah to the west said to be as old as the Ajmer dargah, plus a small Raj fort.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1265",
+"target_type": "documented_place_no_coordinates",
+"name": "Bakhtawar Singh cenotaph, Alwar",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Alwar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:55",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 156",
+"claim_class": "historical_record",
+"place_printed": "Bakhtawar Singh cenotaph, Alwar",
+"settlement": "Alwar",
+"text": "Powlett says the cenotaph of Maharao Raja Bakhtawar Singh under the fort is a fine specimen of the foliated arch style, praised by Fergusson as an agreeable group of domes and pavilions.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Bakhtawar Singh"
+]
+},
+"conflict_note": "modern_name_guess is a hint only (the Moosi Maharani cenotaph is a different monument; confirm)."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1266",
+"target_type": "documented_place_no_coordinates",
+"name": "Old mosques and Bhikan shrine, Alwar",
+"name_hi": "",
+"category": "temple",
+"area": "Alwar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:56",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 156",
+"claim_class": "historical_record",
+"place_printed": "Old mosques and Bhikan shrine, Alwar",
+"settlement": "Alwar",
+"text": "Powlett lists several old inscribed mosques in Alwar, the largest near the palace gate dated H. 969 and used as a store-house, and the city's chief Musalman shrine, of Bhikan, said to have been killed in battle under Kutbuddin Aibak.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1267",
+"target_type": "documented_place_no_coordinates",
+"name": "Fatah Jhang tomb, Alwar",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Alwar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:57",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 156",
+"claim_class": "historical_record",
+"place_printed": "Fatah Jhang tomb, Alwar",
+"settlement": "Alwar",
+"text": "Powlett describes a fine Musalman tomb of A.D. 1547 near the station on the Bhartpur road called Fatah Jhang's, with a conspicuous dome.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1547"
+],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1268",
+"target_type": "documented_place_no_coordinates",
+"name": "Bahadarpur Jain temple and fort",
+"name_hi": "",
+"category": "temple",
+"area": "Bahadarpur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:58",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 157",
+"claim_class": "archaeological",
+"place_printed": "Bahadarpur Jain temple and fort",
+"settlement": "Bahadarpur",
+"text": "Powlett says Bahadarpur, eleven miles north-east of Ulwur, once held fine houses with temples and tombs; a Jain temple has a Hindi inscription and a well an Arabic one, neither deciphered, and a fort on a rock stands near.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1269",
+"target_type": "documented_place_no_coordinates",
+"name": "Talbirich hot springs and Shekhawat cenotaphs",
+"name_hi": "",
+"category": "kund_sarovar",
+"area": "Talbirich",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:59",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 160",
+"claim_class": "historical_record",
+"place_printed": "Talbirich hot springs and Shekhawat cenotaphs",
+"settlement": "Talbirich",
+"text": "Powlett says Talbirich (Tal Brich), five miles east of Narainpur, has hot springs flowing into bathing tanks with reputed medicinal virtues, a wood of tal trees, and cenotaphs of Shekhawat Thakurs near the tank.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Place name read from OCR \"Tdlbirich\"; the name line is garbled."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1270",
+"target_type": "documented_place_no_coordinates",
+"name": "Taldo tank and ancient temple remains",
+"name_hi": "",
+"category": "kund_sarovar",
+"area": "Taldo",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:60",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 164",
+"claim_class": "tradition",
+"place_printed": "Taldo tank and ancient temple remains",
+"settlement": "Taldo",
+"text": "Powlett says an ancient temple with a half-effaced inscription stands in ruins on the Taldo tank, and a legend holds that the water turned blood red until a Bargujar proprietor entombed his son and daughter-in-law beneath it.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1271",
+"target_type": "documented_place_no_coordinates",
+"name": "Kankwari Mahadeo temple and Chauburja",
+"name_hi": "",
+"category": "temple",
+"area": "Kankwari",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:61",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 165",
+"claim_class": "tradition",
+"place_printed": "Kankwari Mahadeo temple and Chauburja",
+"settlement": "Kankwari",
+"text": "At Kankwari a Mahadeo temple at the foot of a hill with a square Chauburja outwork is said to be 1700 years old.",
+"quote": "",
+"entities": {
+"deities": [
+"Mahadeo"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1272",
+"target_type": "documented_place_no_coordinates",
+"name": "Ajabgarh Saraogi and Jagannath temples; Som Sagar",
+"name_hi": "",
+"category": "temple",
+"area": "Ajabgarh",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:62",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 168",
+"claim_class": "historical_record",
+"place_printed": "Ajabgarh Saraogi and Jagannath temples; Som Sagar",
+"settlement": "Ajabgarh",
+"text": "Powlett calls two temples at Ajabgarh, one of the Saraogis and one of Jagannath, famous, and records a Persian dam inscription of S. 1654 (H. 1038) at the nearby Som Sagar lakelet asking Hindus and Musalmans not to disturb living things.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1597"
+],
+"builders_patrons": []
+},
+"conflict_note": "Date S. 1654 / H. 1038 as printed."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1273",
+"target_type": "documented_place_no_coordinates",
+"name": "Baldeogarh fort and hot springs",
+"name_hi": "",
+"category": "temple",
+"area": "Baldeogarh",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:63",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 168",
+"claim_class": "historical_record",
+"place_printed": "Baldeogarh fort and hot springs",
+"settlement": "Baldeogarh",
+"text": "Baldeogarh is said to be named after the temple of Baldeo; Partap Singh founded the fort about S. 1830, and about four miles west are hot springs of reputed healing power where a fair to Narain is held.",
+"quote": "",
+"entities": {
+"deities": [
+"Baldeo",
+"Narain"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1274",
+"target_type": "documented_place_no_coordinates",
+"name": "Partapgarh fairs to Devi and Narsinghji",
+"name_hi": "",
+"category": "other_documented",
+"area": "Partapgarh",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:64",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 169",
+"claim_class": "local_practice",
+"place_printed": "Partapgarh fairs to Devi and Narsinghji",
+"settlement": "Partapgarh",
+"text": "Partapgarh, founded about S. 1832, holds Baisakh fairs to Devi and Narsinghji, and has a fort on a conical hill above the town.",
+"quote": "",
+"entities": {
+"deities": [
+"Devi",
+"Narsinghji"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1275",
+"target_type": "documented_place_no_coordinates",
+"name": "Bhim Tila, Akos",
+"name_hi": "",
+"category": "sacred_hill",
+"area": "Akos",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_mathura_1911_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_mathura_1911_p2:2",
+"src": "gaz_mathura_1911_p2",
+"loc": "p. 226",
+"claim_class": "archaeological",
+"place_printed": "Bhim Tila, Akos",
+"settlement": "Akos",
+"text": "Near the village of Akos on the Jumna lies a curious hill called Bhim Tila; the Gazetteer says no more about it.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Probably a mound; Gazetteer gives no description."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1276",
+"target_type": "documented_place_no_coordinates",
+"name": "Majhoi sati tombs and Hebi fairs",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Majhoi",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_mathura_1911_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_mathura_1911_p2:56",
+"src": "gaz_mathura_1911_p2",
+"loc": "p. 281",
+"claim_class": "local_practice",
+"place_printed": "Majhoi sati tombs and Hebi fairs",
+"settlement": "Majhoi",
+"text": "Majhoi has two old sati tombs, and two small fairs are held in honour of Hebi on the eighth of the light half of Chait and of Kuar.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Hebi mela (Chait, Kuar)"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Page inferred from sequence (between Mahaban and Mat entries); Hebi not otherwise identified."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1277",
+"target_type": "documented_place_no_coordinates",
+"name": "Kanjauli sarai and temples",
+"name_hi": "",
+"category": "other_documented",
+"area": "Kanjauli",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_mathura_1911_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_mathura_1911_p2:62",
+"src": "gaz_mathura_1911_p2",
+"loc": "p. 268",
+"claim_class": "historical_record",
+"place_printed": "Kanjauli sarai and temples",
+"settlement": "Kanjauli",
+"text": "Kanjauli has an old sarai, a ruined indigo factory and two small temples.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Page approximate (inferred from adjacent entries)."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1278",
+"target_type": "documented_place_no_coordinates",
+"name": "Raya name and Awa chhatris",
+"name_hi": "",
+"category": "other_documented",
+"area": "Raya",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_mathura_1911_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_mathura_1911_p2:74",
+"src": "gaz_mathura_1911_p2",
+"loc": "p. 322-323",
+"claim_class": "historical_record",
+"place_printed": "Raya name and Awa chhatris",
+"settlement": "Raya",
+"text": "Raya (Ral in the text) is said to be named from a battle (rar) of Krishna; in a garden outside the town are three chhatris to ancestors of the Raja of Awa and the large mud fort built by Debi Singh.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "\"Ral\" is OCR/printing for Raya per entry context; doubtful."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1279",
+"target_type": "documented_place_no_coordinates",
+"name": "Ras Lila troupes and rasdharis, Banjatra",
+"name_hi": "",
+"category": "other_documented",
+"area": "Karahla / Pisayo",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_mathura_1911_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_mathura_1911_p2:149",
+"src": "gaz_mathura_1911_p2",
+"loc": "p. 98",
+"claim_class": "local_practice",
+"place_printed": "Ras Lila troupes and rasdharis, Banjatra",
+"settlement": "Karahla / Pisayo",
+"text": "During the Banjatra a series of melas with Ras Lila is held at the different woods, arranged by a class of Brahmans (rasdharis) living chiefly in Karahla and Pisayo, funded by a wealthy individual and organised by the local Gosain.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Ras Lila"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1280",
+"target_type": "documented_place_no_coordinates",
+"name": "Giroi temples of Jugal Kishor and Murli Manohar",
+"name_hi": "",
+"category": "temple",
+"area": "Giroi",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_atkinson_1884"
+],
+"claims": [
+{
+"claim_id": "gaz_atkinson_1884:19",
+"src": "gaz_atkinson_1884",
+"loc": "p. 188",
+"claim_class": "historical_record",
+"place_printed": "Giroi temples of Jugal Kishor and Murli Manohar",
+"settlement": "Giroi",
+"text": "Giroi has two temples, of Jugal Kishor and of Murli Manohar.",
+"quote": "",
+"entities": {
+"deities": [
+"Jugal Kishor",
+"Murli Manohar"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1281",
+"target_type": "documented_place_no_coordinates",
+"name": "Lakshmi Narayan temple and lake, Hatana",
+"name_hi": "",
+"category": "temple",
+"area": "Hatana",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_atkinson_1884"
+],
+"claims": [
+{
+"claim_id": "gaz_atkinson_1884:21",
+"src": "gaz_atkinson_1884",
+"loc": "p. 190",
+"claim_class": "historical_record",
+"place_printed": "Lakshmi Narayan temple and lake, Hatana",
+"settlement": "Hatana",
+"text": "Hathana has a large temple of local celebrity to Lakshmi Narayan on the margin of an extensive lake with masonry ghats.",
+"quote": "",
+"entities": {
+"deities": [
+"Lakshmi Narayan"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1282",
+"target_type": "documented_place_no_coordinates",
+"name": "Kursanda temples",
+"name_hi": "",
+"category": "other_documented",
+"area": "Kursanda",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_atkinson_1884"
+],
+"claims": [
+{
+"claim_id": "gaz_atkinson_1884:26",
+"src": "gaz_atkinson_1884",
+"loc": "p. 197",
+"claim_class": "historical_record",
+"place_printed": "Kursanda temples",
+"settlement": "Kursanda",
+"text": "Kursanda has four small temples; it was settled by a Jat, Piran Chand, who gave land to his family priest Chandu Panda.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1283",
+"target_type": "documented_place_no_coordinates",
+"name": "Ral chhatris and tank",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Ral",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_atkinson_1884"
+],
+"claims": [
+{
+"claim_id": "gaz_atkinson_1884:48",
+"src": "gaz_atkinson_1884",
+"loc": "p. 222",
+"claim_class": "historical_record",
+"place_printed": "Ral chhatris and tank",
+"settlement": "Ral",
+"text": "Ral has three cenotaphs to ancestors Maha Singh, Gopal Singh and Devi Singh, and the remains of a fort and masonry tank built by Devi Singh; the name is said to come from a battle (rar) of Krishna.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [
+"Krishna battle"
+],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Ral is a separate heading in Atkinson (small town in the north of tahsil Muttra)."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1284",
+"target_type": "documented_place_no_coordinates",
+"name": "Rasulpur rest-house, tank and Baladeva temple",
+"name_hi": "",
+"category": "other_documented",
+"area": "Rasulpur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_atkinson_1884"
+],
+"claims": [
+{
+"claim_id": "gaz_atkinson_1884:49",
+"src": "gaz_atkinson_1884",
+"loc": "p. 222",
+"claim_class": "historical_record",
+"place_printed": "Rasulpur rest-house, tank and Baladeva temple",
+"settlement": "Rasulpur",
+"text": "Rasulpur's principal buildings are a dharamsala by Narayan Das Bohra, a masonry tank by Ram Das Bairagi and a Baladeva temple founded by a Jat zamindar.",
+"quote": "",
+"entities": {
+"deities": [
+"Baladeva"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1285",
+"target_type": "documented_place_no_coordinates",
+"name": "Bhumiya shrines of Gurgaon villages",
+"name_hi": "",
+"category": "other_documented",
+"area": "Gurgaon district villages",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_gurgaon_1884_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_gurgaon_1884_p2:1",
+"src": "gaz_gurgaon_1884_p2",
+"loc": "p. 41",
+"claim_class": "local_practice",
+"place_printed": "Bhumiya shrines of Gurgaon villages",
+"settlement": "Gurgaon district villages",
+"text": "The Gazetteer says most Hindu and many Meo villages have under a shade tree a small masonry platform, the shrine of the Bhumiya or local deity, usually a founder of the village, with offerings on the Chaudash (14th) of the month.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1286",
+"target_type": "documented_place_no_coordinates",
+"name": "Chanwand (Khera Deota) shrines",
+"name_hi": "",
+"category": "other_documented",
+"area": "Gurgaon district villages",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_gurgaon_1884_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_gurgaon_1884_p2:2",
+"src": "gaz_gurgaon_1884_p2",
+"loc": "p. 41",
+"claim_class": "local_practice",
+"place_printed": "Chanwand (Khera Deota) shrines",
+"settlement": "Gurgaon district villages",
+"text": "A second village deity, the Chanwand or Khera Deota, sometimes called the wife of the Bhumiya, has its own shrine in many villages and is worshipped on Sunday.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1287",
+"target_type": "documented_place_no_coordinates",
+"name": "Pita shrines near tanks",
+"name_hi": "",
+"category": "other_documented",
+"area": "Gurgaon district villages",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_gurgaon_1884_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_gurgaon_1884_p2:4",
+"src": "gaz_gurgaon_1884_p2",
+"loc": "p. 41",
+"claim_class": "local_practice",
+"place_printed": "Pita shrines near tanks",
+"settlement": "Gurgaon district villages",
+"text": "Small chulha-like shrines to the spirits (pita) of young men who died childless are built near village tanks, and a possessed person may reveal the spirit's will (khelan).",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1288",
+"target_type": "documented_place_no_coordinates",
+"name": "Paththarwali shrines and Nagarkot (Jwalamukhi) journey",
+"name_hi": "",
+"category": "other_documented",
+"area": "Gurgaon district villages",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_gurgaon_1884_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_gurgaon_1884_p2:5",
+"src": "gaz_gurgaon_1884_p2",
+"loc": "p. 42",
+"claim_class": "local_practice",
+"place_printed": "Paththarwali shrines and Nagarkot (Jwalamukhi) journey",
+"settlement": "Gurgaon district villages",
+"text": "Shrines called Paththarwali are found in some villages; a person who recovered after putting on the cord of Devi must journey to Nagarkot or Jwala Mukhi in Kangra while his household worships the Paththarwali.",
+"quote": "",
+"entities": {
+"deities": [
+"Devi"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Nagarkot/Jwalamukhi lies in Himachal, outside the study region."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1289",
+"target_type": "documented_place_no_coordinates",
+"name": "Gujarni sati shrine, Rojka Gujar",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Rojka Gujar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_gurgaon_1884_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_gurgaon_1884_p2:6",
+"src": "gaz_gurgaon_1884_p2",
+"loc": "p. 42",
+"claim_class": "local_practice",
+"place_printed": "Gujarni sati shrine, Rojka Gujar",
+"settlement": "Rojka Gujar",
+"text": "At Rojka Gujar a shrine of a Gujarni sati is the patroness of the village Brahmin priests, who are fed at her shrine on the first day of the moon.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1290",
+"target_type": "documented_place_no_coordinates",
+"name": "Budhera Wednesday fair",
+"name_hi": "",
+"category": "other_documented",
+"area": "Budhera",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_gurgaon_1884_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_gurgaon_1884_p2:10",
+"src": "gaz_gurgaon_1884_p2",
+"loc": "p. 45",
+"claim_class": "local_practice",
+"place_printed": "Budhera Wednesday fair",
+"settlement": "Budhera",
+"text": "A small fair is held at Budhera on Wednesdays in Chait.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Budhera mela (Wednesdays in Chait)"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1291",
+"target_type": "documented_place_no_coordinates",
+"name": "Palla fair",
+"name_hi": "",
+"category": "other_documented",
+"area": "Palla",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_gurgaon_1884_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_gurgaon_1884_p2:12",
+"src": "gaz_gurgaon_1884_p2",
+"loc": "p. 45",
+"claim_class": "local_practice",
+"place_printed": "Palla fair",
+"settlement": "Palla",
+"text": "A fair is held at Palla (Nuh tahsil) from the 24th to 27th of Jamadi-ul-awwal.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Palla mela (Jamadi-ul-awwal)"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1292",
+"target_type": "documented_place_no_coordinates",
+"name": "Nuh Ramzan fair",
+"name_hi": "",
+"category": "other_documented",
+"area": "Nuh",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_gurgaon_1884_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_gurgaon_1884_p2:13",
+"src": "gaz_gurgaon_1884_p2",
+"loc": "p. 45",
+"claim_class": "local_practice",
+"place_printed": "Nuh Ramzan fair",
+"settlement": "Nuh",
+"text": "A fair is held at Nuh on the 10th of Ramzan.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Nuh mela (10 Ramzan)"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1293",
+"target_type": "documented_place_no_coordinates",
+"name": "Nalhar fair",
+"name_hi": "",
+"category": "other_documented",
+"area": "Nalhar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_gurgaon_1884_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_gurgaon_1884_p2:15",
+"src": "gaz_gurgaon_1884_p2",
+"loc": "p. 45",
+"claim_class": "local_practice",
+"place_printed": "Nalhar fair",
+"settlement": "Nalhar",
+"text": "A fair is held at Nalhar on the 14th Phagan.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Nalhar mela (14 Phagan)"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Nalhar Mahadev temple (Nuh) is a known site today; the Gazetteer names no deity."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1294",
+"target_type": "documented_place_no_coordinates",
+"name": "Sudmi fair",
+"name_hi": "",
+"category": "other_documented",
+"area": "Sudmi",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_gurgaon_1884_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_gurgaon_1884_p2:16",
+"src": "gaz_gurgaon_1884_p2",
+"loc": "p. 45",
+"claim_class": "local_practice",
+"place_printed": "Sudmi fair",
+"settlement": "Sudmi",
+"text": "A fair is held at \"Sudmi\" at the full moon of Katak.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"mela (Katak purnima)"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Name uncertain (OCR \"Sudmi\")."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1295",
+"target_type": "documented_place_no_coordinates",
+"name": "Tank of Rao Tej Singh fair, Rewari",
+"name_hi": "",
+"category": "kund_sarovar",
+"area": "Rewari",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_gurgaon_1884_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_gurgaon_1884_p2:21",
+"src": "gaz_gurgaon_1884_p2",
+"loc": "p. 45",
+"claim_class": "local_practice",
+"place_printed": "Tank of Rao Tej Singh fair, Rewari",
+"settlement": "Rewari",
+"text": "A fair is held at the tank of Rao Tej Singh in Rewari on the 18th of Sawan.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Rewari tank mela (18 Sawan)"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1296",
+"target_type": "documented_place_no_coordinates",
+"name": "Rao Tej Singh tank and temples, Rewari",
+"name_hi": "",
+"category": "kund_sarovar",
+"area": "Rewari",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_gurgaon_1884_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_gurgaon_1884_p2:25",
+"src": "gaz_gurgaon_1884_p2",
+"loc": "p. 147",
+"claim_class": "historical_record",
+"place_printed": "Rao Tej Singh tank and temples, Rewari",
+"settlement": "Rewari",
+"text": "On the south-west side of Rewari, near the circular drive, is a handsome tank built by Rao Tej Singh with temples, bathing places for men and women, stone stairs, old pipal trees and a public garden.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Rao Tej Singh (Ahir)"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1297",
+"target_type": "documented_place_no_coordinates",
+"name": "Tank with mausolea near Rewari station",
+"name_hi": "",
+"category": "kund_sarovar",
+"area": "Rewari",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_gurgaon_1884_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_gurgaon_1884_p2:26",
+"src": "gaz_gurgaon_1884_p2",
+"loc": "p. 147",
+"claim_class": "historical_record",
+"place_printed": "Tank with mausolea near Rewari station",
+"settlement": "Rewari",
+"text": "Another picturesque tank with handsome mausolea round it lies on the same road near the railway station, and several pretty Hindu chatris stand in the vicinity of the town.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1298",
+"target_type": "documented_place_no_coordinates",
+"name": "Ghasera fort and siege by Suraj Mal",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Ghasera",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_gurgaon_1884_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_gurgaon_1884_p2:34",
+"src": "gaz_gurgaon_1884_p2",
+"loc": "p. 21",
+"claim_class": "historical_record",
+"place_printed": "Ghasera fort and siege by Suraj Mal",
+"settlement": "Ghasera",
+"text": "Bahadur Singh took refuge at Ghasera, where Suraj Mal besieged him and captured the fort after a heroic defence; Bahadur Singh and his family perished.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1299",
+"target_type": "documented_place_no_coordinates",
+"name": "French officers' tombs, Jharsa",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Jharsa",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_gurgaon_1884_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_gurgaon_1884_p2:35",
+"src": "gaz_gurgaon_1884_p2",
+"loc": "p. 24",
+"claim_class": "historical_record",
+"place_printed": "French officers' tombs, Jharsa",
+"settlement": "Jharsa",
+"text": "The Begam Samru kept troops at Jharsa (Gurgaon), where several tombs of French officers exist.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Page reconstructed."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1300",
+"target_type": "documented_place_no_coordinates",
+"name": "Hathras fort (remains)",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Hathras",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_aligarh_1909"
+],
+"claims": [
+{
+"claim_id": "gaz_aligarh_1909:1",
+"src": "gaz_aligarh_1909",
+"loc": "pp. 245-246",
+"claim_class": "historical_record",
+"place_printed": "Hathras fort (remains)",
+"settlement": "Hathras",
+"text": "Nevill states that to the east of Hathras lie the remains of the great fort, ringed by a ditch over a hundred feet wide; bastions are still visible, and some old buildings were reused for the tahsil and munsif's court.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1817"
+],
+"builders_patrons": []
+},
+"conflict_note": "OCR: 'snrrounded by ditch more than a hundred feet in width' read as given."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1301",
+"target_type": "documented_place_no_coordinates",
+"name": "old temple within Hathras fort",
+"name_hi": "",
+"category": "temple",
+"area": "Hathras",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_aligarh_1909"
+],
+"claims": [
+{
+"claim_id": "gaz_aligarh_1909:2",
+"src": "gaz_aligarh_1909",
+"loc": "p. 246",
+"claim_class": "historical_record",
+"place_printed": "old temple within Hathras fort",
+"settlement": "Hathras",
+"text": "Within the Hathras fort stands an old temple that still shows damage from the bombardment during the 1817 siege led against Daya Ram.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [
+"Hathras fort"
+],
+"dates": [
+"1817"
+],
+"builders_patrons": []
+},
+"conflict_note": "Deity not named in the source."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1302",
+"target_type": "documented_place_no_coordinates",
+"name": "Hathras tank with masonry steps",
+"name_hi": "",
+"category": "kund_sarovar",
+"area": "Hathras",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_aligarh_1909"
+],
+"claims": [
+{
+"claim_id": "gaz_aligarh_1909:3",
+"src": "gaz_aligarh_1909",
+"loc": "p. 246",
+"claim_class": "historical_record",
+"place_printed": "Hathras tank with masonry steps",
+"settlement": "Hathras",
+"text": "A large tank with masonry steps lies near the Hathras dispensary; it was built some years before 1909 to replace an unsightly excavation.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1303",
+"target_type": "documented_place_no_coordinates",
+"name": "Hathras fairs (Kanslila, Sawan, Chait)",
+"name_hi": "",
+"category": "other_documented",
+"area": "Hathras",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_aligarh_1909"
+],
+"claims": [
+{
+"claim_id": "gaz_aligarh_1909:4",
+"src": "gaz_aligarh_1909",
+"loc": "pp. 64-65",
+"claim_class": "local_practice",
+"place_printed": "Hathras fairs (Kanslila, Sawan, Chait)",
+"settlement": "Hathras",
+"text": "The gazetteer says Hathras holds the district's largest Kanslila (Kans-lila) fair, along with large fairs in Sawan and Chait; Ramlila and a big Muharram gathering are also held there.",
+"quote": "",
+"entities": {
+"deities": [
+"Krishna"
+],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Kanslila",
+"Ramlila",
+"Muharram",
+"Phul Dol"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Fairs table in the appendix is OCR-garbled and was not used."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1304",
+"target_type": "documented_place_no_coordinates",
+"name": "Phul Dol festival, Hathras tahsil",
+"name_hi": "",
+"category": "other_documented",
+"area": "Hathras tahsil",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_aligarh_1909"
+],
+"claims": [
+{
+"claim_id": "gaz_aligarh_1909:5",
+"src": "gaz_aligarh_1909",
+"loc": "pp. 64-65",
+"claim_class": "local_practice",
+"place_printed": "Phul Dol festival, Hathras tahsil",
+"settlement": "Hathras tahsil",
+"text": "Nevill says the Phul Dol festival is observed in almost every village, and fairs are much more popular in Hathras tahsil than in the north of the district, which he attributes possibly to the stronger influence of Muttra.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Phul Dol"
+],
+"related_places": [
+"Muttra"
+],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1305",
+"target_type": "documented_place_no_coordinates",
+"name": "Sasni",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Sasni",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_aligarh_1909"
+],
+"claims": [
+{
+"claim_id": "gaz_aligarh_1909:7",
+"src": "gaz_aligarh_1909",
+"loc": "p. 285",
+"claim_class": "local_practice",
+"place_printed": "Sasni",
+"settlement": "Sasni",
+"text": "Considerable fairs take place at Sasni in Chait and Kuar.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Chait fair",
+"Kuar fair"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1306",
+"target_type": "documented_place_no_coordinates",
+"name": "Sasni fort (ruins)",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Sasni",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_aligarh_1909"
+],
+"claims": [
+{
+"claim_id": "gaz_aligarh_1909:8",
+"src": "gaz_aligarh_1909",
+"loc": "pp. 285-286",
+"claim_class": "historical_record",
+"place_printed": "Sasni fort (ruins)",
+"settlement": "Sasni",
+"text": "Ruins of the once celebrated fortress of Sasni, surrounded by a moat, remain east of the town; it was created by Raja Puhup Singh of Mursan after his expulsion by the Bharatpur Jats in 1767.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1767"
+],
+"builders_patrons": [
+"Raja Puhup Singh of Mursan"
+]
+},
+"conflict_note": "OCR: founder spelt \"Puhup Singh\"; exact name unverified."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1307",
+"target_type": "documented_place_no_coordinates",
+"name": "Sasni fort siege 1802-03",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Sasni",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_aligarh_1909"
+],
+"claims": [
+{
+"claim_id": "gaz_aligarh_1909:9",
+"src": "gaz_aligarh_1909",
+"loc": "pp. 286-287",
+"claim_class": "historical_record",
+"place_printed": "Sasni fort siege 1802-03",
+"settlement": "Sasni",
+"text": "The fort was held in 1802 by Raja Bhagwant Singh; it resisted a British column and was taken in 1803 under Lord Lake, then dismantled, its materials being used for the Sasni indigo factories in 1806.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1802",
+"1803",
+"1806"
+],
+"builders_patrons": [
+"Raja Bhagwant Singh"
+]
+},
+"conflict_note": "Page marker in OCR reads 287; page 286 may be the start."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1308",
+"target_type": "documented_place_no_coordinates",
+"name": "Porah, tomb of Saiyid Ibrahim",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Porah",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_aligarh_1909"
+],
+"claims": [
+{
+"claim_id": "gaz_aligarh_1909:10",
+"src": "gaz_aligarh_1909",
+"loc": "p. 284",
+"claim_class": "tradition",
+"place_printed": "Porah, tomb of Saiyid Ibrahim",
+"settlement": "Porah",
+"text": "Porah is locally noted for the tomb of Saiyid Ibrahim, one of the earliest Musalman invaders; the story goes that he lost a finger in battle with the pagans and the village took its name from por, a joint.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Saiyid Ibrahim"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "OCR: surname/place order uncertain; footnote not read."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1309",
+"target_type": "documented_place_no_coordinates",
+"name": "Porah, Hindu temple and masonry tank",
+"name_hi": "",
+"category": "temple",
+"area": "Porah",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_aligarh_1909"
+],
+"claims": [
+{
+"claim_id": "gaz_aligarh_1909:11",
+"src": "gaz_aligarh_1909",
+"loc": "p. 284",
+"claim_class": "local_practice",
+"place_printed": "Porah, Hindu temple and masonry tank",
+"settlement": "Porah",
+"text": "Porah has a Hindu temple and a large masonry tank at which a considerable fair is held at the Phul Dol festival in Chait.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Phul Dol"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1310",
+"target_type": "documented_place_no_coordinates",
+"name": "Lalgarhi (granted to a Hathras temple)",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Lalgarhi",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "basic",
+"n_claims": 1,
+"sources": [
+"gaz_aligarh_1909"
+],
+"claims": [
+{
+"claim_id": "gaz_aligarh_1909:14",
+"src": "gaz_aligarh_1909",
+"loc": "p. 90",
+"claim_class": "administrative",
+"place_printed": "Lalgarhi (granted to a Hathras temple)",
+"settlement": "Lalgarhi",
+"text": "The village of Lalgarhi in pargana Hasangarh was given by Thakur Sakit Singh to a temple at Hathras.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Thakur Sakit Singh"
+]
+},
+"conflict_note": "OCR: \"Haihras\" read as Hathras."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1311",
+"target_type": "documented_place_no_coordinates",
+"name": "Barwana fort (ruins)",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Barwana",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_aligarh_1909"
+],
+"claims": [
+{
+"claim_id": "gaz_aligarh_1909:15",
+"src": "gaz_aligarh_1909",
+"loc": "pp. 225-226",
+"claim_class": "historical_record",
+"place_printed": "Barwana fort (ruins)",
+"settlement": "Barwana",
+"text": "Barwana contains nothing of interest except the ruins of a fort said to have been begun about a hundred years before 1909 by Harsukh, brother of Daya Ram of Hathras; he was killed near Hasayan so it was never finished.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Harsukh"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1312",
+"target_type": "documented_place_no_coordinates",
+"name": "Lakhnau",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Lakhnau",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_aligarh_1909"
+],
+"claims": [
+{
+"claim_id": "gaz_aligarh_1909:16",
+"src": "gaz_aligarh_1909",
+"loc": "p. 249",
+"claim_class": "historical_record",
+"place_printed": "Lakhnau",
+"settlement": "Lakhnau",
+"text": "Lakhnau, in the south of Hathras pargana, is described as an ancient village and the home of a well-known family of Brahman landowners.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+}
+]

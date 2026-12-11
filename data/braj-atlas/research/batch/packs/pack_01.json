@@ -1,0 +1,2838 @@
+[
+{
+"target_id": "BRJ-00600",
+"target_type": "candidate",
+"name": "Manasi Ganga",
+"name_hi": "",
+"category": "temple",
+"area": "Mathura, Uttar Pradesh",
+"point": "27.4986734,77.4633971",
+"point_precision": "point of the place as recorded by its source",
+"existing_basic_en": "",
+"max_level": "spiritual+historical",
+"n_claims": 2,
+"sources": [
+"gaz_atkinson_1884",
+"gaz_mathura_1911_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_atkinson_1884:20",
+"src": "gaz_atkinson_1884",
+"loc": "p. 188-189",
+"claim_class": "local_practice",
+"place_printed": "Gobardhan Dan Ghat and Dip-dan (Atkinson)",
+"settlement": "Gobardhan",
+"text": "Atkinson notes the Dip-dan illumination at Diwali draws 100,000 pilgrims to Manasi Ganga, and that the road gap is Dan Ghat where Krishna levied a toll on the gopis; across the tank stand cenotaphs of the Bharatpur Rajas Randhir Singh and Baldeva Singh.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Dip-dan"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+},
+{
+"claim_id": "gaz_mathura_1911_p2:41",
+"src": "gaz_mathura_1911_p2",
+"loc": "p. 260",
+"claim_class": "historical_record",
+"place_printed": "Manasi Ganga, Gobardhan",
+"settlement": "Gobardhan",
+"text": "The town clusters round a very large irregular masonry tank called Manasi Ganga, said by its name to have been produced by the divine will; one end touches the hill crags and its ghats are lit with lamps at Diwali.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "BRJ-00635",
+"target_type": "candidate",
+"name": "Kusum Sarovar",
+"name_hi": "",
+"category": "temple",
+"area": "Mathura, Uttar Pradesh",
+"point": "27.5115452,77.4783727",
+"point_precision": "point of the place as recorded by its source",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 2,
+"sources": [
+"gaz_atkinson_1884",
+"gaz_mathura_1911_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_atkinson_1884:17",
+"src": "gaz_atkinson_1884",
+"loc": "p. 94-95",
+"claim_class": "historical_record",
+"place_printed": "Suraj Mal cenotaph and Kusum Sarovar (Atkinson)",
+"settlement": "Radhakund",
+"text": "The cenotaph of Maharaja Suraj Mal, built by his son Jawahir Singh beside the artificial Kusum Sarovar, belongs to the late 18th century.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Jawahir Singh"
+]
+},
+"conflict_note": ""
+},
+{
+"claim_id": "gaz_mathura_1911_p2:45",
+"src": "gaz_mathura_1911_p2",
+"loc": "p. 261",
+"claim_class": "historical_record",
+"place_printed": "Suraj Mal cenotaphs and Kusum Sarovar, Radhakund border",
+"settlement": "Radhakund",
+"text": "A mile from the town, on the borders of Radhakund village, Jawahir Singh raised a magnificent group of cenotaphs to his father Suraj Mal, with a garden behind and the 460-foot-square Kusum Sarovar lake in front; the north ghats were wrecked by Gosain Himmat Bahadur, who took the stone to Brindaban.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Jawahir Singh"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "BRJ-01365",
+"target_type": "candidate",
+"name": "Kankali Tila",
+"name_hi": "",
+"category": "other_heritage",
+"area": "Mathura, Mathura, Uttar Pradesh",
+"point": "27.4959833,77.6701222",
+"point_precision": "point of the place as recorded by its source",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 2,
+"sources": [
+"gaz_atkinson_1884",
+"gaz_mathura_1911_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_atkinson_1884:28",
+"src": "gaz_atkinson_1884",
+"loc": "p. 90-92",
+"claim_class": "archaeological",
+"place_printed": "Kankali Tila (Atkinson summary)",
+"settlement": "Mathura",
+"text": "Atkinson says a fragment of a carved Buddhist pillar on the Kankali Tila is still venerated as an image of the goddess Kankali, two colossal 7.5-foot Buddha statues were buried in the hill and an elephant with a Huvishka inscription was found; Growse suggested the Upagupta monastery site.",
+"quote": "",
+"entities": {
+"deities": [
+"Kankali"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Page reconstructed."
+},
+{
+"claim_id": "gaz_mathura_1911_p2:86",
+"src": "gaz_mathura_1911_p2",
+"loc": "p. 291",
+"claim_class": "archaeological",
+"place_printed": "Kankali Tila, Mathura",
+"settlement": "Mathura",
+"text": "The Kankali Tila, an extensive mound on the Agra-Delhi road between the Bharatpur and Dig gates, was excavated by Cunningham in 1871 and later by Fuhrer (1888-91); it gave many Jain images, railing pieces and twelve inscriptions from year 5 of Kanishka to year 98 of Vasudeva, plus an elephant on a pillar capital of Huvishka year 39.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1871",
+"1888-1891"
+],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "BRJ-00242",
+"target_type": "candidate",
+"name": "Krishna-Balaram Temple",
+"name_hi": "",
+"category": "temple",
+"area": "Mathura, Uttar Pradesh",
+"point": "27.5725271,77.6775721",
+"point_precision": "point of the place as recorded by its source",
+"existing_basic_en": "Krishna-Balaram Temple is a temple in Mathura, Uttar Pradesh. Recorded by OpenStreetMap.",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"VMP"
+],
+"claims": [
+{
+"claim_id": "vmp_4:189",
+"src": "VMP",
+"loc": "p. 653",
+"claim_class": "historical_record",
+"place_printed": "Sri Krisna-Balarama Temple",
+"settlement": "Vrindavana",
+"text": "The guide says Bhaktivedanta Svami Maharaja established the temple in 1975 at Ramana-reti on the Vrindavana-Chattikara road; deities are Krishna-Balarama, Radha-Syamasundara with Lalita and Visakha, and Gaura-Nitai.",
+"quote": "",
+"entities": {
+"deities": [
+"Krishna-Balarama",
+"Radha-Syamasundara",
+"Gaura-Nitai"
+],
+"saints": [
+"Bhaktivedanta Svami Maharaja"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [
+"Ramana-reti"
+],
+"dates": [
+"1975"
+],
+"builders_patrons": [
+"Bhaktivedanta Svami Maharaja"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "BRJ-00259",
+"target_type": "candidate",
+"name": "Masani",
+"name_hi": "",
+"category": "transport",
+"area": "Mathura, Uttar Pradesh",
+"point": "27.5182953,77.6711358",
+"point_precision": "point of the place as recorded by its source",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_gurgaon_1884_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_gurgaon_1884_p2:24",
+"src": "gaz_gurgaon_1884_p2",
+"loc": "p. 44",
+"claim_class": "tradition",
+"place_printed": "Masani devotees and Keshopur origin",
+"settlement": "Gurgaon-Masani",
+"text": "Tradition says the goddess Masani left her shrine at Keshopur in the Delhi district about 250 years earlier and told the Jat Singha of Gurgaon to build a shrine; the Gazetteer gives up to 30,000 pilgrims a year and Monday as the favourite day.",
+"quote": "",
+"entities": {
+"deities": [
+"Sitla (Masani)"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Existing claims_new rows cover the Masani temple; this adds the annual pilgrim number and weekday."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "BRJ-00466",
+"target_type": "candidate",
+"name": "Bhuteshwar",
+"name_hi": "",
+"category": "transport",
+"area": "Mathura, Uttar Pradesh",
+"point": "27.5017214,77.6675879",
+"point_precision": "point of the place as recorded by its source",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_atkinson_1884"
+],
+"claims": [
+{
+"claim_id": "gaz_atkinson_1884:30",
+"src": "gaz_atkinson_1884",
+"loc": "p. 91-92",
+"claim_class": "archaeological",
+"place_printed": "Bhuteswar mound and Balbhadra kund (Atkinson)",
+"settlement": "Mathura",
+"text": "A high hill behind the Bhuteswar Mahadeva temple held an extraordinary Buddhist pillar carved with a parasol-bearing woman and monkey and dwarf bas-relief; the ruinous Balbhadra kund once held good railing cross-bars.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "BRJ-00641",
+"target_type": "candidate",
+"name": "Potrakund 1",
+"name_hi": "पोतरा कुंड",
+"category": "pond_lake",
+"area": "Mathura, Uttar Pradesh",
+"point": "27.5042793,77.6677798",
+"point_precision": "point of the place as recorded by its source",
+"existing_basic_en": "Potrakund is a pond or lake in Mathura, Uttar Pradesh. Recorded by OpenStreetMap.",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_mathura_1911_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_mathura_1911_p2:95",
+"src": "gaz_mathura_1911_p2",
+"loc": "p. 296",
+"claim_class": "tradition",
+"place_printed": "Potara-kund and Karagarh (Janam-bhumi), Mathura",
+"settlement": "Mathura",
+"text": "Close to the Katra is a large quadrangular masonry tank called Potara-kund where Krishna's baby linen was washed; a small cell on its margin, called Kara-garh or Janam-bhumi, marks the prison of Vasudeva and Devaki and Krishna's birth.",
+"quote": "",
+"entities": {
+"deities": [
+"Krishna",
+"Vasudeva",
+"Devaki"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "BRJ-01381",
+"target_type": "candidate",
+"name": "Mathuranath temple",
+"name_hi": "",
+"category": "temple",
+"area": "Mathura, Mathura, Uttar Pradesh",
+"point": "27.5059194,77.6788222",
+"point_precision": "point of the place as recorded by its source",
+"existing_basic_en": "Mathuranath temple is a temple in Mathura, Mathura, Uttar Pradesh. Recorded by the UP Braj Teerth Vikas Parishad development plan.",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_mathura_1911_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_mathura_1911_p2:49",
+"src": "gaz_mathura_1911_p2",
+"loc": "p. 274",
+"claim_class": "historical_record",
+"place_printed": "Mathuranath temple, Mahaban",
+"settlement": "Mahaban",
+"text": "The largest and most sacred temple of Mahaban is that of Mathuranath, built only of brick and plaster; the Gazetteer calls the town's temples mean and of no antiquity.",
+"quote": "",
+"entities": {
+"deities": [
+"Mathuranath"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "BRJ-01832",
+"target_type": "candidate",
+"name": "Deeg Palace",
+"name_hi": "डीग पैलेस",
+"category": "heritage_structure",
+"area": "Deeg, Rajasthan",
+"point": "27.47220384,77.32385605",
+"point_precision": "point of the place as recorded by its source",
+"existing_basic_en": "Deeg Palace is a heritage structure in Deeg, Rajasthan. Recorded by Wikidata. Protected monument of national importance (ASI - Centrally Protected Monuments/Sites State-wise and Circle-wise (CPM_List.pdf), Rajasthan - Jaipur Circle, Jaipur Circle Sl. 25; N-RJ-133). Wikidata describes it as: \"palace in Deeg, Bharatpur district, Rajasthan, India\" (community data, unverified).",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905:7",
+"src": "gaz_bharatpur_1905",
+"loc": "p. 12",
+"claim_class": "historical_record",
+"place_printed": "Dig Bhawans (Suraj Mull palaces)",
+"settlement": "Dig",
+"text": "West of the fort stand the palaces built by Suraj Mull and later renovated by Maharajah Jaswant Singh, of sandstone from Bansi-Paharpur in Rupbas pergunnah, set round a quadrangle garden of 475 by 350 feet with fountains.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Suraj Mull",
+"Maharajah Jaswant Singh"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "BRJ-01861",
+"target_type": "candidate",
+"name": "Parkham Yaksha",
+"name_hi": "पार्कहैम यक्ष",
+"category": "heritage_structure",
+"area": "Mathura, Uttar Pradesh",
+"point": "27.287358,77.717414",
+"point_precision": "point of the place as recorded by its source",
+"existing_basic_en": "Parkham Yaksha is a heritage structure in Mathura, Uttar Pradesh. Recorded by Wikidata. Wikidata describes it as: \"colossal statue of a Yaksha\" (community data, unverified).",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_mathura_1911"
+],
+"claims": [
+{
+"claim_id": "gaz_mathura_1911:35",
+"src": "gaz_mathura_1911",
+"loc": "p. 319",
+"claim_class": "archaeological",
+"place_printed": "Parkham statue",
+"settlement": "Parkham",
+"text": "At Parkham a colossal seven-foot grey sandstone male statue with an inscription of the Asoka period was found in 1882, the oldest remain found in the Mathura district, now in the Mathura museum; a small Sunday fair honours Jakhaiya in Magh.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1882"
+],
+"builders_patrons": []
+},
+"conflict_note": "\"Asoka period\" is the Gazetteer's dating, not verified."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1183",
+"target_type": "documented_place_no_coordinates",
+"name": "Moti Jheel Bund, Atal Bund and Ajan Bund, Bharatpur",
+"name_hi": "",
+"category": "kund_sarovar",
+"area": "Bharatpur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:1",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 7",
+"claim_class": "historical_record",
+"place_printed": "Moti Jheel Bund, Atal Bund and Ajan Bund, Bharatpur",
+"settlement": "Bharatpur",
+"text": "The author says Bharatpur stands low near the meeting of the Ruparel and Banganga; the Ruparel water is stored in Moti Jheel Bund a mile north, and the Banganga water comes from Ajan Bund to Atal Bund beside the city to fill the fort moat.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [
+"Bharatpur",
+"Ajan Bund"
+],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1184",
+"target_type": "documented_place_no_coordinates",
+"name": "Bharatpur Fort bastions",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Bharatpur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:2",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 8",
+"claim_class": "historical_record",
+"place_printed": "Bharatpur Fort bastions",
+"settlement": "Bharatpur",
+"text": "The Fort has eight bastions: Jawahir Burj (north, with palaces by Jawahir Singh), Burj of Khan Douran Khan (west), Sinsina Burj or Jeth Mal (south-west), Bagar Burj, Burj of Nawal Singh (south), Bhainsawali, Burj of Gokal Ram Risaldar (east) and Kalka Burj (north-east).",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Jawahir Singh",
+"Nawal Singh"
+]
+},
+"conflict_note": "OCR \"Sinsina Burj, also called Jeth Mai wall\" read as Jeth Mal; spelling uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1185",
+"target_type": "documented_place_no_coordinates",
+"name": "Kamra palace, Bharatpur Fort",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Bharatpur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:3",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 8",
+"claim_class": "historical_record",
+"place_printed": "Kamra palace, Bharatpur Fort",
+"settlement": "Bharatpur",
+"text": "The author says the palace locally called the Kamra inside the Fort is a building of wide local renown, built by Maharajah Balwant Singh in English style, first for European guests; one or two old palaces stand uninhabited in ruin.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Balwant Singh"
+]
+},
+"conflict_note": "The sentence naming Jawahir Singh and Delhi at the top of p. 8 is cut by a page break; not used."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1186",
+"target_type": "documented_place_no_coordinates",
+"name": "First British siege of Bharatpur, 1805",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Bharatpur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:6",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 23",
+"claim_class": "historical_record",
+"place_printed": "First British siege of Bharatpur, 1805",
+"settlement": "Bharatpur",
+"text": "Lord Lake left Dig on 1 January 1805, reached Bharatpur on the 3rd, camped in a garden south-west of the town, and his first assault on 9 January failed with about 300 European and 200 native casualties.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1805"
+],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1187",
+"target_type": "documented_place_no_coordinates",
+"name": "Lord Lake camp north-east of Bharatpur Fort, 1805",
+"name_hi": "",
+"category": "other_documented",
+"area": "Bharatpur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:7",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 24",
+"claim_class": "historical_record",
+"place_printed": "Lord Lake camp north-east of Bharatpur Fort, 1805",
+"settlement": "Bharatpur",
+"text": "After the first siege the author says Lord Lake moved on 25 February 1805 to a position north-east of the Fort commanding the Agra, Muttra and Dig roads, his camp said to be on the spot where the Agency Surgeon's bungalow now stands.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1805"
+],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1188",
+"target_type": "documented_place_no_coordinates",
+"name": "Muttra Gate and Kumher Gate, Bharatpur (storming 1826)",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Bharatpur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:8",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 27",
+"claim_class": "historical_record",
+"place_printed": "Muttra Gate and Kumher Gate, Bharatpur (storming 1826)",
+"settlement": "Bharatpur",
+"text": "In the 1826 storming under Lord Combermere the ramparts between the Muttra and Kumher gates were taken in two hours; the garrison at the Anah and Nimda gates gave way, and the citadel gates surrendered in the afternoon.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1826"
+],
+"builders_patrons": []
+},
+"conflict_note": "\"Anah\" and \"Nimda\" gate spellings are OCR-uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1189",
+"target_type": "documented_place_no_coordinates",
+"name": "Captured Bharatpur cannon, Fort William and Bharatpur Fort",
+"name_hi": "",
+"category": "other_documented",
+"area": "Bharatpur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:10",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 28",
+"claim_class": "historical_record",
+"place_printed": "Captured Bharatpur cannon, Fort William and Bharatpur Fort",
+"settlement": "Bharatpur",
+"text": "The gazetteer says 135 enemy guns were captured in 1826, twelve bought back by Jani Baij Nath for the State, a very heavy gun stands on a platform in Fort William, and others lie disabled in the Bharatpur Fort.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1826"
+],
+"builders_patrons": []
+},
+"conflict_note": "Fort William is not further located in the text (probably Calcutta)."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1190",
+"target_type": "documented_place_no_coordinates",
+"name": "Dargah Lashkari urs, Bharatpur",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Bharatpur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:12",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 46",
+"claim_class": "local_practice",
+"place_printed": "Dargah Lashkari urs, Bharatpur",
+"settlement": "Bharatpur",
+"text": "The 1900 fairs list has an urs at Dargah Lashkari in the Thana Gharbi (west) circle of Bharatpur, with about 800 visitors.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Fairs table (pp. 45-46) is badly OCR-damaged; place and fair names read from the garbled row, treat as uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1191",
+"target_type": "documented_place_no_coordinates",
+"name": "Saligram fair outside Gordhan Gate, Bharatpur",
+"name_hi": "",
+"category": "other_documented",
+"area": "Bharatpur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:13",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 45",
+"claim_class": "local_practice",
+"place_printed": "Saligram fair outside Gordhan Gate, Bharatpur",
+"settlement": "Bharatpur",
+"text": "The fairs list records a two-day Saligram fair outside Gordhan Gate of Bharatpur, with about 6,000 people expected.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Fairs table (pp. 45-46) is badly OCR-damaged; place and fair names read from the garbled row, treat as uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1192",
+"target_type": "documented_place_no_coordinates",
+"name": "Birambad Sitla fair, Biana",
+"name_hi": "",
+"category": "other_documented",
+"area": "Biana",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:14",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 45",
+"claim_class": "local_practice",
+"place_printed": "Birambad Sitla fair, Biana",
+"settlement": "Biana",
+"text": "The fairs list records a Sitla fair at Birambad in Biana circle with about 15,000 people expected, alongside a Sitla fair at Biana town with about 10,000.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Fairs table (pp. 45-46) is badly OCR-damaged; place and fair names read from the garbled row, treat as uncertain. \"Birambad\" may be a mis-read of a place name."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1193",
+"target_type": "documented_place_no_coordinates",
+"name": "Nakti Devi fairs (Uchain, Chikhana, Weir area)",
+"name_hi": "",
+"category": "other_documented",
+"area": "Bharatpur State",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:15",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 45",
+"claim_class": "local_practice",
+"place_printed": "Nakti Devi fairs (Uchain, Chikhana, Weir area)",
+"settlement": "Bharatpur State",
+"text": "The fairs list shows Nakti Devi fairs at Uchain town (about 700 people), at a place read as Chikhana (about 5,000) and in the Weir circle, all in April 1900.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Fairs table (pp. 45-46) is badly OCR-damaged; place and fair names read from the garbled row, treat as uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1194",
+"target_type": "documented_place_no_coordinates",
+"name": "Badri ka fair, Weir town",
+"name_hi": "",
+"category": "other_documented",
+"area": "Weir",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:16",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 45",
+"claim_class": "local_practice",
+"place_printed": "Badri ka fair, Weir town",
+"settlement": "Weir",
+"text": "In the Weir circle the list shows a one-day fair \"Badri ka\" at Weir town with about 2,000 people.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Fairs table (pp. 45-46) is badly OCR-damaged; place and fair names read from the garbled row, treat as uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1195",
+"target_type": "documented_place_no_coordinates",
+"name": "Yad Badri fair, Dig circle",
+"name_hi": "",
+"category": "other_documented",
+"area": "Dig",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:17",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 46",
+"claim_class": "local_practice",
+"place_printed": "Yad Badri fair, Dig circle",
+"settlement": "Dig",
+"text": "In the Dig circle the list records a fair called Badri (OCR: \"Yad Badri\") in May 1900 with about 6,000 people expected.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Fairs table (pp. 45-46) is badly OCR-damaged; place and fair names read from the garbled row, treat as uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1196",
+"target_type": "documented_place_no_coordinates",
+"name": "Rath Yatra fairs at Nagar, Gole Bagh and Dig",
+"name_hi": "",
+"category": "other_documented",
+"area": "Nagar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:18",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 45",
+"claim_class": "local_practice",
+"place_printed": "Rath Yatra fairs at Nagar, Gole Bagh and Dig",
+"settlement": "Nagar",
+"text": "The fairs list has Rath Yatra gatherings at Nagar town (a three-day fair, 8-10 April 1900), at Gole Bagh in Bharatpur and at Weir; Dig town has an \"Ranjatra\" fair of about 6,000.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Fairs table (pp. 45-46) is badly OCR-damaged; place and fair names read from the garbled row, treat as uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1197",
+"target_type": "documented_place_no_coordinates",
+"name": "Janmashtami fair at Dharsoni, Weir circle",
+"name_hi": "",
+"category": "other_documented",
+"area": "Dharsoni",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:20",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 46",
+"claim_class": "local_practice",
+"place_printed": "Janmashtami fair at Dharsoni, Weir circle",
+"settlement": "Dharsoni",
+"text": "The fairs list records a Janmashtami fair at Dharsoni in the Weir circle (August 1900) with about 600 people.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Fairs table (pp. 45-46) is badly OCR-damaged; place and fair names read from the garbled row, treat as uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1198",
+"target_type": "documented_place_no_coordinates",
+"name": "Baldeoji fairs at Chalkora and Sanis (Rupbas, Pahari circles)",
+"name_hi": "",
+"category": "other_documented",
+"area": "Rupbas",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:21",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 46",
+"claim_class": "local_practice",
+"place_printed": "Baldeoji fairs at Chalkora and Sanis (Rupbas, Pahari circles)",
+"settlement": "Rupbas",
+"text": "The fairs list has Baldeoji fairs at Chalkora (Rupbas circle) in August 1900 with about 250-800 people and at Sanis in Pahari circle.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Fairs table (pp. 45-46) is badly OCR-damaged; place and fair names read from the garbled row, treat as uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1199",
+"target_type": "documented_place_no_coordinates",
+"name": "Fairs at Milsanwan and Paharpur (Rupbas circle)",
+"name_hi": "",
+"category": "other_documented",
+"area": "Rupbas",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:22",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 45",
+"claim_class": "local_practice",
+"place_printed": "Fairs at Milsanwan and Paharpur (Rupbas circle)",
+"settlement": "Rupbas",
+"text": "In the Rupbas circle the list shows two-day fairs at Milsanwan (April 1900, about 600 people) and at Paharpur for Girki (about 1,000).",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Fairs table (pp. 45-46) is badly OCR-damaged; place and fair names read from the garbled row, treat as uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1200",
+"target_type": "documented_place_no_coordinates",
+"name": "Dargah Pir fairs at Pahari and Nagar (Thun)",
+"name_hi": "",
+"category": "other_documented",
+"area": "Pahari",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:23",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 45",
+"claim_class": "local_practice",
+"place_printed": "Dargah Pir fairs at Pahari and Nagar (Thun)",
+"settlement": "Pahari",
+"text": "The list shows a fair at \"Dargah Pir\" in Pahari town (April 1900, about 600 people) and another Dargah Pir fair at Thun in Nagar circle (June 1900).",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Fairs table (pp. 45-46) is badly OCR-damaged; place and fair names read from the garbled row, treat as uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1201",
+"target_type": "documented_place_no_coordinates",
+"name": "Jati Durgah fair, Bhusawar",
+"name_hi": "",
+"category": "other_documented",
+"area": "Bhusawar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:24",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 45",
+"claim_class": "local_practice",
+"place_printed": "Jati Durgah fair, Bhusawar",
+"settlement": "Bhusawar",
+"text": "In April 1900 the list records a fair at the Jati Durgah in Bhusawar circle.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Fairs table (pp. 45-46) is badly OCR-damaged; place and fair names read from the garbled row, treat as uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1202",
+"target_type": "documented_place_no_coordinates",
+"name": "Bicharnath fairs at Baldeogarh (Bajna)",
+"name_hi": "",
+"category": "other_documented",
+"area": "Baldeogarh",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:25",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 45",
+"claim_class": "local_practice",
+"place_printed": "Bicharnath fairs at Baldeogarh (Bajna)",
+"settlement": "Baldeogarh",
+"text": "The list shows Bicharnath fairs at Baldeogarh in Bajna circle, in April and August 1900, with about 600 people at the April gathering.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Fairs table (pp. 45-46) is badly OCR-damaged; place and fair names read from the garbled row, treat as uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1203",
+"target_type": "documented_place_no_coordinates",
+"name": "Chhat fair at Bodli, Sikri circle",
+"name_hi": "",
+"category": "other_documented",
+"area": "Bodli",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:26",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 46",
+"claim_class": "local_practice",
+"place_printed": "Chhat fair at Bodli, Sikri circle",
+"settlement": "Bodli",
+"text": "In Sikri circle the list records a four-day fair at Bodli (late August 1900, ca. 4,000 people) read as a Chhat festival.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Fairs table (pp. 45-46) is badly OCR-damaged; place and fair names read from the garbled row, treat as uncertain. \"Ohhat Ooga\" read as Chhath festival; uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1204",
+"target_type": "documented_place_no_coordinates",
+"name": "Parbati River source",
+"name_hi": "",
+"category": "other_documented",
+"area": "Sir Muttra",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:27",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 228",
+"claim_class": "historical_record",
+"place_printed": "Parbati River source",
+"settlement": "Sir Muttra",
+"text": "The author says the Parbati rises in the Sir Muttra talooka, flows through Bari, Baseri and Kolari pergunnahs into Agra, where it is called the Banganga.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1205",
+"target_type": "documented_place_no_coordinates",
+"name": "Kesar Bagh, Dholpur",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Dholpur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:29",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 230",
+"claim_class": "historical_record",
+"place_printed": "Kesar Bagh, Dholpur",
+"settlement": "Dholpur",
+"text": "Kesar Bagh, the residence built by the late Maharana, stands on the crest of the hills about seven miles from Dholpur and three from Purani Chhowni.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1206",
+"target_type": "documented_place_no_coordinates",
+"name": "Baseri (Dholpur State)",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Baseri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:30",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 231",
+"claim_class": "historical_record",
+"place_printed": "Baseri (Dholpur State)",
+"settlement": "Baseri",
+"text": "Baseri is a town of 2,735 people, 29 miles from Dholpur, with a mud fort or ghari inside which are the tehsil and cutcherry.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1207",
+"target_type": "documented_place_no_coordinates",
+"name": "Rajakhera (Dholpur State)",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Rajakhera",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:31",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 231",
+"claim_class": "historical_record",
+"place_printed": "Rajakhera (Dholpur State)",
+"settlement": "Rajakhera",
+"text": "Rajakhera is the third largest town of the State (6,609), has a mud fort like Baseri, and is a tehsil headquarters.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1208",
+"target_type": "documented_place_no_coordinates",
+"name": "Dholpur State fairs list (Shivaratri at Sepau and Baseri)",
+"name_hi": "",
+"category": "other_documented",
+"area": "Dholpur State",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:32",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 287",
+"claim_class": "local_practice",
+"place_printed": "Dholpur State fairs list (Shivaratri at Sepau and Baseri)",
+"settlement": "Dholpur State",
+"text": "A list of fairs in Dholpur State shows Shivaratri fairs in Phagun at Sepau (6-7 thousand) and at Baseri (3-4 thousand).",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "OCR of table; \"Sepoo\" read as Sepau."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1209",
+"target_type": "documented_place_no_coordinates",
+"name": "Dabiji fair at Bari and Kalkaji fair at Rajakhera",
+"name_hi": "",
+"category": "other_documented",
+"area": "Bari",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:33",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 287",
+"claim_class": "local_practice",
+"place_printed": "Dabiji fair at Bari and Kalkaji fair at Rajakhera",
+"settlement": "Bari",
+"text": "The Dholpur list gives a Chait fair for Dabiji at Bari and a Chait fair for Kalkaji at Rajakhera of about 5 thousand.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "OCR of table; \"Dabiji\" spelling uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1210",
+"target_type": "documented_place_no_coordinates",
+"name": "Deoji fair, Rajpur pergunnah, Dholpur",
+"name_hi": "",
+"category": "other_documented",
+"area": "Dholpur State",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:35",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 287",
+"claim_class": "local_practice",
+"place_printed": "Deoji fair, Rajpur pergunnah, Dholpur",
+"settlement": "Dholpur State",
+"text": "The last fair in the Dholpur list is Deoji, in a pergunnah read as Beperpur, held in Aghain with a gathering of about a thousand.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "OCR of table; pergunnah name read as \"Beperpur\", uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1211",
+"target_type": "documented_place_no_coordinates",
+"name": "Panchana river (five streams), Karauli",
+"name_hi": "",
+"category": "other_documented",
+"area": "Karauli",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:36",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 294",
+"claim_class": "historical_record",
+"place_printed": "Panchana river (five streams), Karauli",
+"settlement": "Karauli",
+"text": "The author says the Panchana, the only river rising in Karauli that does not reach the Chambal, is formed of five streams that unite two miles north of the city.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1212",
+"target_type": "documented_place_no_coordinates",
+"name": "Phutai Darwaza, Karauli",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Karauli",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:37",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 300",
+"claim_class": "historical_record",
+"place_printed": "Phutai Darwaza, Karauli",
+"settlement": "Karauli",
+"text": "A bazar quarter named after a ruined Phutai Darwaza, said to be a relic of Raja Arjun Pal five hundred years old, is where Pathans chiefly live.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "\"Arjun Pal\" as printed; the same page elsewhere names Arjun Deo as founder."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1213",
+"target_type": "documented_place_no_coordinates",
+"name": "Chalikna Bazar and Gosainpura, Karauli",
+"name_hi": "",
+"category": "other_documented",
+"area": "Karauli",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:38",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 300",
+"claim_class": "historical_record",
+"place_printed": "Chalikna Bazar and Gosainpura, Karauli",
+"settlement": "Karauli",
+"text": "The author lists city quarters: Chalikna Bazar occupied chiefly by sadhus, Brahmans and banias, Gosainpura where the Gosains reside, and Parrasa mahalla and Chobepura of Brahmans.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Key phrase approximates; line reference is for p. 300 list."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1214",
+"target_type": "documented_place_no_coordinates",
+"name": "Jerota fort",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Jerota",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:39",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 301",
+"claim_class": "historical_record",
+"place_printed": "Jerota fort",
+"settlement": "Jerota",
+"text": "Jerota is a town of about 300 houses, 28 miles south-west of Karauli, with a considerable Raj fort garrisoned by 50 men and a good tank.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1215",
+"target_type": "documented_place_no_coordinates",
+"name": "Sapotra fort",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Sapotra",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:40",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 301",
+"claim_class": "historical_record",
+"place_printed": "Sapotra fort",
+"settlement": "Sapotra",
+"text": "Sapotra, seven miles east of Jerota, is described as a large prosperous village (400 houses); its fort was built about 200 years earlier by Ude Pal son of Ratan Pal, held by his descendants till about 75 years before and then escheated to the Raja.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "\"Sapotre\" in the OCR is Sapotra."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1216",
+"target_type": "documented_place_no_coordinates",
+"name": "Sinsini (Madan Pal legend)",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Sinsini",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bharatpur_1905_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_bharatpur_1905_p2:46",
+"src": "gaz_bharatpur_1905_p2",
+"loc": "p. 317",
+"claim_class": "tradition",
+"place_printed": "Sinsini (Madan Pal legend)",
+"settlement": "Sinsini",
+"text": "The legend adds that Madan Pal, brother of Dhurram Pal, fled north to a village near Sinsini in Bharatpur territory and died there; his descendants, through Balchand, are linked to the Bharatpur Jat ruling family.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [
+"Karauli"
+],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Legend as printed; the OCR \"Surd and Burd\" naming is not used."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1217",
+"target_type": "documented_place_no_coordinates",
+"name": "Jamwai Mahadevi temple (Jamwa Ramgarh gorge)",
+"name_hi": "",
+"category": "temple",
+"area": "Jamwa Ramgarh",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:1",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 52",
+"claim_class": "tradition",
+"place_printed": "Jamwai Mahadevi temple (Jamwa Ramgarh gorge)",
+"settlement": "Jamwa Ramgarh",
+"text": "Powlett reports that the Jamwahi Mahadevi, family deity of the Narukas and Kachwahas, has her temple in the Banganga gorge in Jaipur territory near the south-east corner of Ulwur, where Dhola Rai and his son are said to have had miraculous aid against Minas and Bargujars.",
+"quote": "",
+"entities": {
+"deities": [
+"Jamwahi Mahadevi"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Place lies in Jaipur territory, outside Braj proper; recorded as Alwar-boundary context."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1218",
+"target_type": "documented_place_no_coordinates",
+"name": "Jamwai Mahadevi temple tonsure rite",
+"name_hi": "",
+"category": "temple",
+"area": "Jamwa Ramgarh",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:2",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 52",
+"claim_class": "local_practice",
+"place_printed": "Jamwai Mahadevi temple tonsure rite",
+"settlement": "Jamwa Ramgarh",
+"text": "The sons of the Ulwur Chief go in state to the Jamwahi Mahadevi temple to have the tonsure ceremony performed.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1219",
+"target_type": "documented_place_no_coordinates",
+"name": "Naldai near Khushalgarh",
+"name_hi": "",
+"category": "temple",
+"area": "Naldai",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:4",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 52",
+"claim_class": "tradition",
+"place_printed": "Naldai near Khushalgarh",
+"settlement": "Naldai",
+"text": "Powlett lists Naldai, a place near Khushalgarh where Mahadeo Shiv is said to have manifested himself, among reputed Shiv sites, with the temple called Bakteswar on the Baktawar Sagar and the Shiv Swamis of Narainpur in Bansur.",
+"quote": "",
+"entities": {
+"deities": [
+"Shiv"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [
+"Bakteswar",
+"Narainpur"
+],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "\"Naldai\" spelling as printed."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1220",
+"target_type": "documented_place_no_coordinates",
+"name": "Bakteswar temple, Baktawar Sagar (Alwar)",
+"name_hi": "",
+"category": "temple",
+"area": "Alwar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:5",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 52",
+"claim_class": "historical_record",
+"place_printed": "Bakteswar temple, Baktawar Sagar (Alwar)",
+"settlement": "Alwar",
+"text": "The temple called Bakteswar on the Baktawar Sagar is named by Powlett among Shiv sites with a reputation in Ulwur.",
+"quote": "",
+"entities": {
+"deities": [
+"Shiv"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1221",
+"target_type": "documented_place_no_coordinates",
+"name": "Vaishnava temples of Alwar city by sampradaya",
+"name_hi": "",
+"category": "temple",
+"area": "Alwar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "basic",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:6",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 53",
+"claim_class": "administrative",
+"place_printed": "Vaishnava temples of Alwar city by sampradaya",
+"settlement": "Alwar",
+"text": "Powlett gives rough counts of considerable temples in the city by sect: 10 of the Ramawats, 7 of the Madhwa-charis and 6 of the Nimbawats.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "OCR: Ramawat count reads \"10\"; confirm on scan."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1222",
+"target_type": "documented_place_no_coordinates",
+"name": "Maujpur (Lachmangarh pargana), Lal Das legend",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Maujpur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:7",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 55",
+"claim_class": "tradition",
+"place_printed": "Maujpur (Lachmangarh pargana), Lal Das legend",
+"settlement": "Maujpur",
+"text": "Powlett recounts that at Maujpur in Lachmangarh pargana lived a holy man Mansukha, a Malli, who believed in Lal Das, in a miracle story told of the saint.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Lal Das"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Key line approximated; story told in Lal Das account."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1223",
+"target_type": "documented_place_no_coordinates",
+"name": "Naga Charan Das of Mathura visits Lal Das",
+"name_hi": "",
+"category": "other_documented",
+"area": "Mathura",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:8",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 56",
+"claim_class": "tradition",
+"place_printed": "Naga Charan Das of Mathura visits Lal Das",
+"settlement": "Mathura",
+"text": "Among miracles told of Lal Das, Powlett lists that he fed Naga Charan Das of Mathura, who came to him with 700 followers.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Lal Das"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [
+"Mathura"
+],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "OCR \"Nagacharan\" read as Naga Charan Das."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1224",
+"target_type": "documented_place_no_coordinates",
+"name": "Lal Das makans in Alwar city",
+"name_hi": "",
+"category": "temple",
+"area": "Alwar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:10",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 59",
+"claim_class": "local_practice",
+"place_printed": "Lal Das makans in Alwar city",
+"settlement": "Alwar",
+"text": "Powlett notes two very small Lal Das makans or places of worship in Ulwur city.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Lal Das"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1225",
+"target_type": "documented_place_no_coordinates",
+"name": "Dehra monument to Charan Das (relics)",
+"name_hi": "",
+"category": "temple",
+"area": "Dehra",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:11",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 60",
+"claim_class": "tradition",
+"place_printed": "Dehra monument to Charan Das (relics)",
+"settlement": "Dehra",
+"text": "Powlett says Dehra has a monument over the navel-string of Charan Das, founder of the Charan Dasis, and keeps his garments and rosary.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Charan Das"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1226",
+"target_type": "documented_place_no_coordinates",
+"name": "Charan Dasi temple and fair, Bahadarpur",
+"name_hi": "",
+"category": "temple",
+"area": "Bahadarpur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:12",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 60",
+"claim_class": "local_practice",
+"place_printed": "Charan Dasi temple and fair, Bahadarpur",
+"settlement": "Bahadarpur",
+"text": "Powlett reports one Charan Dasi temple at Bahadarpur whose establishment owns a village and is the richest of ten small Charan Dasi temples and monasteries in the State (two in the city); a small fair is held there in honour of Charan Das and his ancestor.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Charan Das"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1227",
+"target_type": "documented_place_no_coordinates",
+"name": "Jain and Saraogi temples of Alwar city",
+"name_hi": "",
+"category": "temple",
+"area": "Alwar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:13",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 69",
+"claim_class": "historical_record",
+"place_printed": "Jain and Saraogi temples of Alwar city",
+"settlement": "Alwar",
+"text": "Powlett counts five considerable Jain and Saraogi temples in Ulwur city with about 400 families, half Agarwalas.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1228",
+"target_type": "documented_place_no_coordinates",
+"name": "Saraogi temple, Rajgarh",
+"name_hi": "",
+"category": "temple",
+"area": "Rajgarh",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:14",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 70",
+"claim_class": "historical_record",
+"place_printed": "Saraogi temple, Rajgarh",
+"settlement": "Rajgarh",
+"text": "Powlett reports that about six years earlier a Vishnu fanatic tried to seize a Saraogi temple at Rajgarh and was stopped by the Political Agent and leading Thakurs.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"c. 1872"
+],
+"builders_patrons": []
+},
+"conflict_note": "Key phrase approximate; spacing OCR variable."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1229",
+"target_type": "documented_place_no_coordinates",
+"name": "Gangor and Sawan Tij fairs, Alwar city (Mahadevi)",
+"name_hi": "",
+"category": "other_documented",
+"area": "Alwar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:15",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 71",
+"claim_class": "local_practice",
+"place_printed": "Gangor and Sawan Tij fairs, Alwar city (Mahadevi)",
+"settlement": "Alwar",
+"text": "Powlett lists the Gangor and Sawan Tij festivals at Alwar city in honour of Mahadevi, held in March and August, a Jagannath fair in Asarh, and a fair at Sahibji, a shrine near the city on the Tijara road.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Gangor",
+"Sawan Tij",
+"Jagannath"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1230",
+"target_type": "documented_place_no_coordinates",
+"name": "Bilali fair, Bansur (Sitla Devi)",
+"name_hi": "",
+"category": "other_documented",
+"area": "Bilali",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:16",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 71",
+"claim_class": "local_practice",
+"place_printed": "Bilali fair, Bansur (Sitla Devi)",
+"settlement": "Bilali",
+"text": "A fair at Bilali in Bansur on the Jaipur border in Chait and Baisakh honours Sitla Devi; Powlett says about 80,000 are said to assemble, more from Jaipur than from Ulwur.",
+"quote": "",
+"entities": {
+"deities": [
+"Sitla Devi"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1231",
+"target_type": "documented_place_no_coordinates",
+"name": "Siliserh lake fair (Sitla Devi)",
+"name_hi": "",
+"category": "other_documented",
+"area": "Siliserh",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:18",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 71",
+"claim_class": "local_practice",
+"place_printed": "Siliserh lake fair (Sitla Devi)",
+"settlement": "Siliserh",
+"text": "The lake eight miles from Ulwur at Siliserh has a Baisakh fair in honour of Sitla Devi.",
+"quote": "",
+"entities": {
+"deities": [
+"Sitla Devi"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1232",
+"target_type": "documented_place_no_coordinates",
+"name": "Kundalka fair (Bhartari), Thana Ghazi",
+"name_hi": "",
+"category": "other_documented",
+"area": "Kundalka",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:19",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 71",
+"claim_class": "local_practice",
+"place_printed": "Kundalka fair (Bhartari), Thana Ghazi",
+"settlement": "Kundalka",
+"text": "A fair at Kundalka in Thana Ghazi honours Bhartari, held in Baisakh and Bhadon.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Bhartari"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1233",
+"target_type": "documented_place_no_coordinates",
+"name": "Ghasaoli fair (Sahibji), Kishengarh",
+"name_hi": "",
+"category": "other_documented",
+"area": "Ghasaoli",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:20",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 71",
+"claim_class": "local_practice",
+"place_printed": "Ghasaoli fair (Sahibji), Kishengarh",
+"settlement": "Ghasaoli",
+"text": "A fair at Ghasaoli in Kishengarh tahsil honours Sahibji in Bhadon (August).",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1234",
+"target_type": "documented_place_no_coordinates",
+"name": "Palpur fair (Sitla), Kishengarh",
+"name_hi": "",
+"category": "other_documented",
+"area": "Palpur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:21",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 71",
+"claim_class": "local_practice",
+"place_printed": "Palpur fair (Sitla), Kishengarh",
+"settlement": "Palpur",
+"text": "Palpur in Kishengarh holds fairs in honour of Sitla in the months read as Magh, Baisakh and Jeth.",
+"quote": "",
+"entities": {
+"deities": [
+"Sitla"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Months in the text are partly OCR-damaged."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1235",
+"target_type": "documented_place_no_coordinates",
+"name": "Dahmi fair (Devi), Bahror",
+"name_hi": "",
+"category": "other_documented",
+"area": "Dahmi",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:22",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 71",
+"claim_class": "local_practice",
+"place_printed": "Dahmi fair (Devi), Bahror",
+"settlement": "Dahmi",
+"text": "Dahmi in Bahror has a Devi fair in Chait and Asoj (March and October).",
+"quote": "",
+"entities": {
+"deities": [
+"Devi"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1236",
+"target_type": "documented_place_no_coordinates",
+"name": "Macheri Devi fair, Rajgarh",
+"name_hi": "",
+"category": "other_documented",
+"area": "Macheri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:23",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 71",
+"claim_class": "local_practice",
+"place_printed": "Macheri Devi fair, Rajgarh",
+"settlement": "Macheri",
+"text": "Macheri in Rajgarh tahsil has a Devi fair in Chait; Macheri is also the old home of the Ulwur ruling family.",
+"quote": "",
+"entities": {
+"deities": [
+"Devi"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1237",
+"target_type": "documented_place_no_coordinates",
+"name": "Barwa Dungri fair (Narayani), Baldeogarh",
+"name_hi": "",
+"category": "other_documented",
+"area": "Barwa Dungri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:24",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 71",
+"claim_class": "local_practice",
+"place_printed": "Barwa Dungri fair (Narayani), Baldeogarh",
+"settlement": "Barwa Dungri",
+"text": "A fair at Barwa Dungri, Baldeogarh, in Thana Ghazi honours Narayani in Baisakh.",
+"quote": "",
+"entities": {
+"deities": [
+"Narayani"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1238",
+"target_type": "documented_place_no_coordinates",
+"name": "Bakhtawar Singh cenotaph (craftsmen note)",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Alwar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:25",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 109",
+"claim_class": "historical_record",
+"place_printed": "Bakhtawar Singh cenotaph (craftsmen note)",
+"settlement": "Alwar",
+"text": "Powlett says the six hereditary State architects (ustas) were sons of the craftsmen who built the palaces and the beautiful cenotaph of Maharao Raja Bakhtawar Singh.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Page assigned from marker 109 preceding the line."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1239",
+"target_type": "documented_place_no_coordinates",
+"name": "Lachmangarh travellers' dole towards Mathura",
+"name_hi": "",
+"category": "other_documented",
+"area": "Lachmangarh",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:27",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 111",
+"claim_class": "historical_record",
+"place_printed": "Lachmangarh travellers' dole towards Mathura",
+"settlement": "Lachmangarh",
+"text": "Powlett says the large daily dole at Lachmangarh served travellers going from north Rajputana towards Mathura; it ceased in 1868.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [
+"Mathura"
+],
+"dates": [
+"1868"
+],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1240",
+"target_type": "documented_place_no_coordinates",
+"name": "Vishnu Gosain of Kama (hereditary guru of Ulwur house)",
+"name_hi": "",
+"category": "other_documented",
+"area": "Kama",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:28",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 123",
+"claim_class": "historical_record",
+"place_printed": "Vishnu Gosain of Kama (hereditary guru of Ulwur house)",
+"settlement": "Kama",
+"text": "Powlett says the Vishnu Gosain of Kama is the hereditary Guru of the Ulwur ruling house, alongside a Jogi and a Shakta.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [
+"Kama"
+],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Key line approximate; page assigned p. 123 from the nearest marker."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1241",
+"target_type": "documented_place_no_coordinates",
+"name": "Teej fair on Bakhtawar Sagar, Alwar",
+"name_hi": "",
+"category": "other_documented",
+"area": "Alwar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:29",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 117",
+"claim_class": "local_practice",
+"place_printed": "Teej fair on Bakhtawar Sagar, Alwar",
+"settlement": "Alwar",
+"text": "Powlett says the Teej is notable for a pretty fair on the Bakhtawar Sagar tank, where the Maharaja after circling the image seats himself with his retainers on the domed cenotaph overlooking the tank.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Teej"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Page marker OCR-damaged (\"78\"); p. 117 reconstructed. modern_name_guess is only a hint."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1242",
+"target_type": "documented_place_no_coordinates",
+"name": "Narainpur old Mahal, shrine and Kejra tree",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Narainpur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_ulwur_1878_p2"
+],
+"claims": [
+{
+"claim_id": "gaz_ulwur_1878_p2:30",
+"src": "gaz_ulwur_1878_p2",
+"loc": "p. 123",
+"claim_class": "historical_record",
+"place_printed": "Narainpur old Mahal, shrine and Kejra tree",
+"settlement": "Narainpur",
+"text": "Powlett says Narainpur has ruins of a fine old Mahal destroyed by Partap Singh, a nearby shrine whose ancient Swami prophesied the family's rise, and remains of a Kejra tree thought to mirror the fortunes of the Shekhawat family.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+}
+]

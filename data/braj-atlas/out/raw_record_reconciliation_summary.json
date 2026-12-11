@@ -1,0 +1,38 @@
+{
+ "phase2_total_raw_records": 11079,
+ "phase2_by_source": {
+  "upbtvp_bdp": 881,
+  "osm_pbf": 5804,
+  "osm": 3045,
+  "wikidata": 1189,
+  "braj_foundation_public": 10,
+  "traditional_docs": 150
+ },
+ "phase2_by_disposition": {
+  "retained_as_canonical_candidate": 1901,
+  "invalid_coordinates": 119,
+  "settlement_layer": 2288,
+  "unsupported_category": 993,
+  "linked_to_existing_candidate": 52,
+  "unnamed_geographic_feature": 2535,
+  "repeated_source_record": 3030,
+  "route_layer": 10,
+  "missing_coordinates": 151
+ },
+ "phase2_unique_candidates": 1901,
+ "phase1_universe_raw_records": 5125,
+ "phase1_universe_by_disposition_under_phase2_rules": {
+  "retained_as_canonical_candidate": 1816,
+  "invalid_coordinates": 119,
+  "settlement_layer": 2244,
+  "unsupported_category": 880,
+  "linked_to_existing_candidate": 53,
+  "route_layer": 1,
+  "unnamed_geographic_feature": 2,
+  "missing_coordinates": 10
+ },
+ "phase1_universe_unique_candidates_under_phase2_rules": 1816,
+ "phase1_reported_candidates_originally": 1810,
+ "note_overpass_tile_elements": "Overpass tiles returned 3,092 elements; 47 were the same element returned by overlapping tiles and are collapsed in the 3,045 staged records ('repeated source record' at tile level).",
+ "sums_reconcile": true
+}

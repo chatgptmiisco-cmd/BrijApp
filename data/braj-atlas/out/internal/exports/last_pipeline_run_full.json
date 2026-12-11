@@ -1,0 +1,182 @@
+PASS migrations apply on empty PostgreSQL 16 + PostGIS - ['supabase/proposed/test/00_supabase_stubs.sql', 'supabase/proposed/20261211000000_braj_atlas_knowledge_base.sql', 'supabase/proposed/20261212000000_b
+PASS IDEMPOTENT: second import adds 0 rows in every table - all tables identical
+PASS second import applies no migration - 
+PASS INCREMENTAL: importing newly acquired gazetteer records needs no schema change - schema/index/constraint hash identical before and after
+PASS INCREMENTAL: only additions (no row removed or rewritten count) - {'places': 278, 'place_names': 556, 'claims': 631, 'profiles': 278, 'profile_texts': 1032, 'profile_claims': 291, 'place_geo_assessments': 278, 'place
+PASS INCREMENTAL end state equals the full import - identical
+PASS atlas schema has all base + extension tables - 35
+PASS canonical_code unique and present for all places - 
+PASS every duplicate points at a canonical (non-merged) place; no chains or cycles - 24
+PASS no place has two current profiles - 
+PASS every claim cited by a current profile exists in atlas.claims (0 missing citations) - 
+PASS every claim cited by a current profile is linked in profile_claims - 
+PASS documented places carry no centroid unless an exact feature-name match exists - 1
+PASS suppressed (defective) coordinates are not exposed as points - BRJ-01804, BRJ-01799
+PASS no village centre presented as exact: village_level places are never 'exact' - 
+PASS every place_media row has licence + attribution; none AI-generated - 119
+PASS photo identity levels: 19 earlier photos visual_and_metadata, 100 new photos metadata_only (none labelled visually verified) - 119
+PASS the one name-matched documented point is labelled unconfirmed, not exact - DOC-0383
+PASS machine-translated text is never marked reviewed - 5312
+PASS official timings exist only for places with an official source and retrieval date - 8
+PASS scripture records all carry the expert-review-pending status - 336
+PASS no field_verified verification exists (none has been field-verified) - 
+PASS four temple identities resolve to exactly one canonical record - ['Sri Rangji Mandir -> BRJ-00917', 'ISKCON Sri Sri Krishna Balaram Mandir -> BRJ-00582', 'Shri Radha Vallabh Mandir -> BRJ-01790', 'Sri Radha Raman Te
+PASS ISKCON nodes BRJ-00580 and BRJ-00582 are one canonical group (reversible link) - 
+PASS official timings attached to Rangji / Radha Vallabh / ISKCON / Banke Bihari via reviewed identity - 8
+PASS spatial query uses the geography GiST index - Bitmap Heap Scan on places  (cost=4.69..864.11 rows=1 width=418)   Filter: st_dwithin((centroid)::geography, '
+PASS nearby_places around Banke Bihari (Vrindavan) returns real places - 28 within 500 m; nearest 0 m
+PASS route stored as MultiLineString from real OSM geometry; ~21 km - 20.56 km
+PASS spatial: places within the Mathura-district bbox polygon query works - 3556
+PASS English search: 'Banke Bihari' - [('BRJ-00501', 'shri banke bihari g temple'), ('BRJ-00931', 'Shri Banke Bihari Mandir'), ('BRJ-01629', 'Shri Banke Bihari Mandir')]
+PASS spelling-variant search via consonant skeleton ('Bankey Behari' finds Banke Bihari) - [('BRJ-00501', 'shri banke bihari g temple'), ('BRJ-00931', 'Shri Banke Bihari Mandir'), ('BRJ-01629', 'Shri Banke Bihari Mandir')]
+PASS Hindi (Devanagari) search returns records - [('BRJ-01629', 'बांके बिहारी जी मन्दिर')]
+PASS Gujarati names stored; Gujarati search returns the record - ('જમાલપુર ટીલો',)
+PASS search_key skeleton equates 'Kusum Sarovar' and 'kusum sarovara' - 
+PASS anon sees a published OSM-only place and not a published UPBTVP-only (permission pending) place - 1 visible
+PASS anon cannot read internal table atlas.claims - ERROR:  permission denied for table claims
+PASS anon cannot read internal table atlas.profiles - ERROR:  permission denied for table profiles
+PASS anon cannot read internal table atlas.profile_texts - ERROR:  permission denied for table profile_texts
+PASS anon cannot read internal table atlas.scripture_records - ERROR:  permission denied for table scripture_records
+PASS anon cannot read internal table atlas.traditional_inventory - ERROR:  permission denied for table traditional_inventory
+PASS anon cannot read internal table atlas.correction_log - ERROR:  permission denied for table correction_log
+PASS anon cannot read internal table atlas.place_geo_assessments - ERROR:  permission denied for table place_geo_assessments
+PASS reject a centroid on a documented-unlocated place with village-level precision - ERROR:  new row for relation "places" violates check constraint "places_precision_vs_centr
+PASS reject unknown geographic precision value - ERROR:  new row for relation "places" violates check constraint "places_geo_precision_chec
+PASS reject machine text marked reviewed - ERROR:  new row for relation "profile_texts" violates check constraint "profile_texts_chec
+PASS reject duplicate canonical_code - ERROR:  duplicate key value violates unique constraint "places_canonical_code_uq"
+PASS reject field_verified without reviewer/date/evidence - ERROR:  new row for relation "verifications" violates check constraint "verifications_chec
+PASS reject AI-generated media - ERROR:  new row for relation "place_media" violates check constraint "place_media_is_ai_ge
+PASS reject an unknown claim class - ERROR:  new row for relation "claims" violates check constraint "claims_claim_class_check"
+PASS reversible merge/unmerge on real records (rolled back) - 
+PASS RECONCILE master export = DB located places (canonical + merged duplicates) - 1901 CSV rows
+PASS RECONCILE canonical (non-duplicate) master rows = DB canonical located - 1877
+PASS RECONCILE per-category counts (temple/kund/ghat/leela) CSV = DB - {'temple': (521, 521), 'kund': (113, 113), 'ghat': (58, 58), 'leela_sthal': (0, None)}
+PASS RECONCILE documented places JSONL = DB DOC places - 1381
+PASS RECONCILE geographic precision tiers geolocation file = DB - {'village_level': 773, 'unknown': 375, 'regional': 161, 'approximate_near_anchor': 71, 'name_matched_unconfirmed': 1}
+PASS RECONCILE claims JSONL = DB claims - 
+PASS RECONCILE current profiles file = DB current profiles - 
+PASS RECONCILE scripture index = DB - 
+PASS RECONCILE media assets file = DB - 
+PASS RECONCILE corrections log = DB - 
+PASS RECONCILE source-record staging (unique source:id keys) = DB (route relation is itself a staged OSM record) - 20470 unique keys
+
+61 passed, 0 failed
+PASS bundle ids are unique - 3358
+PASS every bundle id exists in the database as a canonical place - 
+PASS no reviewed duplicate is a separate entry - 24
+PASS duplicate names survive as aliases of the canonical place - 24
+PASS no NOCOORD source lead and no 'unresolved' documented record in the bundle - 
+PASS all 1,877 canonical located places are present (1,875 mapped + 2 suppressed unlocated) - 
+PASS suppressed coordinates stay hidden (BRJ-01804, BRJ-01799 have no point) - 
+PASS DOC-0383 keeps name_matched_unconfirmed and has no map marker - name_matched_unconfirmed
+PASS no documented-unlocated place has a marker; documented places keep their precision label - 
+PASS village-level documented places have no coordinates of their own - 
+PASS every documented place is in the bundle except unresolved ones - 1321
+PASS only visual_and_metadata photographs are bundled (19); metadata-only photos withheld (100) - {'metadata_only': 100}
+PASS every bundled photo carries author, licence, licence URL, attribution text and source page - 
+PASS official timings exist only for places with a recorded official source and date - 5
+PASS every claim cited by a bundled profile is in the bundle - 2836
+PASS profiles bundled = current database profiles of bundled places - 1663
+PASS Hindi and Gujarati profile text only appears with the machine-translation flag set in the bundle note - 
+PASS every restricted-tier record is flagged - Counter({'restricted': 2053, 'public_candidate': 1305})
+PASS categories all map to a display group - []
+PASS map points are inside the provisional Braj bounding area - 
+PASS temple identities: Rangji/ISKCON/Radha Vallabh/Radha Raman resolve to single entries - BRJ-00580 folded into BRJ-00582
+21 passed, 0 failed
+PASS every database row is accounted for exactly once - 5771 rows = 3358 included + 24 duplicates + 270 source leads + 60 unresolved + 2059 undocumented settlements
+PASS 3,258 distinct canonical + documented places = canonical located + documented - 1877 + 1381
+PASS bundle = located + documented(not unresolved) + referenced settlements + forest points - 3358 = 1877 + 1321 + 148 + 12
+PASS destinations + searchable-only = entries - 2536 + 822 = 3358
+PASS mapped + without pin = entries - 2023 mapped, 1335 without pin
+PASS every map marker equals the database centroid, has 'source_published_point' precision and is a located place or settlement - []
+PASS suppressed coordinates are not markers (BRJ-01804, BRJ-01799) - 
+PASS unconfirmed name matches are not markers (all name_matched_unconfirmed entries) - 1
+PASS no entry with village_level/regional/unknown/approximate precision is a marker - 
+PASS no duplicate entries: unique ids, unique canonical names per located id - 
+PASS no raw duplicate id (a merged record) appears as an entry - 24
+{"database_rows": 5771, "included": 3358, "excluded": {"duplicates": 24, "source_leads": 270, "unresolved": 60, "undocumented_settlements": 2059}, "distinct_canonical_plus_documented": 3258, "bundle_entries": 3358, "destinations": 2536, "searchable_only": 822, "mapped": 2023, "without_pin": 1335}
+11 passed, 0 failed
+{
+ "match": 3261,
+ "discovery": 1103,
+ "gazetteer": {
+  "known_rows": {
+   "skipped_not_single_target": 43,
+   "to_canonical_or_settlement": 25,
+   "to_documented_place": 65
+  },
+  "maybe_rows_queued_for_review": 270,
+  "claims_loaded": 801,
+  "documented_places_added": 278,
+  "documented_places_total": 1381
+ },
+ "basic": {
+  "basic_profiles": 1361,
+  "with_hindi_name": 1012,
+  "with_gujarati_name": 1012,
+  "with_verified_heritage": 44
+ },
+ "merge": {
+  "profiles": 1727,
+  "citations": 3642,
+  "missing_citations": 0,
+  "confirmed_match": 1709,
+  "needs_rewrite_claims_moved": 0,
+  "name_only_unconfirmed": 4,
+  "target_no_longer_resolves": 14,
+  "superseded_by_later_round": 38,
+  "levels_confirmed": {
+   "audio": 40,
+   "detailed": 22,
+   "spiritual+historical": 46,
+   "historical": 152,
+   "spiritual": 195,
+   "basic": 1254
+  }
+ },
+ "geo": {
+  "village_level": 773,
+  "unknown": 375,
+  "regional": 161,
+  "approximate_near_anchor": 71,
+  "exact_feature_name_match": 1
+ },
+ "integrity": {
+  "passed": 61,
+  "failed": 0
+ },
+ "exports": {
+  "places_master": 5771,
+  "places_canonical_located": 1877,
+  "temples": 808,
+  "kunds_sarovars": 145,
+  "ghats": 185,
+  "leela_sthals": 118,
+  "vans_upvans_forests": 142,
+  "villages_settlements": 2207,
+  "documented_places_without_coordinates": 1381,
+  "source_leads_without_coordinates": 270,
+  "claims": 4062,
+  "profiles_current": 7242,
+  "scripture_references": 336,
+  "scripture_place_links": 1420,
+  "traditional_inventory": 232,
+  "photos_and_licences": 119,
+  "official_timings": 8,
+  "source_registry": 26,
+  "licensing_report": 26,
+  "geographic_precision_report": 86,
+  "duplicate_decisions": 48,
+  "unresolved_review_queue": 4,
+  "parikrama_stops_inventory": 136,
+  "places_master.json": 5771,
+  "places_master.geojson": 4114,
+  "parikrama_routes.geojson": 1
+ },
+ "app_bundle": {
+  "entries": 3358,
+  "bytes": 5675048
+ },
+ "app_bundle_check": "all passed",
+ "app_reconciliation": "all passed"
+}

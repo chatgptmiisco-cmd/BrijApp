@@ -7,7 +7,7 @@ import uuid
 import pytest
 import soundfile as sf
 
-from bhajan_worker import runner
+from bhajan_worker import mode_b, runner
 from bhajan_worker.audio_io import SR
 from bhajan_worker.demo_vocal import synth_bhajan
 from bhajan_worker.providers import Capabilities, CoverResult
@@ -141,8 +141,10 @@ class FlakyProvider:
 
     def __init__(self, fails):
         self.fails = fails
+        self.calls = 0
 
     def generate_cover(self, req, out_dir):
+        self.calls += 1
         if self.fails > 0:
             self.fails -= 1
             from bhajan_worker.providers.acestep import AceStepError
@@ -185,3 +187,23 @@ def test_heartbeat_keeps_a_slow_job_alive(env):
     assert runner.run_job(j, env["db"], "own_voice", heartbeat_s=0.2) == "COMPLETED"
     t.join()
     assert j not in seen.get("swept", [])
+
+
+def test_mode_b_refuses_too_long_recordings_before_spending_model_time(env, monkeypatch):
+    run(env["pg"], "select public.save_bhajan_lyrics(%s,'राधे राधे','hi')", (env["bh"],), role="authenticated", uid=env["uid"])
+    monkeypatch.setattr(mode_b, "MAX_SOURCE_S", 1.0)
+    j = env["job"]("ai_voice")
+    prov = FlakyProvider(0)
+    assert runner.run_job(j, env["db"], "ai_voice", prov) == "FAILED"
+    assert row(env["pg"], j)[5] == "too_long"
+    assert prov.calls == 0                      # the model was never asked
+
+
+def test_mode_b_monthly_free_credit_cap_refuses_new_work(env, monkeypatch):
+    run(env["pg"], "select public.save_bhajan_lyrics(%s,'राधे राधे','hi')", (env["bh"],), role="authenticated", uid=env["uid"])
+    monkeypatch.setattr(runner, "MODE_B_MONTHLY_SONGS", 0)
+    j = env["job"]("ai_voice")
+    prov = FlakyProvider(0)
+    assert runner.run_job(j, env["db"], "ai_voice", prov) == "FAILED"
+    assert row(env["pg"], j)[5] == "budget_exhausted"
+    assert prov.calls == 0

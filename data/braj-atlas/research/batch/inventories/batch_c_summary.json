@@ -1,0 +1,33 @@
+{
+ "van": {
+  "list_entries": 36,
+  "distinct_names": 17,
+  "located_settlement_level": 11,
+  "named_in_2plus_lists": 11
+ },
+ "upvan": {
+  "list_entries": 48,
+  "distinct_names": 38,
+  "located_settlement_level": 15,
+  "named_in_2plus_lists": 10
+ },
+ "prativan": {
+  "list_entries": 12,
+  "distinct_names": 12,
+  "located_settlement_level": 3,
+  "named_in_2plus_lists": 0
+ },
+ "adhivan": {
+  "list_entries": 12,
+  "distinct_names": 12,
+  "located_settlement_level": 9,
+  "named_in_2plus_lists": 0
+ },
+ "van_of_vrindavan": {
+  "list_entries": 12,
+  "distinct_names": 12,
+  "located_settlement_level": 0,
+  "named_in_2plus_lists": 0
+ },
+ "traditional_halts_mentions": 11
+}

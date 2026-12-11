@@ -1,0 +1,23 @@
+category,documented_by_a_source,geolocated,spiritually_enriched_phase3,cross_source_corroborated,eligible_for_public_release_subject_to_licence,basis
+Temples (all),537,537,8,17,343,"1,901 Phase 2 candidates (one record per located place)"
+Temples - named,349,349,8,17,155,"1,901 Phase 2 candidates (one record per located place)"
+Unnamed religious structures,192,192,0,0,192,"1,901 Phase 2 candidates (one record per located place); temple + other_place_of_worship + shrine with no name"
+Kunds,115,115,30,21,41,"1,901 Phase 2 candidates (one record per located place); category 'kund' only; ponds/lakes/wells reported separately"
+"Other water bodies (pond/lake, well/baoli)",66,66,1,0,51,"1,901 Phase 2 candidates (one record per located place)"
+Ghats,60,60,5,1,5,"1,901 Phase 2 candidates (one record per located place)"
+Ashrams / maths,16,16,0,0,8,"1,901 Phase 2 candidates (one record per located place)"
+Samadhis,15,15,0,0,8,"1,901 Phase 2 candidates (one record per located place)"
+Vaishnav baithaks,3,3,0,0,1,"1,901 Phase 2 candidates (one record per located place)"
+Groves / forest-type records (OSM/UPBTVP),8,8,1,0,4,"1,901 Phase 2 candidates (one record per located place); NOT the 12 traditional vans; see below"
+Temples - Phase 3 names not matched to a candidate,26,0,26,0,0,"newly_documented_spiritual_places.csv; geolocated = settlement-level point only; corroborated = named in 2+ of our sequence/index sources; public = 0 (names come from copyright sources; facts only, review pending)"
+Kunds - Phase 3 names not matched to a candidate,73,0,73,12,0,"newly_documented_spiritual_places.csv; geolocated = settlement-level point only; corroborated = named in 2+ of our sequence/index sources; public = 0 (names come from copyright sources; facts only, review pending)"
+Ghats - Phase 3 names not matched to a candidate,38,0,38,5,0,"newly_documented_spiritual_places.csv; geolocated = settlement-level point only; corroborated = named in 2+ of our sequence/index sources; public = 0 (names come from copyright sources; facts only, review pending)"
+Vans/upavans and other '-vana' names - Phase 3 names not matched to a candidate,52,3,52,14,0,"newly_documented_spiritual_places.csv; geolocated = settlement-level point only; corroborated = named in 2+ of our sequence/index sources; public = 0 (names come from copyright sources; facts only, review pending)"
+"Other named places (villages, hills, tirthas) - Phase 3 names not matched to a candidate",467,107,467,82,0,"newly_documented_spiritual_places.csv; geolocated = settlement-level point only; corroborated = named in 2+ of our sequence/index sources; public = 0 (names come from copyright sources; facts only, review pending)"
+Traditional forests (12 vans),12,7,12,12,0,"geolocated = representative SETTLEMENT point, not the forest; extent not established"
+Upvans (list entries),35,10,0,0,0,23 Braja Vastu Varnana + 12 Varaha (Vraja Bhakti Vilasa) entries; 35 distinct names; no significance text stored
+Padav sthals (named),5,0,0,0,0,2 government-named (DAI deck p15) + 3 trust groupings (unverified); aggregates 36 (28 UP) and 8 are counts only
+Krishna leela sthals,25,0,25,0,0,"25 association rows; 18 places with a source statement, the rest name-implied or unverified claims; geolocated = linked to a located candidate"
+Radha Rani leela sthals,34,2,34,0,0,"34 association rows; 1 places with a source statement, the rest name-implied or unverified claims; geolocated = linked to a located candidate"
+"Villages and towns (Census 2011, Braj districts)",2483,728,54,0,0,9391 rows in all listed districts; geolocated = coordinate borrowed from a same-name OSM place; Census terms unconfirmed
+Traditional pilgrimage stops (4 Gupta sequences),427,158,427,0,0,359 distinct names; geolocated = matched to a candidate or settlement point

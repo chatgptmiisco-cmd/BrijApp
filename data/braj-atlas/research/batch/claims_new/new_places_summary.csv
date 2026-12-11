@@ -1,0 +1,142 @@
+place_printed,settlement,district,state,category,source_id,page,already_known,compared_to
+Dig (Dirgh / Dirghpur),Dig,Deeg,Rajasthan,town,gaz_bharatpur_1905,p. 10,yes,BRJ-00208 Deeg; BRJ-00573 Deeg Fort
+Dig gates,Dig,Deeg,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 11,maybe,DOC-0900 Dig Gate [Kama] is Kaman-side; town gates of Deeg not itemised; BRJ-00573
+"Shah Burj, Dig",Dig,Deeg,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 11,no,searched Shah Burj/Deeg: none
+Dig Fort,Dig,Deeg,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 11,yes,"BRJ-00573, BRJ-01863 Deeg Fort"
+Dig Bhawans (Suraj Mull palaces),Dig,Deeg,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 12,yes,BRJ-01832 Deeg Palace
+"Gopal Bhawan, Dig",Dig,Deeg,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 12,maybe,part of BRJ-01832 Deeg Palace complex; hall not itemised
+"Nand Bhawan, Dig",Dig,Deeg,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 12,maybe,part of BRJ-01832 Deeg Palace complex; hall not itemised
+"Suraj Bhawan, Dig",Dig,Deeg,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 12,maybe,part of BRJ-01832 Deeg Palace complex; hall not itemised
+"Kishen Bhawan (Barah Dari), Dig",Dig,Deeg,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 13,maybe,part of BRJ-01832 Deeg Palace complex; hall not itemised
+"Hardeo Bhawan, Dig",Dig,Deeg,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 13,maybe,part of BRJ-01832 Deeg Palace complex; hall not itemised
+"Old palace of Thakur Badan Singh, Dig",Dig,Deeg,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 13,maybe,BRJ-01832 Deeg Palace (old palace not itemised)
+Goberdhan chhuttries and tanks,Goberdhan,Mathura,UP,cenotaph,gaz_bharatpur_1905,p. 13,yes,DOC-0232 Manasi Ganga chhattris
+"Chhuttries of Ranjit Singh, Baldeo Singh and Balwant Singh at Mansi Ganga",Goberdhan,Mathura,UP,cenotaph,gaz_bharatpur_1905,p. 14,yes,DOC-0232 Manasi Ganga chhattris
+Kushm Sirowar (Kusum Sarovar),Goberdhan,Mathura,UP,kund/tank/spring,gaz_bharatpur_1905,p. 14,yes,"BRJ-00635, BRJ-01303, BRJ-01304 Kusum Sarovar / chhatri"
+Mansi Ganga,Goberdhan,Mathura,UP,kund/tank/spring,gaz_bharatpur_1905,p. 14,yes,"BRJ-00600, BRJ-01240 Manasi Ganga; DOC-0232"
+Kama (Kaman),Kama,Deeg,Rajasthan,town,gaz_bharatpur_1905,p. 14,yes,"Kamyavana records DOC-0013, DOC-0055, DOC-0150..; Kaman BRJ entries"
+Kamban (Kaman),Kama,Deeg,Rajasthan,van/grove,gaz_bharatpur_1905,p. 15,yes,"DOC-0265 Kam-ban, Kamyavana records"
+"Chourasi Khamba, Kama",Kama,Deeg,Rajasthan,temple/shrine,gaz_bharatpur_1905,p. 15,yes,"BRJ-01791, BRJ-01875 Chaurasi Khamba (Deeg/Kaman)"
+"Gokal Chaudraman and Madan Mohan temples, Kama",Kama,Deeg,Rajasthan,temple/shrine,gaz_bharatpur_1905,p. 15,maybe,"Kaman temples present as unnamed BRJ-008xx; DOC-0641 Madan Mohan is Kamar, not Kaman"
+"Bimal-Kund, Kama",Kama,Deeg,Rajasthan,kund/tank/spring,gaz_bharatpur_1905,p. 15,yes,BRJ-00806 Vimal Kund
+Biana hill and fort,Biana,Bharatpur,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 15,no,searched name and variants in documented_places and master: no match
+Mahommedan tombs near Biana,Biana,Bharatpur,Rajasthan,tomb/mosque/dargah,gaz_bharatpur_1905,p. 16,no,searched name and variants in documented_places and master: no match
+Bareta (Baretha) lake and bund,Bareta,Bharatpur,Rajasthan,other,gaz_bharatpur_1905,p. 16,no,searched name and variants in documented_places and master: no match
+Sitla fairs at Byana,Biana,Bharatpur,Rajasthan,other,gaz_bharatpur_1905,p. 44,no,searched name and variants in documented_places and master: no match
+Bhusawar,Bhusawar,Bharatpur,Rajasthan,town,gaz_bharatpur_1905,p. 16,no,searched name and variants in documented_places and master: no match
+Weir (Bhusawar tehsil),Weir,Bharatpur,Rajasthan,town,gaz_bharatpur_1905,p. 17,no,searched Weir: none
+Kumher,Kumher,Deeg,Rajasthan,town,gaz_bharatpur_1905,p. 17,maybe,only BRJ-00387 CHC Kumher (health facility) exists
+Rupbas,Rupbas,Bharatpur,Rajasthan,town,gaz_bharatpur_1905,p. 18,no,searched name and variants in documented_places and master: no match
+Bansi Paharpur quarries,Bansi Paharpur,Bharatpur,Rajasthan,other,gaz_bharatpur_1905,p. 18,no,searched name and variants in documented_places and master: no match
+Khanwa,Khanwa,Bharatpur,Rajasthan,village,gaz_bharatpur_1905,p. 18,no,searched name and variants in documented_places and master: no match
+Paharsar (formerly Lohagarh),Paharsar,Bharatpur,Rajasthan,village,gaz_bharatpur_1905,p. 19,no,searched name and variants in documented_places and master: no match
+Akheygarh and Pathena,Akheygarh,Bharatpur,Rajasthan,village,gaz_bharatpur_1905,p. 19,no,searched name and variants in documented_places and master: no match
+Gopalgarh,Gopalgarh,Deeg,Rajasthan,town,gaz_bharatpur_1905,p. 19,no,searched name and variants in documented_places and master: no match
+Sikri bund (Laswari Nadi),Sikri,Deeg,Rajasthan,other,gaz_bharatpur_1905,p. 20,no,searched name and variants in documented_places and master: no match
+Nagar,Nagar,Deeg,Rajasthan,town,gaz_bharatpur_1905,p. 21,no,searched Nagar: only non-heritage Nagar-suffix entries
+Pahari,Pahari,Deeg,Rajasthan,town,gaz_bharatpur_1905,p. 21,maybe,BRJ-00373 Govt Hospital Pahari; BRJ-00796 Charan Pahari (different hill)
+"Tomb of Shahab Khan, Pahari",Pahari,Deeg,Rajasthan,tomb/mosque/dargah,gaz_bharatpur_1905,p. 21,maybe,BRJ-00373 Govt Hospital Pahari; BRJ-00796 Charan Pahari (different hill)
+Ballabgarh (Bharatpur State),Ballabgarh,Bharatpur,Rajasthan,village,gaz_bharatpur_1905,p. 21,no,searched Ballabgarh: none (Rajasthan)
+Much Kund (Muchkund),Dholpur,Dholpur,Rajasthan,kund/tank/spring,gaz_bharatpur_1905,p. 231,no,searched name and variants in documented_places and master: no match
+Bari (Dholpur State),Bari,Dholpur,Rajasthan,town,gaz_bharatpur_1905,p. 231,no,searched name and variants in documented_places and master: no match
+Khanpur tank,Bari,Dholpur,Rajasthan,kund/tank/spring,gaz_bharatpur_1905,p. 231,no,searched name and variants in documented_places and master: no match
+Sir Muttra (Sar Mathura),Sir Muttra,Dholpur,Rajasthan,village,gaz_bharatpur_1905,p. 231,no,searched name and variants in documented_places and master: no match
+Dholpur and Purani Chhowni,Dholpur,Dholpur,Rajasthan,town,gaz_bharatpur_1905,p. 230,no,searched name and variants in documented_places and master: no match
+Karauli temples to Krishna,Karauli,Karauli,Rajasthan,town,gaz_bharatpur_1905,p. 298,no,searched name and variants in documented_places and master: no match
+"Kalianji temple, Karauli",Karauli,Karauli,Rajasthan,temple/shrine,gaz_bharatpur_1905,p. 298,no,searched name and variants in documented_places and master: no match
+Karauli Palace,Karauli,Karauli,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 300,no,searched name and variants in documented_places and master: no match
+Devi temple near Gurda,Gurda,Karauli,Rajasthan,temple/shrine,gaz_bharatpur_1905,p. 301,no,searched name and variants in documented_places and master: no match
+Machilpur temples,Machilpur,Karauli,Rajasthan,town,gaz_bharatpur_1905,p. 303,no,searched name and variants in documented_places and master: no match
+"Mahadeo and Madan Mohan temples, Machilpur",Machilpur,Karauli,Rajasthan,temple/shrine,gaz_bharatpur_1905,p. 303,no,searched name and variants in documented_places and master: no match
+"Tombs and Chor-ki-Baoli, Machilpur",Machilpur,Karauli,Rajasthan,tomb/mosque/dargah,gaz_bharatpur_1905,p. 303,no,searched name and variants in documented_places and master: no match
+Chainpur,Chainpur,Karauli,Rajasthan,village,gaz_bharatpur_1905,p. 304,no,searched name and variants in documented_places and master: no match
+Tamangarh (Timangarh),Tamangarh,Karauli,Rajasthan,village,gaz_bharatpur_1905,p. 304,no,searched name and variants in documented_places and master: no match
+Utgirh fort,Utgirh,Karauli,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 306,no,searched name and variants in documented_places and master: no match
+Mandrail fort,Mandrail,Karauli,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 307,no,searched name and variants in documented_places and master: no match
+Mandrail dargahs and tombs,Mandrail,Karauli,Rajasthan,tomb/mosque/dargah,gaz_bharatpur_1905,p. 308,no,searched name and variants in documented_places and master: no match
+Kaila Devi shrine and fair,Kaila,Karauli,Rajasthan,temple/shrine,gaz_bharatpur_1905,p. 388,no,searched name and variants in documented_places and master: no match
+"Anjani temple, Birwas",Birwas,Karauli,Rajasthan,temple/shrine,gaz_bharatpur_1905,p. 389,no,searched name and variants in documented_places and master: no match
+"Bhadraoti stream, Karauli",Karauli,Karauli,Rajasthan,river,gaz_bharatpur_1905,p. 389,no,searched name and variants in documented_places and master: no match
+"Nila Dongar and Sadya Ghata, Karauli",Karauli,Karauli,Rajasthan,other,gaz_bharatpur_1905,p. 391,no,searched name and variants in documented_places and master: no match
+"Sukh Bilas Garden, Karauli",Karauli,Karauli,Rajasthan,other,gaz_bharatpur_1905,p. 391,no,searched name and variants in documented_places and master: no match
+"Shrine of Shaikh Ahmad Chishti, Sojwari (Sajwari)",Sojwari,Palwal,Haryana,tomb/mosque/dargah,gaz_gurgaon_1884,p. 42,no,searched name and variants in documented_places and master: no match
+"Shrines of Wilayat Shah and Hashim Shah, Ghairatpurbas",Ghairatpurbas,Gurugram district,Haryana,tomb/mosque/dargah,gaz_gurgaon_1884,p. 42,no,searched name and variants in documented_places and master: no match
+Holi cow-dung cakes at Indri,Indri,Nuh,Haryana,other,gaz_gurgaon_1884,p. 42,no,searched name and variants in documented_places and master: no match
+"Sitla (Masani) temple, Gurgaon",Gurgaon,Gurugram,Haryana,temple/shrine,gaz_gurgaon_1884,p. 44,no,searched name and variants in documented_places and master: no match
+"Gurgaon-Masani village, temple of Sitla",Gurgaon-Masani,Gurugram,Haryana,temple/shrine,gaz_gurgaon_1884,p. 142,no,searched name and variants in documented_places and master: no match
+Bas-Doda Bhaironji temple,Bas-Doda,Rewari,Haryana,temple/shrine,gaz_gurgaon_1884,p. 44,no,searched name and variants in documented_places and master: no match
+"Shah Chokha tomb, Khori",Khori Shah Chokha,Nuh,Haryana,tomb/mosque/dargah,gaz_gurgaon_1884,p. 45,no,searched name and variants in documented_places and master: no match
+"Farrukhnagar mosque, Delhi Gate and Shish Mahal",Farrukhnagar,Gurugram,Haryana,tomb/mosque/dargah,gaz_gurgaon_1884,p. 138,no,searched name and variants in documented_places and master: no match
+Sohna mosque and fort,Sohna,Gurugram,Haryana,tomb/mosque/dargah,gaz_gurgaon_1884,p. 139,no,searched name and variants in documented_places and master: no match
+"Black and Red Domes, Sohna",Sohna,Gurugram,Haryana,monument,gaz_gurgaon_1884,p. 140,no,searched name and variants in documented_places and master: no match
+"Najmul Hasan mosque, Sohna",Sohna,Gurugram,Haryana,tomb/mosque/dargah,gaz_gurgaon_1884,p. 140,no,searched name and variants in documented_places and master: no match
+"Hot spring, Sohna",Sohna,Gurugram,Haryana,other,gaz_gurgaon_1884,p. 140,no,searched name and variants in documented_places and master: no match
+Legend of the Sohna hot spring,Sohna,Gurugram,Haryana,other,gaz_gurgaon_1884,p. 141,no,searched name and variants in documented_places and master: no match
+Firozpur Jhirka (Jhir spring),Firozpur Jhirka,Nuh,Haryana,town,gaz_gurgaon_1884,p. 142,no,searched name and variants in documented_places and master: no match
+"Old Dhand, Firozpur",Firozpur Jhirka,Nuh,Haryana,other,gaz_gurgaon_1884,p. 142,no,searched name and variants in documented_places and master: no match
+"Firozpur mosque, Sardogi temple and Temple of the Spring",Firozpur Jhirka,Nuh,Haryana,tomb/mosque/dargah,gaz_gurgaon_1884,p. 143,no,searched name and variants in documented_places and master: no match
+Nuh tank and chatri,Nuh,Nuh,Haryana,kund/tank/spring,gaz_gurgaon_1884,p. 144,no,searched name and variants in documented_places and master: no match
+Palwal (Apelava),Palwal,Palwal,Haryana,town,gaz_gurgaon_1884,p. 145,no,searched name and variants in documented_places and master: no match
+Palwal old mound,Palwal,Palwal,Haryana,other,gaz_gurgaon_1884,p. 145,no,searched name and variants in documented_places and master: no match
+"Mosque of Ikramwali, Palwal",Palwal,Palwal,Haryana,tomb/mosque/dargah,gaz_gurgaon_1884,p. 145,no,searched name and variants in documented_places and master: no match
+"Domed tomb on the Mathura road, Palwal",Palwal,Palwal,Haryana,tomb/mosque/dargah,gaz_gurgaon_1884,p. 145,no,searched name and variants in documented_places and master: no match
+"Hodal Jat houses, tank and temples",Hodal,Palwal,Haryana,monument,gaz_gurgaon_1884,p. 146,maybe,"BRJ-00205 Hodal (town, transport) only"
+"Pando Ban, Hodal",Hodal,Palwal,Haryana,van/grove,gaz_gurgaon_1884,p. 146,yes,DOC-0933 Pandavavana [Hodal]
+Dhaoli Dhub (birthplace of Lal Das),Dhaoli Dhub,Alwar,Rajasthan,village,gaz_ulwur_1878,p. 53,no,searched name and variants in documented_places and master: no match
+"Nagla (Bharatpur border), death place of Lal Das",Nagla,Bharatpur,Rajasthan,village,gaz_ulwur_1878,p. 56,no,searched name and variants in documented_places and master: no match
+"Tomb of Lal Das, Sherpur",Sherpur,Alwar,Rajasthan,tomb/mosque/dargah,gaz_ulwur_1878,p. 153,no,searched name and variants in documented_places and master: no match
+Chuhar Sidh shrine and fair,Chuhar Sidh,Alwar,Rajasthan,temple/shrine,gaz_ulwur_1878,p. 72,no,searched name and variants in documented_places and master: no match
+"Jahanpur tank (new pilgrimage, 1875)",Jahanpur,Alwar,Rajasthan,kund/tank/spring,gaz_ulwur_1878,p. 72,no,searched name and variants in documented_places and master: no match
+Tijara shrines of Salar Masud's kin,Tijara,Alwar,Rajasthan,tomb/mosque/dargah,gaz_ulwur_1878,p. 129,no,searched name and variants in documented_places and master: no match
+"Tomb of Ghazi Gadan, Tijara",Tijara,Alwar,Rajasthan,tomb/mosque/dargah,gaz_ulwur_1878,p. 129,no,searched name and variants in documented_places and master: no match
+"Pathan tomb, Tijara (attributed to Alawaldin)",Tijara,Alwar,Rajasthan,tomb/mosque/dargah,gaz_ulwur_1878,p. 129,no,searched name and variants in documented_places and master: no match
+"Khanzada tombs and Chandan Martyr shrine, Indor",Indor,Alwar,Rajasthan,tomb/mosque/dargah,gaz_ulwur_1878,p. 135,no,searched name and variants in documented_places and master: no match
+"Bok Raja's Kund, Mandawar",Mandawar,Alwar,Rajasthan,kund/tank/spring,gaz_ulwur_1878,p. 139,no,searched name and variants in documented_places and master: no match
+"Devi ka than, Charaonda",Charaonda,Alwar,Rajasthan,temple/shrine,gaz_ulwur_1878,p. 153,no,searched name and variants in documented_places and master: no match
+"Jagannath temple, Alwar",Alwar,Alwar,Rajasthan,temple/shrine,gaz_ulwur_1878,p. 156,no,searched name and variants in documented_places and master: no match
+Nilkanth (Rajorgarh),Nilkanth,Alwar,Rajasthan,temple/shrine,gaz_ulwur_1878,p. 164,no,searched name and variants in documented_places and master: no match
+"Hanumanji and Mahadeoji temples, Bhangarh",Bhangarh,Alwar,Rajasthan,temple/shrine,gaz_ulwur_1878,p. 167,no,searched name and variants in documented_places and master: no match
+"Kilol Kund, Aring",Aring,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 226,yes,BRJ-00926 Kilol Kund; DOC-0660..0662 Aring temples
+Aring (Aringsaur),Aring,Mathura,UP,village,gaz_mathura_1911,p. 226,yes,"DOC-0660, DOC-0661, DOC-0662 (Aring)"
+Aring fort and Rangji endowment,Aring,Mathura,UP,fort/palace,gaz_mathura_1911,p. 227,maybe,Aring temples known (DOC-0660..0662); fort not itemised
+"Man Sarovar, Arua",Arua,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 228,maybe,BRJ-01658 Man Sarovar Lake (location not checked against Arua)
+"Aurangzeb-period mosque, Aurangabad",Aurangabad,Mathura,UP,tomb/mosque/dargah,gaz_mathura_1911,p. 228,yes,DOC-0663 Aurangabad mosque
+Bachhgaon,Bachhgaon,Mathura,UP,village,gaz_mathura_1911,p. 229,no,searched name and variants in documented_places and master: no match
+Baldeo temple (Dauji),Baldeo,Mathura,UP,temple/shrine,gaz_mathura_1911,p. 231,yes,BRJ-00690 Sri Dauji Temple; DOC-0527
+"Kshir Sagar (Balbhadr Kund), Baldeo",Baldeo,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 231,maybe,BRJ-00690 Sri Dauji Temple; kund not itemised
+"Harideva shrine, Baldeo",Baldeo,Mathura,UP,temple/shrine,gaz_mathura_1911,p. 232,no,searched name and variants in documented_places and master: no match
+Baldeo fairs (Deo Chhath and Aghan full moon),Baldeo,Mathura,UP,temple/shrine,gaz_mathura_1911,p. 232,maybe,BRJ-00690 Sri Dauji Temple; festival only
+"Balbhadr-kund, Bathan Kalan",Bathan Kalan,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 237,yes,DOC-0113 Balbhadra-Kund [Bathan]
+Holi fair of Bathan and Jau,Bathan Kalan,Mathura,UP,village,gaz_mathura_1911,p. 237,maybe,"DOC-0113, DOC-0630 Bathan; fair only"
+Kokilaban,Bathan Kalan,Mathura,UP,van/grove,gaz_mathura_1911,p. 238,yes,DOC-0982 Ratnakara-sarovara (Kokilavana); BRJ-00723 Kokilakund
+Kabirban,Bathan Kalan,Mathura,UP,van/grove,gaz_mathura_1911,p. 238,yes,DOC-0636 Kabir-ban [Bathan]
+Chaumuha (Bihari Kund),Chaumuha,Mathura,UP,village,gaz_mathura_1911,p. 251,yes,"DOC-0015, DOC-0644 Chaumuha"
+"Gendokhar Kund, Giroi",Giroi,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 259,yes,DOC-0592 Gendokhar-kund
+Gokul temples and fairs,Gokul,Mathura,UP,town,gaz_mathura_1911,p. 262,yes,"many Gokul DOC records, e.g. DOC-0019"
+Gokul and Vallabhacharya sect,Gokul,Mathura,UP,town,gaz_mathura_1911,p. 262,yes,many Gokul DOC records
+"Nandban depression and Kshir Sagar, near Hatana",Hatana,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 265,maybe,BRJ-01623 Lakshmi Narayan Mandir (location unverified); Hatana not found
+"Chandraban, Jawara",Jawara,Mathura,UP,van/grove,gaz_mathura_1911,p. 266,no,searched Jawara/Chandraban: none
+"Hari-kund, Baladeva-kund and Piri-pokhar, Jhundawai",Jhundawai,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 267,no,searched Jhundawai: none
+"Durvasakund and Madan Mohan temple, Kamar",Kamar,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 268,yes,DOC-0640 Durvasas-kund [Kamar]
+"Krishna-kund, Khaira",Khaira,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 269,maybe,DOC-0531 Chinta-Khori Kund [Khaira]; Khadiravana DOC-0166
+Temples of Khaira,Khaira,Mathura,UP,temple/shrine,gaz_mathura_1911,p. 270,maybe,DOC-0531 Chinta-Khori Kund [Khaira]
+"Kosi kunds (Ratnakar, Maya, Bisakha, Gomati)",Kosi,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 270,yes,"DOC-0632 Maya-kund, DOC-0633 Bisakha-kund [Kosi]"
+"Gomati-kund, Kosi",Kosi,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 271,maybe,"DOC-0632, DOC-0633 (sister kunds) present; Gomati not itemised"
+"Mabhai tirth, Kosi",Kosi,Mathura,UP,temple/shrine,gaz_mathura_1911,p. 271,yes,DOC-0112 Mabhai [Kosi]
+"Jain temples and Nem Nath festival, Kosi",Kosi,Mathura,UP,temple/shrine,gaz_mathura_1911,p. 272,yes,"DOC-0213 Jain temple, Kosi"
+Kotban,Kotban,Mathura,UP,village,gaz_mathura_1911,p. 272,yes,DOC-0076 Kot-ban
+"Bhandirban at Chhahiri, Mat",Mat,Mathura,UP,van/grove,gaz_mathura_1911,p. 282,yes,"DOC-0059, DOC-0181..0185 Bhandiravana; DOC-0182 Chaheri-gaon"
+"Nand Rae Ji temple, Nandgaon",Nandgaon,Mathura,UP,temple/shrine,gaz_mathura_1911,p. 314,maybe,DOC-0161 Nanda-baithaka [Nandagaon]; hill temple not itemised
+"Pan Sarovar and 56 kunds, Nandgaon",Nandgaon,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 314,yes,DOC-0268 Pan-Sarovar; DOC-0955
+"Dargah of Makhdum Sheikh Sahib, Nohjhil",Nohjhil,Mathura,UP,tomb/mosque/dargah,gaz_mathura_1911,p. 316,yes,DOC-0047 Dargah of Makhdum Shah Hasan Ghori
+"Paibankund, Paigaon",Paigaon,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 318,no,searched Paigaon/Paiban: none
+Parkham statue,Parkham,Mathura,UP,village,gaz_mathura_1911,p. 319,yes,BRJ-01861 Parkham Yaksha
+"Parasuram kund and Radha Rawan shrine, Parson",Parson,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 320,yes,DOC-0584 Parasuram-kund [Parson]
+Rasulpur idgah,Rasulpur,Mathura,UP,tomb/mosque/dargah,gaz_mathura_1911,p. 323,no,searched Rasulpur: none
+Sahar tanks and carved temple remains,Sahar,Mathura,UP,town,gaz_mathura_1911,p. 330,yes,"DOC-0646, DOC-0647 Sahar kunds"
+"Sahori Devi temple, Sahora",Sahora,Mathura,UP,temple/shrine,gaz_mathura_1911,p. 330,yes,DOC-0228 Sahora
+"Nem Nath temple, Sahpau",Sahpau,Mathura,UP,temple/shrine,gaz_mathura_1911,p. 331,yes,DOC-0696 Nem-nath temple; DOC-0120
+"Bachhban and Bihari Ji temple, Sehi",Sehi,Mathura,UP,van/grove,gaz_mathura_1911,p. 332,yes,DOC-0117 Bihari Ji temple [Sehi (Bachh-ban)]
+Tombs at Shahpur,Shahpur,Mathura,UP,tomb/mosque/dargah,gaz_mathura_1911,p. 333,maybe,DOC-0115 Shah-pur (village); tombs not itemised
+Gunsara tank and Mahadeva temple near Sonkh,Sonkh,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 337,yes,"DOC-0664, DOC-0666"
+Sonkh,Sonkh,Mathura,UP,town,gaz_mathura_1911,p. 336,maybe,BRJ-01548 Ancient Mound of Sonkh; town not itemised

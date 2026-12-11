@@ -13,6 +13,7 @@ import { TitleBadge } from '@/components/TitleBadge';
 import { FilterChips, SearchField } from '@/components/discovery';
 import { PressableScale } from '@/components/PressableScale';
 import { EmptyState } from '@/components/States';
+import { ExploreAtlasHits } from '@/features/atlas/ExploreAtlasHits';
 import { ExploreTownSections, matchingTowns } from '@/features/presence/ExploreTowns';
 import { BRIJ_STATES, type BrijState } from '@/core/presence/braj-towns';
 import { stateLabel } from '@/features/presence/town-ui';
@@ -180,6 +181,8 @@ export function ExploreScreen() {
           );
         })}
       </View>
+
+      <ExploreAtlasHits query={query} />
 
       {nothing ? <EmptyState art="hills" title={t('ui.exploreNothing')} body={t('ui.exploreNothingBody')} /> : <ExploreTownSections query={query} state={state} />}
     </AppScreen>

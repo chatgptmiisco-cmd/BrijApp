@@ -34,6 +34,8 @@ Deno.serve(async (req: Request) => {
   if (!FORMATS.has(rec.format) || !(rec.bytes > 0 && rec.bytes <= 41943040) || !(rec.durationMs >= 1000 && rec.durationMs <= 180000)) {
     return json(400, { error: 'bad_recording' });
   }
+  // AI voice runs on free CPU at about 7x real time, so longer recordings are refused up front.
+  if (mode === 'ai_voice' && rec.durationMs > 75000) return json(400, { error: 'too_long' });
   // The file must be in the caller's own folder for this bhajan.
   const expectedPrefix = `${uid}/${b.bhajanId}/`;
   if (typeof rec.path !== 'string' || !rec.path.startsWith(expectedPrefix) || rec.path.includes('..') || rec.path.length > 300) {

@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { Camera, Info, LogIn, LogOut, Navigation, Settings, ShieldCheck, UserPen, UserRound } from 'lucide-react-native';
+import { Camera, Info, Landmark, LogIn, LogOut, Navigation, Settings, ShieldCheck, UserPen, UserRound } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -17,6 +17,7 @@ import { useIdentityStore } from '@/stores/identity-store';
 import { ListGroup, ListRow } from '@/components/ListGroup';
 import { Avatar } from '@/components/Avatar';
 import { PressableScale } from '@/components/PressableScale';
+import { atlasEnabled } from '@/features/atlas/atlas-data';
 import { avatarUri } from './avatar-service';
 import { accountProfile, type AccountProfile } from '@/core/identity/account-profile';
 import { formatIndianMobile } from '@/features/auth/auth-logic';
@@ -160,6 +161,19 @@ export function ProfileScreen() {
             />
           </ListGroup>
         </Animated.View>
+
+        {atlasEnabled() ? (
+          <Animated.View entering={enter(3)}>
+            <ListGroup title="Internal tools (development and preview builds only)">
+              <ListRow
+                icon={Landmark}
+                title="Braj Atlas"
+                subtitle="Source-documented places - not reviewed, not published"
+                onPress={() => router.push('/settings/atlas' as never)}
+              />
+            </ListGroup>
+          </Animated.View>
+        ) : null}
       </View>
       {signedIn ? (
         <Animated.View entering={enter(3)} style={styles.logout}>

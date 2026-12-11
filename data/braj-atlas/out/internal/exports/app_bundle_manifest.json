@@ -1,0 +1,54 @@
+{
+ "generated_at": "2026-12-11T09:38:22Z",
+ "entries": 3358,
+ "mapped": 2023,
+ "searchable_without_coordinates": 1335,
+ "destinations": 2536,
+ "destinations_mapped": 1507,
+ "non_destination_reference_entries": 822,
+ "by_group": {
+  "temple": 793,
+  "stop": 25,
+  "names": 306,
+  "ghat": 169,
+  "leela": 118,
+  "forest": 196,
+  "water": 345,
+  "ashram": 47,
+  "samadhi": 54,
+  "hill": 42,
+  "monument": 592,
+  "facility": 516,
+  "seva": 4,
+  "baithak": 3,
+  "village": 148
+ },
+ "by_kind": {
+  "L": 1877,
+  "D": 1321,
+  "S": 148,
+  "F": 12
+ },
+ "with_profile": 1663,
+ "with_hindi_profile": 1663,
+ "with_gujarati_profile": 1663,
+ "with_spiritual": 308,
+ "with_historical": 255,
+ "with_scripture_links": 14,
+ "scripture_links": 46,
+ "places_with_photos": 8,
+ "photos_in_bundle": 19,
+ "photos_withheld": {
+  "metadata_only": 100
+ },
+ "places_with_official_timings": 5,
+ "claims_in_bundle": 2836,
+ "aliases_from_duplicates": 24,
+ "exclusions": {
+  "duplicate_records_folded_into_canonical": 24,
+  "source_leads_without_coordinates (NOCOORD, not destinations)": 270,
+  "settlement_reference_records_with_nothing_documented": 2059,
+  "unresolved_documented_records (kept in database only)": 60
+ },
+ "bytes": 5675048
+}

@@ -52,6 +52,25 @@ def load_mono(path: str | Path, sr: int = SR) -> np.ndarray:
     return data
 
 
+def load_stereo(path: str | Path, sr: int = SR) -> np.ndarray:
+    """Decodes by content and returns float32 stereo, shape (n, 2). Mono input is duplicated to both channels."""
+    path = Path(path)
+    if not path.is_file():
+        raise AudioError("file not found")
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "d.wav"
+        cmd = [ffmpeg_bin(), "-v", "error", "-y", "-i", str(path), "-vn", "-ac", "2", "-ar", str(sr), "-c:a", "pcm_f32le", str(out)]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode != 0 or not out.exists():
+            raise AudioError("could not decode audio")
+        data, _ = sf.read(out, dtype="float32", always_2d=True)
+    if data.shape[1] == 1:
+        data = np.repeat(data, 2, axis=1)
+    if not np.isfinite(data).all():
+        raise AudioError("invalid samples")
+    return data
+
+
 def write_wav(path: str | Path, x: np.ndarray, sr: int = SR) -> None:
     sf.write(str(path), x.astype(np.float32), sr, subtype="PCM_16")
 

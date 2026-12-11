@@ -1,0 +1,330 @@
+{
+ "meta": {
+  "purpose": "Official visitor info v2 for Braj temples",
+  "retrieved_date": "2026-12-10",
+  "rules": "Only temple/trust/government pages; no blogs/aggregators/news. Government timings carried over from pilot (not re-fetched).",
+  "note_on_python": "records with timings_confidence flags in timings_notes"
+ },
+ "records": [
+  {
+   "temple": "Shri Banke Bihari Temple, Vrindavan",
+   "canonical_name_en": "Shri Banke Bihari Mandir",
+   "name_hi": null,
+   "candidate_id": null,
+   "candidate_id_note": "Several exact-name duplicates in master CSV (BRJ-00931, BRJ-01629); not mapped",
+   "official_site_url": "https://www.bihariji.org/",
+   "how_verified_official": "Site states its web portal is 'managed by sewa adhikaris of Shri Banke Bihari Mandir, Vrindavan'; footer names the temple; official-looking social links (Facebook ShriBankeBihariMaharaj, YouTube, Instagram shribankebiharimaharaj). Trust name not stated on the pages read. Pilot labelled this site 'unofficial'; treated here as official-by-self-description (moderate confidence).",
+   "verification_status": "official_moderate",
+   "page_url": "https://www.bihariji.org/default.aspx",
+   "retrieved_date": "2026-12-10",
+   "timings": {
+    "Winter (11 Nov - 24 Mar)": {
+     "Mandir Open": "08:45 AM / 04:30 PM",
+     "Shringar Aarti": "09:00 AM",
+     "Bhog": "12:00 Noon - 12:30 PM / 07:30 - 08:00 PM",
+     "Aarti & Closing": "01:00 PM / 08:30 PM"
+    },
+    "Summer": "not shown on the homepage at retrieval (darshan page says 'Timings vary in summer and winter. Updated timings are available on the homepage.')"
+   },
+   "timings_notes": "darshan.aspx: open daily including national holidays; timings change only for eclipses and certain festivals (extended hours announced on Homepage/FAQ). FAQ: 'registration is not required anymore for the darshan'.",
+   "timings_page_url": "https://www.bihariji.org/public/darshan.aspx",
+   "government_source_timings": [
+    {
+     "source_url": "https://www.upbtvp.in/Mandir-Darshan.php",
+     "source": "government (reused from pilot, not re-fetched this run)",
+     "value": "Winter 8:45 AM-1:00 PM; 4:30 PM-8:30 PM. Summer 7:45 AM-12:00; 5:30 PM-9:30 PM",
+     "retrieved_date": "2026-12-10 (per pilot)"
+    },
+    {
+     "source_url": "https://www.uptourism.gov.in/en/article/banke-bihari",
+     "source": "government (reused from pilot, not re-fetched this run)",
+     "value": "Summer 7.45am-12.00pm, 5.30pm-9.30pm; Winter 8.45am-1.00pm, 4.30pm-8.30pm",
+     "retrieved_date": "2026-12-10 (per pilot)"
+    }
+   ],
+   "contact_phone": null,
+   "contact_email": null,
+   "contact_address": null,
+   "website": "https://www.bihariji.org/",
+   "facilities": [
+    "Parking: 'not possible to bring car all the way to the Mandir'; park in Vrindavan car parks (visitTemple page)",
+    "Accessibility: wheelchairs via third-party vendors; free assisted darshan for differently abled/elderly/pregnant/with infants, subject to availability; enter via gate no. 5",
+    "Prasadam/accommodation: not mentioned"
+   ],
+   "notes": "Contact page lists only an online form; no phone/email/address published."
+  },
+  {
+   "temple": "Prem Mandir, Vrindavan",
+   "canonical_name_en": "Prem Mandir",
+   "name_hi": null,
+   "candidate_id": "BRJ-00639",
+   "candidate_id_note": "exact unique name match",
+   "official_site_url": "https://premmandir.org.in/",
+   "how_verified_official": "Site footer/text: run by Jagadguru Kripalu Parishat; contact email domain jkp.org.in and phone +91 88824 80000 match the JKP contact page recorded in the pilot (jkp.org.in/contact-us). www.premmandir.org 301-redirects to premmandir.org.in.",
+   "verification_status": "official_verified",
+   "page_url": "https://premmandir.org.in/",
+   "retrieved_date": "2026-12-10",
+   "timings": {
+    "All year (open every day)": "8:30 am to 12:00 noon; 4:30 pm to 8:30 pm",
+    "Morning schedule": "8:30 am Darshan & Aarti; 11:30 am Bhog; 12:00 pm Shayan Aarti & Door Closes",
+    "Evening schedule": "4:30 pm Aarti & Darshan; 5:30 pm Bhog; 7:00 pm Parikrama; 8:10 pm Shayan Aarti; 8:30 pm Door Closes",
+    "Musical & digital fountain - Summer (1 April to 30 Sept)": "7:30 pm to 8:00 pm",
+    "Musical & digital fountain - Winter (1 Oct to 31 March)": "7:00 pm to 7:30 pm"
+   },
+   "government_source_timings": [
+    {
+     "source_url": "https://www.upbtvp.in/Mandir-Darshan.php",
+     "source": "government (reused from pilot, not re-fetched this run)",
+     "value": "Winter 8:00 AM-1:00 PM; 4:00 PM-8:00 PM. Summer 6:00 AM-12:00 PM; 5:00 PM-8:30 PM (conflicts with the official site)",
+     "retrieved_date": "2026-12-10 (per pilot)"
+    },
+    {
+     "source_url": "https://www.uptourism.gov.in/en/article/prem-mandir",
+     "source": "government (reused from pilot, not re-fetched this run)",
+     "value": "Morning 5:30-6:30 AM, 8:30 AM-12:00 PM; Evening 4:30-8:30 PM",
+     "retrieved_date": "2026-12-10 (per pilot)"
+    }
+   ],
+   "contact_phone": "+91 88824 80000",
+   "contact_email": "contact@jkp.org.in",
+   "contact_address": "Prem Mandir, Vrindavan, Mathura, India",
+   "website": "https://premmandir.org.in/",
+   "facilities": [
+    "55-acre premises with gardens and fountains",
+    "Parking/restrooms/prasadam/accommodation: not listed on the page read"
+   ],
+   "notes": "Official site timings are authoritative over the conflicting government pages."
+  },
+  {
+   "temple": "Sri Rangji Mandir, Vrindavan",
+   "canonical_name_en": "Sri Rangji Mandir (Sri Godarangamannar)",
+   "name_hi": null,
+   "candidate_id": null,
+   "candidate_id_note": "no exact-name temple match in master CSV",
+   "official_site_url": "https://www.srirangjimandir.org/",
+   "how_verified_official": "Site is headed 'Sri Rangji Temple Trust Board (1873)', names the CEO, trust page srirangjimandir.org/srirangjitempletrust, gives trust Gmail and temple phone numbers.",
+   "verification_status": "official_verified",
+   "page_url": "https://www.srirangjimandir.org/copy-of-stay-and-darshan-1",
+   "retrieved_date": "2026-12-10",
+   "timings": {
+    "April to August": {
+     "Mangala Aarti & Vishwaroop Darshan": "5:30 A.M.",
+     "Jalaanayan from Sri Yamunaswarupini Pushkarini": "6:30 A.M.",
+     "Divya Aradhan": "6:30-7:30 A.M.",
+     "Bhog and Distribution of Havan and Goshti Prasadam": "8:00-9:00 A.M.",
+     "Goshti Viniyog on Nakshatra Days and Fridays": "11:30 A.M.-12:00 P.M.",
+     "Darshan Closed": "11:00 A.M.-4:00 P.M.",
+     "Evening Aarti on days with no Sawari": "6:00-6:30 P.M.",
+     "Evening Bhog and Goshti Prasad Distribution": "7:00-7:30 P.M.",
+     "Night Aradhan": "7:30 P.M.",
+     "Night Bhog and Bali Pradanam": "8:30-9:00 P.M.",
+     "Darshan Closes": "9:00 P.M."
+    },
+    "September to March": "Identical except 'Darshan Closed' 12:00-3:00 P.M.",
+    "Vaikunth period (Dec 2026, homepage)": "Darshan of Sri GodaRangamannar with alwaars/acharyas from 3 pm until Vaikunth ekadasi; Vaikunth dwar darshan 5 am to 10 am on 20th and from 5 pm on other 9 days"
+   },
+   "timings_notes": "Page: darshan open 15 minutes after each Bhog every day; timings may change on special occasions. Table text was relayed by the fetch tool as a reformatted table.",
+   "contact_phone": "+91 5652442787; +91 8130808180 (calling hours 06:00-12:00 and 16:00-20:00); guest house +91 7983030674, +91 9540630198",
+   "contact_email": "shrirangjitempletrust@gmail.com",
+   "contact_address": "Sri Rangji Mandir, Vrindavan, U.P, India-281121",
+   "website": "https://www.srirangjimandir.org/",
+   "facilities": [
+    "Free accommodation and prasadam for devotees and the needy (guest house booking by phone/WhatsApp)",
+    "Veda pathashala and Ayurvedic hospital run by the trust",
+    "Parking: not mentioned"
+   ],
+   "notes": ""
+  },
+  {
+   "temple": "Shri Krishna Janmasthan, Mathura",
+   "canonical_name_en": "Shri Krishna Janmasthan Temple, Mathura",
+   "name_hi": "श्री कृष्ण जन्मस्थान सेवा संस्थान",
+   "candidate_id": "BRJ-00522",
+   "candidate_id_note": "exact name 'Shri Krishna Janmasthan Temple, Mathura'",
+   "official_site_url": "https://shrikrishnajanmasthan.com/",
+   "how_verified_official": "Page header reads 'OFFICIAL WEB SITE OF SHRI KRISHNA JANAMSTHAN' with the Sansthan's name in Hindi; contact email skjs.sewasansthan@gmail.com. Self-declaration only; not cross-linked from a government page found. (Pilot found no site; krishnajanmasthan.org / srikrishnajanmasthan.org do not resolve, krishnajanmasthan.com is empty.)",
+   "verification_status": "official_self_declared",
+   "page_url": "https://shrikrishnajanmasthan.com/mandirtiming-e.php",
+   "retrieved_date": "2026-12-10",
+   "timings": {
+    "Garbh Grih Darshan (Birth Place of Lord Krishna)": "05.00 AM to 09.30 PM",
+    "Keshavdev, Bhagwat Bhavan, Yogmaya & Giriraj Ji Temple - Winter": "06.30 AM to 01.00 Noon; 04.00 PM to 09.00 PM",
+    "Keshavdev, Bhagwat Bhavan, Yogmaya & Giriraj Ji Temple - Summer": "06.30 AM to 01.00 Noon; 03.00 PM to 09.00 PM",
+    "Free Laser Show - Shree Krishna Leela Darshan": "09.10 PM to 09.40 PM",
+    "Aarti timing page (aartitiming-e.php) - Winter (29 Nov 2024 to 10 Apr 2025)": "Mangla Aarti 6:30 AM; Bal Bhog 9:00 AM; Rajbhog Sewa 11:00 AM; Rajbhog Aarti 11:10 AM; Sayan 1:00 PM; Uthapan 3:00 PM; Mewa/Fal Bhog 4:00 PM; Aarti 7:00 PM; Sayan Bhog 7:30 PM; Sayan Aarti 8:25 PM; Sayan (Ratri) 8:25 PM",
+    "Aarti timing page - Summer ('11 Apr 2024 to 28 Nov 2024' as printed)": "Mangla 6:30 AM; Bal Bhog 9:00 AM; Rajbhog Sewa 11:00 AM; Rajbhog Aarti 11:10 AM; Sayan 1:00 PM; Uthapan 4:00 PM; Mewa/Fal Bhog 5:00 PM; Aarti 8:00 PM; Sayan Bhog 8:10 PM; Sayan Aarti 8:55 PM; Sayan (Ratri) 9:25 PM"
+   },
+   "timings_notes": "Mandir Timing page gives no season date ranges. Aarti table carries 2024-25 date ranges (summer range looks like a typo) so it may be stale; treat as page-as-published. Garbh Grih darshan window differs from news reports (not used).",
+   "government_source_timings": [
+    {
+     "source_url": "https://www.upbtvp.in/Mandir-Darshan.php",
+     "source": "government (reused from pilot, not re-fetched this run)",
+     "value": "Winter 6:00 AM-12:00 PM; 3:30 PM-8:00 PM. Summer 5:00 AM-12:00; 4:00 PM-9:00 PM",
+     "retrieved_date": "2026-12-10 (per pilot)"
+    },
+    {
+     "source_url": "https://www.uptourism.gov.in/en/article/krishna-janmasthan-temple",
+     "source": "government (reused from pilot, not re-fetched this run)",
+     "value": "Summer 5:30 am-noon, 4:00-9:00 pm; Winter 6:00 am-noon, 3:00-8:00 pm",
+     "retrieved_date": "2026-12-10 (per pilot)"
+    }
+   ],
+   "contact_phone": "+91 565 2423714",
+   "contact_email": "skjs.sewasansthan@gmail.com",
+   "contact_address": "Katra Keshavdev, Mathura - 281001, UP, India",
+   "website": "https://shrikrishnajanmasthan.com/",
+   "facilities": [
+    "Free laser show (Krishna Leela) evenings",
+    "Live darshan from garbha griha via YouTube link on homepage",
+    "Sewa/puja and donation pages exist; no parking/accessibility info read"
+   ],
+   "notes": "Official timings differ from both government pages."
+  },
+  {
+   "temple": "ISKCON Sri Sri Krishna Balaram Mandir, Vrindavan",
+   "canonical_name_en": "Sri Sri Krishna Balaram Mandir (ISKCON Vrindavan)",
+   "name_hi": null,
+   "candidate_id": null,
+   "candidate_id_note": "no exact-name match in master CSV",
+   "official_site_url": "https://iskconvrindavan.com/",
+   "how_verified_official": "Domain/title 'ISKCON Vrindavan | Experience Devotion in Krishna's Land'; page titles reference 'Sri Sri Krishna Balaram Mandir'. Site is a JavaScript app: direct fetch returned only the title, so page body text was obtained from a search-engine extract of the official pages, not read directly. Operator not named in anything I could read.",
+   "verification_status": "official_domain_text_indirect",
+   "page_url": "https://iskconvrindavan.com/temple-timing",
+   "retrieved_date": "2026-12-10",
+   "timings": {
+    "temple-timing page": "Aarati and Darshan from 4:10 A.M. - 12:45 P.M. and 4:30 P.M. - 8:45 P.M.",
+    "darshan-facility page (labelled winter)": "Morning Darshan 4:30 AM - 12:30 PM; evening 4:00 PM - 8:30 PM"
+   },
+   "timings_notes": "LOW CONFIDENCE: the two official pages disagree and the text came via search extract; season for the temple-timing page not stated. Page warns darshan timings may vary on festivals.",
+   "contact_phone": null,
+   "contact_email": null,
+   "contact_address": null,
+   "website": "https://iskconvrindavan.com/",
+   "facilities": [
+    "Pages exist for Visit Vrindavan, Darshan Facility, Live Darshan (contents not read)"
+   ],
+   "notes": "Needs a browser-rendered re-check before publication."
+  },
+  {
+   "temple": "Shri Radha Vallabh Mandir, Vrindavan",
+   "canonical_name_en": "Shri Radha Vallabh Temple",
+   "name_hi": null,
+   "candidate_id": null,
+   "candidate_id_note": "duplicates BRJ-01167, BRJ-01790; not mapped",
+   "official_site_url": "https://www.radhavallabhmandir.com/",
+   "how_verified_official": "Footer: 'Copyright 2026 Shri Radhavallabh Mandir' and 'Powered by Shri Hit Harivansh Prachar Mandal Trust (Redg.)'; Instagram @shriradhavallabhmandir.",
+   "verification_status": "official_moderate",
+   "page_url": "https://www.radhavallabhmandir.com/daily-darshan",
+   "retrieved_date": "2026-12-10",
+   "timings": "no timings published on the official page",
+   "timings_notes": "Daily Darshan page only links to the temple's Instagram (@shriradhavallabhmandir). Unofficial directory claims 5:30 AM-9 PM not used.",
+   "contact_phone": null,
+   "contact_email": null,
+   "contact_address": null,
+   "website": "https://www.radhavallabhmandir.com/",
+   "facilities": [],
+   "notes": "radhavallabh.com is a third-party portal (Kavita Vision), not used."
+  },
+  {
+   "temple": "Sri Radha Raman Temple, Vrindavan",
+   "canonical_name_en": "Radha Raman Temple",
+   "name_hi": null,
+   "candidate_id": null,
+   "candidate_id_note": "duplicates BRJ-00371, BRJ-01168, BRJ-01316, BRJ-01332; not mapped",
+   "official_site_url": "https://radharaman.org/",
+   "how_verified_official": "Footer credits 'SRI RADHA RAMAN SEVA TRUST' and a trust address, BUT homepage retains template placeholder text (financial-advice copy) and navigation links point to u-short.net redirects; cannot confirm it is the genuine temple trust site.",
+   "verification_status": "unverified",
+   "page_url": "https://radharaman.org/daily-darshan/",
+   "retrieved_date": "2026-12-10",
+   "timings": "no timings published on the page (and site unverified)",
+   "timings_notes": "shriradharaman.com is the personal/lineage site of Shri Chandan Goswami (institution, not the managing body).",
+   "contact_phone": null,
+   "contact_email": null,
+   "contact_address": "Sri Radha Raman Sewa Charitable Trust, Chamunda Colony, Rajpur Bangar, Vrindavan, 281121 (as printed; unverified site)",
+   "website": "https://radharaman.org/",
+   "facilities": [],
+   "notes": "Do not use in product until verified."
+  },
+  {
+   "temple": "Vrindavan Chandrodaya Mandir",
+   "canonical_name_en": "Vrindavan Chandrodaya Mandir",
+   "name_hi": null,
+   "candidate_id": "BRJ-01799",
+   "candidate_id_note": "exact unique name match",
+   "official_site_url": "https://www.vcm.org.in/",
+   "how_verified_official": "Footer: 'Copyright (c) Vrindavan Chandrodaya Mandir Trust. An initiative of Hare Krishna Movement Vrindavan'.",
+   "verification_status": "official_moderate",
+   "page_url": "https://www.vcm.org.in/",
+   "retrieved_date": "2026-12-10",
+   "timings": "no timings published on the official page",
+   "timings_notes": "Homepage describes temple as upcoming ('deities will be installed', 'Mandir Nirman' section); links to Daily Darshan and Temple Schedule pages not read.",
+   "contact_phone": "77259 77260; 85858 50033; guesthouse +91 72170 11697",
+   "contact_email": "hidden by Cloudflare protection on page",
+   "contact_address": "Bhaktivedanta Swami Marg, Vrindavan, Mathura Dist, UP - 281121",
+   "website": "https://www.vcm.org.in/",
+   "facilities": [
+    "Guesthouse bookings (phone above)"
+   ],
+   "notes": ""
+  }
+ ],
+ "not_found_blocked_unverified": [
+  {
+   "temple": "Govind Dev Ji, Jaipur",
+   "url": "https://www.govinddevji.org",
+   "status": "unverified",
+   "reason": "Site itself says 'This is not the official website of Shri Govind Dev Ji Temple'. Its timings (06.09.2026-24.10.2026 schedule, Mangla 5:00 AM ... Shayan 8:00 PM) NOT used. Phone/email on it also not used."
+  },
+  {
+   "temple": "Radha Raman (Vrindavan)",
+   "url": "https://radharaman.org/",
+   "status": "unverified",
+   "reason": "see record; template junk, redirect links; no timings"
+  },
+  {
+   "temple": "Radha Damodar",
+   "status": "not_found",
+   "reason": "No official temple/trust site found; only mathura.nic.in listing (not fetched)."
+  },
+  {
+   "temple": "Madan Mohan (Vrindavan)",
+   "status": "not_found",
+   "reason": "No official site found; only mathura.nic.in listing (not fetched)."
+  },
+  {
+   "temple": "Govind Dev (Vrindavan, ruined temple)",
+   "status": "not_found",
+   "reason": "No official site found."
+  },
+  {
+   "temple": "Dwarkadhish Mathura",
+   "status": "not_found",
+   "reason": "No official site surfaced in searches; only third-party listings and a 27 Mar 2026 news item (not used)."
+  },
+  {
+   "temple": "Dauji (Baldeo)",
+   "status": "not_found",
+   "reason": "No trust site; govt pages (mathura.nic.in, UPBTVP) give no usable timings in this run."
+  },
+  {
+   "temple": "Radha Rani (Ladli Ji) Barsana",
+   "status": "not_found",
+   "reason": "No official site; barsana.org returned HTTP 500 and was not confirmed as official. Government timings (UPBTVP) in pilot only."
+  },
+  {
+   "temple": "Mansi Ganga / Daan Ghati / Govardhan, Radha Kund, Kusum Sarovar",
+   "status": "not_found",
+   "reason": "No trust/committee site found; pilot has UPBTVP and Incredible India government timings only."
+  },
+  {
+   "temple": "Nandgaon Nand Bhavan; Gokul/Raman Reti; Kaman Vimal Kund / Govind Dev",
+   "status": "not_found",
+   "reason": "No official sites found (Gokul/Kaman not searched individually beyond one combined query)."
+  },
+  {
+   "temple": "krishnajanmasthan.org, srikrishnajanmasthan.org, shrikrishnajanmabhumi.org, madanmohan.org, dauji.org, radhakund.org, dwarkadhishmathura.org",
+   "status": "inaccessible",
+   "reason": "DNS/connection failure from this machine; guesses, not confirmed as official domains."
+  }
+ ]
+}

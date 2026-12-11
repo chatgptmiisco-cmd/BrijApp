@@ -1,0 +1,87 @@
+{
+ "pbf_total": 5804,
+ "pbf_tag_categorised": 5650,
+ "overpass_total": 3045,
+ "overpass_ids_absent_from_pbf": 15,
+ "pbf_ids_absent_from_overpass": 2661,
+ "cells": [
+  {
+   "cell": 0,
+   "bbox": [
+    27.25,
+    77.05,
+    27.65,
+    77.3667
+   ],
+   "pbf_features": 901,
+   "also_in_overpass": 518,
+   "missing_from_overpass": 383,
+   "recall": 0.5749
+  },
+  {
+   "cell": 1,
+   "bbox": [
+    27.25,
+    77.3667,
+    27.65,
+    77.6833
+   ],
+   "pbf_features": 1432,
+   "also_in_overpass": 530,
+   "missing_from_overpass": 902,
+   "recall": 0.3701
+  },
+  {
+   "cell": 2,
+   "bbox": [
+    27.25,
+    77.6833,
+    27.65,
+    78.0
+   ],
+   "pbf_features": 1063,
+   "also_in_overpass": 636,
+   "missing_from_overpass": 427,
+   "recall": 0.5983
+  },
+  {
+   "cell": 3,
+   "bbox": [
+    27.65,
+    77.05,
+    28.05,
+    77.3667
+   ],
+   "pbf_features": 550,
+   "also_in_overpass": 274,
+   "missing_from_overpass": 276,
+   "recall": 0.4982
+  },
+  {
+   "cell": 4,
+   "bbox": [
+    27.65,
+    77.3667,
+    28.05,
+    77.6833
+   ],
+   "pbf_features": 767,
+   "also_in_overpass": 334,
+   "missing_from_overpass": 433,
+   "recall": 0.4355
+  },
+  {
+   "cell": 5,
+   "bbox": [
+    27.65,
+    77.6833,
+    28.05,
+    78.0
+   ],
+   "pbf_features": 931,
+   "also_in_overpass": 697,
+   "missing_from_overpass": 234,
+   "recall": 0.7487
+  }
+ ]
+}

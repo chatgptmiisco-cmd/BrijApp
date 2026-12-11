@@ -25,6 +25,7 @@ class CoverRequest:
     duration_s: float
     cover_strength: float
     seed: int | None = None
+    steps: int | None = None  # inference steps override (None = the model's own default, 8 for turbo)
 
 
 @dataclass(frozen=True)

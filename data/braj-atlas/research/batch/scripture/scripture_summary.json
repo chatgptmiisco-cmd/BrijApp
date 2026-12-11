@@ -1,0 +1,19 @@
+{
+ "records": 336,
+ "by_work": {
+  "Bhagavata Purana": 97,
+  "Garga Samhita": 239
+ },
+ "by_file": {
+  "bhagavata_10_01-23.jsonl": 49,
+  "bhagavata_10_24-47.jsonl": 48,
+  "garga_k1-2.jsonl": 105,
+  "garga_k3-4.jsonl": 47,
+  "garga_k5-10.jsonl": 87
+ },
+ "later_tradition_links": 180,
+ "unique_match": 54,
+ "ambiguous": 9,
+ "no_match": 117,
+ "explicit_place_mentions": 1240
+}

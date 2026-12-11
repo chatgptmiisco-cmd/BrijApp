@@ -75,27 +75,31 @@ def analyse(y: np.ndarray, sr: int = SR) -> Analysis:
 
 
 def _tonic(f0: np.ndarray) -> tuple[float | None, str | None, float]:
+    """Estimated Sa as (Hz, pitch-class name, confidence).
+
+    1. The pitch CLASS: Sa is sung often, its fifth (Pa) is present, the tritone above it is rare, and an ending note
+       is often Sa.
+    2. The OCTAVE: the Sa instance nearest to the singer's low pitch (15th percentile), never an octave away. (An older
+       rule forced Sa at or below that pitch, which pushed a singer who chants ON Sa a whole octave under their voice.)
+    3. The FREQUENCY: the singer's real centre of that note (median of the frames within 70 cents), not the nearest
+       equal-tempered note, so a tanpura built on it is in tune with this voice.
+    """
     v = f0[~np.isnan(f0)]
     if len(v) < 20:
         return None, None, 0.0
     midi = librosa.hz_to_midi(v)
     pc = np.mod(np.round(midi), 12).astype(int)
     hist = np.bincount(pc, minlength=12).astype(float)
-    # an ending note is often Sa in devotional singing: give the last second of voiced pitch extra weight
     tail = pc[-max(10, len(pc) // 12):]
     hist += np.bincount(tail, minlength=12) * 1.5
-    # Sa is the note the others lean on: it is sung often AND its fifth (Pa) is present, while the
-    # tritone above it is rare. Score every pitch class on that, not only on how often it occurs.
     score = np.array([hist[c] + 0.6 * hist[(c + 7) % 12] - 0.4 * hist[(c + 6) % 12] for c in range(12)])
     best = int(np.argmax(score))
     conf = float(np.clip(score[best] / (hist.sum() + 1e-9), 0, 1))
-    # place Sa in the lower half of the singer's range so a drone sits below the voice
-    low = np.percentile(midi, 15)
-    m = best + 12 * np.floor((low - best) / 12)
-    if m > low:
-        m -= 12
-    hz = float(librosa.midi_to_hz(m))
-    return hz, NOTE_NAMES[best], conf
+    low = float(np.percentile(midi, 15))
+    m = best + 12 * round((low - best) / 12)
+    near = midi[np.abs(midi - m) <= 0.7]
+    centre = float(np.median(near)) if len(near) >= 10 else float(m)
+    return float(librosa.midi_to_hz(centre)), NOTE_NAMES[best], conf
 
 
 def _phrases(rms: np.ndarray, times: np.ndarray, sr: int, hop: int) -> list[Phrase]:

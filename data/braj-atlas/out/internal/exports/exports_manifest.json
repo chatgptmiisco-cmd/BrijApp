@@ -1,0 +1,33 @@
+{
+ "generated": "2026-12-11T09:38:14Z",
+ "database": "braj_atlas_local",
+ "row_counts": {
+  "places_master": 5771,
+  "places_canonical_located": 1877,
+  "temples": 808,
+  "kunds_sarovars": 145,
+  "ghats": 185,
+  "leela_sthals": 118,
+  "vans_upvans_forests": 142,
+  "villages_settlements": 2207,
+  "documented_places_without_coordinates": 1381,
+  "source_leads_without_coordinates": 270,
+  "claims": 4062,
+  "profiles_current": 7242,
+  "scripture_references": 336,
+  "scripture_place_links": 1420,
+  "traditional_inventory": 232,
+  "photos_and_licences": 119,
+  "official_timings": 8,
+  "source_registry": 26,
+  "licensing_report": 26,
+  "geographic_precision_report": 86,
+  "duplicate_decisions": 48,
+  "unresolved_review_queue": 4,
+  "parikrama_stops_inventory": 136,
+  "places_master.json": 5771,
+  "places_master.geojson": 4114,
+  "parikrama_routes.geojson": 1
+ },
+ "note": "Internal exports; include restricted/permission-pending records. Not for distribution."
+}

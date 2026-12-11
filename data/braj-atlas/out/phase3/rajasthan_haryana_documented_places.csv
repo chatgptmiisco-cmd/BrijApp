@@ -1,0 +1,39 @@
+﻿name_ascii,context,sources,status,matched_id,lat,lon,state_derived,district_derived
+Kaman,place,S03,representative_point_settlement_level,osm_pbf:node/1838401830,27.6526038,77.2696401,Rajasthan,Deeg
+Sunehra,place,S03+S05,representative_point_settlement_level,osm_pbf:node/6306118477,27.6491493,77.3356175,Rajasthan,Deeg
+Bhanupur,place,S03,representative_point_settlement_level,osm_pbf:node/9682853823,27.424537,77.1354164,Rajasthan,Deeg
+Samai,place,S04,representative_point_settlement_level,osm_pbf:node/6347655621,27.4390788,77.3999905,Rajasthan,Deeg
+Kuchawati,place,S04,representative_point_settlement_level,osm_pbf:node/6352007793,27.432918,77.3240196,Rajasthan,Deeg
+Tankoli,place,S04,representative_point_settlement_level,osm_pbf:node/6352004367,27.5204321,77.2913718,Rajasthan,Deeg
+Khoh,place,S04+S05,representative_point_settlement_level,osm_pbf:node/6344853568,27.5285384,77.2511065,Rajasthan,Deeg
+Barolidhau,place,S04,representative_point_settlement_level,osm_pbf:node/6347655272,27.581291,77.2143066,Rajasthan,Deeg
+Badali,place,S04,representative_point_settlement_level,osm_pbf:node/8357475007,27.627032,77.2029126,Rajasthan,Deeg
+Luhesar,place,S04,representative_point_settlement_level,osm_pbf:node/6353061303,27.6416031,77.2150791,Rajasthan,Deeg
+Agarawali,place,S04,representative_point_settlement_level,osm_pbf:node/8357475003,27.6461651,77.2385216,Rajasthan,Deeg
+Kalawata,place,S04,representative_point_settlement_level,osm_pbf:node/6353061304,27.6732194,77.2616529,Rajasthan,Deeg
+Nandera,place,S04+S05,representative_point_settlement_level,osm_pbf:node/6353241718,27.7011457,77.2704399,Rajasthan,Deeg
+Unchera,place,S04,representative_point_settlement_level,osm_pbf:node/8357474987,27.7382763,77.2610092,Rajasthan,Deeg
+Parehi,place,S04,representative_point_settlement_level,osm_pbf:node/8357474969,27.7476768,77.2559881,Rajasthan,Deeg
+Pai,place,S04,representative_point_settlement_level,osm_pbf:node/6308051320,27.7639502,77.2345733,Rajasthan,Deeg
+Jurahra,place,S04,representative_point_settlement_level,osm_pbf:node/1895915664,27.7812391,77.2067689,Rajasthan,Deeg
+Punahana,place,S04,representative_point_settlement_level,osm_pbf:node/3206744399,27.8637502,77.2051612,Haryana,Nuh
+Andhop,place,GI+S04,representative_point_settlement_level,osm_pbf:node/6368675771,27.9034935,77.2715663,Haryana,Palwal
+Lohina,place,S04,representative_point_settlement_level,osm_pbf:node/6365360758,27.9475164,77.311263,Haryana,Palwal
+Banchari,place,GI+S04+S05,representative_point_settlement_level,osm_pbf:node/6364534187,27.9345124,77.3514318,Haryana,Palwal
+Moroli,place,S04,representative_point_settlement_level,osm_pbf:node/6359401715,27.4056425,77.219038,Rajasthan,Deeg
+Palri,place,S04,representative_point_settlement_level_adjacency_disambiguated,osm_pbf:node/6365972453,27.979527,77.3897231,Haryana,Palwal
+Khambi,place,S04+S05,representative_point_settlement_level,osm_pbf:node/6365614825,27.967266,77.4143886,Haryana,Palwal
+Likhi,place,S04,representative_point_settlement_level,osm_pbf:node/6366086053,27.9677587,77.4643206,Haryana,Palwal
+Punchhri,place,GI+S05,representative_point_settlement_level,osm_pbf:node/6352539809,27.4567737,77.4303129,Rajasthan,Deeg
+Gohana,place,S05,representative_point_settlement_level,osm_pbf:node/6344853569,27.5348366,77.2855138,Rajasthan,Deeg
+Alipur,place,GI+S05,representative_point_settlement_level_adjacency_disambiguated,osm_pbf:node/6287239821,27.5397835,77.2142529,Rajasthan,Deeg
+Pashopa,place,S05,representative_point_settlement_level,osm_pbf:node/6347655407,27.5669497,77.2231579,Rajasthan,Deeg
+Bilonda,place,S05,representative_point_settlement_level,osm_pbf:node/6347655273,27.6150828,77.2153044,Rajasthan,Deeg
+Bajhera,place,S05,representative_point_settlement_level_adjacency_disambiguated,osm_pbf:node/6353063347,27.649976,77.3184729,Rajasthan,Deeg
+Nunera,place,S05,representative_point_settlement_level_adjacency_disambiguated,osm_pbf:node/6308051300,27.7808477,77.2943973,Rajasthan,Deeg
+Srngaravata,van,S05,representative_point_settlement_level,osm_pbf:node/6309308790,27.8684063,77.2515463,Haryana,Nuh
+Bichhor,place,GI+S05,representative_point_settlement_level,osm_pbf:node/6309045714,27.8455841,77.3075723,Haryana,Nuh
+Khanpur,place,GI+S05,representative_point_settlement_level_adjacency_disambiguated,osm_pbf:node/8355934359,27.5766123,77.2373843,Rajasthan,Deeg
+Vimal Kund,existing_candidate_enriched,p3,existing,BRJ-00806,27.6421983,77.2750211,Rajasthan,Deeg
+Naval Kund,existing_candidate_enriched,p3,existing,BRJ-01288,27.4588972,77.4304361,Rajasthan,Deeg
+Apsara Kund,existing_candidate_enriched,p3,existing,BRJ-01289,27.4592417,77.4299333,Rajasthan,Deeg

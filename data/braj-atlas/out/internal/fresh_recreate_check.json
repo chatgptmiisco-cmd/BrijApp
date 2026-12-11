@@ -1,0 +1,30 @@
+{
+ "fresh_migrations": [
+  "supabase/proposed/test/00_supabase_stubs.sql",
+  "supabase/proposed/20261211000000_braj_atlas_knowledge_base.sql",
+  "supabase/proposed/20261212000000_braj_atlas_knowledge_extension.sql"
+ ],
+ "counts": {
+  "places": 5771,
+  "place_names": 8833,
+  "place_source_records": 4430,
+  "source_records": 20470,
+  "claims": 4062,
+  "profiles": 1765,
+  "profile_texts": 7968,
+  "profile_claims": 3642,
+  "scripture_records": 336,
+  "scripture_place_links": 1420,
+  "traditional_inventory": 232,
+  "place_geo_assessments": 1381,
+  "correction_log": 48,
+  "place_media": 119,
+  "temple_timings": 8,
+  "place_relationships": 816,
+  "verifications": 1901,
+  "admin_areas": 9405,
+  "parikrama_routes": 1,
+  "data_sources": 26
+ },
+ "identical_to_local": true
+}

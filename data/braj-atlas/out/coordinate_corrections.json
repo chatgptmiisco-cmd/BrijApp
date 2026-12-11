@@ -1,0 +1,82 @@
+{
+ "BDP_Vdvn_108": {
+  "lat": 27.586906,
+  "lon": 77.698343,
+  "method": "H1 decimal-degree reinterpretation + independent name match (OSM/Wikidata) within 200 m",
+  "evidence": "osm:node/6313899527 d=56m sim=1.0",
+  "original": [
+   "27°58'69.06\"N",
+   "77°69'83.43\"E"
+  ]
+ },
+ "BDP_Vdvn_110": {
+  "lat": 27.586913,
+  "lon": 77.698836,
+  "method": "H1 decimal-degree reinterpretation + independent name match (OSM/Wikidata) within 200 m",
+  "evidence": "wikidata:Q97816103 d=10m sim=1.0",
+  "original": [
+   "27°58'69.13\"N",
+   "77°69'88.36\"E"
+  ]
+ },
+ "BDP_Vdvn_120": {
+  "lat": 27.585561,
+  "lon": 77.699093,
+  "method": "H1 decimal-degree reinterpretation + independent name match (OSM/Wikidata) within 200 m",
+  "evidence": "osm:node/7247396549 d=12m sim=1.0; osm:way/335527344 d=42m sim=1.0",
+  "original": [
+   "27°58'55.61\"N",
+   "77°69'90.93\"E"
+  ]
+ },
+ "BDP_Vdvn_123": {
+  "lat": 27.584556,
+  "lon": 77.698439,
+  "method": "H1 decimal-degree reinterpretation + independent name match (OSM/Wikidata) within 200 m",
+  "evidence": "osm:way/99418393 d=26m sim=1.0",
+  "original": [
+   "27°58'45.56\"N",
+   "77°69'84.39\"E"
+  ]
+ },
+ "BDP_Vdvn_152": {
+  "lat": 27.583677,
+  "lon": 77.695795,
+  "method": "H1 decimal-degree reinterpretation + independent name match (OSM/Wikidata) within 200 m",
+  "evidence": "osm:way/334674939 d=21m sim=1.0",
+  "original": [
+   "27°58'36.77\"N",
+   "77°69'57.95\"E"
+  ]
+ },
+ "BDP_Vdvn_156": {
+  "lat": 27.582642,
+  "lon": 77.696032,
+  "method": "H1 decimal-degree reinterpretation + independent name match (OSM/Wikidata) within 200 m",
+  "evidence": "osm:node/4648837990 d=10m sim=1.0; osm:node/4569639794 d=11m sim=1.0",
+  "original": [
+   "27°58'26.42\"N",
+   "77°69'60.32\"E"
+  ]
+ },
+ "BDP_Vdvn_211": {
+  "lat": 27.579792,
+  "lon": 77.690634,
+  "method": "H1 decimal-degree reinterpretation + independent name match (OSM/Wikidata) within 200 m",
+  "evidence": "wikidata:Q3630572 d=12m sim=1.0",
+  "original": [
+   "27°57'97.92\"N",
+   "77°69'06.34\"E"
+  ]
+ },
+ "BDP_Vdvn_220": {
+  "lat": 27.586632,
+  "lon": 77.698586,
+  "method": "H1 decimal-degree reinterpretation + independent name match (OSM/Wikidata) within 200 m",
+  "evidence": "wikidata:Q97816103 d=34m sim=1.0",
+  "original": [
+   "27°58'66.32\"N",
+   "77°69'85.86\"E"
+  ]
+ }
+}

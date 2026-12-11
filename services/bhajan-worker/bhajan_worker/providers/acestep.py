@@ -1,8 +1,8 @@
 """ACE-Step 1.5 adapter (REST server: `uv run acestep-api`, default port 8001; MIT code and weights).
 
-STATUS: field names and the result shape now follow docs/en/API.md as read on 2026-12-10 (POST /release_task,
-POST /query_result with status 0 running / 1 done / 2 failed and `result` as a JSON string, GET /v1/audio). Still NOT
-executed against a real server: `verified_by_execution` stays False until a GPU run succeeds."""
+STATUS: executed against the real ACE-Step 1.5 server on Modal CPU on 2026-12-09 (see docs/MERA_BHAJAN_MODE_B_REPORT.md):
+POST /release_task, POST /query_result and GET /v1/audio worked as documented, so request and result handling are verified.
+Musical quality is NOT verified by any test; only listening can do that."""
 from __future__ import annotations
 
 import json
@@ -28,7 +28,7 @@ class AceStepProvider:
         keeps_source_vocal=False,
         melody_fidelity="unverified",
         languages=("hi", "en", "gu"),  # Hindi is named by the project's guide; Gujarati/Braj quality is unknown
-        verified_by_execution=False,
+        verified_by_execution=True,
     )
 
     def __init__(self, base_url: str | None = None, api_key: str | None = None, model: str = "acestep-v15-turbo", timeout_s: int = 900):
@@ -59,7 +59,9 @@ class AceStepProvider:
         }
         if req.seed is not None:
             settings["seed"] = req.seed
-        if "turbo" in self.model:
+        if req.steps:
+            settings["inference_steps"] = int(req.steps)
+        elif "turbo" in self.model:
             settings["inference_steps"] = 8  # the turbo checkpoint is built for 8 steps
         with req.source_audio.open("rb") as f:
             r = requests.post(f"{self.base}/release_task", data={k: str(v) for k, v in settings.items()}, files={"src_audio": f}, headers=self._h(), timeout=120)

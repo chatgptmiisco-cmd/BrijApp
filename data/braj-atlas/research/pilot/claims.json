@@ -1,0 +1,771 @@
+{
+ "schema": "pilot-claims/1",
+ "generated_at": "2026-12-10",
+ "evidence_classes": {
+  "historical_record": "statement in a dated historical document (here Growse 1883), describing what the author observed or reported at that time; not current visitor information",
+  "archaeological": "statement about excavated or surveyed remains, as reported by the cited author",
+  "scripture_as_cited": "a scriptural or devotional text quoted or named BY the cited source; we have not independently verified the citation",
+  "tradition": "religious tradition as stated by the cited tradition-holding source; not a historical or archaeological fact",
+  "local_practice": "a present-day observance reported by the cited source",
+  "institutional_claim": "statement by a religious institution about its own tradition or history",
+  "government_visitor_info": "visitor information published by a government site on the retrieval date; may be out of date or inconsistent",
+  "modern_fact": "verifiable recent fact (dates, management) from a government or managing-body source",
+  "community_data": "Wikidata/OSM statement, unverified"
+ },
+ "sources": {
+  "GROWSE": {
+   "cite": "F. S. Growse, Mathurá: A District Memoir, 3rd ed., North-Western Provinces and Oudh Government Press, 1883",
+   "copy": "Internet Archive b29352095 (Wellcome Library copy)",
+   "rights": "Public Domain Mark 1.0 (per Internet Archive item metadata); text may be quoted",
+   "locator": "printed page"
+  },
+  "VMP": {
+   "cite": "Sri Vraja-mandala Parikrama, 2nd ed., Gaudiya Vedanta Publications 2007 (Srila Bhaktivedanta Narayana Gosvami Maharaja)",
+   "copy": "PDF served by bvmlu.org",
+   "rights": "Copyrighted. Facts and attributions only are used; no prose reproduced",
+   "locator": "printed page"
+  },
+  "GUPTA": {
+   "cite": "V. K. Gupta, 'Braj 84 Kos Parikrama: History, Tradition and Archaeology' (chapter, pp. 284-300)",
+   "rights": "Copyrighted; facts only",
+   "locator": "page"
+  },
+  "NANDGRAM": {
+   "cite": "nandgramdham.org acharya pages",
+   "rights": "institution website; facts only",
+   "locator": "URL"
+  },
+  "UPBTVP_DARSHAN": {
+   "cite": "UP Braj Teerth Vikas Parishad, Mandir Darshan page",
+   "url": "https://www.upbtvp.in/Mandir-Darshan.php",
+   "retrieved": "2026-12-10"
+  },
+  "UPT": {
+   "cite": "UP Tourism (uptourism.gov.in) article pages",
+   "retrieved": "2026-12-10"
+  },
+  "NIC": {
+   "cite": "Mathura district website (mathura.nic.in)",
+   "retrieved": "2026-12-10"
+  },
+  "INCREDIBLE": {
+   "cite": "Incredible India, Ministry of Tourism (incredibleindia.gov.in)",
+   "retrieved": "2026-12-10"
+  },
+  "JKP": {
+   "cite": "Jagadguru Kripalu Parishat (jkp.org.in)",
+   "retrieved": "2026-12-10"
+  },
+  "WD": {
+   "cite": "Wikidata (CC0)",
+   "retrieved": "2026-12-10"
+  }
+ },
+ "places": {
+  "janmabhoomi": {
+   "canonical_candidate": "BRJ-00522",
+   "linked_candidates": {
+    "BRJ-01855": "same complex, 15 m (Wikidata Q6394892)",
+    "BRJ-01372": "same complex, 25 m (UPBTVP)",
+    "BRJ-01858": "Wikidata Q7503807 'Shri Krishna Janmabhoomi', 83 m; item describes the site/history, not a separate shrine - link, do not merge"
+   },
+   "point_precision": "temple-complex point (OSM); suitable for 'you are at the complex', not for a specific shrine inside it",
+   "claims": [
+    {
+     "id": "JB1",
+     "class": "tradition",
+     "text": "Tradition holds that Krishna was born here, in the prison of King Kamsa, to Vasudeva and Devaki; the guide places the event about 5,200 years ago at the end of Dvapara-yuga.",
+     "src": "VMP",
+     "loc": "pp. 38-39"
+    },
+    {
+     "id": "JB2",
+     "class": "tradition",
+     "text": "The same account: Vasudeva carried the newborn to Nanda's house in Gokula-Mahavana and returned with Yashoda's daughter (Yogamaya), who escaped Kamsa as the goddess Durga.",
+     "src": "VMP",
+     "loc": "p. 39"
+    },
+    {
+     "id": "JB3",
+     "class": "historical_record",
+     "text": "In 1883 a small cell by the Potara-kund, called Kara-grah ('prison-house') or Janm-bhumi, was shown as the spot where Vasudeva and Devaki were confined and Krishna was born.",
+     "src": "GROWSE",
+     "loc": "pp. 53, 131"
+    },
+    {
+     "id": "JB4",
+     "class": "historical_record",
+     "text": "A great temple of Kesava Deva, built in Jahangir's reign by Bir Sinh Deva Bundela of Urchha at a reported cost of 33 lakhs, stood in the Katra; Aurangzeb destroyed it in 1669 and a mosque was built on its ruins.",
+     "src": "GROWSE",
+     "loc": "pp. 37, 126-127"
+    },
+    {
+     "id": "JB5",
+     "class": "historical_record",
+     "text": "Votive tablets dated Sambat 1713 and 1720 (1656 and 1663 CE) were still visible in the pavement; the traveller Bernier noted the temple in 1663.",
+     "src": "GROWSE",
+     "loc": "p. 127"
+    },
+    {
+     "id": "JB6",
+     "class": "archaeological",
+     "text": "Cunningham (1853) found Buddhist capitals, pillars and a standing Buddha with a 'Yasa Vihara' inscription inside the Katra enclosure; Growse treats the Katra as the centre of the old Buddhist city.",
+     "src": "GROWSE",
+     "loc": "pp. 106, 119"
+    },
+    {
+     "id": "JB7",
+     "class": "historical_record",
+     "text": "Growse records that before Aurangzeb's raid the ancient image of Kesava Deva was removed by Rana Raj Sinh of Mewar to the village later known as Nathdwara. NOTE: this conflicts with the Pushtimarg tradition that the Nathdwara image (Shrinathji) came from Govardhan; both are kept, neither is asserted.",
+     "src": "GROWSE",
+     "loc": "p. 130",
+     "conflict": true
+    },
+    {
+     "id": "JB8",
+     "class": "historical_record",
+     "text": "In 1883 a 'modern temple of Kesava Deva', a cloistered quadrangle, stood at the back of the Katra.",
+     "src": "GROWSE",
+     "loc": "p. 130"
+    },
+    {
+     "id": "JB9",
+     "class": "government_visitor_info",
+     "text": "Darshan timings published by UPBTVP: winter 6:00 AM-12:00 PM and 3:30-8:00 PM; summer 5:00 AM-12:00 PM and 4:00-9:00 PM. UP Tourism gives slightly different times (summer 5:30 AM-noon, 4-9 PM; winter 6 AM-noon, 3-8 PM).",
+     "src": "UPBTVP_DARSHAN; UPT",
+     "loc": "Mandir-Darshan.php; uptourism.gov.in/en/article/krishna-janmasthan-temple",
+     "conflict": true
+    },
+    {
+     "id": "JB10",
+     "class": "government_visitor_info",
+     "text": "Janmashtami is the principal festival: a midnight ceremony in which the infant Krishna is bathed and placed in a silver cradle.",
+     "src": "UPT",
+     "loc": "uptourism.gov.in/en/article/mathura-vrindavan"
+    },
+    {
+     "id": "JB11",
+     "class": "government_visitor_info",
+     "text": "The district site describes an adjacent shrine marking where Ashtabhuja Yogmaya manifested.",
+     "src": "NIC",
+     "loc": "mathura.nic.in/tourist-place/shri-krishna-janambhumi"
+    }
+   ],
+   "not_found": [
+    "managing-body website (none reachable)",
+    "official photography/dress rules",
+    "architecture of the present complex from an authoritative source",
+    "licensed photograph within 300 m on Commons"
+   ]
+  },
+  "banke_bihari": {
+   "canonical_candidate": "BRJ-01629",
+   "linked_candidates": {},
+   "rejected_matches": {
+    "BRJ-00501": "different 'Banke Bihari' temple 47.6 km away",
+    "BRJ-00931": "different 'Banke Bihari' temple 23 km away"
+   },
+   "point_precision": "temple point (UPBTVP/Wikidata)",
+   "claims": [
+    {
+     "id": "BB1",
+     "class": "historical_record",
+     "text": "The temple of Bihari Ji, 'in more popular phrase Banke Bihari', belonged to the Gosains descended from Swami Hari Das; Growse calls it the only temple in India in their exclusive possession.",
+     "src": "GROWSE",
+     "loc": "p. 217"
+    },
+    {
+     "id": "BB2",
+     "class": "historical_record",
+     "text": "It had lately been rebuilt for Rs. 70,000 raised over 13 years from followers: a large square red-sandstone block with a central gateway of white stone, its upper storey not yet complete (1883).",
+     "src": "GROWSE",
+     "loc": "p. 217"
+    },
+    {
+     "id": "BB3",
+     "class": "tradition",
+     "text": "Swami Haridas recovered the deity of Banke Bihari from Visakha-kunda in Nidhuvana; the deity first resided in Nidhuvana and later moved to the present temple.",
+     "src": "VMP",
+     "loc": "p. 643"
+    },
+    {
+     "id": "BB4",
+     "class": "local_practice",
+     "text": "No deity of Radhika stands beside Krishna in this temple; the deity's lotus feet are shown on Akshaya Tritiya in Vaisakha.",
+     "src": "VMP",
+     "loc": "p. 643"
+    },
+    {
+     "id": "BB5",
+     "class": "local_practice",
+     "text": "Darshan is given in brief 'jhanki' glimpses: the curtain is drawn every few minutes. The guide's explanation: a devotee once gazed so long that the deity went with him to his village and was brought back by the temple Gosvamis; brief darshan was introduced afterwards.",
+     "src": "VMP",
+     "loc": "p. 644"
+    },
+    {
+     "id": "BB6",
+     "class": "government_visitor_info",
+     "text": "Timings (UPBTVP and UP Tourism agree): summer 7:45 AM-12:00 PM and 5:30-9:30 PM; winter 8:45 AM-1:00 PM and 4:30-8:30 PM.",
+     "src": "UPBTVP_DARSHAN; UPT",
+     "loc": "Mandir-Darshan.php; uptourism.gov.in/en/article/banke-bihari"
+    },
+    {
+     "id": "BB7",
+     "class": "modern_fact",
+     "text": "Management changed in 2025 (a Supreme Court-appointed committee); timing changes were under legal challenge on the retrieval date. Visitors should confirm timings locally.",
+     "src": "legal news (unofficial; not verified against court records)",
+     "loc": "see official_visitor_info.json",
+     "confidence": "low"
+    },
+    {
+     "id": "BB8",
+     "class": "government_visitor_info",
+     "text": "The district site states the deity was first worshipped at Nidhivan by Swami Haridas as Kunj-Bihari.",
+     "src": "NIC",
+     "loc": "mathura.nic.in/tourist-place/shri-banke-bihari/"
+    },
+    {
+     "id": "BB9",
+     "class": "local_practice",
+     "text": "There is no mangala-arati at this temple; its Gosvamis say the deity performs rasa every night and so is not woken early.",
+     "src": "VMP",
+     "loc": "p. 644"
+    }
+   ],
+   "not_found": [
+    "official trust website with timings",
+    "festival calendar from the managing body"
+   ]
+  },
+  "prem_mandir": {
+   "canonical_candidate": "BRJ-00639",
+   "linked_candidates": {
+    "BRJ-00816": "second OSM object for the same temple, 66 m"
+   },
+   "point_precision": "temple point",
+   "claims": [
+    {
+     "id": "PM1",
+     "class": "modern_fact",
+     "text": "Established by Jagadguru Shri Kripalu Ji Maharaj; construction began January 2001 and the temple opened to the public on 17 February 2012.",
+     "src": "NIC",
+     "loc": "mathura.nic.in/tourist-place/prem-mandir/"
+    },
+    {
+     "id": "PM2",
+     "class": "modern_fact",
+     "text": "Managed by Jagadguru Kripalu Parishat (JKP), which calls it the 'Temple of Divine Love'.",
+     "src": "NIC; JKP",
+     "loc": "mathura.nic.in; jkp.org.in/12th-anniversary-of-prem-mandir/"
+    },
+    {
+     "id": "PM3",
+     "class": "government_visitor_info",
+     "text": "Timings: morning aarti 5:30 AM; darshan 8:30 AM-12:00 PM and 4:30-8:30 PM (Incredible India, UP Tourism). UPBTVP publishes different times (winter 8 AM-1 PM, 4-8 PM; summer 6 AM-12 PM, 5-8:30 PM).",
+     "src": "INCREDIBLE; UPT; UPBTVP_DARSHAN",
+     "loc": "see official_visitor_info.json",
+     "conflict": true
+    },
+    {
+     "id": "PM4",
+     "class": "government_visitor_info",
+     "text": "Fountain show: summer (1 Apr-30 Sep) 7:30 and 8:00 PM; winter (1 Oct-31 Mar) 7:00-7:30 PM.",
+     "src": "UPT",
+     "loc": "uptourism.gov.in/en/article/prem-mandir"
+    }
+   ],
+   "not_found": [
+    "any historical or traditional (pre-2001) association of this site in Growse or the Gaudiya guide - it is a modern temple",
+    "architecture description from an authoritative source (only community descriptions found)",
+    "official festival list"
+   ]
+  },
+  "radha_rani_barsana": {
+   "canonical_candidate": "BRJ-00623",
+   "linked_candidates": {
+    "BRJ-00102": "'Shree Ladli Jee Maharaj Barsana' (OSM), 33 m - same temple"
+   },
+   "point_precision": "temple point on the hill",
+   "claims": [
+    {
+     "id": "RR1",
+     "class": "historical_record",
+     "text": "Barsana is built at the foot and on the slope of a ridge 'originally dedicated to the god Brahma', about 200 ft high; its summit is crowned by temples of Larli Ji, a local title of Radha meaning 'the beloved'.",
+     "src": "GROWSE",
+     "loc": "p. 311"
+    },
+    {
+     "id": "RR2",
+     "class": "historical_record",
+     "text": "The Larli Ji shrines were built at intervals within the previous two hundred years (i.e., from c. 1680) and form one walled mass; each was grander than the last, and the latest houses the deity.",
+     "src": "GROWSE",
+     "loc": "p. 311"
+    },
+    {
+     "id": "RR3",
+     "class": "historical_record",
+     "text": "Rup Ram (Katara), a Brahman enriched by the Sindhia and Holkar courts, founded one of the earlier Larli Ji temples and built the stone staircase up the hill.",
+     "src": "GROWSE",
+     "loc": "p. 312"
+    },
+    {
+     "id": "RR4",
+     "class": "historical_record",
+     "text": "A tank called Bhanokhar or Brikhbhan-ka-pokhar is named after Radha's reputed father Brikh-bhan (Vrishabhanu).",
+     "src": "GROWSE",
+     "loc": "p. 330"
+    },
+    {
+     "id": "RR5",
+     "class": "tradition",
+     "text": "The Gaudiya guide places on Brahma-parvata (the Barsana hill) the Sriji temple, the temple of Brahmaji and the palace of Radhika's grandfather Mahibhanu, with Vrishabhanu-kunda east of the village and Gahvaravana and Sankari-khor nearby.",
+     "src": "VMP",
+     "loc": "pp. 315-317"
+    },
+    {
+     "id": "RR6",
+     "class": "institutional_claim",
+     "text": "The Barsana Shriji (Ladli Ji) deity is said to have manifested through the prayers of Narayana Bhatta Goswami c. 1570.",
+     "src": "NANDGRAM",
+     "loc": "nandgramdham.org/acharyas/narayana-bhatta-goswami/"
+    },
+    {
+     "id": "RR7",
+     "class": "government_visitor_info",
+     "text": "UP Tourism states the Ladliji temple was 'built in 1675'. NOTE: compare Growse, who says the shrines were built in stages over the previous two centuries.",
+     "src": "UPT",
+     "loc": "uptourism.gov.in/en/post/barsana",
+     "conflict": true
+    },
+    {
+     "id": "RR8",
+     "class": "government_visitor_info",
+     "text": "Timings (UPBTVP only): winter 5:30 AM-2:00 PM and 5:00-8:30 PM; summer 5:00 AM-1:30 PM and 5:00-9:00 PM.",
+     "src": "UPBTVP_DARSHAN",
+     "loc": "Mandir-Darshan.php"
+    },
+    {
+     "id": "RR9",
+     "class": "government_visitor_info",
+     "text": "Festivals: Lathmar Holi (men of Nandgaon come to Barsana; next day Barsana's women go to Nandgaon) and Radhashtami, Radha's birthday.",
+     "src": "INCREDIBLE",
+     "loc": "incredibleindia.gov.in/en/uttar-pradesh/mathura/"
+    },
+    {
+     "id": "RR10",
+     "class": "government_visitor_info",
+     "text": "Barsana parikrama: about 7 km (large) or 4 km (small), passing Sankari Khor, Priya Kund, Dangarh, Mangarh and other sites.",
+     "src": "NIC",
+     "loc": "mathura.nic.in/brij-parikrama/"
+    }
+   ],
+   "not_found": [
+    "managing-body website",
+    "official rules"
+   ]
+  },
+  "govardhan": {
+   "canonical_candidate": "BRJ-01660",
+   "linked_candidates": {
+    "BRJ-00593": "OSM 'Sri Giriraja Govardhan (Govardhan Parvat)', 454 m; a shrine point on the same hill"
+   },
+   "point_precision": "The hill is an extended ridge; a single point is NOT adequate for 'you have arrived' narration. Use the parikrama route or specific shrines (Mukharvind, Daan Ghati) for GPS triggers.",
+   "claims": [
+    {
+     "id": "GV1",
+     "class": "tradition",
+     "text": "Krishna held Govardhan Hill on the little finger of his left hand for seven days to protect Braj, ending Indra's pride.",
+     "src": "VMP",
+     "loc": "p. 187"
+    },
+    {
+     "id": "GV2",
+     "class": "tradition",
+     "text": "In Gaudiya understanding Giriraja descended from Goloka and is 'hari-dasa-varya', the foremost servant of Hari; the guide quotes the gopis' praise of the hill (verse reference not extracted).",
+     "src": "VMP",
+     "loc": "p. 187"
+    },
+    {
+     "id": "GV3",
+     "class": "historical_record",
+     "text": "Growse treats Gobardhan as 'as much a centre of sanctity as Mathura itself'.",
+     "src": "GROWSE",
+     "loc": "p. 89"
+    },
+    {
+     "id": "GV4",
+     "class": "historical_record",
+     "text": "The town stands on the large tank Manasi Ganga, said to have been given its present form by Raja Man Sinh of Jaypur, whose father built the adjoining Harideva temple; Growse suspects the name 'Manasi' is less ancient than believed.",
+     "src": "GROWSE",
+     "loc": "pp. 302-303"
+    },
+    {
+     "id": "GV5",
+     "class": "historical_record",
+     "text": "The Harideva temple was erected in Akbar's reign by Raja Bhagavan Das of Amber; Growse gives its nave as 68 x 20 ft.",
+     "src": "GROWSE",
+     "loc": "p. 304"
+    },
+    {
+     "id": "GV6",
+     "class": "local_practice",
+     "text": "At Diwali the Dip-dan illumination lights the Manasi Ganga ghats with lamps placed by pilgrims (Growse reports about a hundred thousand pilgrims in 1883).",
+     "src": "GROWSE",
+     "loc": "p. 303"
+    },
+    {
+     "id": "GV7",
+     "class": "tradition",
+     "text": "Manasi Ganga: Krishna created it from his mind (manas) - in one account to atone for killing the bull demon, in another so that Nanda and the Vrajavasis need not travel to the Ganga.",
+     "src": "VMP",
+     "loc": "p. 207"
+    },
+    {
+     "id": "GV8",
+     "class": "government_visitor_info",
+     "text": "Govardhan parikrama is about 21 km (7 kos) and passes Kusum Sarovar, Radha Kund, Manasi Ganga, Uddhav Kund and Govind Kund; it is done year-round, especially on Purnima and Ekadashi.",
+     "src": "NIC",
+     "loc": "mathura.nic.in/brij-parikrama/"
+    },
+    {
+     "id": "GV9",
+     "class": "government_visitor_info",
+     "text": "Festivals: Guru Purnima, Annakut/Govardhan Puja, Deepawali.",
+     "src": "UPT",
+     "loc": "uptourism.gov.in/en/article/mathura-vrindavan"
+    },
+    {
+     "id": "GV10",
+     "class": "government_visitor_info",
+     "text": "Timings: Mukharvind temple winter 5:30-11:00 AM and 4:00-10:00 PM (summer morning time printed as '5:11' - probable typo); Daan Ghati temple winter 7:50 AM-12:30 PM and 4:00-8:30 PM, summer 5:50 AM-12:30 PM and 4:30-8:30 PM.",
+     "src": "UPBTVP_DARSHAN",
+     "loc": "Mandir-Darshan.php"
+    },
+    {
+     "id": "GV11",
+     "class": "government_visitor_info",
+     "text": "UP Tourism states that a temple on the hill was built in 1520 by Vallabhacharya (not independently checked).",
+     "src": "UPT",
+     "loc": "uptourism.gov.in/en/article/govardhan",
+     "confidence": "unverified"
+    }
+   ],
+   "not_found": [
+    "exact boundary or extent of the hill in our data"
+   ]
+  },
+  "radha_kund": {
+   "canonical_candidate": "BRJ-00609",
+   "linked_candidates": {},
+   "rejected_matches": {
+    "BRJ-00598": "OSM 'Radha Kund' 2.3 km away - different water body or mislabel; needs review",
+    "BRJ-00262": "OSM 'radha kund' 7.5 km away near Govardhan town - different"
+   },
+   "point_precision": "kund point (OSM+UPBTVP); Shyam Kund adjoins (BRJ-00611)",
+   "claims": [
+    {
+     "id": "RK1",
+     "class": "tradition",
+     "text": "Radha Kund lies about three miles north-east of Govardhan and fourteen miles from Mathura and Vrindavan, where Krishna killed Aristasura, a servant of Kamsa in the form of a bull.",
+     "src": "VMP",
+     "loc": "p. 141"
+    },
+    {
+     "id": "RK2",
+     "class": "tradition",
+     "text": "After the killing, Radha teased Krishna that he had incurred the sin of killing a bull; to atone he struck his heel on the ground, created a kund (Shyam Kund) and summoned all holy waters into it. In the same account Radha and her sakhis dug a second kund with their bracelets: Radha Kund.",
+     "src": "VMP",
+     "loc": "pp. 142-143"
+    },
+    {
+     "id": "RK3",
+     "class": "scripture_as_cited",
+     "text": "The guide quotes a prayer to Radha-kunda and Krishna-kunda that it attributes to the Varaha Purana, and cites Raghunatha dasa Gosvami's Vraja-vilasa-stava (text 53).",
+     "src": "VMP",
+     "loc": "p. 139"
+    },
+    {
+     "id": "RK4",
+     "class": "tradition",
+     "text": "Gaudiya tradition credits Sri Caitanya Mahaprabhu with revealing the kunds: local people knew only two fields with a little water, Kali-kheta and Gauri-kheta, which he honoured as Shyam Kund and Radha Kund. The place where he sat is called Tamala-tala, his baithak.",
+     "src": "VMP",
+     "loc": "pp. 142, 145"
+    },
+    {
+     "id": "RK5",
+     "class": "historical_record",
+     "text": "Growse calls Radha-kund 'the one primary source from which the goddess derives her modern reputation', and names it among the only three places of note (with Gokul and Gobardhan) on the Ban-jatra until recent times.",
+     "src": "GROWSE",
+     "loc": "p. 89"
+    },
+    {
+     "id": "RK6",
+     "class": "historical_record",
+     "text": "Narayan Bhatt wrote the Vraja-bhakti-vilasa (1553 CE, per Growse) at Sri-kund, i.e. Radha-kund.",
+     "src": "GROWSE",
+     "loc": "p. 89"
+    },
+    {
+     "id": "RK7",
+     "class": "institutional_claim",
+     "text": "Jiva Goswami managed the excavation of the kund in 1542; Raghunatha Dasa Goswami lived beside it for four decades.",
+     "src": "NANDGRAM",
+     "loc": "nandgramdham.org/acharyas/jiva-goswami/",
+     "confidence": "search excerpt only"
+    },
+    {
+     "id": "RK8",
+     "class": "government_visitor_info",
+     "text": "An Ahoi Ashtami fair is held on the 8th day of the dark fortnight of Kartik.",
+     "src": "UPT",
+     "loc": "uptourism.gov.in/en/article/mathura-vrindavan",
+     "confidence": "search excerpt only"
+    }
+   ],
+   "not_found": [
+    "authoritative timings (open site)",
+    "managing body"
+   ]
+  },
+  "kusum_sarovar": {
+   "canonical_candidate": "BRJ-01303",
+   "linked_candidates": {
+    "BRJ-00635": "OSM object for the chhatri/temple complex on the same tank, 61 m"
+   },
+   "point_precision": "tank point",
+   "claims": [
+    {
+     "id": "KS1",
+     "class": "tradition",
+     "text": "Kusum Sarovar lies on the parikrama path about 1.5 miles south-west of Radha Kund. Tradition remembers a flower forest here, where Radha and her sakhis came to pick flowers and met Krishna; the guide retells an exchange from Krishna-bhavanamrita.",
+     "src": "VMP",
+     "loc": "pp. 197-198"
+    },
+    {
+     "id": "KS2",
+     "class": "historical_record",
+     "text": "Behind the chhatris is a garden; in front, an artificial lake, the Kusum-Sarovar, about 460 ft square, its stone steps divided into compartments by arcaded walls running 60 ft into the water.",
+     "src": "GROWSE",
+     "loc": "p. 308"
+    },
+    {
+     "id": "KS3",
+     "class": "historical_record",
+     "text": "The lake carries the mausoleum of 'the first of the Bharat-pur Rajas' and is also called Kusumokhar; a chhatri begun on the north side for Jawahir Singh was never finished.",
+     "src": "GROWSE",
+     "loc": "pp. 308, 330"
+    },
+    {
+     "id": "KS4",
+     "class": "historical_record",
+     "text": "Companion chhatris commemorate Baladeva Sinh (d. 1825) and Randhir Sinh (d. 1823), with ceiling paintings in which the British army figures; Growse judged their architecture of modest merit.",
+     "src": "GROWSE",
+     "loc": "p. 307"
+    },
+    {
+     "id": "KS5",
+     "class": "government_visitor_info",
+     "text": "UP Tourism: carved chhatris commemorate Bharatpur royals; Raja Surajmal's chhatri has frescoes of court life, processions, hunts and battles.",
+     "src": "UPT",
+     "loc": "uptourism.gov.in/en/article/govardhan"
+    },
+    {
+     "id": "KS6",
+     "class": "government_visitor_info",
+     "text": "Open 6:00 AM-6:00 PM.",
+     "src": "INCREDIBLE",
+     "loc": "incredibleindia.gov.in/en/uttar-pradesh/mathura/"
+    },
+    {
+     "id": "KS7",
+     "class": "tradition",
+     "text": "Kusum Sarovar is associated with Radha Rani in our Phase 3 leela set (Rasa-lila glimpsed by Narada while searching for Radha), an attribution Gupta makes to the Padma Purana.",
+     "src": "GUPTA",
+     "loc": "p. 292"
+    }
+   ],
+   "not_found": [
+    "festival list",
+    "managing body"
+   ]
+  },
+  "nidhivan": {
+   "canonical_candidate": "BRJ-00915",
+   "linked_candidates": {
+    "BRJ-01627": "UPBTVP 'Nidhi Van' grove, 51 m",
+    "BRJ-01666": "Wikidata 'Nidhivan, Vrindavan', 173 m (inside the same walled grove area)"
+   },
+   "point_precision": "grove point; the grove is a walled enclosure, point is adequate for 'you are at Nidhivan'",
+   "claims": [
+    {
+     "id": "NV1",
+     "class": "tradition",
+     "text": "The guide explains 'nidhu' as Radha and Krishna's amorous pastimes; devotional literature such as Govinda-lilamrita places their night pastimes and their waking at dawn (nisanta-lila) in the groves here.",
+     "src": "VMP",
+     "loc": "p. 602"
+    },
+    {
+     "id": "NV2",
+     "class": "historical_record",
+     "text": "Swami Hari Das first lived at Man Sarovar across the Jamuna, then moved to the Nidh-ban, where he received his first disciple, his maternal uncle Bithal-Bipul.",
+     "src": "GROWSE",
+     "loc": "p. 219"
+    },
+    {
+     "id": "NV3",
+     "class": "tradition",
+     "text": "Growse records the traditions that Tansen was a pupil of Hari Das at the Nidh-ban, and that the Emperor (Akbar) visited the saint there.",
+     "src": "GROWSE",
+     "loc": "pp. 219-220"
+    },
+    {
+     "id": "NV4",
+     "class": "tradition",
+     "text": "Swami Haridas recovered the Banke Bihari deity from Visakha-kunda in Nidhuvana; the deity lived here before moving to the present temple.",
+     "src": "VMP",
+     "loc": "p. 643"
+    },
+    {
+     "id": "NV5",
+     "class": "government_visitor_info",
+     "text": "Contains the samadhi of Swami Haridas and the Rang Mahal, believed to be where Radha and Krishna adorned themselves before the Raas Leela.",
+     "src": "UPT",
+     "loc": "uptourism.gov.in/en/article/nidhi-van"
+    }
+   ],
+   "not_found": [
+    "authoritative timings (UP Tourism page lists none)",
+    "managing body"
+   ]
+  },
+  "bhandirvan": {
+   "canonical_candidate": "BRJ-00239",
+   "linked_candidates": {
+    "BRJ-01665": "Wikidata 'Radha Krishna Vivah Sthali, Bhandirvan', 60 m"
+   },
+   "point_precision": "temple/tree point inside the grove",
+   "claims": [
+    {
+     "id": "BV1",
+     "class": "tradition",
+     "text": "Bhandiravana is counted among the twelve forests of Braj; its pastime places include Bhandiravata, Venu-kupa, Rasa-sthali Vamsivata, the place of wrestling and the temple of Sridama.",
+     "src": "VMP",
+     "loc": "p. 478"
+    },
+    {
+     "id": "BV2",
+     "class": "tradition",
+     "text": "Beneath the Bhandira banyan, according to the guide, Brahma performed the gandharva marriage of Radha and Krishna.",
+     "src": "VMP",
+     "loc": "p. 480"
+    },
+    {
+     "id": "BV3",
+     "class": "scripture_as_cited",
+     "text": "The guide attributes to the Garga-samhita and the Gita-govinda the episode in which Nanda took Krishna to graze cows in Bhandiravana when a sudden storm darkened the forest.",
+     "src": "VMP",
+     "loc": "p. 480"
+    },
+    {
+     "id": "BV4",
+     "class": "historical_record",
+     "text": "In 1883 the Bhandir-ban was a dense thicket at Chhahiri with a small modern temple, rest-house and well; an ancient fig (bat) outside was said to be the goal where Krishna, Balaram and Sridama ran races. A Gwal-mandala fair, attended chiefly by Bengalis, was held on Chait badi 9.",
+     "src": "GROWSE",
+     "loc": "p. 391"
+    },
+    {
+     "id": "BV5",
+     "class": "tradition",
+     "text": "Growse also records it as the place where Balarama received his name after defeating the demon Pralamba.",
+     "src": "GROWSE",
+     "loc": "p. 87"
+    },
+    {
+     "id": "BV6",
+     "class": "community_data",
+     "text": "Wikidata describes the site as the 'Place of Radha Krishna's marriage'.",
+     "src": "WD",
+     "loc": "Q107008453"
+    }
+   ],
+   "not_found": [
+    "any authoritative visitor information or timings",
+    "managing body"
+   ]
+  },
+  "ter_kadamba": {
+   "canonical_candidate": "BRJ-00614",
+   "linked_candidates": {
+    "BRJ-01527": "UPBTVP 'Ter Kadam Kund', 69 m (the kund at the same site)"
+   },
+   "point_precision": "site point",
+   "claims": [
+    {
+     "id": "TK1",
+     "class": "tradition",
+     "text": "Ter-kadamba lies half-way between Nandagaon and Javata; a platform commemorates Radha and Krishna's rasa-lila here.",
+     "src": "VMP",
+     "loc": "p. 383"
+    },
+    {
+     "id": "TK2",
+     "class": "tradition",
+     "text": "In the afternoons Krishna climbed this kadamba tree and called his cows - Syamali, Dhauli, Pitambari, Kalindi and others - by name with his flute, counting them on his necklace; on full-moon nights he called the gopis the same way. 'Ter' means the call, hence the name.",
+     "src": "VMP",
+     "loc": "pp. 383-384"
+    },
+    {
+     "id": "TK3",
+     "class": "tradition",
+     "text": "Srila Rupa Gosvami had his bhajana-kuti near Ter-kadamba, and Sanatana Gosvami would come to meet him there.",
+     "src": "VMP",
+     "loc": "p. 377"
+    },
+    {
+     "id": "TK4",
+     "class": "local_practice",
+     "text": "The original kadamba trees are gone, lost to stagnant rainwater; devotees periodically plant new ones.",
+     "src": "VMP",
+     "loc": "p. 384"
+    },
+    {
+     "id": "TK5",
+     "class": "local_practice",
+     "text": "On Gopastami, villagers bring small boys dressed as Krishna and Balarama from Nandagaon for a samaja (congregational singing) and worship and feed the cows.",
+     "src": "VMP",
+     "loc": "p. 384"
+    }
+   ],
+   "not_found": [
+    "any authoritative visitor information or timings",
+    "historical (Growse) mention",
+    "licensed photograph on Commons within 300 m"
+   ]
+  }
+ },
+ "cross_place": [
+  {
+   "id": "X1",
+   "class": "historical_record",
+   "text": "Growse dates the Vraja-bhakti-vilasa to 1553 CE, by Narayan Bhatt of Uncha-ganw near Barsana, writing at Radha-kund; 13 sections over 108 leaves, professedly based on the Paramahansa Sanhita, listing 133 bans.",
+   "src": "GROWSE",
+   "loc": "p. 89"
+  },
+  {
+   "id": "X2",
+   "class": "institutional_claim",
+   "text": "nandgramdham.org places the Vraja-bhakti-vilasa c. 1552-53 at Radha-kunda but says it is based on the Varaha Purana. Conflicts with X1 on the base text; both kept.",
+   "src": "NANDGRAM",
+   "loc": "nandgramdham.org/acharyas/narayana-bhatta-goswami/",
+   "conflict": true
+  },
+  {
+   "id": "X3",
+   "class": "historical_record",
+   "text": "Growse's list of the 12 bans from the Vraja-bhakti-vilasa (Maha-, Kamya-, Kokila-, Tal-, Kumud-, Bhandir-, Chhatra-, Khadira-, Loha-, Bhadra-, Bahula-, Bel-ban) differs from the lists printed by Gupta and from nandgramdham's list, which include Madhuvana and Vrindavana instead of Kokila-ban and Chhatra-ban.",
+   "src": "GROWSE",
+   "loc": "p. 90",
+   "conflict": true
+  }
+ ]
+}

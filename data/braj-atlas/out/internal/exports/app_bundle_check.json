@@ -1,0 +1,107 @@
+[
+ {
+  "test": "bundle ids are unique",
+  "result": "PASS",
+  "detail": "3358"
+ },
+ {
+  "test": "every bundle id exists in the database as a canonical place",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "no reviewed duplicate is a separate entry",
+  "result": "PASS",
+  "detail": "24"
+ },
+ {
+  "test": "duplicate names survive as aliases of the canonical place",
+  "result": "PASS",
+  "detail": "24"
+ },
+ {
+  "test": "no NOCOORD source lead and no 'unresolved' documented record in the bundle",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "all 1,877 canonical located places are present (1,875 mapped + 2 suppressed unlocated)",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "suppressed coordinates stay hidden (BRJ-01804, BRJ-01799 have no point)",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "DOC-0383 keeps name_matched_unconfirmed and has no map marker",
+  "result": "PASS",
+  "detail": "name_matched_unconfirmed"
+ },
+ {
+  "test": "no documented-unlocated place has a marker; documented places keep their precision label",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "village-level documented places have no coordinates of their own",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "every documented place is in the bundle except unresolved ones",
+  "result": "PASS",
+  "detail": "1321"
+ },
+ {
+  "test": "only visual_and_metadata photographs are bundled (19); metadata-only photos withheld (100)",
+  "result": "PASS",
+  "detail": "{'metadata_only': 100}"
+ },
+ {
+  "test": "every bundled photo carries author, licence, licence URL, attribution text and source page",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "official timings exist only for places with a recorded official source and date",
+  "result": "PASS",
+  "detail": "5"
+ },
+ {
+  "test": "every claim cited by a bundled profile is in the bundle",
+  "result": "PASS",
+  "detail": "2836"
+ },
+ {
+  "test": "profiles bundled = current database profiles of bundled places",
+  "result": "PASS",
+  "detail": "1663"
+ },
+ {
+  "test": "Hindi and Gujarati profile text only appears with the machine-translation flag set in the bundle note",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "every restricted-tier record is flagged",
+  "result": "PASS",
+  "detail": "Counter({'restricted': 2053, 'public_candidate': 1305})"
+ },
+ {
+  "test": "categories all map to a display group",
+  "result": "PASS",
+  "detail": "[]"
+ },
+ {
+  "test": "map points are inside the provisional Braj bounding area",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "temple identities: Rangji/ISKCON/Radha Vallabh/Radha Raman resolve to single entries",
+  "result": "PASS",
+  "detail": "BRJ-00580 folded into BRJ-00582"
+ }
+]

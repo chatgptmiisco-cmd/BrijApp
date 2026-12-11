@@ -1,0 +1,271 @@
+place_printed,settlement,district,state,category,source_id,page,already_known,compared_to
+Dig gates,Dig,Deeg,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 11,maybe,DOC-0900 Dig Gate [Kama] is Kaman-side; town gates of Deeg not itemised; BRJ-00573
+"Gopal Bhawan, Dig",Dig,Deeg,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 12,maybe,part of BRJ-01832 Deeg Palace complex; hall not itemised
+"Nand Bhawan, Dig",Dig,Deeg,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 12,maybe,part of BRJ-01832 Deeg Palace complex; hall not itemised
+"Suraj Bhawan, Dig",Dig,Deeg,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 12,maybe,part of BRJ-01832 Deeg Palace complex; hall not itemised
+"Kishen Bhawan (Barah Dari), Dig",Dig,Deeg,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 13,maybe,part of BRJ-01832 Deeg Palace complex; hall not itemised
+"Hardeo Bhawan, Dig",Dig,Deeg,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 13,maybe,part of BRJ-01832 Deeg Palace complex; hall not itemised
+"Old palace of Thakur Badan Singh, Dig",Dig,Deeg,Rajasthan,fort/palace,gaz_bharatpur_1905,p. 13,maybe,BRJ-01832 Deeg Palace (old palace not itemised)
+"Gokal Chaudraman and Madan Mohan temples, Kama",Kama,Deeg,Rajasthan,temple/shrine,gaz_bharatpur_1905,p. 15,maybe,"Kaman temples present as unnamed BRJ-008xx; DOC-0641 Madan Mohan is Kamar, not Kaman"
+Kumher,Kumher,Deeg,Rajasthan,town,gaz_bharatpur_1905,p. 17,maybe,only BRJ-00387 CHC Kumher (health facility) exists
+Pahari,Pahari,Deeg,Rajasthan,town,gaz_bharatpur_1905,p. 21,maybe,BRJ-00373 Govt Hospital Pahari; BRJ-00796 Charan Pahari (different hill)
+"Tomb of Shahab Khan, Pahari",Pahari,Deeg,Rajasthan,tomb/mosque/dargah,gaz_bharatpur_1905,p. 21,maybe,BRJ-00373 Govt Hospital Pahari; BRJ-00796 Charan Pahari (different hill)
+"Hodal Jat houses, tank and temples",Hodal,Palwal,Haryana,monument,gaz_gurgaon_1884,p. 146,maybe,"BRJ-00205 Hodal (town, transport) only"
+Aring fort and Rangji endowment,Aring,Mathura,UP,fort/palace,gaz_mathura_1911,p. 227,maybe,Aring temples known (DOC-0660..0662); fort not itemised
+"Man Sarovar, Arua",Arua,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 228,maybe,BRJ-01658 Man Sarovar Lake (location not checked against Arua)
+"Kshir Sagar (Balbhadr Kund), Baldeo",Baldeo,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 231,maybe,BRJ-00690 Sri Dauji Temple; kund not itemised
+Baldeo fairs (Deo Chhath and Aghan full moon),Baldeo,Mathura,UP,temple/shrine,gaz_mathura_1911,p. 232,maybe,BRJ-00690 Sri Dauji Temple; festival only
+Holi fair of Bathan and Jau,Bathan Kalan,Mathura,UP,village,gaz_mathura_1911,p. 237,maybe,"DOC-0113, DOC-0630 Bathan; fair only"
+"Nandban depression and Kshir Sagar, near Hatana",Hatana,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 265,maybe,BRJ-01623 Lakshmi Narayan Mandir (location unverified); Hatana not found
+"Krishna-kund, Khaira",Khaira,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 269,maybe,DOC-0531 Chinta-Khori Kund [Khaira]; Khadiravana DOC-0166
+Temples of Khaira,Khaira,Mathura,UP,temple/shrine,gaz_mathura_1911,p. 270,maybe,DOC-0531 Chinta-Khori Kund [Khaira]
+"Gomati-kund, Kosi",Kosi,Mathura,UP,kund/tank/spring,gaz_mathura_1911,p. 271,maybe,"DOC-0632, DOC-0633 (sister kunds) present; Gomati not itemised"
+"Nand Rae Ji temple, Nandgaon",Nandgaon,Mathura,UP,temple/shrine,gaz_mathura_1911,p. 314,maybe,DOC-0161 Nanda-baithaka [Nandagaon]; hill temple not itemised
+Tombs at Shahpur,Shahpur,Mathura,UP,tomb/mosque/dargah,gaz_mathura_1911,p. 333,maybe,DOC-0115 Shah-pur (village); tombs not itemised
+Sonkh,Sonkh,Mathura,UP,town,gaz_mathura_1911,p. 336,maybe,BRJ-01548 Ancient Mound of Sonkh; town not itemised
+Bharatpur (founding and name),Bharatpur,Bharatpur,Rajasthan,town,gaz_bharatpur_1905_p2,p. 9,maybe,"Bharatpur town not itemised as heritage place; DOC-0031 Bharat-pur and DOC-0348 are Growse-side entries, unclear same"
+Bharatpur (name and family deity Lachman),Bharatpur,Bharatpur,Rajasthan,town,gaz_bharatpur_1905_p2,p. 9,maybe,as above; DOC-0031 Bharat-pur
+"Dig, Biana and Kama forts after the fall of Bharatpur 1826",Bharatpur State,Bharatpur,Rajasthan,fort/palace,gaz_bharatpur_1905_p2,p. 28,maybe,DOC-1105 Biana hill and fort and Dig Fort known; Kama fort not separately
+"Bhojan Thali fair (Jatra Ramdal), Kama circle",Kama,Bharatpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 46,maybe,"DOC-0893 Bhojana-thali, Kaman known; the fair is new"
+Shergarh and Sagapara (old Dholpur),Dholpur,Dholpur,Rajasthan,town,gaz_bharatpur_1905_p2,p. 230,maybe,DOC-0655 Sher-garh fort is the Mathura-district Shergarh; Dholpur old town not itemised
+Chambal ghats of Utgirh tehsil,Utgirh,Karauli,Rajasthan,ghat,gaz_bharatpur_1905_p2,p. 306,maybe,DOC-1134 Utgirh fort known; ghats not itemised
+Kailagaon (near Kaila Devi shrine),Kailagaon,Karauli,Rajasthan,village,gaz_bharatpur_1905_p2,village list (page not recoverable),maybe,DOC-1137 Kaila Devi shrine and fair known; village itself not separate
+Biana in the Jadon descent legend,Biana,Karauli,Rajasthan,town,gaz_bharatpur_1905_p2,p. 317,maybe,DOC-1105 Biana hill and fort known; legend detail new
+"Mathura (Krishna reverence, Ulwur ruling family)",Mathura,Mathura,Uttar Pradesh,temple,gaz_ulwur_1878_p2,p. 52,maybe,Mathura known as a place; the Alwar-side reverence is a note only
+"Lal Das shrines at Sherpur, Bandoli, Dhaoli Dhub and Nagla (fairs)",Sherpur,Alwar,Rajasthan,shrine,gaz_ulwur_1878_p2,p. 59,maybe,"earlier gaz_ulwur_1878 Dhaoli Dhub, Nagla, Tomb of Lal Das Sherpur known; Bandoli new"
+"Jagannath fair, Rajgarh",Rajgarh,Alwar,Rajasthan,fair,gaz_ulwur_1878_p2,p. 71,maybe,"earlier gaz_ulwur_1878 Jagannath temple, Alwar known; this is Rajgarh"
+Temple grants of the Ulwur State,Alwar State,Alwar,Rajasthan,temple,gaz_ulwur_1878_p2,p. 111,maybe,"earlier gaz_ulwur_1878 Jagannath temple, Alwar known; grants and Govind Deoji Rajgarh new"
+Alawalpur (ruins east of Tijara),Tijara,Alwar,Rajasthan,monument,gaz_ulwur_1878_p2,p. 129,maybe,"earlier gaz_ulwur_1878 Pathan tomb, Tijara (Alawaldin) known; Alawalpur ruins not separate"
+Tijara mosque and tombs near the town,Tijara,Alwar,Rajasthan,tomb,gaz_ulwur_1878_p2,p. 132,maybe,earlier gaz_ulwur_1878 Tijara tombs known; these further tombs are new
+Aira Khera Phul Dol,Aira Khera,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,p. 225-226,maybe,settlement-level record known (Ayra-khera); this specific site/festival not itemised in KB
+Barsana (Brahma-ka-pahar),Barsana,Mathura,Uttar Pradesh,hill,gaz_mathura_1911_p2,p. 233-234,maybe,settlement-level record known (Barsana); this specific site/festival not itemised in KB
+"Four hill-top buildings of Barsana (Larliji, Man Mandir, Dangarh, Mor-Kutti)",Barsana,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 234,maybe,"loose (consonant skeleton) match, check: BRJ-00633 Mor Kuti; BRJ-00633 Mor Kuti"
+"Sankari Khor, Barsana",Barsana,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,p. 234,maybe,settlement known (DOC-0048 Barsana) but this named sub-site not found
+"Larliji temples, Barsana",Barsana,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 234,maybe,settlement known (DOC-0048 Barsana) but this named sub-site not found
+"Mahibhan temple, Barsana",Barsana,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 235,maybe,"loose (consonant skeleton) match, check: DOC-0239 Mahaban; DOC-0508 Mahaban"
+Unchagaon Baladeva temple and fort,Unchagaon,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 235,maybe,settlement-level record known (Uncagaon); this specific site/festival not itemised in KB
+Barsana battle of 1774,Barsana,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,p. 236,maybe,settlement known (DOC-0048 Barsana) but this named sub-site not found
+"Bara Miyan shrine, Bisawar",Bisawar,Mathura,Uttar Pradesh,tomb/mosque/dargah,gaz_mathura_1911_p2,p. 240,maybe,"loose (consonant skeleton) match, check: DOC-1109 Bhusawar; BRJ-00482 Biswari"
+"Brahm Kund, Brindaban",Brindaban,Mathura,Uttar Pradesh,kund/tank/spring,gaz_mathura_1911_p2,p. 241,maybe,"loose spelling match, check: DOC-0132 Brahma Ghat"
+Madan Mohan image at Karauli,Karauli (Rajasthan),Karauli,Rajasthan,temple/shrine,gaz_mathura_1911_p2,p. 245,maybe,settlement known (DOC-1126 Karauli) but this named sub-site not found
+"Jugal Kishor temple, Brindaban",Brindaban,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 246,maybe,"loose (consonant skeleton) match, check: DOC-1070 Jugal Kishore Mandir; DOC-1072 Jugal Kishore Mandir"
+"Krishna Chandrama temple, Brindaban",Brindaban,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 247,maybe,settlement known (DOC-0018 Vrindavan) but this named sub-site not found
+"Rang Ji temple and Brahmotsav, Brindaban",Brindaban,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 247,maybe,settlement known (DOC-0018 Vrindavan) but this named sub-site not found
+"Radha Raman (Shah Ji) temple, Brindaban",Brindaban,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 248,maybe,"loose spelling match, check: DOC-0073 Radha Raman temple"
+"Kunjs of Badan Singh and Ganga Rani, Brindaban",Brindaban,Mathura,Uttar Pradesh,monument,gaz_mathura_1911_p2,p. 249,maybe,settlement known (DOC-0018 Vrindavan) but this named sub-site not found
+Chhata name derivation,Chhata,Mathura,Uttar Pradesh,village/town,gaz_mathura_1911_p2,p. 257,maybe,settlement known (DOC-0208 Chhata) but this named sub-site not found
+Chhata sarai in 1857,Chhata,Mathura,Uttar Pradesh,village/town,gaz_mathura_1911_p2,p. 257,maybe,settlement known (DOC-0208 Chhata) but this named sub-site not found
+Srinath temple on the Giriraj (ruined),Gobardhan,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 259-260,maybe,"loose (consonant skeleton) match, check: BRJ-00795 Shrinathji Temple; BRJ-00795 Shrinathji Temple"
+"Jatipura temples, Gobardhan",Jatipura (Gobardhan),Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 260,maybe,settlement-level record known (Jatipura); this specific site/festival not itemised in KB
+"Giriraj Puja and Annakut festivals, Gobardhan",Gobardhan,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,p. 260,maybe,settlement known (DOC-0843 Govardhan) but this named sub-site not found
+"Dan-ghat, Gobardhan",Gobardhan,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,p. 260,maybe,"loose (consonant skeleton) match, check: BRJ-00791 Dan Ghati Temple; BRJ-00791 Daan-Ghati"
+"Cenotaphs of Randhir Singh and Baladeva Singh, Gobardhan",Gobardhan,Mathura,Uttar Pradesh,monument,gaz_mathura_1911_p2,p. 261,maybe,settlement known (DOC-0843 Govardhan) but this named sub-site not found
+Gokul Dwarka Nath temple and Mahadeva shrines,Gokul,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 262,maybe,settlement known (DOC-1038 Gokul) but this named sub-site not found
+"Chunni Seth tank, Gokul",Gokul,Mathura,Uttar Pradesh,kund/tank/spring,gaz_mathura_1911_p2,p. 263,maybe,settlement known (DOC-1038 Gokul) but this named sub-site not found
+"Maha Mall Rae shrine, Mahaban",Mahaban,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 274,maybe,"loose (consonant skeleton) match, check: DOC-0499 Mahamall Rai Shrine"
+Mahaban old fort mound and Rana Katira,Mahaban,Mathura,Uttar Pradesh,monument,gaz_mathura_1911_p2,p. 275,maybe,settlement known (DOC-0061 Mahavan) but this named sub-site not found
+Chhathi Puja customs at Mahaban,Mahaban,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 275-276,maybe,settlement known (DOC-0061 Mahavan) but this named sub-site not found
+Buddhist monasteries at Mahaban,Mahaban,Mathura,Uttar Pradesh,monument,gaz_mathura_1911_p2,p. 276,maybe,settlement known (DOC-0061 Mahavan) but this named sub-site not found
+Jawara dargah of Mir Sahib Sheikh Saddu and Holi fairs,Jawara,Mathura,Uttar Pradesh,tomb/mosque/dargah,gaz_mathura_1911_p2,p. 266,maybe,settlement-level record known (Jawara); this specific site/festival not itemised in KB
+"Kamar walled garden, tomb monuments and tank",Kamar,Mathura,Uttar Pradesh,monument,gaz_mathura_1911_p2,p. 267,maybe,settlement-level record known (Kamar); this specific site/festival not itemised in KB
+"Chinta-Khori pond, Khaira",Khaira,Mathura,Uttar Pradesh,kund/tank/spring,gaz_mathura_1911_p2,p. 269-270,maybe,"close spelling variant, check: DOC-0531 Chinta-Khori Kund"
+"Phul Dol fair at Gomati-kund, Kosi",Kosi,Mathura,Uttar Pradesh,kund/tank/spring,gaz_mathura_1911_p2,p. 270-271,maybe,settlement known (DOC-0213 Kosi) but this named sub-site not found
+Nandgaon temples and Udho-ji-ka kyar,Nandgaon,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 313-314,maybe,settlement-level record known (Nandgaon); this specific site/festival not itemised in KB
+"Urs of Makhdum Sheikh Sahib, Nohjhil",Nohjhil,Mathura,Uttar Pradesh,tomb/mosque/dargah,gaz_mathura_1911_p2,p. 316,maybe,settlement-level record known (Noh-jhil); this specific site/festival not itemised in KB
+"Jakhaiya fair, Parkham",Parkham,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,p. 319,maybe,settlement-level record known (Parkham); this specific site/festival not itemised in KB
+Phalen Prahlad Ji fair,Phalen,Mathura,Uttar Pradesh,kund/tank/spring,gaz_mathura_1911_p2,p. 320,maybe,settlement-level record known (Phalen); this specific site/festival not itemised in KB
+"Radhakund and Krishnakund, Radhakund",Radhakund,Mathura,Uttar Pradesh,kund/tank/spring,gaz_mathura_1911_p2,p. 321,maybe,settlement-level record known (Radha Van); this specific site/festival not itemised in KB
+"Kartik Ashtami bathing fair, Radhakund",Radhakund,Mathura,Uttar Pradesh,kund/tank/spring,gaz_mathura_1911_p2,p. 321,maybe,settlement-level record known (Radha Van); this specific site/festival not itemised in KB
+Sahpau old fort and Jain sculpture,Sahpau,Mathura,Uttar Pradesh,monument,gaz_mathura_1911_p2,p. 331,maybe,settlement known (DOC-0120 Sahpau) but this named sub-site not found
+Semi-Muhammadan shrine near Sehi,Sehi,Mathura,Uttar Pradesh,tomb/mosque/dargah,gaz_mathura_1911_p2,p. 333,maybe,settlement-level record known (Sehi); this specific site/festival not itemised in KB
+"Tomb of Lashkar Khan, Shahpur",Shahpur,Mathura,Uttar Pradesh,tomb/mosque/dargah,gaz_mathura_1911_p2,p. 333,maybe,settlement-level record known (Shah-pur); this specific site/festival not itemised in KB
+Sonai fort,Sonai,Mathura,Uttar Pradesh,monument,gaz_mathura_1911_p2,p. 337,maybe,settlement-level record known (Sonai); this specific site/festival not itemised in KB
+"Swami Bura Babu fair, Taroli",Taroli,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,p. 338,maybe,settlement-level record known (Taroli); this specific site/festival not itemised in KB
+"Katra mound excavations, Mathura",Mathura,Mathura,Uttar Pradesh,monument,gaz_mathura_1911_p2,p. 290,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+Jamalpur Buddhist monastery in the fifth century,Mathura,Mathura,Uttar Pradesh,monument,gaz_mathura_1911_p2,p. 291,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Bhuteswar mound, Mathura",Mathura,Mathura,Uttar Pradesh,monument,gaz_mathura_1911_p2,p. 291,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+Site of ancient Mathura and Jain stupa of Kankali Tila,Mathura,Mathura,Uttar Pradesh,monument,gaz_mathura_1911_p2,p. 293,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Sitala Ghati, Mathura",Mathura,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,p. 294,maybe,"close spelling variant, check: DOC-0345 Sitala ghat"
+"Aurangzeb mosque on Keshava Deva temple site, Mathura",Mathura,Mathura,Uttar Pradesh,monument,gaz_mathura_1911_p2,p. 294,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+Tavernier's account of the Kesava Deva temple,Mathura,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 294-295,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+Kesava Deva image removed to Nathdwara,Mathura,Rajsamand,Rajasthan,temple/shrine,gaz_mathura_1911_p2,p. 295,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Qazi's Bagh mosque and domed tomb, Mathura",Mathura,Mathura,Uttar Pradesh,monument,gaz_mathura_1911_p2,p. 296,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Kubja well, Mathura",Mathura,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,p. 297,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Chamunda Devi shrine, Mathura",Mathura,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 298,maybe,"close spelling variant, check: DOC-0736 Camunda-devi"
+"Ganesh (Senapati) ghat, Mathura",Mathura,Mathura,Uttar Pradesh,ghat,gaz_mathura_1911_p2,p. 298,maybe,"close spelling variant, check: DOC-0759 Ganeshra"
+Old fort of Mathura (Man Singh and Sawai Jai Singh),Mathura,Mathura,Uttar Pradesh,monument,gaz_mathura_1911_p2,p. 299-300,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+List of Mathura ghats north and south of Visrant ghat,Mathura,Mathura,Uttar Pradesh,route/sequence,gaz_mathura_1911_p2,p. 300-301,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Makhdum Shah Wilayat mosque and tombs, Mathura",Mathura,Mathura,Uttar Pradesh,tomb/mosque/dargah,gaz_mathura_1911_p2,p. 301,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Satti Burj, Mathura",Mathura,Mathura,Uttar Pradesh,monument,gaz_mathura_1911_p2,p. 301,maybe,"loose (consonant skeleton) match, check: DOC-0347 Sati Burj Mandir"
+"Chhata Bazar temple of Deva Chand Bohra, Mathura",Mathura,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 302,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Jain Chaurasi temple, Kesopur, Mathura",Mathura,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 87-88,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+Chaurasi Jain fair (Kartik 5-12),Mathura,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 88,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Padma Prabhu Jain temples, Mathura",Mathura,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 88,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+Nandgaon hill and Barsana hill (physical description),Nandgaon / Barsana,Mathura,Uttar Pradesh,hill,gaz_mathura_1911_p2,p. 5,maybe,"loose (consonant skeleton) match, check: DOC-0487 Mani-para; DOC-0487 Mani Para"
+"Banjatra (Braj parikrama) as described in Muttra Gazetteer, 1911",Mathura,Mathura,Uttar Pradesh,route/sequence,gaz_mathura_1911_p2,p. 94,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+Twelve bans of Braj (Gazetteer list),Mathura,Mathura,Uttar Pradesh,route/sequence,gaz_mathura_1911_p2,p. 94,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+Twenty-four upabans of Braj (Gazetteer list),Mathura,Mathura,Uttar Pradesh,route/sequence,gaz_mathura_1911_p2,p. 94,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+Kumudban in Unchagaon,Unchagaon,Mathura,Uttar Pradesh,van/grove,gaz_mathura_1911_p2,p. 94,maybe,settlement known (DOC-0155 Uncagaon) but this named sub-site not found
+Basae,Gobardhan,Mathura,Uttar Pradesh,village/town,gaz_mathura_1911_p2,p. 95,maybe,"close spelling variant, check: DOC-0014 Basai"
+"Kallol Kund (Kilol Kund), Aring",Gobardhan,Mathura,Uttar Pradesh,kund/tank/spring,gaz_mathura_1911_p2,p. 95,maybe,"close spelling variant, check: DOC-0846 Killol Kund"
+Morba,Gobardhan,Mathura,Uttar Pradesh,village/town,gaz_mathura_1911_p2,p. 95,maybe,"close spelling variant, check: DOC-0260 Mor-ban"
+Sinduri-sila,Gobardhan,Mathura,Uttar Pradesh,hill,gaz_mathura_1911_p2,p. 95,maybe,"loose spelling match, check: DOC-0264 Sundar-sila"
+Sundar-sila (Gobardhan Nath temple),Gobardhan,Mathura,Uttar Pradesh,hill,gaz_mathura_1911_p2,p. 95,maybe,"loose spelling match, check: DOC-0264 Sundar-sila"
+Kamban (Kaman),Kaman (Bharatpur),Bharatpur,Rajasthan,van/grove,gaz_mathura_1911_p2,p. 95,maybe,"close spelling variant, check: DOC-0013 Kaman"
+"Lukluk cave, Kamban",Kaman (Bharatpur),Bharatpur,Rajasthan,other,gaz_mathura_1911_p2,p. 95,maybe,name match: DOC-0265 Luk-luk cave
+"Aghasur cave, Kamban",Kaman (Bharatpur),Bharatpur,Rajasthan,other,gaz_mathura_1911_p2,p. 95,maybe,"close spelling variant, check: DOC-0266 Aghasur's cave"
+Ajnokh (Anjan Pokhar),Kamai / Ajnokh / Pisayo,Mathura,Uttar Pradesh,kund/tank/spring,gaz_mathura_1911_p2,p. 96,maybe,"close spelling variant, check: BRJ-00491 Ajnokh"
+Pisayo,Kamai / Ajnokh / Pisayo,Mathura,Uttar Pradesh,village/town,gaz_mathura_1911_p2,p. 96,maybe,"close spelling variant, check: DOC-0987 Pisai"
+Khadiraban,Khaira / Javat,Mathura,Uttar Pradesh,van/grove,gaz_mathura_1911_p2,p. 96,maybe,"close spelling variant, check: DOC-0166 Khadirvan"
+Kumarban,Khaira / Javat,Mathura,Uttar Pradesh,van/grove,gaz_mathura_1911_p2,p. 96,maybe,"close spelling variant, check: BRJ-00377 Kathumar"
+Little Rathen (Rathen),Rathen,Mathura,Uttar Pradesh,village/town,gaz_mathura_1911_p2,p. 96,maybe,"close spelling variant, check: DOC-0630 Little Bathan"
+Dadhigaon,Rathen,Mathura,Uttar Pradesh,village/town,gaz_mathura_1911_p2,p. 96,maybe,"close spelling variant, check: DOC-0935 Dahgaon"
+Sessai,Hatana (Sessai),Mathura,Uttar Pradesh,village/town,gaz_mathura_1911_p2,p. 96,maybe,"close spelling variant, check: DOC-0026 Sheshshayi"
+Bhaigaon,Siyara / Pirpur,Mathura,Uttar Pradesh,village/town,gaz_mathura_1911_p2,p. 96-97,maybe,"close spelling variant, check: DOC-1012 Bhaya Gaon"
+Basai (two villages),Mathura district,Mathura,Uttar Pradesh,village/town,gaz_mathura_1911_p2,p. 97,maybe,"close spelling variant, check: DOC-0014 Basai"
+Chhatikra,Mathura district,Mathura,Uttar Pradesh,village/town,gaz_mathura_1911_p2,p. 97,maybe,"loose spelling match, check: DOC-0038 Chhatikara"
+Mansarovar (Banjatra stop),Dangauli,Mathura,Uttar Pradesh,kund/tank/spring,gaz_mathura_1911_p2,p. 97,maybe,"loose spelling match, check: DOC-0278 Mansarovar Van"
+Pipraoli,Mahaban tahsil,Mathura,Uttar Pradesh,village/town,gaz_mathura_1911_p2,p. 97,maybe,"loose spelling match, check: DOC-0279 Piparauli"
+Kawal,Mahaban tahsil,Mathura,Uttar Pradesh,village/town,gaz_mathura_1911_p2,p. 97,maybe,"close spelling variant, check: DOC-0079 Rawal"
+Bandigaon,Mahaban tahsil,Mathura,Uttar Pradesh,village/town,gaz_mathura_1911_p2,p. 97,maybe,"close spelling variant, check: DOC-0285 Bandi-ganw"
+Brahmanda ghat,Mahaban,Mathura,Uttar Pradesh,ghat,gaz_mathura_1911_p2,p. 97,maybe,"loose spelling match, check: BRJ-01489 Brahmand Ghat"
+Holi of Barsana (Rangila Holi) and Nandgaon,Barsana,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,p. 98,maybe,settlement known (DOC-0048 Barsana) but this named sub-site not found
+Phul Dol at Kosi,Kosi,Mathura,Uttar Pradesh,village/town,gaz_mathura_1911_p2,p. 98,maybe,settlement known (DOC-0213 Kosi) but this named sub-site not found
+"Teej fair (Sawan Sudi 3), Mathura and Brindaban",Mathura,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Pach-tirthi fair, Mathura",Mathura,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Rakshi Bandhan / Salono fair, Mathura",Mathura,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Janam Ashtami fair, Mathura",Mathura,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Madhuban fair (Bhadon), Madhuban",Maholi,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement known (BRJ-00470 Maholi) but this named sub-site not found
+"Deo Chhath fair, Mathura",Mathura,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Ram Lila (Kuar Sudi 1) and Bharat Milap (Kuar Sudi 11), Mathura",Mathura,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Jam Dwitiya (Yamadwitiya) fair, Mathura",Mathura,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Gochaaran (Gopashtami) fair, Mathura",Mathura,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Akshay Navami fair, Mathura",Mathura,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Kans mela and Deothan fairs, Mathura",Mathura,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Rath mela (Ratha Jatra) fair, Brindaban",Brindaban,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement known (DOC-0018 Vrindavan) but this named sub-site not found
+"Jugal Jori fair and Brahmkund fair, Brindaban",Brindaban,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement known (DOC-0018 Vrindavan) but this named sub-site not found
+"Ahoi Ashtami fair, Radhakund",Radhakund,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement known (DOC-0203 Radha Van) but this named sub-site not found
+"Gobardhan Puja and Dip Malika, Gobardhan and Jatipura",Gobardhan,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement known (DOC-0843 Govardhan) but this named sub-site not found
+Phalen Holi fair,Phalen,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement known (DOC-0035 Phalen) but this named sub-site not found
+Durga Ji fair at Semri,Semri,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement-level record known (Semri); this specific site/festival not itemised in KB
+"Sanehra (Chhata tahsil) fair, Chait/Kuar Sudi 6-7",Chhata tahsil,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,"close spelling variant, check: DOC-0718 Sunehra"
+"Budhi Lila fair, Barsana",Barsana,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement-level record known (Barsana); this specific site/festival not itemised in KB
+Taroli Mela Sawan fair,Taroli,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement-level record known (Taroli); this specific site/festival not itemised in KB
+Baldeo Deo Chhath and Baldeo Aghan fairs,Baldeo,Mathura,Uttar Pradesh,other,gaz_mathura_1911_p2,"Appendix, Table of Fairs 1908",maybe,settlement-level record known (Baldeo); this specific site/festival not itemised in KB
+Barsana old and new Larliji temples (stonework),Barsana,Mathura,Uttar Pradesh,temple/shrine,gaz_mathura_1911_p2,p. 66,maybe,settlement known (DOC-0048 Barsana) but this named sub-site not found
+"Imperial sarais of the Agra-Delhi road (Jamalpur, Azimabad, Chaumuha, Chhata, Kosi)",Mathura district,Mathura,Uttar Pradesh,monument,gaz_mathura_1911_p2,p. 72-73,maybe,"close spelling variant, check: BRJ-01335 Sarai"
+Azimabad sarai and mosque,Azimabad,Mathura,Uttar Pradesh,monument,gaz_mathura_1911_p2,p. 72,maybe,"loose (consonant skeleton) match, check: DOC-0607 A'zamabad Sarae; DOC-0607 Azamabad Sarai"
+Kilol Kund and Aring temples,Aring,Mathura,Uttar Pradesh,kund/tank/spring,gaz_atkinson_1884,p. 172,maybe,settlement-level record known (Aring); this specific site/festival not itemised in KB
+"Aurangzeb-period mosque ruins, Aurangabad",Aurangabad,Mathura,Uttar Pradesh,monument,gaz_atkinson_1884,p. 173,maybe,settlement-level record known (Aurangabad); this specific site/festival not itemised in KB
+"Barsana, Larliji temples, Sankari Khor (Atkinson quoting Growse)",Barsana,Mathura,Uttar Pradesh,hill,gaz_atkinson_1884,p. 175-176,maybe,settlement-level record known (Barsana); this specific site/festival not itemised in KB
+Bisawar temples and Bura Miyan shrine,Bisawar,Mathura,Uttar Pradesh,temple/shrine,gaz_atkinson_1884,p. 179,maybe,"loose (consonant skeleton) match, check: DOC-1109 Bhusawar; BRJ-00482 Biswari"
+Brindaban four oldest temples and Akbar visit of 1573,Brindaban,Mathura,Uttar Pradesh,temple/shrine,gaz_atkinson_1884,p. 93,maybe,settlement known (DOC-0018 Vrindavan) but this named sub-site not found
+Karahri sarai and temples,Karahri,Mathura,Uttar Pradesh,village/town,gaz_atkinson_1884,p. 192,maybe,"loose (consonant skeleton) match, check: DOC-0949 Karohara Kund; BRJ-00493 Karahari"
+"Khadira-ban, Khaira (Atkinson)",Khaira,Mathura,Uttar Pradesh,van/grove,gaz_atkinson_1884,p. 192,maybe,"loose (consonant skeleton) match, check: DOC-0166 Khadiravana; DOC-0166 Khadirvan"
+Sati Burj (Atkinson),Mathura,Mathura,Uttar Pradesh,monument,gaz_atkinson_1884,p. 92-93,maybe,"loose (consonant skeleton) match, check: DOC-0347 Sati Burj Mandir"
+"Radha Kishan temple, Mathura",Mathura,Mathura,Uttar Pradesh,temple/shrine,gaz_atkinson_1884,p. 211,maybe,"loose spelling match, check: DOC-0368 Temple of Radha Kishan"
+"Bhairav Nath (Sarvar Sultan) temple, Mathura",Mathura,Mathura,Uttar Pradesh,temple/shrine,gaz_atkinson_1884,p. 211,maybe,"loose spelling match, check: DOC-0094 Temple of Bhairav Nath"
+"Madan Mohan temple (Sami Ghat), Mathura",Mathura,Mathura,Uttar Pradesh,temple/shrine,gaz_atkinson_1884,p. 212,maybe,"loose spelling match, check: DOC-0371 Temple of Madan Mohan"
+"Bihari Ji temple (Sami Ghat), Mathura",Mathura,Mathura,Uttar Pradesh,temple/shrine,gaz_atkinson_1884,p. 212,maybe,"close spelling variant, check: DOC-0117 Bihari Ji temple"
+"Gobind Deva temple (Nakarchi Tila), Mathura",Mathura,Mathura,Uttar Pradesh,temple/shrine,gaz_atkinson_1884,p. 212,maybe,"loose spelling match, check: DOC-0374 Temple of Gobind Deva"
+"Gopinath temple (Sami Ghat), Mathura",Mathura,Mathura,Uttar Pradesh,temple/shrine,gaz_atkinson_1884,p. 212,maybe,"loose spelling match, check: DOC-0280 Gopinath temple"
+"Mohan Ji (Daukala Kunj) temple, Mathura",Mathura,Mathura,Uttar Pradesh,temple/shrine,gaz_atkinson_1884,p. 212,maybe,"close spelling variant, check: BRJ-01530 Mohan Kund"
+Kesava Deva temple site and Potara Kund (Atkinson),Mathura,Mathura,Uttar Pradesh,temple/shrine,gaz_atkinson_1884,p. 213,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+Mathura old fort and Jai Singh observatory (Atkinson),Mathura,Mathura,Uttar Pradesh,monument,gaz_atkinson_1884,p. 213,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+Nandgaon (Atkinson): Nand Rae temple and Pan Sarovar,Nandgaon,Mathura,Uttar Pradesh,temple/shrine,gaz_atkinson_1884,p. 218,maybe,settlement-level record known (Nandgaon); this specific site/festival not itemised in KB
+"Noh Jhil dargah, fort and Maratha temples",Nohjhil,Mathura,Uttar Pradesh,tomb/mosque/dargah,gaz_atkinson_1884,p. 219,maybe,settlement-level record known (Noh-jhil); this specific site/festival not itemised in KB
+Pai-ban and Pai-ban-kund (Paigaon),Paigaon,Mathura,Uttar Pradesh,kund/tank/spring,gaz_atkinson_1884,p. 220,maybe,settlement-level record known (Paigaon); this specific site/festival not itemised in KB
+"Pital Das ka mela, Panigaon",Panigaon,Mathura,Uttar Pradesh,village/town,gaz_atkinson_1884,p. 220,maybe,"close spelling variant, check: BRJ-00392 Pani-ghat"
+Radhakund and Krishnakund (Atkinson),Radhakund,Mathura,Uttar Pradesh,kund/tank/spring,gaz_atkinson_1884,p. 221-222,maybe,settlement-level record known (Radha Van); this specific site/festival not itemised in KB
+"Sahpau Jain relics, Nem Nath temple and Bhadra Kali terrace (Atkinson)",Sahpau,Mathura,Uttar Pradesh,monument,gaz_atkinson_1884,p. 227-228,maybe,settlement-level record known (Sahpau); this specific site/festival not itemised in KB
+Shahpur tombs and Maratha temple (Atkinson),Shahpur,Mathura,Uttar Pradesh,tomb/mosque/dargah,gaz_atkinson_1884,p. 229,maybe,settlement-level record known (Shah-pur); this specific site/festival not itemised in KB
+Radha Gobind temple and Bura Babu fair (Atkinson run-in),Taroli (or adjoining),Mathura,Uttar Pradesh,other,gaz_atkinson_1884,p. 230,maybe,settlement-level record known (Taroli); this specific site/festival not itemised in KB
+Panch Tirath pilgrimage (Atkinson fairs table),Mathura,Mathura,Uttar Pradesh,route/sequence,gaz_atkinson_1884,p. 141,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Muttra fairs table (Atkinson): Dasahra, Rathjatra, Jugal Jori, Tij",Mathura,Mathura,Uttar Pradesh,other,gaz_atkinson_1884,p. 141,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+"Muttra Janm Ashtami, Banjatra start, Ramlila, Bharat Milap, Akhay Navami, Kansbadh, Deotthan (Atkinson)",Mathura,Mathura,Uttar Pradesh,other,gaz_atkinson_1884,p. 142,maybe,settlement known (DOC-0046 Mathura) but this named sub-site not found
+Brindaban fairs (Atkinson table),Brindaban,Mathura,Uttar Pradesh,other,gaz_atkinson_1884,p. 142,maybe,settlement-level record known (Vrindavan); this specific site/festival not itemised in KB
+Hardaul (Bindela) shrines,Gurgaon district villages,"(Gurgaon district, several)",Haryana,other,gaz_gurgaon_1884_p2,p. 41,maybe,"close spelling variant, check: DOC-0616 Harnaul"
+Kasan fair,Kasan,Gurugram,Haryana,other,gaz_gurgaon_1884_p2,p. 45,maybe,"close spelling variant, check: DOC-0013 Kaman"
+Sohna fair,Sohna,Gurugram,Haryana,other,gaz_gurgaon_1884_p2,p. 45,maybe,settlement-level record known (Sohna); this specific site/festival not itemised in KB
+Islampur fair,Islampur,Gurugram,Haryana,other,gaz_gurgaon_1884_p2,p. 45,maybe,"loose (consonant skeleton) match, check: DOC-0558 Salim-pur; DOC-0558 Salimpur"
+Gahbar fair,Gahbar,Nuh,Haryana,other,gaz_gurgaon_1884_p2,p. 45,maybe,settlement-level record known (Gahvar-ban); this specific site/festival not itemised in KB
+"Jhir fair, Firozpur",Firozpur Jhirka,Nuh,Haryana,other,gaz_gurgaon_1884_p2,p. 45,maybe,settlement-level record known (Firozpur Jhirka); this specific site/festival not itemised in KB
+Mahouli fair,Mahouli,Nuh,Haryana,other,gaz_gurgaon_1884_p2,p. 45,maybe,"close spelling variant, check: BRJ-00470 Maholi"
+Palwal fair,Palwal tahsil,Palwal,Haryana,other,gaz_gurgaon_1884_p2,p. 45,maybe,"close spelling variant, check: DOC-1159 Palwal"
+Banchari fair,Palwal tahsil,Palwal,Haryana,other,gaz_gurgaon_1884_p2,p. 45,maybe,"close spelling variant, check: BRJ-00252 Banchari"
+"Mahants of Balwari and Bharawas, Rewari tahsil",Rewari tahsil,Rewari,Haryana,ashram/math,gaz_gurgaon_1884_p2,p. 45,maybe,"loose (consonant skeleton) match, check: DOC-1138 Birwas"
+"Shrine of Saiyad Ibrahim Sahib Barah Hazari, Rewari",Rewari,Rewari,Haryana,tomb/mosque/dargah,gaz_gurgaon_1884_p2,p. 148,maybe,"close spelling variant, check: DOC-0200 Kevari Van"
+Bharawas cantonment remains,Bharawas,Rewari,Haryana,monument,gaz_gurgaon_1884_p2,p. 148,maybe,"loose (consonant skeleton) match, check: DOC-1138 Birwas"
+Budhi Rewari (old site),Rewari,Rewari,Haryana,village/town,gaz_gurgaon_1884_p2,p. 148,maybe,"close spelling variant, check: DOC-0868 Budhe-badri"
+"Gokalgarh fort, Rewari",Rewari,Rewari,Haryana,monument,gaz_gurgaon_1884_p2,p. 148,maybe,"close spelling variant, check: DOC-1116 Gopalgarh"
+Kotla fort and pass (Khanzada stronghold),Kotla,Nuh,Haryana,monument,gaz_gurgaon_1884_p2,p. 53,maybe,"close spelling variant, check: DOC-0658 Kota"
+Traces of Khanzada rule at Sohna and Bhindsi,Sohna / Bhindsi,Gurugram,Haryana,monument,gaz_gurgaon_1884_p2,p. 53,maybe,settlement known (DOC-1151 Sohna) but this named sub-site not found
+"Nazul forts and gardens (Badshahpur, Sohna, Shahjahanpur, Firozpur)",Badshahpur,Gurugram,Haryana,monument,gaz_gurgaon_1884_p2,p. 101,maybe,"close spelling variant, check: DOC-0115 Shah-pur"
+"Barhad, temple of Raghunathji",Barhad (near Sikandra Rao),Hathras,Uttar Pradesh,temple,gaz_aligarh_1909,p. 65,maybe,DOC-0025 Raghunatha dasa Gosvami bhajana-kuti (Radha Kund) is a different Raghunath.
+Pipalgaon (temple of Dwarka Dhis at Muttra),Pipalgaon,Hathras,Uttar Pradesh,village,gaz_aligarh_1909,p. 284,maybe,"BRJ-00640 Dwarikadeesh Temple, Mathura is the likely recipient temple; link not stated by source."
+Mominabad and Hashimpur (endowed to Brindaban temples),Hathras pargana,Hathras,Uttar Pradesh,village,gaz_aligarh_1909,p. 90,maybe,Brindaban temples exist in KB but beneficiary temples are not named.
+Runkuta bathing ghats and Parasram temple,Runkuta,Agra,Uttar Pradesh,temple,gaz_agra_1905,p. 321,maybe,BRJ-00662 Soor Sarovar Bird WLS (Agra) is nearby but is not the Parasram temple; no Runkuta ghat in KB.
+"Kailas temple, Swami village (Sikandra)",Swami (near Sikandra),Agra,Uttar Pradesh,temple,gaz_agra_1905,p. 325,maybe,"DOC-0311 Kailas and Mahal hills is the Mathura Kailas tila, a different place; Agra Kailas not in KB."
+Awa fort (Awagarh),Awa,Etah,Uttar Pradesh,fort,gaz_etah_1911,p. 153,maybe,DOC-0367 Dharmshala Raja Awa (Mathura) belongs to the same ruling family.
+"Govind Ghat, Gokul (Vallabha baithak 1)",Gokul,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 1 (index p. 16),maybe,"DOC-1039 Govind Ghat, Gokul (ghat known); baithak not recorded"
+"Shaiya Mandir baithak, Dwarkadhish temple, Gokul",Gokul,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 3 (index p. 20),maybe,no DOC; BRJ-01657 Dwarkadhish Bagichi (Mathura) is a different site
+"Vanshivat baithak, Vrindavan",Vrindavan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 4 (index p. 21),maybe,BRJ-01566 Banshivat Temple; baithak itself not recorded
+"Vishram Ghat baithak, Mathura",Mathura,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 5 (index p. 24),maybe,"BRJ-00268, BRJ-01453 Vishram Ghat (ghat known); baithak not recorded"
+Asikunda to Suryakund (settlement limits),Mathura,Mathura,Uttar Pradesh,route,pushtimarg_baithak_charitra,Vallabha no. 5,maybe,DOC-0337 Asikunda Ghat; Surya Kund of Mathura not matched (BRJ-00525 Surya Kund unlocated)
+"Madhuvan baithak at Madhav Kund, Mahauli",Maholi,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 6,maybe,"DOC-0254, DOC-0757 Madhuvan temples; Madhav Kund and baithak not recorded"
+Talvan Kund,Talvan,Mathura,Uttar Pradesh,kund,pushtimarg_baithak_charitra,Vallabha no. 7,maybe,DOC-0024 Talvan; DOC-0758 Balabhadra Kund (Talvan)
+Kumudvan (Kamodvan) baithak,Kumudvan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 7,maybe,DOC-0137 Kumudini Kund; baithak not recorded
+Shantanu Kund and Gandharva Kund (Kumudvan route),Kumudvan,Mathura,Uttar Pradesh,kund,pushtimarg_baithak_charitra,Vallabha no. 7,maybe,"DOC-0896 Shantanu Kund is at Kaman, not Kumudvan; Gandharva Kund not matched"
+Bahulavan baithak at Krishna Kund,Bati,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 8,maybe,"DOC-0141 Sankarshan Kund (Bahulavan), DOC-0255 Bahula Gau shrine; baithak not recorded"
+Radha Kund Vallabha baithak (chhonkar),Radha Kund,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 9,maybe,"DOC-0771 Mahaprabhu Baithak (Tamal Tala), Radha Kund; possibly the same"
+Eight sakhi kunds around Radha Kund,Radha Kund,Mathura,Uttar Pradesh,kund,pushtimarg_baithak_charitra,Vallabha no. 9,maybe,"DOC-0772-0788 sakhi kunjas at Radha Kund (kunj, not kund); not the same list"
+"Narad Kund, Gwal Pokhar (Govardhan route)",Govardhan,Mathura,Uttar Pradesh,kund,pushtimarg_baithak_charitra,Vallabha no. 9,maybe,BRJ-01301 Gwal Pokhra Kund; Narad Kund Govardhan not matched (DOC-0152 is Kaman)
+Mansi Ganga Vallabha baithaks (two),Govardhan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 10 (index p. 31),maybe,Mansi Ganga ghat/kund not matched by name here; BRJ-01173 Chakleshwar Mahadev; baithak not recorded
+"Brahma Kund, Rinmochan, Papmochan, Dharmrochan, Nivartta Kund (Govardhan)",Govardhan,Mathura,Uttar Pradesh,kund,pushtimarg_baithak_charitra,Vallabha no. 10,maybe,not searched individually beyond Govardhan kund lists
+Anyor baithak at Saddu Pande house,Anyor,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 12,maybe,DOC-0263 Anyor temples; DOC-0854 Bajni Shila; house/baithak not recorded
+"Govind Kund baithak, Anyor",Anyor,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 13 (index p. 37),maybe,"BRJ-00594, BRJ-01639 Govind Kund (kund known); baithak not recorded"
+Saghan Kandara; Apsara Kund; Airavat Kund; Sankarshan Kund; Dandoti Shila (route),Govardhan,Mathura,Uttar Pradesh,route,pushtimarg_baithak_charitra,Vallabha no. 13,maybe,"BRJ-01289 Apsara Kund, BRJ-01291 Airavat Kund, BRJ-00599 Sankarshan Kund known; Saghan Kandara, Dandoti Shila not found"
+Sundar Shila baithak,Govardhan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 14,maybe,DOC-0264 Sundar Shila (site known); baithak not recorded
+Jatipura Giriraj baithak (chabutri),Jatipura,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 15 (index p. 40),maybe,"DOC-0019, DOC-0857 Jatipura; BRJ-01298 Gokulnathji ki Baithak; Vallabha baithak at Jatipura not recorded"
+"Gulal Kund, Bilchhu, Parmandra, Adi Badri, Indra Kup (route from Giriraj)",Govardhan,Mathura,Uttar Pradesh,route,pushtimarg_baithak_charitra,Vallabha no. 15,maybe,"DOC-0864 Gulal Kund (Gantholi), DOC-0858 Bilchhu Kund, DOC-0866 Adi Badri known; Parmandra, Indra Kup not matched"
+Kamvan baithak at Surabhi Kund,Kama,Bharatpur,Rajasthan,baithak,pushtimarg_baithak_charitra,Vallabha no. 16 (index p. 41),maybe,"DOC-0292 Surabhi-ban (Gobardhan, different); Kaman sites in DOC-0013-0906; Surabhi Kund at Kaman not recorded"
+"Gahvar Van baithak, Barsana",Barsana,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 17 (index p. 43),maybe,"DOC-0496/DOC-1084 Gahvar Van (Vrindavan entries), BRJ-00988 Gahvar Van; baithak not recorded"
+"Prem Sarovar baithak, Barsana",Barsana,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 17,maybe,BRJ-00782 Prem Sarovar (kund known); baithak not recorded
+Piri Pokhar (Barsana route),Barsana,Mathura,Uttar Pradesh,kund,pushtimarg_baithak_charitra,Vallabha no. 17,maybe,"DOC-1180 Piri Pokhar, Jhundawai (different place)"
+"Sanket Van baithak, Krishna Kund, Barsana",Barsana,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 18 (index p. 44),maybe,"DOC-0073, DOC-0924, DOC-0925 Sanket sites; baithak not recorded"
+"Nand Chhonkar near Pan Sarovar, Nandgaon",Nandgaon,Mathura,Uttar Pradesh,tree,pushtimarg_baithak_charitra,Vallabha no. 18,maybe,DOC-0268 Pan Sarovar known; Nand Chhonkar not recorded
+"Man Sarovar baithak, Nandgaon",Nandgaon,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 19 (index p. 46),maybe,"BRJ-00667 Mansarovara (other temple), DOC-0278 Man-sarovar wood (Pani-ganw, different); Nandgaon Man Sarovar not matched"
+"Karahla baithaks (Vallabha, Vitthalnath, Gokulnath)",Karahla,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 19,maybe,DOC-0245 Pisaya-Karahla Kadamb Khandi; baithaks not recorded
+"Anjanokhar, Pisaya, Khidravan, Jav Vat (route)",Nandgaon,Mathura,Uttar Pradesh,route,pushtimarg_baithak_charitra,Vallabha no. 19,maybe,"DOC-0245 Pisaya/Karahla known; Anjanokhar, Khidravan, Jav Vat not found"
+"Kokila Van baithak, Bathen",Bathen,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 20 (index p. 47),maybe,"DOC-0017 Bathen; DOC-0982 Ratnakar Sarovar Kokilavan; BRJ-00749, BRJ-01546, BRJ-01547 Kokila sites; baithak not recorded"
+Bhandir Van baithak,Bhandirvan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 21 (index p. 50),maybe,DOC-0276 Bhandirvan; DOC-0183 Vanshivat Bhandirvan; baithak not recorded (book says not manifest)
+"Kotvan, Shesh Shai, Ram Ghat, Gopi Ghat, Gunjavan, Nivaran Van, Chir Ghat, Nand Ghat (route)",Bhandirvan,Mathura,Uttar Pradesh,route,pushtimarg_baithak_charitra,Vallabha no. 21,maybe,"DOC-0076 Kotvan, DOC-0026 Sheshshayi, DOC-0006 Ram Ghat, DOC-0174 Nand Ghat known; Gunjavan, Nivaran Van not matched"
+"Mansarovar (Makhan) baithak, Mat",Mat,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 22 (index p. 53),maybe,DOC-0278 Mansarovar Van; baithak not recorded
+"Lohvan, Rawal, Baldevji, Mahavan, Chintaharan, Brahmand Ghat, Raman Sthal, Gop Kup, Utleshwar Ghat, Yashoda Ghat (route to Gokul)",Gokul,Mathura,Uttar Pradesh,route,pushtimarg_baithak_charitra,Vallabha no. 22,maybe,"DOC-1027, DOC-0079, DOC-0043, DOC-0509, DOC-1040 and BRJ-01489 known; Utleshwar Ghat not found"
+"Vitthalnath baithak in Mahaprabhuji's Badi Baithak, Gokul",Gokul,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 2 (index p. 175),maybe,BRJ-01157 Shri Mahaprabhu Ji Ki Badi Baithak
+"Vitthalnath baithak, Vanshivat, Vrindavan",Vrindavan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 3 (index p. 176),maybe,BRJ-01566 Banshivat Temple
+"Vitthalnath baithak under Shyam tamal, Radha Kund",Radha Kund,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 4,maybe,DOC-0771 Tamal Tala baithak (Mahaprabhu)
+"Vitthalnath baithaks, Chandra Sarovar (two) and Phulghar",Parasoli,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath nos. 5-6,maybe,"BRJ-01087, BRJ-01321 Chandra Sarovar; DOC-0851 Shringar Mandir"
+"Vitthalnath baithak, Mathuresh temple, Jatipura (Gopalpur)",Jatipura,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 7,maybe,"DOC-0019 Gokulnath Temple, Jatipura; Mathuresh temple not found"
+"Vitthalnath baithak, Kamvan Surabhi Kund",Kama,Bharatpur,Rajasthan,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 8,maybe,Kaman sites known; baithak not recorded
+"Vitthalnath baithak, Prem Sarovar",Barsana,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 9,maybe,BRJ-00782 Prem Sarovar
+"Vitthalnath baithak, Sanket Vat",Barsana,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 10,maybe,DOC-0925 Sanket Devi temple
+"Vitthalnath baithak, Rithora (Chandravali Kund)",Rithora,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 11,maybe,"DOC-0926 Chandravali Kund, Rithora"
+"Vitthalnath baithak, Karahla (near Shrinathji jalghara)",Karahla,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 12,maybe,DOC-0245 Karahla
+"Vitthalnath baithak, Kotvan (Sheetal Kund, kadamb khandi)",Kotvan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 13,maybe,DOC-0076 Kotvan
+"Vitthalnath baithak, Chir Ghat",Vrindavan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 14,maybe,"DOC-0102, DOC-0274 Chir Ghat"
+"Vitthalnath baithak, Vachhavan (Vatsavan)",Vatsavan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 15,maybe,DOC-1013 Vallabhacarya baithaka (Vatsavana); DOC-0014 Vatsavan
+"Vitthalnath baithak, Velvan (Yamuna bank)",Belvan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 16,maybe,DOC-1025 Vallabhacarya baithaka (Baelvana)
+"Giridharji baithak, Narisemri, Balbhadra Kund",Narisemri,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Giridhar no. 4,maybe,DOC-0016 Nari-semri (village known); baithak not recorded
+"Gokulnath baithak, Gokulnath temple, Gokul",Gokul,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Gokulnath no. 1,maybe,BRJ-01298 Gokulnathji ki Baithak; DOC-0019 is Jatipura Gokulnath temple
+"Gokulnath baithak, Gopalpur (Jatipura)",Jatipura,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Gokulnath no. 5,maybe,"DOC-0019 Gokul-nath temple, Jatipura; BRJ-01298"
+"Gokulnath baithak, Rasoli",Rasoli,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Gokulnath no. 8,maybe,DOC-0922 Rasoli; DOC-0999 Rasauli
+Gulul Kund (Shrinathji baithak),Govardhan,Mathura,Uttar Pradesh,baithak,pushtimarg_baethakji_web,page 1,maybe,DOC-0864 Gulal Kund (Gantholi); BRJ Gulal Kund possible
+"Old fort on Jumna bank, Mathura (Upagupta monastery site)",Mathura,Mathura,Uttar Pradesh,monument,asi_cunningham_v20,p. 32,maybe,Kans Qila/old fort; not matched by name in search
+"Nabi Masjid (Jama Masjid), Mathura",Mathura,Mathura,Uttar Pradesh,monument,asi_cunningham_v20,p. 38,maybe,not specifically searched; likely present in BRJ
+"Assi-khamba masjid, Mahaban",Mahaban,Mathura,Uttar Pradesh,monument,asi_cunningham_v20,p. 42,maybe,"Mahaban sites DOC-0239, 0508, 1028; Assi Khamba not matched by name"
+Mora (inscribed well slab),Mora,Mathura,Uttar Pradesh,other,asi_cunningham_v20,pp. 48-49,maybe,"BRJ-00254, BRJ-01663 Mora (station only)"
+Anyor Buddha statue,Anyor,Mathura,Uttar Pradesh,monument,asi_cunningham_v20,p. 49,maybe,DOC-0263 Anyor temples; Buddha statue not recorded
+Kaman fort mound,Kama,Bharatpur,Rajasthan,monument,asi_cunningham_v20,p. 54,maybe,Kaman sites in DOC-0013-0906; fort itself not itemised
+Balbhadra tank dharmsala (five railing pillars),Mathura,Mathura,Uttar Pradesh,other,asi_cunningham_v3,p. 20,maybe,Balbhadra Kund at Mathura not matched by name
+"Mathura Museum (pillar bases, Herakles group)",Mathura,Mathura,Uttar Pradesh,monument,asi_cunningham_v17,pp. 107-109,maybe,museum itself not searched

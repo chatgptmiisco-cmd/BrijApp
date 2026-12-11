@@ -1,0 +1,75 @@
+{
+ "summary": {
+  "database_rows": 5771,
+  "included": 3358,
+  "excluded": {
+   "duplicates": 24,
+   "source_leads": 270,
+   "unresolved": 60,
+   "undocumented_settlements": 2059
+  },
+  "distinct_canonical_plus_documented": 3258,
+  "bundle_entries": 3358,
+  "destinations": 2536,
+  "searchable_only": 822,
+  "mapped": 2023,
+  "without_pin": 1335
+ },
+ "tests": [
+  {
+   "test": "every database row is accounted for exactly once",
+   "result": "PASS",
+   "detail": "5771 rows = 3358 included + 24 duplicates + 270 source leads + 60 unresolved + 2059 undocumented settlements"
+  },
+  {
+   "test": "3,258 distinct canonical + documented places = canonical located + documented",
+   "result": "PASS",
+   "detail": "1877 + 1381"
+  },
+  {
+   "test": "bundle = located + documented(not unresolved) + referenced settlements + forest points",
+   "result": "PASS",
+   "detail": "3358 = 1877 + 1321 + 148 + 12"
+  },
+  {
+   "test": "destinations + searchable-only = entries",
+   "result": "PASS",
+   "detail": "2536 + 822 = 3358"
+  },
+  {
+   "test": "mapped + without pin = entries",
+   "result": "PASS",
+   "detail": "2023 mapped, 1335 without pin"
+  },
+  {
+   "test": "every map marker equals the database centroid, has 'source_published_point' precision and is a located place or settlement",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "test": "suppressed coordinates are not markers (BRJ-01804, BRJ-01799)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "unconfirmed name matches are not markers (all name_matched_unconfirmed entries)",
+   "result": "PASS",
+   "detail": "1"
+  },
+  {
+   "test": "no entry with village_level/regional/unknown/approximate precision is a marker",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "no duplicate entries: unique ids, unique canonical names per located id",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "no raw duplicate id (a merged record) appears as an entry",
+   "result": "PASS",
+   "detail": "24"
+  }
+ ]
+}

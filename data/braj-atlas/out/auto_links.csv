@@ -1,0 +1,60 @@
+﻿a,b,a_name,b_name,a_cat,b_cat,distance_m,name_similarity,decision
+osm:node/12595651182,upbtvp_bdp:BDP_Mthr_026,Shri Bhuteshwar Mahadev Temple,Bhuteshwar Mahadev Temple,temple,temple,1.5,1.0,auto_link
+osm:way/335568948,upbtvp_bdp:BDP_Gvdn_123a,Uddhava Kund,Uddhav Kund,kund,kund,1.7,1.0,auto_link
+osm:way/335565198,upbtvp_bdp:BDP_Gvdn_096,Shankarshan Kund,Sankarshan Kund,kund,kund,3.5,1.0,auto_link
+osm:way/335565193,upbtvp_bdp:BDP_Gvdn_100,Govinda Kunda,Govind Kund,kund,kund,4.8,1.0,auto_link
+osm:way/335571300,upbtvp_bdp:BDP_Gvdn_136,Lalita Kunda,Lalita Kund,kund,kund,5.7,1.0,auto_link
+osm:way/673228309,upbtvp_bdp:BDP_Brsn_077,Prem Sarovar,Prem Sarovar,pond_lake,kund,5.7,1.0,auto_link
+osm:way/335864806,upbtvp_bdp:BDP_Brsn_014,Krishna Kund,Krishna Kund,kund,kund,6.0,1.0,auto_link
+osm:way/99430983,upbtvp_bdp:BDP_Vdvn_245,Motuhil Kund,Moti Jheel Kund,kund,kund,6.6,0.933,auto_link
+osm:way/672874170,upbtvp_bdp:BDP_Brsn_088,Vihval Kund,Vihvala Kund,kund,kund,7.2,1.0,auto_link
+osm:way/679447890,upbtvp_bdp:BDP_Vdvn_235,Jaipur Mandir,Jaipur Mandir,temple,temple,7.2,1.0,auto_link
+upbtvp_bdp:BDP_Vdvn_045,wikidata:Q97816101,Shri Govind Dev Ji Temple,Govind Dev Temple,temple,temple,7.7,1.0,auto_link
+osm:way/335565194,upbtvp_bdp:BDP_Gvdn_040,Harideva Mandir,Harideva Temple,temple,temple,9.3,1.0,auto_link
+osm:way/430065069,upbtvp_bdp:BDP_Brsn_029,Prija Kund,Priya Kund,kund,kund,9.9,0.909,auto_link
+upbtvp_bdp:BDP_Gvdn_077,wikidata:Q110153234,Manasi Ganga,Mansi Ganga,ghat,pond_lake,10.4,1.0,auto_link
+osm:way/335857965,osm:way/335857966,Nandababa Bhavan Temple,Nandababa Bhavan Temple,temple,temple,10.5,1.0,auto_link
+osm:way/671261134,wikidata:Q33314587,Suraj Kund,Sūraj Kund,kund,pond_lake,11.0,1.0,auto_link
+osm:way/491803653,osm:way/673573044,Prem Mandir,Prem Mandir,temple,temple,11.1,1.0,auto_link
+osm:way/335867072,upbtvp_bdp:BDP_Brsn_025,Shree Ji Radha Rani Mandir,Shri Radha Rani Temple,temple,temple,11.3,1.0,auto_link
+osm:way/335571305,upbtvp_bdp:BDP_Gvdn_139,Shyama Kunda,Shyam Kund,kund,kund,12.5,1.0,auto_link
+osm:way/335571302,upbtvp_bdp:BDP_Gvdn_140,Radha Kund,Radha Kund,kund,kund,12.5,1.0,auto_link
+osm:way/99427138,upbtvp_bdp:BDP_Vdvn_045,Govind Dev Temple,Shri Govind Dev Ji Temple,temple,temple,12.9,1.0,auto_link
+osm:way/99427138,wikidata:Q97816101,Govind Dev Temple,Govind Dev Temple,temple,temple,12.9,1.0,auto_link
+osm:way/491875572,wikidata:Q24932536,Dwarikadeesh Temple,Dwarkadheesh temple,temple,temple,13.0,0.923,auto_link
+osm:way/335568945,upbtvp_bdp:BDP_Gvdn_117,GIRIRAJJI MUKHARVIND,Shri Giriraj Ji Mukharvind Temple,temple,temple,13.2,1.0,auto_link
+osm:node/6266052167,osm:node/8454558501,Radhakund,Radhakund,transport,transport,13.3,1.0,auto_link
+osm:way/673321449,upbtvp_bdp:BDP_Gvdn_118,Shrinathji Mandir,Shrinathji Temple,temple,temple,13.4,1.0,auto_link
+osm:way/335568947,upbtvp_bdp:BDP_Gvdn_107,Surabhi Kunda,Surbhi Kund,kund,kund,13.7,1.0,auto_link
+osm:way/671782859,upbtvp_bdp:BDP_Mthr_067,Kans Qila,Kans Qila,heritage_structure,heritage_structure,14.5,1.0,auto_link
+osm:way/673441157,wikidata:Q33254753,Gaun Kund,Gaun Kund,kund,pond_lake,14.5,1.0,auto_link
+osm:way/671678179,upbtvp_bdp:BDP_Vdvn_006,Brahma Kund,Brahma Kund,kund,kund,14.7,1.0,auto_link
+osm:node/4569657293,osm:node/4648837991,Sri Sri Radha Govinda Mandir,Sri Sri Radha Govinda Mandir,temple,temple,15.5,1.0,auto_link
+osm:node/7030517849,osm:node/7156989071,"CHC, Lodha",PHC Lodha,health,health,16.4,0.889,auto_link
+upbtvp_bdp:BDP_Ndgn_039,wikidata:Q33227055,Aasheshwar Kund,Asheshwar Kund,kund,pond_lake,17.5,1.0,auto_link
+osm:node/4648692292,upbtvp_bdp:BDP_Vdvn_053,Vrinda Kunj,Vrinda Kunj,temple,heritage_structure,19.6,1.0,auto_link
+upbtvp_bdp:BDP_Mthr_067,wikidata:Q97124420,Kans Qila,Kans Quila,heritage_structure,heritage_structure,19.9,1.0,auto_link
+osm:node/4569639794,osm:node/4648837990,Sri Radha Shyamsundar Mandir,Sri Radha Shyamsundar Temple,temple,temple,20.3,1.0,auto_link
+upbtvp_bdp:BDP_Ndgn_049,wikidata:Q33286859,Madhusudana Kund,Madsūdan Kund,kund,pond_lake,20.7,0.941,auto_link
+osm:way/673431811,upbtvp_bdp:BDP_Ndgn_049,Madhusudan Kund,Madhusudana Kund,kund,kund,20.9,1.0,auto_link
+osm:way/671261133,wikidata:Q33237916,Chandar Kund,Chandar Kund,kund,pond_lake,22.6,1.0,auto_link
+upbtvp_bdp:BDP_Chta_021,wikidata:Q33237916,Chandra Kund,Chandar Kund,kund,pond_lake,22.8,1.0,auto_link
+osm:way/673441156,wikidata:Q33267171,Kishorikund,Kishori Kund,kund,pond_lake,23.0,1.0,auto_link
+osm:way/673386634,wikidata:Q33321929,Yashoda Kund,Yashoda Kund,kund,pond_lake,24.8,1.0,auto_link
+osm:way/335881623,upbtvp_bdp:BDP_Brsn_020,Mor kutir,Mor Kuti,ashram_math,temple,25.0,0.889,auto_link
+osm:way/673441159,wikidata:Q33238906,Chir Kund,Chīr Kund,kund,pond_lake,25.4,1.0,auto_link
+osm:node/6353777286,upbtvp_bdp:BDP_Brsn_029,प्रिया कुण्ड,Priya Kund,kund,kund,26.7,1.0,auto_link
+osm:way/671782859,wikidata:Q97124420,Kans Qila,Kans Quila,heritage_structure,heritage_structure,26.9,1.0,auto_link
+osm:way/673431811,wikidata:Q33286859,Madhusudan Kund,Madsūdan Kund,kund,pond_lake,27.5,0.941,auto_link
+osm:way/671554116,wikidata:Q34920361,Rabar Kund,Rābar Kund,kund,pond_lake,34.0,1.0,auto_link
+osm:way/334202009,wikidata:Q4500831,ISKCON Vrindavan,"ISKCON Temple, Vrindavan",temple,temple,37.8,1.0,auto_link
+osm:way/335867072,wikidata:Q106946645,Shree Ji Radha Rani Mandir,Śrī Rādhā Rānī Temple,temple,temple,38.6,1.0,auto_link
+osm:way/671261133,upbtvp_bdp:BDP_Chta_021,Chandar Kund,Chandra Kund,kund,kund,39.8,1.0,auto_link
+osm:node/2564422078,upbtvp_bdp:BDP_Vdvn_230,Munger Raj Mandir,Munger Raj Temple,temple,temple,45.5,1.0,auto_link
+osm:way/191279850,wikidata:Q97119442,Deeg Fort,Deeg Fort,heritage_structure,heritage_structure,46.1,1.0,auto_link
+upbtvp_bdp:BDP_Brsn_025,wikidata:Q106946645,Shri Radha Rani Temple,Śrī Rādhā Rānī Temple,temple,temple,47.9,1.0,auto_link
+osm:way/673308052,wikidata:Q5207371,Dan Ghati Temple,Daan-Ghati,temple,temple,55.0,1.0,auto_link
+osm:way/491803653,wikidata:Q16609019,Prem Mandir,Prem Mandir,temple,temple,64.3,1.0,auto_link
+upbtvp_bdp:BDP_Gvdn_122a,wikidata:Q28173263,Kusum Sarovar,Kusum Sarovar,kund,pond_lake,67.4,1.0,auto_link
+osm:way/673573044,wikidata:Q16609019,Prem Mandir,Prem Mandir,temple,temple,73.2,1.0,auto_link
+upbtvp_bdp:BDP_Mthr_029,wikidata:Q7503807,Krishna Janam Bhoomi,Shri Krishna Janmabhoomi,temple,temple,75.4,1.0,auto_link

@@ -1,0 +1,33 @@
+﻿trust_page,kind,name_used_for_comparison,trust_lat,trust_lon,trust_decimals,nearest_same_name_osm_record,osm_name,distance_km
+https://thebraj.org/explore/baldeo,town/dham,Baldeo,27.4102,77.8152,4,osm settlement node/6283358905,Baldeo,0.783
+https://thebraj.org/explore/barsana,town/dham,Barsana,27.6511,77.3803,4,osm settlement node/245761113,Barsana,0.501
+https://thebraj.org/explore/gokul,town/dham,Gokul,27.4521,77.7236,4,osm settlement node/2377766084,Gokul,1.483
+https://thebraj.org/explore/gokul/ghats/brahmand-ghat-gokul,ghat,Brahmand Ghat,27.4452,77.7214,4,candidate BRJ-01489,Brahmand Ghat,3.909
+https://thebraj.org/explore/govardhan,town/dham,Govardhan,27.5011,77.4689,4,osm settlement node/2275304393,Govardhan,0.868
+https://thebraj.org/explore/govardhan/kunds/kusum-sarovar,kund,Kusum Sarovar,27.5098,77.4782,4,candidate BRJ-00635,Kusum Sarovar,0.195
+https://thebraj.org/explore/govardhan/kunds/manasi-ganga,kund,Manasi Ganga,27.4988,77.4665,4,candidate BRJ-01240,Manasi Ganga,0.26
+https://thebraj.org/explore/govardhan/kunds/radha-kund,kund,Radha Kund,27.5255,77.495,4,candidate BRJ-00609,Radha Kund,0.361
+https://thebraj.org/explore/govardhan/kunds/shyam-kund,kund,Shyam Kund,27.5245,77.492,4,candidate BRJ-00611,Shyam Kund,0.106
+https://thebraj.org/explore/govardhan/vans/bahulavan-bati,van,Bahulavan,27.5345,77.5021,4,,,
+https://thebraj.org/explore/kamyavan,town/dham,Kamyavan,27.658,77.265,3,,,
+https://thebraj.org/explore/kamyavan/kunds/vimal-kund-kamyavan,kund,Vimal Kund,27.659,77.2665,3,candidate BRJ-00806,Vimal Kund,2.048
+https://thebraj.org/explore/kamyavan/vans/kamyavan-kama,van,Kamyavan,27.6534,77.2689,4,,,
+https://thebraj.org/explore/mahavan,town/dham,Mahavan,27.4332,77.7471,4,osm settlement node/6173925608,Mahaban,0.485
+https://thebraj.org/explore/mahavan/vans/mahavan-forest,van,Mahavan,27.4354,77.7456,4,,,
+https://thebraj.org/explore/mathura,town/dham,Mathura,27.4924,77.6737,4,osm settlement node/568283868,Mathura,1.221
+https://thebraj.org/explore/mathura/ghats/vishram-ghat,ghat,Vishram Ghat,27.5029,77.6869,4,candidate BRJ-01453,Vishram Ghat,0.223
+https://thebraj.org/explore/mathura/kunds/shantanu-kund,kund,Shantanu Kund,27.502,77.585,3,,,
+https://thebraj.org/explore/mathura/vans/kumudvan,van,Kumudvan,27.5134,77.5412,4,,,
+https://thebraj.org/explore/mathura/vans/lohavan,van,Lohavan,27.4891,77.7423,4,,,
+https://thebraj.org/explore/mathura/vans/madhuvan-maholi,van,Madhuvan,27.4651,77.6324,4,,,
+https://thebraj.org/explore/mathura/vans/talavan-tarauli,van,Talavan,27.4812,77.5843,4,,,
+https://thebraj.org/explore/nandgaon,town/dham,Nandgaon,27.72,77.38,2,osm settlement node/3429749321,Nandgaon,1.15
+https://thebraj.org/explore/nandgaon/vans/khadiravan-khaira,van,Khadiravan,27.6811,77.3421,4,,,
+https://thebraj.org/explore/vrindavan,town/dham,Vrindavan,27.5806,77.7006,4,osm settlement node/617987467,Vrindavan,0.887
+https://thebraj.org/explore/vrindavan/ghats/kesi-ghat,ghat,Kesi Ghat,27.587,77.702,3,,,
+https://thebraj.org/explore/vrindavan/vans/belvan,van,Belvan,27.6114,77.7319,4,,,
+https://thebraj.org/explore/vrindavan/vans/bhadravan,van,Bhadravan,27.5921,77.7214,4,,,
+https://thebraj.org/explore/vrindavan/vans/bhandirvan,van,Bhandirvan,27.6321,77.7452,4,,,
+https://thebraj.org/explore/vrindavan/vans/nidhivan,van,Nidhivan,27.583269,77.697643,6,,,
+https://thebraj.org/explore/vrindavan/vans/seva-kunj,van,Seva Kunj,27.584,77.6995,3,,,
+https://thebraj.org/explore/vrindavan/vans/vrindavan-forest,van,Vrindavan,27.5815,77.7005,4,,,

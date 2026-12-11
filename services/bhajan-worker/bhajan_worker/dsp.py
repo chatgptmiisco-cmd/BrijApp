@@ -78,7 +78,7 @@ def duck(music: np.ndarray, vocal: np.ndarray, amount_db: float = 6.0, sr: int =
     act = np.clip(sm / (0.35 * peak), 0, 1)
     gain = 10 ** (-amount_db * act / 20)
     gain = signal.lfilter([1 - 0.9990], [1, -0.9990], gain)
-    return (music * gain).astype(np.float32)
+    return (music * (gain[:, None] if music.ndim == 2 else gain)).astype(np.float32)
 
 
 def loudness_lufs(x: np.ndarray, sr: int = SR) -> float:
@@ -92,10 +92,78 @@ def normalise_lufs(x: np.ndarray, target: float = -16.0, sr: int = SR) -> np.nda
     return (x * 10 ** ((target - cur) / 20)).astype(np.float32)
 
 
+def pan(x: np.ndarray, position: float) -> np.ndarray:
+    """Constant-power pan of a mono signal: -1 hard left, 0 centre, +1 hard right. Returns (n, 2)."""
+    theta = (float(np.clip(position, -1, 1)) + 1) * np.pi / 4
+    return np.stack([x * np.cos(theta), x * np.sin(theta)], axis=1).astype(np.float32)
+
+
+def true_peak_dbtp(x: np.ndarray) -> float:
+    """Inter-sample (true) peak estimate: 4x oversampled, in dB relative to full scale."""
+    a = x if x.ndim == 2 else x[:, None]
+    up = signal.resample_poly(a, 4, 1, axis=0)
+    return float(20 * np.log10(max(np.max(np.abs(up)), 1e-9)))
+
+
 def limit(x: np.ndarray, ceiling_db: float = -1.0) -> np.ndarray:
-    """Soft-knee peak limiter: tanh-shapes only the samples that exceed the ceiling."""
+    """Soft-knee peak limiter with a TRUE-PEAK guard. Stereo is limited with one linked gain so the image does not
+    shift; the final step lowers the whole file if the oversampled peak still exceeds the ceiling."""
     c = 10 ** (ceiling_db / 20)
-    y = x.copy()
-    over = np.abs(y) > 0.8 * c
-    y[over] = np.sign(y[over]) * (0.8 * c + 0.2 * c * np.tanh((np.abs(y[over]) - 0.8 * c) / (0.2 * c)))
-    return np.clip(y, -c, c).astype(np.float32)
+    mag = np.max(np.abs(x), axis=1) if x.ndim == 2 else np.abs(x)
+    shaped = np.where(mag > 0.8 * c, 0.8 * c + 0.2 * c * np.tanh((mag - 0.8 * c) / (0.2 * c)), mag)
+    gain = np.where(mag > 1e-9, shaped / np.maximum(mag, 1e-9), 1.0).astype(np.float32)
+    y = (x * (gain[:, None] if x.ndim == 2 else gain)).astype(np.float32)
+    tp = true_peak_dbtp(y)
+    if tp > ceiling_db:
+        y = (y * 10 ** ((ceiling_db - tp - 0.05) / 20)).astype(np.float32)
+    return y
+
+
+def _ir(seconds: float, seed: int, sr: int = SR) -> np.ndarray:
+    rng = np.random.default_rng(seed)
+    n = int(seconds * sr)
+    t = np.arange(n) / sr
+    ir = rng.normal(0, 1, n) * np.exp(-t / (seconds / 4.5))
+    ir = signal.sosfilt(signal.butter(1, 5500, "lowpass", fs=sr, output="sos"), ir)
+    ir[: int(0.012 * sr)] *= np.linspace(0, 1, int(0.012 * sr))
+    return ir / (np.sqrt(np.sum(ir ** 2)) + 1e-9)
+
+
+def reverb_tail_stereo(x: np.ndarray, seconds: float, sr: int = SR) -> np.ndarray:
+    """Wet reverb of a mono signal as (n, 2) with two DIFFERENT tails, so the room is wide while the dry signal stays put."""
+    left = signal.fftconvolve(x, _ir(seconds, 7, sr))[: len(x)]
+    right = signal.fftconvolve(x, _ir(seconds, 8, sr))[: len(x)]
+    return np.stack([left, right], axis=1).astype(np.float32)
+
+
+def reverb_stereo_bus(x: np.ndarray, seconds: float, wet: float, sr: int = SR) -> np.ndarray:
+    """Reverb for a stereo bus: each channel gets its own tail (decorrelated), mixed with the dry bus."""
+    out = np.empty_like(x)
+    for ch, seed in ((0, 11), (1, 12)):
+        out[:, ch] = (1 - wet) * x[:, ch] + wet * signal.fftconvolve(x[:, ch], _ir(seconds, seed, sr))[: len(x)]
+    return out.astype(np.float32)
+
+
+def trim_silence(x: np.ndarray, sr: int = SR, threshold_db: float = -50.0, keep_lead: float = 0.25, keep_tail: float = 1.0, max_lead: float = 0.4, max_tail: float = 1.5) -> tuple[np.ndarray, dict]:
+    """Cuts dead air at the start and end only (never inside the song): leading silence beyond `max_lead` seconds and
+    trailing silence beyond `max_tail` are shortened to `keep_lead` / `keep_tail`, and the cut ends fade in/out."""
+    m = x.mean(axis=1) if x.ndim == 2 else x
+    frame = sr // 20
+    n = len(m) // frame
+    if n < 4:
+        return x, {"trimmed_lead_s": 0.0, "trimmed_tail_s": 0.0}
+    rms = np.array([np.sqrt(np.mean(m[i * frame : (i + 1) * frame] ** 2)) for i in range(n)])
+    live = np.where(20 * np.log10(np.maximum(rms, 1e-7)) > threshold_db)[0]
+    if len(live) == 0:
+        return x, {"trimmed_lead_s": 0.0, "trimmed_tail_s": 0.0}
+    lead_s, tail_s = live[0] * frame / sr, (n - 1 - live[-1]) * frame / sr
+    start = int(max(0.0, lead_s - keep_lead) * sr) if lead_s > max_lead else 0
+    end = len(x) - int(max(0.0, tail_s - keep_tail) * sr) if tail_s > max_tail else len(x)
+    out = x[start:end].copy()
+    f = min(int(0.02 * sr), len(out) // 4)
+    ramp = np.linspace(0, 1, f, dtype=np.float32)
+    if start > 0 and f:
+        out[:f] *= ramp[:, None] if out.ndim == 2 else ramp
+    if end < len(x) and f:
+        out[-f:] *= ramp[::-1][:, None] if out.ndim == 2 else ramp[::-1]
+    return out, {"trimmed_lead_s": round(start / sr, 2), "trimmed_tail_s": round((len(x) - end) / sr, 2)}

@@ -1,0 +1,55 @@
+{
+ "meta": "Reviewed identity resolutions for official visitor-information records (2026-12-11). Search of existing records and aliases came first; no new entity was created.",
+ "resolutions": [
+  {
+   "temple": "Sri Rangji Mandir, Vrindavan",
+   "candidate_id": "BRJ-00917",
+   "confidence": "medium",
+   "basis": "Rangji Mandir is the Vrindavan temple of Sri Ranganatha (Rangnath); canonical record 'Sri Ranganath Temple' (OSM) lies about 220 m from the UPBTVP records 'Rangji Mandir Wali Kunj' (BRJ-01585) and 'Rangji Bagichi' (BRJ-01618). Name-equivalence is not stated in the data files: awaiting temple-trust confirmation.",
+   "not_same": [
+    "BRJ-00920 (Rangaji Bhag Garden)",
+    "BRJ-01585",
+    "BRJ-01618"
+   ]
+  },
+  {
+   "temple": "ISKCON Sri Sri Krishna Balaram Mandir, Vrindavan",
+   "candidate_id": "BRJ-00582",
+   "also_same_place": [
+    "BRJ-00580"
+   ],
+   "confidence": "medium",
+   "basis": "The official site names the temple 'ISKCON Sri Sri Krishna Balaram Mandir'; the two OSM temple nodes (BRJ-00582 'ISKCON Temple, Vrindavan', with Wikidata, and BRJ-00580 'Sri Sri Krishna-Balaram Mandir') are 120 m apart and carry the two names of one temple. Linked as one canonical place (source records kept; reversible).",
+   "not_same": [
+    "BRJ-00201 (ISKCON Krishna Kutir, lodging)"
+   ]
+  },
+  {
+   "temple": "Shri Radha Vallabh Mandir, Vrindavan",
+   "candidate_id": "BRJ-01790",
+   "confidence": "high",
+   "basis": "Wikidata Q12449473 'Hindu temple in Vindravan' (Monument of National Importance), Hindi name present. BRJ-01167 is a different Radha Vallabh temple at Govardhan.",
+   "not_same": [
+    "BRJ-01167"
+   ],
+   "issue": "Wikidata Q4500897 'Radha Ramana' (BRJ-01826) has coordinates 8 m from this temple: probable Wikidata coordinate defect, queued, not merged."
+  },
+  {
+   "temple": "Sri Radha Raman Temple, Vrindavan",
+   "candidate_id": "BRJ-00371",
+   "confidence": "high",
+   "basis": "OSM + UPBTVP record in Vrindavan; BRJ-00592 is already a reviewed duplicate of it. Other 'Radha Raman' records (BRJ-01168, BRJ-01316, BRJ-01332) are at Govardhan and are different temples.",
+   "not_same": [
+    "BRJ-01168",
+    "BRJ-01316",
+    "BRJ-01332"
+   ]
+  },
+  {
+   "temple": "Shri Banke Bihari Temple, Vrindavan",
+   "candidate_id": "BRJ-01629",
+   "confidence": "high",
+   "basis": "Pilot-reviewed canonical for the Vrindavan Banke Bihari; BRJ-00931 is a different temple."
+  }
+ ]
+}

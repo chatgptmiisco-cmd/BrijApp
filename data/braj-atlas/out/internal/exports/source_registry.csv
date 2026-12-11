@@ -1,0 +1,27 @@
+﻿code,name,licence,share_alike,redistribution_allowed,access_status,notes
+asi_cunningham,"Cunningham, Archaeological Survey of India reports",public-domain,False,yes,acquired,archive.org; claims extracted source-first
+braj_foundation_public,Braj Foundation public website,copyright-reserved,False,no,partial,facts/links only; internal
+census2011,Census of India 2011 village directory,Government of India (Census) - terms to confirm,False,unknown,acquired,names/codes only
+commons,Wikimedia Commons (per-file licence),per-file,False,unknown,partial,see place_media
+gaz_agra_1905,Agra District Gazetteer 1905,public-domain,False,yes,acquired,archive.org OCR; claims extracted source-first
+gaz_aligarh_1909,Aligarh District Gazetteer 1909,public-domain,False,yes,acquired,archive.org OCR; claims extracted source-first
+gaz_atkinson_1884,Atkinson NW Provinces Gazetteer 1884,public-domain,False,yes,acquired,archive.org OCR; claims extracted source-first
+gaz_bharatpur_1905,Bharatpur State Gazetteer 1905,public-domain,False,yes,acquired,archive.org OCR; claims extracted source-first
+gaz_bulandshahr_1922,Bulandshahr District Gazetteer 1922,public-domain,False,yes,acquired,archive.org OCR; claims extracted source-first
+gaz_etah_1911,Etah District Gazetteer 1911,public-domain,False,yes,acquired,archive.org OCR; claims extracted source-first
+gaz_gurgaon_1884,Gurgaon District Gazetteer 1884,public-domain,False,yes,acquired,archive.org OCR; claims extracted source-first
+gaz_mathura_1911,Mathura District Gazetteer 1911,public-domain,False,yes,acquired,archive.org OCR; claims extracted source-first
+gaz_ulwur_1878,Ulwur (Alwar) Gazetteer 1878,public-domain,False,yes,acquired,archive.org OCR; claims extracted source-first
+gretil_bhagavata,GRETIL Bhagavata Purana transcription,CC-BY-NC-SA-4.0,True,by_permission,acquired,non-commercial + share-alike; underlying text public domain
+growse,"F. S. Growse, Mathura: a District Memoir (1883)",public-domain,False,yes,acquired,archive.org OCR; claims extracted source-first
+osm,OpenStreetMap (Overpass + Geofabrik PBF),ODbL-1.0,True,yes,acquired,attribution + share-alike; keep separable
+pushtimarg_baethakji_web,Baithaks and Charan Chokies of Shri Nathji (web page),copyright-reserved (facts only),False,no,acquired,facts only
+pushtimarg_baithak_charitra,"Baithak Charitra of Pushtimarg (Mandir Mandal, Nathdwara)",copyright-reserved (facts only),False,no,acquired,facts only; paraphrase; no text reproduced
+traditional_docs,Traditional-Braj documents (UPBTVP/NIC/ISKCON),mixed,False,unknown,acquired,internal only
+upbtvp_bdp,UPBTVP Braj Development Plan Vol. IV,unspecified-government-publication,False,unknown,acquired,permission request pending; internal only
+vallabha_sketch_1918,"Sketch of the Vallabha sect (Natesan, 1918)",public-domain (US); Indian term unconfirmed,False,by_permission,acquired,paraphrase only
+visitor_official,Official temple / government visitor pages,factual; attribution,False,unknown,partial,timings only from official pages with retrieval date
+vmp,Vraja-mandala Parikrama (Gaudiya guide),copyright-reserved (facts only),False,no,acquired,facts only; no text reproduced
+wikidata,Wikidata,CC0-1.0,False,yes,acquired,coordinates are community statements; some defective (see corrections)
+wikisource_garga,Sanskrit Wikisource Garga Samhita,CC-BY-SA-4.0,True,yes,acquired,1892 edition public domain
+wilson_sects_1846,"H. H. Wilson, Sketch of the Religious Sects of the Hindus (1846)",public-domain,False,yes,acquired,archive.org

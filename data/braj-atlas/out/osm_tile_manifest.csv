@@ -1,0 +1,38 @@
+﻿file,query_category,south,west,north,east,attempts,failed_attempts,http_statuses_seen,parse_status,element_count,completion_status,failure_reason,sha256,retrieved_at
+religious_t0.json,religious,27.25,77.05,27.65,77.3667,2,0,200,ok,58,complete,,aeaf7ce0517245e9195ce3246a3f03bc77e1f8352a579b8d2d85362bea608cca,2026-12-09T12:47:16Z
+religious_t1.json,religious,27.25,77.3667,27.65,77.6833,2,0,200,ok,135,complete,,5dde016e6d29c6485bab176afe684a4817b7afce92b83bd80d00f84a43e0161f,2026-12-09T12:48:43Z
+religious_t2.json,religious,27.25,77.6833,27.65,78.0,2,0,200,ok,128,complete,,fb6958077b91267848d8184387ea5981f4168ee5eec683290ee2a9edf2e570bc,2026-12-09T12:50:28Z
+religious_t3.json,religious,27.65,77.05,28.05,77.3667,1,0,200,ok,21,complete,,45207ed70a0308e7257d403dd500d8c9936d5e9df28f314016dc85681d8938be,2026-12-09T12:50:03Z
+religious_t4.json,religious,27.65,77.3667,28.05,77.6833,1,0,200,ok,57,complete,,aeb0dc6f014860c9e747dcc5b25ef78e92566c35f221e45fd6b7af1f45119bcc,2026-12-09T12:51:10Z
+religious_t5.json,religious,27.65,77.6833,28.05,78.0,1,0,200,ok,4,complete,,83f427789ab5e590c9d249880d331821ba0101fd2dbb63d4f7640cf59b0b029d,2026-12-09T12:51:47Z
+water_t0.json,water,27.25,77.05,27.65,77.3667,1,0,200,ok,18,complete,,99643ec2bc74072309d01b86ee6094d3e546cb4d73326b10f9b80d213a8f2f3a,2026-12-09T12:52:26Z
+water_t1.json,water,27.25,77.3667,27.65,77.6833,3,1,200 504,ok,36,complete,fetch failed https://overpass-api.de/api/interpreter: HTTP 504,5ba52a38ebc1f325c7fccf488e1a4e82ef1bb4764a6b63451adde1236bba1226,2026-12-09T13:20:33Z
+water_t2.json,water,27.25,77.6833,27.65,78.0,3,1,200 502,ok,23,complete,fetch failed https://overpass-api.de/api/interpreter: HTTP 502,746e26d40a65436c0be072c6d9ae9fc1c8327f9d61122a52b62fa7d01b7ad5c8,2026-12-09T13:21:34Z
+water_t3.json,water,27.65,77.05,28.05,77.3667,2,0,200,ok,5,complete,,0ae42a088b6a5eb593f9437e006b867136f8be4bb5cd350e6b9b947eb79a5c41,2026-12-09T12:57:34Z
+water_t4.json,water,27.65,77.3667,28.05,77.6833,1,0,200,ok,19,complete,,f2b18e5f53b5f317aa089a1f8c89fbf8cf0981bb67c1c5a96c7b5b503b557dbe,2026-12-09T12:58:21Z
+water_t5.json,water,27.65,77.6833,28.05,78.0,1,0,200,ok,0,complete,,1a496607282b5d105fcf033e95f87845cb42b73f43e35dd91910754e4b38e274,2026-12-09T12:58:57Z
+settlements_t0.json,settlements,27.25,77.05,27.65,77.3667,1,0,200,ok,421,complete,,9428111da2a19a2d3c98d3f990bd5662fe5fae77c1220e91b95195be35587896,2026-12-09T12:59:44Z
+settlements_t1.json,settlements,27.25,77.3667,27.65,77.6833,1,0,200,ok,218,complete,,4164cd2f3ff83c3affa81403a7c0861c1aa9cc0f57838ddc7b8a4dcf08ff866b,2026-12-09T13:00:22Z
+settlements_t2.json,settlements,27.25,77.6833,27.65,78.0,1,0,200,ok,429,complete,,e7e217f8fe655471f16f2af65f367ab0997823f30506d43b1e57387221143248,2026-12-09T13:01:32Z
+settlements_t3.json,settlements,27.65,77.05,28.05,77.3667,2,1,200 502,ok,225,complete,fetch failed https://overpass-api.de/api/interpreter: HTTP 502,0da592503bdaf3160fcefa8b73a5b1d7612efb71b7ac4299446e01346ba861da,2026-12-09T13:22:14Z
+settlements_t4.json,settlements,27.65,77.3667,28.05,77.6833,1,0,200,ok,211,complete,,873d444a62755d91a826285acfd5fe93820ec3f70b85e467b845e4c360c3a474,2026-12-09T13:03:37Z
+settlements_t5.json,settlements,27.65,77.6833,28.05,78.0,1,0,200,ok,661,complete,,bf42ae7abca0462952ff4f6851f3ce47ec6460bb777c0e0a6f0eb2370509bfbe,2026-12-09T13:04:08Z
+historic_culture_t0.json,historic_culture,27.25,77.05,27.65,77.3667,1,0,200,ok,2,complete,,b69e84f23f6f7d39ca40d363ea3e17d38a7920508f760bff9797be80867afe95,2026-12-09T13:05:06Z
+historic_culture_t1.json,historic_culture,27.25,77.3667,27.65,77.6833,1,0,200,ok,13,complete,,eb3671387fbd23294b58d8aadc6b85faef0dd69a3aec1c37c81b2071986a2ca2,2026-12-09T13:05:35Z
+historic_culture_t2.json,historic_culture,27.25,77.6833,27.65,78.0,1,0,200,ok,12,complete,,0c1687de4a16f38ccc20512cafc296bcc8708c91128f22d4e41c32146a1f82bf,2026-12-09T13:06:15Z
+historic_culture_t3.json,historic_culture,27.65,77.05,28.05,77.3667,1,0,200,ok,1,complete,,a3ff07ffbad4275d9d844619e1fa76f0676b27f87b66e89ca17f41a373fe3772,2026-12-09T13:06:53Z
+historic_culture_t4.json,historic_culture,27.65,77.3667,28.05,77.6833,2,1,200 502,ok,5,complete,fetch failed https://overpass-api.de/api/interpreter: HTTP 502,c2ad1d14d42c6bf296c7d354e72e803b79692d257efc4c60340d2b240ca5f138,2026-12-09T13:22:48Z
+historic_culture_t5.json,historic_culture,27.65,77.6833,28.05,78.0,1,0,200,ok,0,complete,,52eaed1add46719e96360d7bab11eadc017fdc7abc94983aa44b8660040ba9b0,2026-12-09T13:08:52Z
+ecology_t0.json,ecology,27.25,77.05,27.65,77.3667,2,1,200 502,ok,0,complete,fetch failed https://overpass-api.de/api/interpreter: HTTP 502,d865bca36267e1e57e606c56c6071edc1b8d02c67e344ca0cefab3ccce656283,2026-12-09T13:23:30Z
+ecology_t1.json,ecology,27.25,77.3667,27.65,77.6833,2,1,200 502,ok,19,complete,fetch failed https://overpass-api.de/api/interpreter: HTTP 502,126b780049f931511e3bc30040667bd1f79f719814d87efebc131379c7bcdf74,2026-12-09T13:24:11Z
+ecology_t2.json,ecology,27.25,77.6833,27.65,78.0,1,0,200,ok,11,complete,,42012029f566960d89d47fedd56d78626f01c797ec68f42c30d28ad24ded9b11,2026-12-09T13:12:34Z
+ecology_t3.json,ecology,27.65,77.05,28.05,77.3667,1,0,200,ok,0,complete,,86102cd08b30436443d86cc0b493121a12408e1434e0f0ee25a403d3434840e6,2026-12-09T13:13:19Z
+ecology_t4.json,ecology,27.65,77.3667,28.05,77.6833,1,0,200,ok,3,complete,,fa51f95a9fefe8e66c47572b0ab137a3aed221bb8a72fa5de298d7cc09c02de6,2026-12-09T13:13:55Z
+ecology_t5.json,ecology,27.65,77.6833,28.05,78.0,1,0,200,ok,0,complete,,be0aa229c00acf22f2d8f7541fcb6e2b9727bc6831bea89284b73c983a6470cf,2026-12-09T13:14:34Z
+facilities_t0.json,facilities,27.25,77.05,27.65,77.3667,1,0,200,ok,30,complete,,6bfcc4c9d3636ee851165a615756c20e138fdd181e67aba49a811149abec46d3,2026-12-09T13:15:16Z
+facilities_t1.json,facilities,27.25,77.3667,27.65,77.6833,1,0,200,ok,159,complete,,6f138149dfc5e449adf668bfb61c59d14cd83d5c1c6554dd098842d3b35a9bd6,2026-12-09T13:16:09Z
+facilities_t2.json,facilities,27.25,77.6833,27.65,78.0,1,0,200,ok,61,complete,,ae12e83cb2b7973f108931c0af79e1e424101515e484f2f1b1e621e24a490417,2026-12-09T13:16:41Z
+facilities_t3.json,facilities,27.65,77.05,28.05,77.3667,1,0,200,ok,27,complete,,97ce567fd5209cbca3f602533024a9176db30ab02cd6df6a09a6396d4c937f71,2026-12-09T13:17:28Z
+facilities_t4.json,facilities,27.65,77.3667,28.05,77.6833,1,0,200,ok,47,complete,,f97b0c0632202bbbcace98a5c090eefe61d0ab533bba30ccf8b0721e90d6a7ac,2026-12-09T13:18:03Z
+facilities_t5.json,facilities,27.65,77.6833,28.05,78.0,1,0,200,ok,32,complete,,4cc342f76366cc7f9aeb03e8a27ff056a44cde6012ac4e2752e5508a0a91ae21,2026-12-09T13:18:53Z
+parikrama_routes.json,parikrama,,,,,1,0,200,ok,1,complete,,2e443bfa2ae29684cea022a81a62eedc1a58e361a19a4d453a39056aa0fa464f,2026-12-09T13:19:50Z

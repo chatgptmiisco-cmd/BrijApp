@@ -84,12 +84,17 @@ export function createBhajanCloud(put: HttpPut = xhrPut): BhajanCloud {
     },
     async upload(path, bytes, contentType, onProgress) {
       if (!envResult.ok || !envResult.env.supabasePublishableKey) throw new CloudError('network');
-      const { data, error } = await client().storage.from('bhajans').createSignedUploadUrl(path, { upsert: true });
+      const bucket = client().storage.from('bhajans');
+      // A retry (or a request that failed after the file arrived) uploads to the same path. The bucket lets a person
+      // insert and delete their own files but not overwrite them, so the old copy is removed first. Nothing to remove
+      // is the normal first-time case and is not an error.
+      await bucket.remove([path]).catch(() => undefined);
+      const { data, error } = await bucket.createSignedUploadUrl(path);
       if (error || !data) throw new CloudError('upload_failed');
       const key = envResult.env.supabasePublishableKey;
       const status = await put(
         data.signedUrl,
-        { 'content-type': contentType, 'x-upsert': 'true', apikey: key, authorization: `Bearer ${key}` },
+        { 'content-type': contentType, apikey: key, authorization: `Bearer ${key}` },
         bytes,
         onProgress,
       );

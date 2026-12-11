@@ -1,0 +1,373 @@
+{
+ "database": "braj_atlas_local",
+ "generated": "2026-12-11T09:38:10Z",
+ "passed": 61,
+ "failed": 0,
+ "import_stats": {
+  "migrations_applied_this_run": [
+   "supabase/proposed/test/00_supabase_stubs.sql",
+   "supabase/proposed/20261211000000_braj_atlas_knowledge_base.sql",
+   "supabase/proposed/20261212000000_braj_atlas_knowledge_extension.sql"
+  ],
+  "master_rows": 1901,
+  "master_canonical": 1877,
+  "master_duplicates_linked": 24,
+  "master_member_links_missing_source_record": 0,
+  "settlements_osm": 2207,
+  "traditional_forest_points": 12,
+  "documented_places": 1381,
+  "source_leads_without_coordinates": 270,
+  "admin_areas": 9405,
+  "claims": 4062,
+  "claims_unattached_to_a_place": 729,
+  "profiles_current": 1727,
+  "profiles_superseded_history": 38,
+  "profiles_skipped_no_target_place": 0,
+  "scripture_records": 336,
+  "scripture_place_links": 1420,
+  "traditional_inventory_rows": 232,
+  "media_assets": 119,
+  "temple_timings_official": 8,
+  "db": {
+   "places_total": 5771,
+   "canonical_located": 1877,
+   "duplicates_merged_into": 24,
+   "documented_unlocated_doc": 1381,
+   "source_records": 20470,
+   "claims": 4062,
+   "profiles_current": 1727,
+   "profile_texts": 7968,
+   "place_names": 8833
+  }
+ },
+ "table_counts": {
+  "places": 5771,
+  "place_names": 8833,
+  "place_source_records": 4430,
+  "source_records": 20470,
+  "claims": 4062,
+  "profiles": 1765,
+  "profile_texts": 7968,
+  "profile_claims": 3642,
+  "scripture_records": 336,
+  "scripture_place_links": 1420,
+  "traditional_inventory": 232,
+  "place_geo_assessments": 1381,
+  "correction_log": 48,
+  "place_media": 119,
+  "temple_timings": 8,
+  "place_relationships": 816,
+  "verifications": 1901,
+  "admin_areas": 9405,
+  "parikrama_routes": 1,
+  "data_sources": 26
+ },
+ "tests": [
+  {
+   "test": "migrations apply on empty PostgreSQL 16 + PostGIS",
+   "result": "PASS",
+   "detail": "['supabase/proposed/test/00_supabase_stubs.sql', 'supabase/proposed/20261211000000_braj_atlas_knowledge_base.sql', 'supabase/proposed/20261212000000_braj_atlas_knowledge_extension.sql']"
+  },
+  {
+   "test": "IDEMPOTENT: second import adds 0 rows in every table",
+   "result": "PASS",
+   "detail": "all tables identical"
+  },
+  {
+   "test": "second import applies no migration",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "INCREMENTAL: importing newly acquired gazetteer records needs no schema change",
+   "result": "PASS",
+   "detail": "schema/index/constraint hash identical before and after"
+  },
+  {
+   "test": "INCREMENTAL: only additions (no row removed or rewritten count)",
+   "result": "PASS",
+   "detail": "{'places': 278, 'place_names': 556, 'claims': 631, 'profiles': 278, 'profile_texts': 1032, 'profile_claims': 291, 'place_geo_assessments': 278, 'place_relationships': 23}"
+  },
+  {
+   "test": "INCREMENTAL end state equals the full import",
+   "result": "PASS",
+   "detail": "identical"
+  },
+  {
+   "test": "atlas schema has all base + extension tables",
+   "result": "PASS",
+   "detail": "35"
+  },
+  {
+   "test": "canonical_code unique and present for all places",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "every duplicate points at a canonical (non-merged) place; no chains or cycles",
+   "result": "PASS",
+   "detail": "24"
+  },
+  {
+   "test": "no place has two current profiles",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "every claim cited by a current profile exists in atlas.claims (0 missing citations)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "every claim cited by a current profile is linked in profile_claims",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "documented places carry no centroid unless an exact feature-name match exists",
+   "result": "PASS",
+   "detail": "1"
+  },
+  {
+   "test": "suppressed (defective) coordinates are not exposed as points",
+   "result": "PASS",
+   "detail": "BRJ-01804, BRJ-01799"
+  },
+  {
+   "test": "no village centre presented as exact: village_level places are never 'exact'",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "every place_media row has licence + attribution; none AI-generated",
+   "result": "PASS",
+   "detail": "119"
+  },
+  {
+   "test": "photo identity levels: 19 earlier photos visual_and_metadata, 100 new photos metadata_only (none labelled visually verified)",
+   "result": "PASS",
+   "detail": "119"
+  },
+  {
+   "test": "the one name-matched documented point is labelled unconfirmed, not exact",
+   "result": "PASS",
+   "detail": "DOC-0383"
+  },
+  {
+   "test": "machine-translated text is never marked reviewed",
+   "result": "PASS",
+   "detail": "5312"
+  },
+  {
+   "test": "official timings exist only for places with an official source and retrieval date",
+   "result": "PASS",
+   "detail": "8"
+  },
+  {
+   "test": "scripture records all carry the expert-review-pending status",
+   "result": "PASS",
+   "detail": "336"
+  },
+  {
+   "test": "no field_verified verification exists (none has been field-verified)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "four temple identities resolve to exactly one canonical record",
+   "result": "PASS",
+   "detail": "['Sri Rangji Mandir -> BRJ-00917', 'ISKCON Sri Sri Krishna Balaram Mandir -> BRJ-00582', 'Shri Radha Vallabh Mandir -> BRJ-01790', 'Sri Radha Raman Temple -> BRJ-00371', 'Shri Banke Bihari Temple -> BRJ-01629']"
+  },
+  {
+   "test": "ISKCON nodes BRJ-00580 and BRJ-00582 are one canonical group (reversible link)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "official timings attached to Rangji / Radha Vallabh / ISKCON / Banke Bihari via reviewed identity",
+   "result": "PASS",
+   "detail": "8"
+  },
+  {
+   "test": "spatial query uses the geography GiST index",
+   "result": "PASS",
+   "detail": "Bitmap Heap Scan on places  (cost=4.69..864.11 rows=1 width=418)   Filter: st_dwithin((centroid)::geography, '"
+  },
+  {
+   "test": "nearby_places around Banke Bihari (Vrindavan) returns real places",
+   "result": "PASS",
+   "detail": "28 within 500 m; nearest 0 m"
+  },
+  {
+   "test": "route stored as MultiLineString from real OSM geometry; ~21 km",
+   "result": "PASS",
+   "detail": "20.56 km"
+  },
+  {
+   "test": "spatial: places within the Mathura-district bbox polygon query works",
+   "result": "PASS",
+   "detail": "3556"
+  },
+  {
+   "test": "English search: 'Banke Bihari'",
+   "result": "PASS",
+   "detail": "[('BRJ-00501', 'shri banke bihari g temple'), ('BRJ-00931', 'Shri Banke Bihari Mandir'), ('BRJ-01629', 'Shri Banke Bihari Mandir')]"
+  },
+  {
+   "test": "spelling-variant search via consonant skeleton ('Bankey Behari' finds Banke Bihari)",
+   "result": "PASS",
+   "detail": "[('BRJ-00501', 'shri banke bihari g temple'), ('BRJ-00931', 'Shri Banke Bihari Mandir'), ('BRJ-01629', 'Shri Banke Bihari Mandir')]"
+  },
+  {
+   "test": "Hindi (Devanagari) search returns records",
+   "result": "PASS",
+   "detail": "[('BRJ-01629', 'बांके बिहारी जी मन्दिर')]"
+  },
+  {
+   "test": "Gujarati names stored; Gujarati search returns the record",
+   "result": "PASS",
+   "detail": "('જમાલપુર ટીલો',)"
+  },
+  {
+   "test": "search_key skeleton equates 'Kusum Sarovar' and 'kusum sarovara'",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "anon sees a published OSM-only place and not a published UPBTVP-only (permission pending) place",
+   "result": "PASS",
+   "detail": "1 visible"
+  },
+  {
+   "test": "anon cannot read internal table atlas.claims",
+   "result": "PASS",
+   "detail": "ERROR:  permission denied for table claims"
+  },
+  {
+   "test": "anon cannot read internal table atlas.profiles",
+   "result": "PASS",
+   "detail": "ERROR:  permission denied for table profiles"
+  },
+  {
+   "test": "anon cannot read internal table atlas.profile_texts",
+   "result": "PASS",
+   "detail": "ERROR:  permission denied for table profile_texts"
+  },
+  {
+   "test": "anon cannot read internal table atlas.scripture_records",
+   "result": "PASS",
+   "detail": "ERROR:  permission denied for table scripture_records"
+  },
+  {
+   "test": "anon cannot read internal table atlas.traditional_inventory",
+   "result": "PASS",
+   "detail": "ERROR:  permission denied for table traditional_inventory"
+  },
+  {
+   "test": "anon cannot read internal table atlas.correction_log",
+   "result": "PASS",
+   "detail": "ERROR:  permission denied for table correction_log"
+  },
+  {
+   "test": "anon cannot read internal table atlas.place_geo_assessments",
+   "result": "PASS",
+   "detail": "ERROR:  permission denied for table place_geo_assessments"
+  },
+  {
+   "test": "reject a centroid on a documented-unlocated place with village-level precision",
+   "result": "PASS",
+   "detail": "ERROR:  new row for relation \"places\" violates check constraint \"places_precision_vs_centr"
+  },
+  {
+   "test": "reject unknown geographic precision value",
+   "result": "PASS",
+   "detail": "ERROR:  new row for relation \"places\" violates check constraint \"places_geo_precision_chec"
+  },
+  {
+   "test": "reject machine text marked reviewed",
+   "result": "PASS",
+   "detail": "ERROR:  new row for relation \"profile_texts\" violates check constraint \"profile_texts_chec"
+  },
+  {
+   "test": "reject duplicate canonical_code",
+   "result": "PASS",
+   "detail": "ERROR:  duplicate key value violates unique constraint \"places_canonical_code_uq\""
+  },
+  {
+   "test": "reject field_verified without reviewer/date/evidence",
+   "result": "PASS",
+   "detail": "ERROR:  new row for relation \"verifications\" violates check constraint \"verifications_chec"
+  },
+  {
+   "test": "reject AI-generated media",
+   "result": "PASS",
+   "detail": "ERROR:  new row for relation \"place_media\" violates check constraint \"place_media_is_ai_ge"
+  },
+  {
+   "test": "reject an unknown claim class",
+   "result": "PASS",
+   "detail": "ERROR:  new row for relation \"claims\" violates check constraint \"claims_claim_class_check\""
+  },
+  {
+   "test": "reversible merge/unmerge on real records (rolled back)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "RECONCILE master export = DB located places (canonical + merged duplicates)",
+   "result": "PASS",
+   "detail": "1901 CSV rows"
+  },
+  {
+   "test": "RECONCILE canonical (non-duplicate) master rows = DB canonical located",
+   "result": "PASS",
+   "detail": "1877"
+  },
+  {
+   "test": "RECONCILE per-category counts (temple/kund/ghat/leela) CSV = DB",
+   "result": "PASS",
+   "detail": "{'temple': (521, 521), 'kund': (113, 113), 'ghat': (58, 58), 'leela_sthal': (0, None)}"
+  },
+  {
+   "test": "RECONCILE documented places JSONL = DB DOC places",
+   "result": "PASS",
+   "detail": "1381"
+  },
+  {
+   "test": "RECONCILE geographic precision tiers geolocation file = DB",
+   "result": "PASS",
+   "detail": "{'village_level': 773, 'unknown': 375, 'regional': 161, 'approximate_near_anchor': 71, 'name_matched_unconfirmed': 1}"
+  },
+  {
+   "test": "RECONCILE claims JSONL = DB claims",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "RECONCILE current profiles file = DB current profiles",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "RECONCILE scripture index = DB",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "RECONCILE media assets file = DB",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "RECONCILE corrections log = DB",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "RECONCILE source-record staging (unique source:id keys) = DB (route relation is itself a staged OSM record)",
+   "result": "PASS",
+   "detail": "20470 unique keys"
+  }
+ ],
+ "unique_places_universe(located canonical + DOC)": 3258
+}

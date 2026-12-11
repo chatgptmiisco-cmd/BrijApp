@@ -1,0 +1,5388 @@
+{
+ "method": "pdfplumber; fontname per char (subset prefix stripped); image area = sum of page.images bbox areas",
+ "categories": {
+  "legacy_krutidev": "text layer is Kruti Dev 8-bit codes; converted with krutidev.py",
+  "unicode_devanagari": "real Unicode Devanagari text layer (check garbling note)",
+  "latin_text": "English/Latin text layer (Calibri/Helvetica etc.), no Hindi conversion needed",
+  "scanned_image": "no text layer (image only) - OCR needed",
+  "mixed_image_with_text": "large image/graphic with a small text layer"
+ },
+ "files": {
+  "braj_development_hindi.pdf": {
+   "n_pages": 266,
+   "category_counts": {
+    "scanned_image": 14,
+    "legacy_krutidev": 194,
+    "unicode_devanagari": 13,
+    "latin_text": 38,
+    "mixed_image_with_text": 7
+   },
+   "pages": [
+    {
+     "page": 1,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.47,
+     "fonts": {},
+     "note": ""
+    },
+    {
+     "page": 2,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 1.0,
+     "fonts": {},
+     "note": ""
+    },
+    {
+     "page": 3,
+     "category": "legacy_krutidev",
+     "nchars": 223,
+     "legacy_chars": 219,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 219,
+      "CIDFont+F2": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 4,
+     "category": "legacy_krutidev",
+     "nchars": 3191,
+     "legacy_chars": 2975,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2975,
+      "CIDFont+F4": 123,
+      "CIDFont+F6": 43,
+      "CIDFont+F7": 26,
+      "CIDFont+F5": 12
+     },
+     "note": ""
+    },
+    {
+     "page": 5,
+     "category": "legacy_krutidev",
+     "nchars": 1621,
+     "legacy_chars": 1607,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 2,
+     "image_area_fraction": 0.03,
+     "fonts": {
+      "CIDFont+F1": 1607,
+      "CIDFont+F2": 9,
+      "CIDFont+F3": 4,
+      "CIDFont+F9": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 6,
+     "category": "legacy_krutidev",
+     "nchars": 1629,
+     "legacy_chars": 1625,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1625,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 7,
+     "category": "legacy_krutidev",
+     "nchars": 2341,
+     "legacy_chars": 2330,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2330,
+      "CIDFont+F3": 6,
+      "CIDFont+F9": 5
+     },
+     "note": ""
+    },
+    {
+     "page": 8,
+     "category": "legacy_krutidev",
+     "nchars": 479,
+     "legacy_chars": 475,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 475,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 9,
+     "category": "legacy_krutidev",
+     "nchars": 596,
+     "legacy_chars": 592,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 592,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 10,
+     "category": "legacy_krutidev",
+     "nchars": 1670,
+     "legacy_chars": 1629,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1629,
+      "CIDFont+F3": 29,
+      "CIDFont+F2": 12
+     },
+     "note": ""
+    },
+    {
+     "page": 11,
+     "category": "legacy_krutidev",
+     "nchars": 593,
+     "legacy_chars": 549,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 549,
+      "CIDFont+F9": 27,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 12,
+     "category": "legacy_krutidev",
+     "nchars": 2331,
+     "legacy_chars": 2322,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2322,
+      "CIDFont+F3": 4,
+      "CIDFont+F6": 3,
+      "CIDFont+F2": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 13,
+     "category": "legacy_krutidev",
+     "nchars": 2078,
+     "legacy_chars": 2049,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2049,
+      "CIDFont+F10": 10,
+      "CIDFont+F9": 10,
+      "CIDFont+F3": 4,
+      "CIDFont+F11": 3
+     },
+     "note": ""
+    },
+    {
+     "page": 14,
+     "category": "legacy_krutidev",
+     "nchars": 2167,
+     "legacy_chars": 2121,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2121,
+      "CIDFont+F3": 33,
+      "CIDFont+F10": 6,
+      "CIDFont+F9": 6,
+      "CIDFont+F11": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 15,
+     "category": "legacy_krutidev",
+     "nchars": 2641,
+     "legacy_chars": 2629,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2629,
+      "CIDFont+F3": 7,
+      "CIDFont+F6": 4,
+      "CIDFont+F2": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 16,
+     "category": "legacy_krutidev",
+     "nchars": 2869,
+     "legacy_chars": 2840,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2840,
+      "CIDFont+F3": 18,
+      "CIDFont+F9": 9,
+      "CIDFont+F10": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 17,
+     "category": "legacy_krutidev",
+     "nchars": 2658,
+     "legacy_chars": 2653,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2653,
+      "CIDFont+F3": 5
+     },
+     "note": ""
+    },
+    {
+     "page": 18,
+     "category": "legacy_krutidev",
+     "nchars": 2744,
+     "legacy_chars": 2734,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2734,
+      "CIDFont+F3": 4,
+      "CIDFont+F6": 4,
+      "CIDFont+F10": 1,
+      "CIDFont+F9": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 19,
+     "category": "legacy_krutidev",
+     "nchars": 2512,
+     "legacy_chars": 2455,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2455,
+      "CIDFont+F9": 19,
+      "CIDFont+F3": 17,
+      "CIDFont+F6": 12,
+      "CIDFont+F10": 8
+     },
+     "note": ""
+    },
+    {
+     "page": 20,
+     "category": "legacy_krutidev",
+     "nchars": 2794,
+     "legacy_chars": 2784,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2784,
+      "CIDFont+F3": 4,
+      "CIDFont+F6": 4,
+      "CIDFont+F2": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 21,
+     "category": "legacy_krutidev",
+     "nchars": 2407,
+     "legacy_chars": 2391,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2391,
+      "CIDFont+F3": 12,
+      "CIDFont+F6": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 22,
+     "category": "legacy_krutidev",
+     "nchars": 3033,
+     "legacy_chars": 3029,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 3029,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 23,
+     "category": "legacy_krutidev",
+     "nchars": 2461,
+     "legacy_chars": 2449,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2449,
+      "CIDFont+F3": 4,
+      "CIDFont+F6": 4,
+      "CIDFont+F10": 2,
+      "CIDFont+F9": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 24,
+     "category": "legacy_krutidev",
+     "nchars": 2638,
+     "legacy_chars": 2629,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2629,
+      "CIDFont+F3": 4,
+      "CIDFont+F6": 4,
+      "CIDFont+F2": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 25,
+     "category": "legacy_krutidev",
+     "nchars": 2876,
+     "legacy_chars": 2866,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2866,
+      "CIDFont+F3": 4,
+      "CIDFont+F6": 4,
+      "CIDFont+F2": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 26,
+     "category": "legacy_krutidev",
+     "nchars": 2880,
+     "legacy_chars": 2876,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2876,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 27,
+     "category": "legacy_krutidev",
+     "nchars": 2615,
+     "legacy_chars": 2593,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2593,
+      "CIDFont+F3": 15,
+      "CIDFont+F6": 4,
+      "CIDFont+F2": 1,
+      "CIDFont+F10": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 28,
+     "category": "legacy_krutidev",
+     "nchars": 2573,
+     "legacy_chars": 2558,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2558,
+      "CIDFont+F3": 9,
+      "CIDFont+F10": 3,
+      "CIDFont+F9": 3
+     },
+     "note": ""
+    },
+    {
+     "page": 29,
+     "category": "legacy_krutidev",
+     "nchars": 2981,
+     "legacy_chars": 2966,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2966,
+      "CIDFont+F3": 11,
+      "CIDFont+F9": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 30,
+     "category": "legacy_krutidev",
+     "nchars": 2859,
+     "legacy_chars": 2837,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2837,
+      "CIDFont+F3": 8,
+      "CIDFont+F9": 8,
+      "CIDFont+F10": 6
+     },
+     "note": ""
+    },
+    {
+     "page": 31,
+     "category": "legacy_krutidev",
+     "nchars": 1853,
+     "legacy_chars": 1736,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1736,
+      "CIDFont+F7": 106,
+      "CIDFont+F3": 8,
+      "CIDFont+F9": 2,
+      "CIDFont+F2": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 32,
+     "category": "legacy_krutidev",
+     "nchars": 3182,
+     "legacy_chars": 3168,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 3168,
+      "CIDFont+F3": 10,
+      "CIDFont+F6": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 33,
+     "category": "legacy_krutidev",
+     "nchars": 2723,
+     "legacy_chars": 2697,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2697,
+      "CIDFont+F3": 18,
+      "CIDFont+F9": 6,
+      "CIDFont+F2": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 34,
+     "category": "legacy_krutidev",
+     "nchars": 2539,
+     "legacy_chars": 2499,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2499,
+      "CIDFont+F3": 22,
+      "CIDFont+F9": 9,
+      "CIDFont+F6": 5,
+      "CIDFont+F2": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 35,
+     "category": "legacy_krutidev",
+     "nchars": 2599,
+     "legacy_chars": 2567,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2567,
+      "CIDFont+F3": 22,
+      "CIDFont+F9": 9,
+      "CIDFont+F2": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 36,
+     "category": "legacy_krutidev",
+     "nchars": 2593,
+     "legacy_chars": 2567,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2567,
+      "CIDFont+F3": 16,
+      "CIDFont+F9": 6,
+      "CIDFont+F2": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 37,
+     "category": "legacy_krutidev",
+     "nchars": 3192,
+     "legacy_chars": 3185,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 3185,
+      "CIDFont+F3": 4,
+      "CIDFont+F2": 3
+     },
+     "note": ""
+    },
+    {
+     "page": 38,
+     "category": "legacy_krutidev",
+     "nchars": 205,
+     "legacy_chars": 201,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 201,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 39,
+     "category": "legacy_krutidev",
+     "nchars": 889,
+     "legacy_chars": 861,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 861,
+      "CIDFont+F3": 28
+     },
+     "note": ""
+    },
+    {
+     "page": 40,
+     "category": "legacy_krutidev",
+     "nchars": 2064,
+     "legacy_chars": 2055,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2055,
+      "CIDFont+F6": 5,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 41,
+     "category": "legacy_krutidev",
+     "nchars": 2982,
+     "legacy_chars": 2976,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2976,
+      "CIDFont+F3": 4,
+      "CIDFont+F2": 1,
+      "CIDFont+F9": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 42,
+     "category": "legacy_krutidev",
+     "nchars": 3116,
+     "legacy_chars": 3102,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 3102,
+      "CIDFont+F3": 11,
+      "CIDFont+F2": 2,
+      "CIDFont+F6": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 43,
+     "category": "legacy_krutidev",
+     "nchars": 2588,
+     "legacy_chars": 2580,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2580,
+      "CIDFont+F3": 4,
+      "CIDFont+F6": 3,
+      "CIDFont+F2": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 44,
+     "category": "legacy_krutidev",
+     "nchars": 730,
+     "legacy_chars": 724,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 724,
+      "CIDFont+F3": 4,
+      "CIDFont+F2": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 45,
+     "category": "legacy_krutidev",
+     "nchars": 2192,
+     "legacy_chars": 2187,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 8,
+     "image_area_fraction": 0.27,
+     "fonts": {
+      "CIDFont+F1": 2187,
+      "CIDFont+F3": 4,
+      "CIDFont+F2": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 46,
+     "category": "legacy_krutidev",
+     "nchars": 3276,
+     "legacy_chars": 3268,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 3268,
+      "CIDFont+F3": 4,
+      "CIDFont+F2": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 47,
+     "category": "legacy_krutidev",
+     "nchars": 2202,
+     "legacy_chars": 2171,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2171,
+      "CIDFont+F3": 13,
+      "CIDFont+F2": 9,
+      "CIDFont+F6": 6,
+      "CIDFont+F9": 3
+     },
+     "note": ""
+    },
+    {
+     "page": 48,
+     "category": "legacy_krutidev",
+     "nchars": 2013,
+     "legacy_chars": 1994,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1994,
+      "CIDFont+F3": 9,
+      "CIDFont+F2": 9,
+      "CIDFont+F6": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 49,
+     "category": "legacy_krutidev",
+     "nchars": 2216,
+     "legacy_chars": 2041,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2041,
+      "CIDFont+F3": 105,
+      "CIDFont+F2": 69,
+      "CIDFont+F6": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 50,
+     "category": "legacy_krutidev",
+     "nchars": 1890,
+     "legacy_chars": 1872,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1872,
+      "CIDFont+F9": 9,
+      "CIDFont+F3": 6,
+      "CIDFont+F2": 3
+     },
+     "note": ""
+    },
+    {
+     "page": 51,
+     "category": "legacy_krutidev",
+     "nchars": 2658,
+     "legacy_chars": 2585,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2585,
+      "CIDFont+F3": 49,
+      "CIDFont+F9": 22,
+      "CIDFont+F2": 1,
+      "CIDFont+F7": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 52,
+     "category": "legacy_krutidev",
+     "nchars": 2601,
+     "legacy_chars": 2556,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2556,
+      "CIDFont+F3": 28,
+      "CIDFont+F9": 14,
+      "CIDFont+F2": 2,
+      "CIDFont+F7": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 53,
+     "category": "legacy_krutidev",
+     "nchars": 2713,
+     "legacy_chars": 2638,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2638,
+      "CIDFont+F3": 56,
+      "CIDFont+F9": 19
+     },
+     "note": ""
+    },
+    {
+     "page": 54,
+     "category": "legacy_krutidev",
+     "nchars": 2990,
+     "legacy_chars": 2946,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2946,
+      "CIDFont+F3": 34,
+      "CIDFont+F9": 10
+     },
+     "note": ""
+    },
+    {
+     "page": 55,
+     "category": "legacy_krutidev",
+     "nchars": 3088,
+     "legacy_chars": 3042,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 3042,
+      "CIDFont+F3": 34,
+      "CIDFont+F9": 10,
+      "CIDFont+F2": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 56,
+     "category": "legacy_krutidev",
+     "nchars": 2244,
+     "legacy_chars": 2174,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2174,
+      "CIDFont+F3": 36,
+      "CIDFont+F7": 17,
+      "CIDFont+F6": 6,
+      "CIDFont+F9": 6
+     },
+     "note": ""
+    },
+    {
+     "page": 57,
+     "category": "legacy_krutidev",
+     "nchars": 1330,
+     "legacy_chars": 1248,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1248,
+      "CIDFont+F3": 44,
+      "CIDFont+F6": 28,
+      "CIDFont+F2": 4,
+      "CIDFont+F12": 3
+     },
+     "note": ""
+    },
+    {
+     "page": 58,
+     "category": "legacy_krutidev",
+     "nchars": 1986,
+     "legacy_chars": 1951,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1951,
+      "CIDFont+F9": 12,
+      "CIDFont+F3": 8,
+      "CIDFont+F2": 6,
+      "CIDFont+F13": 5
+     },
+     "note": ""
+    },
+    {
+     "page": 59,
+     "category": "legacy_krutidev",
+     "nchars": 2951,
+     "legacy_chars": 2925,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2925,
+      "CIDFont+F9": 17,
+      "CIDFont+F3": 6,
+      "CIDFont+F2": 3
+     },
+     "note": ""
+    },
+    {
+     "page": 60,
+     "category": "legacy_krutidev",
+     "nchars": 2672,
+     "legacy_chars": 2649,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2649,
+      "CIDFont+F3": 18,
+      "CIDFont+F9": 3,
+      "CIDFont+F2": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 61,
+     "category": "legacy_krutidev",
+     "nchars": 2433,
+     "legacy_chars": 2404,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2404,
+      "CIDFont+F3": 18,
+      "CIDFont+F2": 5,
+      "CIDFont+F9": 5,
+      "CIDFont+F6": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 62,
+     "category": "legacy_krutidev",
+     "nchars": 2218,
+     "legacy_chars": 2175,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2175,
+      "CIDFont+F3": 16,
+      "CIDFont+F7": 12,
+      "CIDFont+F9": 8,
+      "CIDFont+F2": 7
+     },
+     "note": ""
+    },
+    {
+     "page": 63,
+     "category": "legacy_krutidev",
+     "nchars": 196,
+     "legacy_chars": 192,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 192,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 64,
+     "category": "legacy_krutidev",
+     "nchars": 2194,
+     "legacy_chars": 2156,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2156,
+      "CIDFont+F3": 21,
+      "CIDFont+F2": 8,
+      "CIDFont+F9": 6,
+      "CIDFont+F11": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 65,
+     "category": "legacy_krutidev",
+     "nchars": 1092,
+     "legacy_chars": 1076,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1076,
+      "CIDFont+F3": 8,
+      "CIDFont+F13": 5,
+      "CIDFont+F7": 2,
+      "CIDFont+F9": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 66,
+     "category": "legacy_krutidev",
+     "nchars": 1123,
+     "legacy_chars": 1083,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1083,
+      "CIDFont+F3": 27,
+      "CIDFont+F6": 7,
+      "CIDFont+F9": 6
+     },
+     "note": ""
+    },
+    {
+     "page": 67,
+     "category": "legacy_krutidev",
+     "nchars": 947,
+     "legacy_chars": 923,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 12,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 923,
+      "CIDFont+F13": 16,
+      "CIDFont+F3": 5,
+      "CIDFont+F9": 2,
+      "CIDFont+F6": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 68,
+     "category": "legacy_krutidev",
+     "nchars": 1007,
+     "legacy_chars": 960,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 960,
+      "CIDFont+F3": 18,
+      "CIDFont+F7": 10,
+      "CIDFont+F6": 8,
+      "CIDFont+F9": 7
+     },
+     "note": ""
+    },
+    {
+     "page": 69,
+     "category": "legacy_krutidev",
+     "nchars": 1036,
+     "legacy_chars": 997,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 997,
+      "CIDFont+F9": 26,
+      "CIDFont+F3": 7,
+      "CIDFont+F6": 6
+     },
+     "note": ""
+    },
+    {
+     "page": 70,
+     "category": "legacy_krutidev",
+     "nchars": 1065,
+     "legacy_chars": 1022,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1022,
+      "CIDFont+F9": 22,
+      "CIDFont+F3": 21
+     },
+     "note": ""
+    },
+    {
+     "page": 71,
+     "category": "legacy_krutidev",
+     "nchars": 1186,
+     "legacy_chars": 1135,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 2,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1135,
+      "CIDFont+F3": 40,
+      "CIDFont+F9": 5,
+      "CIDFont+F6": 3,
+      "CIDFont+F14": 3
+     },
+     "note": ""
+    },
+    {
+     "page": 72,
+     "category": "legacy_krutidev",
+     "nchars": 1438,
+     "legacy_chars": 1337,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1337,
+      "CIDFont+F9": 39,
+      "CIDFont+F3": 25,
+      "CIDFont+F12": 21,
+      "CIDFont+F7": 15
+     },
+     "note": ""
+    },
+    {
+     "page": 73,
+     "category": "legacy_krutidev",
+     "nchars": 1452,
+     "legacy_chars": 1305,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 13,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1305,
+      "CIDFont+F12": 61,
+      "CIDFont+F7": 51,
+      "CIDFont+F3": 17,
+      "CIDFont+F14": 16
+     },
+     "note": ""
+    },
+    {
+     "page": 74,
+     "category": "legacy_krutidev",
+     "nchars": 1314,
+     "legacy_chars": 1185,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1185,
+      "CIDFont+F12": 64,
+      "CIDFont+F7": 48,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 75,
+     "category": "legacy_krutidev",
+     "nchars": 1746,
+     "legacy_chars": 1548,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1548,
+      "CIDFont+F12": 97,
+      "CIDFont+F7": 84,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 76,
+     "category": "legacy_krutidev",
+     "nchars": 1779,
+     "legacy_chars": 1590,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 28,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1590,
+      "CIDFont+F7": 79,
+      "CIDFont+F12": 70,
+      "CIDFont+F11": 34,
+      "CIDFont+F3": 6
+     },
+     "note": "also a few Unicode Devanagari chars (cid fonts)"
+    },
+    {
+     "page": 77,
+     "category": "legacy_krutidev",
+     "nchars": 1621,
+     "legacy_chars": 1469,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1469,
+      "CIDFont+F12": 71,
+      "CIDFont+F7": 64,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 78,
+     "category": "legacy_krutidev",
+     "nchars": 1747,
+     "legacy_chars": 1584,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1584,
+      "CIDFont+F7": 74,
+      "CIDFont+F12": 71,
+      "CIDFont+F3": 17,
+      "CIDFont+F11": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 79,
+     "category": "legacy_krutidev",
+     "nchars": 1579,
+     "legacy_chars": 1415,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1415,
+      "CIDFont+F12": 73,
+      "CIDFont+F7": 62,
+      "CIDFont+F3": 29
+     },
+     "note": ""
+    },
+    {
+     "page": 80,
+     "category": "legacy_krutidev",
+     "nchars": 1432,
+     "legacy_chars": 1314,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1314,
+      "CIDFont+F12": 53,
+      "CIDFont+F7": 48,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 81,
+     "category": "legacy_krutidev",
+     "nchars": 1622,
+     "legacy_chars": 1484,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1484,
+      "CIDFont+F12": 59,
+      "CIDFont+F7": 58,
+      "CIDFont+F3": 21
+     },
+     "note": ""
+    },
+    {
+     "page": 82,
+     "category": "legacy_krutidev",
+     "nchars": 1383,
+     "legacy_chars": 1252,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1252,
+      "CIDFont+F12": 62,
+      "CIDFont+F7": 50,
+      "CIDFont+F3": 19
+     },
+     "note": ""
+    },
+    {
+     "page": 83,
+     "category": "legacy_krutidev",
+     "nchars": 1807,
+     "legacy_chars": 1679,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 7,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1679,
+      "CIDFont+F12": 51,
+      "CIDFont+F7": 46,
+      "CIDFont+F3": 23,
+      "CIDFont+F14": 7
+     },
+     "note": ""
+    },
+    {
+     "page": 84,
+     "category": "legacy_krutidev",
+     "nchars": 1499,
+     "legacy_chars": 1335,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1335,
+      "CIDFont+F7": 83,
+      "CIDFont+F12": 62,
+      "CIDFont+F3": 19
+     },
+     "note": ""
+    },
+    {
+     "page": 85,
+     "category": "legacy_krutidev",
+     "nchars": 1059,
+     "legacy_chars": 944,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 15,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 944,
+      "CIDFont+F12": 44,
+      "CIDFont+F7": 37,
+      "CIDFont+F14": 18,
+      "CIDFont+F3": 16
+     },
+     "note": ""
+    },
+    {
+     "page": 86,
+     "category": "legacy_krutidev",
+     "nchars": 1643,
+     "legacy_chars": 1501,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1501,
+      "CIDFont+F7": 73,
+      "CIDFont+F12": 53,
+      "CIDFont+F3": 16
+     },
+     "note": ""
+    },
+    {
+     "page": 87,
+     "category": "legacy_krutidev",
+     "nchars": 1519,
+     "legacy_chars": 1372,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1372,
+      "CIDFont+F12": 67,
+      "CIDFont+F7": 64,
+      "CIDFont+F3": 16
+     },
+     "note": ""
+    },
+    {
+     "page": 88,
+     "category": "legacy_krutidev",
+     "nchars": 1509,
+     "legacy_chars": 1368,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1368,
+      "CIDFont+F12": 68,
+      "CIDFont+F7": 55,
+      "CIDFont+F3": 18
+     },
+     "note": ""
+    },
+    {
+     "page": 89,
+     "category": "legacy_krutidev",
+     "nchars": 1364,
+     "legacy_chars": 1221,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1221,
+      "CIDFont+F12": 68,
+      "CIDFont+F7": 59,
+      "CIDFont+F3": 16
+     },
+     "note": ""
+    },
+    {
+     "page": 90,
+     "category": "legacy_krutidev",
+     "nchars": 1462,
+     "legacy_chars": 1345,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1345,
+      "CIDFont+F12": 54,
+      "CIDFont+F7": 47,
+      "CIDFont+F3": 16
+     },
+     "note": ""
+    },
+    {
+     "page": 91,
+     "category": "legacy_krutidev",
+     "nchars": 1250,
+     "legacy_chars": 1091,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1091,
+      "CIDFont+F12": 78,
+      "CIDFont+F7": 64,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 92,
+     "category": "legacy_krutidev",
+     "nchars": 1673,
+     "legacy_chars": 1488,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1488,
+      "CIDFont+F12": 84,
+      "CIDFont+F7": 84,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 93,
+     "category": "legacy_krutidev",
+     "nchars": 1244,
+     "legacy_chars": 1137,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 3,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1137,
+      "CIDFont+F12": 48,
+      "CIDFont+F7": 35,
+      "CIDFont+F3": 17,
+      "CIDFont+F14": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 94,
+     "category": "legacy_krutidev",
+     "nchars": 1358,
+     "legacy_chars": 1216,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1216,
+      "CIDFont+F12": 66,
+      "CIDFont+F7": 59,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 95,
+     "category": "legacy_krutidev",
+     "nchars": 1679,
+     "legacy_chars": 1503,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1503,
+      "CIDFont+F12": 80,
+      "CIDFont+F7": 79,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 96,
+     "category": "legacy_krutidev",
+     "nchars": 1480,
+     "legacy_chars": 1340,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1340,
+      "CIDFont+F12": 68,
+      "CIDFont+F7": 55,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 97,
+     "category": "legacy_krutidev",
+     "nchars": 1757,
+     "legacy_chars": 1614,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 11,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1614,
+      "CIDFont+F7": 58,
+      "CIDFont+F12": 57,
+      "CIDFont+F3": 16,
+      "CIDFont+F11": 12
+     },
+     "note": ""
+    },
+    {
+     "page": 98,
+     "category": "legacy_krutidev",
+     "nchars": 1421,
+     "legacy_chars": 1304,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1304,
+      "CIDFont+F12": 57,
+      "CIDFont+F7": 44,
+      "CIDFont+F3": 16
+     },
+     "note": ""
+    },
+    {
+     "page": 99,
+     "category": "legacy_krutidev",
+     "nchars": 1592,
+     "legacy_chars": 1340,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 3,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1340,
+      "CIDFont+F7": 129,
+      "CIDFont+F12": 98,
+      "CIDFont+F3": 16,
+      "CIDFont+F9": 5
+     },
+     "note": ""
+    },
+    {
+     "page": 100,
+     "category": "legacy_krutidev",
+     "nchars": 1379,
+     "legacy_chars": 1243,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1243,
+      "CIDFont+F12": 60,
+      "CIDFont+F7": 56,
+      "CIDFont+F3": 16,
+      "CIDFont+F9": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 101,
+     "category": "legacy_krutidev",
+     "nchars": 1392,
+     "legacy_chars": 1225,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1225,
+      "CIDFont+F12": 88,
+      "CIDFont+F7": 56,
+      "CIDFont+F3": 17,
+      "CIDFont+F11": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 102,
+     "category": "legacy_krutidev",
+     "nchars": 1698,
+     "legacy_chars": 1537,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1537,
+      "CIDFont+F12": 81,
+      "CIDFont+F7": 63,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 103,
+     "category": "legacy_krutidev",
+     "nchars": 1595,
+     "legacy_chars": 1438,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1438,
+      "CIDFont+F12": 80,
+      "CIDFont+F7": 61,
+      "CIDFont+F3": 16
+     },
+     "note": ""
+    },
+    {
+     "page": 104,
+     "category": "legacy_krutidev",
+     "nchars": 1716,
+     "legacy_chars": 1536,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 18,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1536,
+      "CIDFont+F12": 73,
+      "CIDFont+F7": 54,
+      "CIDFont+F3": 29,
+      "CIDFont+F14": 24
+     },
+     "note": ""
+    },
+    {
+     "page": 105,
+     "category": "legacy_krutidev",
+     "nchars": 1475,
+     "legacy_chars": 1318,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1318,
+      "CIDFont+F12": 87,
+      "CIDFont+F7": 65,
+      "CIDFont+F3": 4,
+      "CIDFont+F2": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 106,
+     "category": "legacy_krutidev",
+     "nchars": 1714,
+     "legacy_chars": 1578,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1578,
+      "CIDFont+F12": 61,
+      "CIDFont+F7": 58,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 107,
+     "category": "legacy_krutidev",
+     "nchars": 1748,
+     "legacy_chars": 1609,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1609,
+      "CIDFont+F12": 85,
+      "CIDFont+F7": 50,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 108,
+     "category": "legacy_krutidev",
+     "nchars": 1881,
+     "legacy_chars": 1776,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1776,
+      "CIDFont+F12": 49,
+      "CIDFont+F7": 40,
+      "CIDFont+F3": 16
+     },
+     "note": ""
+    },
+    {
+     "page": 109,
+     "category": "legacy_krutidev",
+     "nchars": 1855,
+     "legacy_chars": 1784,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1784,
+      "CIDFont+F12": 46,
+      "CIDFont+F7": 21,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 110,
+     "category": "legacy_krutidev",
+     "nchars": 1611,
+     "legacy_chars": 1441,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1441,
+      "CIDFont+F12": 77,
+      "CIDFont+F7": 65,
+      "CIDFont+F3": 28
+     },
+     "note": ""
+    },
+    {
+     "page": 111,
+     "category": "legacy_krutidev",
+     "nchars": 1664,
+     "legacy_chars": 1478,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1478,
+      "CIDFont+F7": 85,
+      "CIDFont+F12": 85,
+      "CIDFont+F3": 16
+     },
+     "note": ""
+    },
+    {
+     "page": 112,
+     "category": "legacy_krutidev",
+     "nchars": 1617,
+     "legacy_chars": 1457,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 6,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1457,
+      "CIDFont+F12": 78,
+      "CIDFont+F7": 70,
+      "CIDFont+F14": 8,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 113,
+     "category": "legacy_krutidev",
+     "nchars": 1479,
+     "legacy_chars": 1348,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 5,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1348,
+      "CIDFont+F12": 55,
+      "CIDFont+F7": 54,
+      "CIDFont+F3": 16,
+      "CIDFont+F14": 6
+     },
+     "note": ""
+    },
+    {
+     "page": 114,
+     "category": "legacy_krutidev",
+     "nchars": 1435,
+     "legacy_chars": 1322,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 5,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1322,
+      "CIDFont+F12": 52,
+      "CIDFont+F7": 39,
+      "CIDFont+F3": 16,
+      "CIDFont+F14": 6
+     },
+     "note": ""
+    },
+    {
+     "page": 115,
+     "category": "legacy_krutidev",
+     "nchars": 1409,
+     "legacy_chars": 1292,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 6,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1292,
+      "CIDFont+F7": 55,
+      "CIDFont+F12": 38,
+      "CIDFont+F3": 16,
+      "CIDFont+F14": 8
+     },
+     "note": ""
+    },
+    {
+     "page": 116,
+     "category": "legacy_krutidev",
+     "nchars": 1404,
+     "legacy_chars": 1280,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1280,
+      "CIDFont+F12": 54,
+      "CIDFont+F7": 52,
+      "CIDFont+F3": 16,
+      "CIDFont+F11": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 117,
+     "category": "legacy_krutidev",
+     "nchars": 1735,
+     "legacy_chars": 1575,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 1,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1575,
+      "CIDFont+F12": 73,
+      "CIDFont+F7": 52,
+      "CIDFont+F3": 34,
+      "CIDFont+F14": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 118,
+     "category": "legacy_krutidev",
+     "nchars": 1574,
+     "legacy_chars": 1430,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1430,
+      "CIDFont+F12": 77,
+      "CIDFont+F7": 51,
+      "CIDFont+F3": 16
+     },
+     "note": ""
+    },
+    {
+     "page": 119,
+     "category": "legacy_krutidev",
+     "nchars": 1478,
+     "legacy_chars": 1345,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1345,
+      "CIDFont+F12": 69,
+      "CIDFont+F7": 47,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 120,
+     "category": "legacy_krutidev",
+     "nchars": 1643,
+     "legacy_chars": 1494,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 20,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1494,
+      "CIDFont+F12": 54,
+      "CIDFont+F7": 54,
+      "CIDFont+F14": 24,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 121,
+     "category": "legacy_krutidev",
+     "nchars": 1405,
+     "legacy_chars": 1343,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1343,
+      "CIDFont+F12": 26,
+      "CIDFont+F7": 20,
+      "CIDFont+F3": 16
+     },
+     "note": ""
+    },
+    {
+     "page": 122,
+     "category": "legacy_krutidev",
+     "nchars": 1397,
+     "legacy_chars": 1357,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1357,
+      "CIDFont+F7": 24,
+      "CIDFont+F3": 16
+     },
+     "note": ""
+    },
+    {
+     "page": 123,
+     "category": "legacy_krutidev",
+     "nchars": 1400,
+     "legacy_chars": 1353,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1353,
+      "CIDFont+F7": 26,
+      "CIDFont+F3": 20,
+      "CIDFont+F9": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 124,
+     "category": "legacy_krutidev",
+     "nchars": 1589,
+     "legacy_chars": 1552,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1552,
+      "CIDFont+F3": 17,
+      "CIDFont+F9": 9,
+      "CIDFont+F7": 7,
+      "CIDFont+F6": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 125,
+     "category": "legacy_krutidev",
+     "nchars": 1590,
+     "legacy_chars": 1542,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 3,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1542,
+      "CIDFont+F7": 27,
+      "CIDFont+F3": 17,
+      "CIDFont+F14": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 126,
+     "category": "legacy_krutidev",
+     "nchars": 1509,
+     "legacy_chars": 1485,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1485,
+      "CIDFont+F3": 16,
+      "CIDFont+F7": 6,
+      "CIDFont+F9": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 127,
+     "category": "legacy_krutidev",
+     "nchars": 1777,
+     "legacy_chars": 1731,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1731,
+      "CIDFont+F9": 19,
+      "CIDFont+F3": 16,
+      "CIDFont+F7": 11
+     },
+     "note": ""
+    },
+    {
+     "page": 128,
+     "category": "legacy_krutidev",
+     "nchars": 1750,
+     "legacy_chars": 1705,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1705,
+      "CIDFont+F7": 29,
+      "CIDFont+F3": 16
+     },
+     "note": ""
+    },
+    {
+     "page": 129,
+     "category": "legacy_krutidev",
+     "nchars": 1229,
+     "legacy_chars": 1204,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1204,
+      "CIDFont+F7": 21,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 130,
+     "category": "legacy_krutidev",
+     "nchars": 1594,
+     "legacy_chars": 1561,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1561,
+      "CIDFont+F7": 17,
+      "CIDFont+F3": 16
+     },
+     "note": ""
+    },
+    {
+     "page": 131,
+     "category": "legacy_krutidev",
+     "nchars": 1546,
+     "legacy_chars": 1496,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1496,
+      "CIDFont+F7": 34,
+      "CIDFont+F3": 16
+     },
+     "note": ""
+    },
+    {
+     "page": 132,
+     "category": "legacy_krutidev",
+     "nchars": 1628,
+     "legacy_chars": 1578,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 3,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1578,
+      "CIDFont+F7": 18,
+      "CIDFont+F3": 16,
+      "CIDFont+F9": 9,
+      "CIDFont+F14": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 133,
+     "category": "legacy_krutidev",
+     "nchars": 1597,
+     "legacy_chars": 1542,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 3,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1542,
+      "CIDFont+F7": 31,
+      "CIDFont+F3": 16,
+      "CIDFont+F9": 4,
+      "CIDFont+F14": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 134,
+     "category": "legacy_krutidev",
+     "nchars": 1506,
+     "legacy_chars": 1470,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1470,
+      "CIDFont+F7": 18,
+      "CIDFont+F3": 16,
+      "CIDFont+F12": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 135,
+     "category": "legacy_krutidev",
+     "nchars": 1543,
+     "legacy_chars": 1491,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 7,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1491,
+      "CIDFont+F7": 26,
+      "CIDFont+F3": 16,
+      "CIDFont+F14": 8,
+      "CIDFont+F9": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 136,
+     "category": "legacy_krutidev",
+     "nchars": 1385,
+     "legacy_chars": 1347,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1347,
+      "CIDFont+F7": 21,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 137,
+     "category": "legacy_krutidev",
+     "nchars": 1060,
+     "legacy_chars": 1028,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1028,
+      "CIDFont+F3": 16,
+      "CIDFont+F7": 16
+     },
+     "note": ""
+    },
+    {
+     "page": 138,
+     "category": "legacy_krutidev",
+     "nchars": 1360,
+     "legacy_chars": 1314,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1314,
+      "CIDFont+F7": 29,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 139,
+     "category": "legacy_krutidev",
+     "nchars": 1598,
+     "legacy_chars": 1564,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1564,
+      "CIDFont+F3": 16,
+      "CIDFont+F7": 12,
+      "CIDFont+F9": 4,
+      "CIDFont+F6": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 140,
+     "category": "legacy_krutidev",
+     "nchars": 1661,
+     "legacy_chars": 1632,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1632,
+      "CIDFont+F7": 16,
+      "CIDFont+F3": 4,
+      "CIDFont+F9": 4,
+      "CIDFont+F12": 3
+     },
+     "note": ""
+    },
+    {
+     "page": 141,
+     "category": "legacy_krutidev",
+     "nchars": 1571,
+     "legacy_chars": 1521,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1521,
+      "CIDFont+F3": 28,
+      "CIDFont+F7": 11,
+      "CIDFont+F9": 11
+     },
+     "note": ""
+    },
+    {
+     "page": 142,
+     "category": "legacy_krutidev",
+     "nchars": 1506,
+     "legacy_chars": 1477,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1477,
+      "CIDFont+F3": 16,
+      "CIDFont+F7": 13
+     },
+     "note": ""
+    },
+    {
+     "page": 143,
+     "category": "legacy_krutidev",
+     "nchars": 1488,
+     "legacy_chars": 1450,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1450,
+      "CIDFont+F7": 20,
+      "CIDFont+F3": 16,
+      "CIDFont+F6": 1,
+      "CIDFont+F12": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 144,
+     "category": "legacy_krutidev",
+     "nchars": 1444,
+     "legacy_chars": 1388,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1388,
+      "CIDFont+F7": 31,
+      "CIDFont+F3": 16,
+      "CIDFont+F9": 4,
+      "CIDFont+F12": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 145,
+     "category": "legacy_krutidev",
+     "nchars": 1454,
+     "legacy_chars": 1406,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1406,
+      "CIDFont+F7": 25,
+      "CIDFont+F3": 19,
+      "CIDFont+F9": 3,
+      "CIDFont+F2": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 146,
+     "category": "legacy_krutidev",
+     "nchars": 1150,
+     "legacy_chars": 1118,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1118,
+      "CIDFont+F3": 17,
+      "CIDFont+F7": 15
+     },
+     "note": ""
+    },
+    {
+     "page": 147,
+     "category": "legacy_krutidev",
+     "nchars": 1384,
+     "legacy_chars": 1322,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1322,
+      "CIDFont+F7": 28,
+      "CIDFont+F9": 17,
+      "CIDFont+F3": 16,
+      "CIDFont+F15": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 148,
+     "category": "legacy_krutidev",
+     "nchars": 1700,
+     "legacy_chars": 1639,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1639,
+      "CIDFont+F7": 44,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 149,
+     "category": "legacy_krutidev",
+     "nchars": 1610,
+     "legacy_chars": 1546,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1546,
+      "CIDFont+F7": 47,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 150,
+     "category": "legacy_krutidev",
+     "nchars": 1461,
+     "legacy_chars": 1424,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1424,
+      "CIDFont+F7": 20,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 151,
+     "category": "legacy_krutidev",
+     "nchars": 1561,
+     "legacy_chars": 1498,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 4,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1498,
+      "CIDFont+F7": 37,
+      "CIDFont+F3": 16,
+      "CIDFont+F9": 6,
+      "CIDFont+F14": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 152,
+     "category": "legacy_krutidev",
+     "nchars": 1574,
+     "legacy_chars": 1543,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1543,
+      "CIDFont+F3": 16,
+      "CIDFont+F7": 15
+     },
+     "note": ""
+    },
+    {
+     "page": 153,
+     "category": "legacy_krutidev",
+     "nchars": 1473,
+     "legacy_chars": 1421,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1421,
+      "CIDFont+F7": 47,
+      "CIDFont+F3": 4,
+      "CIDFont+F9": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 154,
+     "category": "legacy_krutidev",
+     "nchars": 1467,
+     "legacy_chars": 1409,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1409,
+      "CIDFont+F3": 28,
+      "CIDFont+F7": 26,
+      "CIDFont+F9": 3,
+      "CIDFont+F6": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 155,
+     "category": "legacy_krutidev",
+     "nchars": 1239,
+     "legacy_chars": 1178,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1178,
+      "CIDFont+F7": 27,
+      "CIDFont+F3": 16,
+      "CIDFont+F9": 15,
+      "CIDFont+F6": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 156,
+     "category": "legacy_krutidev",
+     "nchars": 1407,
+     "legacy_chars": 1367,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1367,
+      "CIDFont+F7": 23,
+      "CIDFont+F9": 8,
+      "CIDFont+F3": 4,
+      "CIDFont+F6": 3
+     },
+     "note": ""
+    },
+    {
+     "page": 157,
+     "category": "legacy_krutidev",
+     "nchars": 1550,
+     "legacy_chars": 1517,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1517,
+      "CIDFont+F3": 17,
+      "CIDFont+F7": 14,
+      "CIDFont+F9": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 158,
+     "category": "legacy_krutidev",
+     "nchars": 340,
+     "legacy_chars": 322,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 322,
+      "CIDFont+F3": 17,
+      "CIDFont+F7": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 159,
+     "category": "legacy_krutidev",
+     "nchars": 2109,
+     "legacy_chars": 2093,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2093,
+      "CIDFont+F2": 9,
+      "CIDFont+F3": 4,
+      "CIDFont+F6": 3
+     },
+     "note": ""
+    },
+    {
+     "page": 160,
+     "category": "legacy_krutidev",
+     "nchars": 2001,
+     "legacy_chars": 1988,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1988,
+      "CIDFont+F2": 8,
+      "CIDFont+F3": 5
+     },
+     "note": ""
+    },
+    {
+     "page": 161,
+     "category": "legacy_krutidev",
+     "nchars": 1111,
+     "legacy_chars": 1105,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1105,
+      "CIDFont+F3": 4,
+      "CIDFont+F2": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 162,
+     "category": "legacy_krutidev",
+     "nchars": 1948,
+     "legacy_chars": 1907,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1907,
+      "CIDFont+F12": 21,
+      "CIDFont+F7": 16,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 163,
+     "category": "legacy_krutidev",
+     "nchars": 1718,
+     "legacy_chars": 1666,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1666,
+      "CIDFont+F7": 24,
+      "CIDFont+F12": 24,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 164,
+     "category": "legacy_krutidev",
+     "nchars": 1958,
+     "legacy_chars": 1919,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1919,
+      "CIDFont+F12": 23,
+      "CIDFont+F7": 12,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 165,
+     "category": "legacy_krutidev",
+     "nchars": 1969,
+     "legacy_chars": 1928,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1928,
+      "CIDFont+F12": 30,
+      "CIDFont+F7": 7,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 166,
+     "category": "legacy_krutidev",
+     "nchars": 2250,
+     "legacy_chars": 2203,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2203,
+      "CIDFont+F12": 31,
+      "CIDFont+F7": 12,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 167,
+     "category": "legacy_krutidev",
+     "nchars": 2332,
+     "legacy_chars": 2240,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2240,
+      "CIDFont+F12": 48,
+      "CIDFont+F7": 40,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 168,
+     "category": "legacy_krutidev",
+     "nchars": 2160,
+     "legacy_chars": 2061,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2061,
+      "CIDFont+F12": 52,
+      "CIDFont+F7": 43,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 169,
+     "category": "legacy_krutidev",
+     "nchars": 2271,
+     "legacy_chars": 2188,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2188,
+      "CIDFont+F12": 50,
+      "CIDFont+F7": 29,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 170,
+     "category": "legacy_krutidev",
+     "nchars": 2249,
+     "legacy_chars": 2144,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 2144,
+      "CIDFont+F12": 55,
+      "CIDFont+F7": 46,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 171,
+     "category": "legacy_krutidev",
+     "nchars": 2093,
+     "legacy_chars": 1969,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1969,
+      "CIDFont+F12": 61,
+      "CIDFont+F7": 59,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 172,
+     "category": "legacy_krutidev",
+     "nchars": 2072,
+     "legacy_chars": 1965,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1965,
+      "CIDFont+F12": 58,
+      "CIDFont+F7": 45,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 173,
+     "category": "legacy_krutidev",
+     "nchars": 1981,
+     "legacy_chars": 1892,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1892,
+      "CIDFont+F12": 44,
+      "CIDFont+F7": 41,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 174,
+     "category": "legacy_krutidev",
+     "nchars": 683,
+     "legacy_chars": 663,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 663,
+      "CIDFont+F7": 8,
+      "CIDFont+F12": 8,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 175,
+     "category": "legacy_krutidev",
+     "nchars": 1571,
+     "legacy_chars": 1567,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1567,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 176,
+     "category": "legacy_krutidev",
+     "nchars": 462,
+     "legacy_chars": 456,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 456,
+      "CIDFont+F3": 4,
+      "CIDFont+F9": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 177,
+     "category": "legacy_krutidev",
+     "nchars": 1863,
+     "legacy_chars": 1839,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1839,
+      "CIDFont+F3": 24
+     },
+     "note": ""
+    },
+    {
+     "page": 178,
+     "category": "legacy_krutidev",
+     "nchars": 1243,
+     "legacy_chars": 1231,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1231,
+      "CIDFont+F3": 12
+     },
+     "note": ""
+    },
+    {
+     "page": 179,
+     "category": "legacy_krutidev",
+     "nchars": 1594,
+     "legacy_chars": 1577,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1577,
+      "CIDFont+F3": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 180,
+     "category": "legacy_krutidev",
+     "nchars": 778,
+     "legacy_chars": 774,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 774,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 181,
+     "category": "legacy_krutidev",
+     "nchars": 998,
+     "legacy_chars": 982,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 982,
+      "CIDFont+F3": 15,
+      "CIDFont+F7": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 182,
+     "category": "legacy_krutidev",
+     "nchars": 939,
+     "legacy_chars": 933,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 933,
+      "CIDFont+F3": 5,
+      "CIDFont+F7": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 183,
+     "category": "legacy_krutidev",
+     "nchars": 1541,
+     "legacy_chars": 1534,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1534,
+      "CIDFont+F3": 7
+     },
+     "note": ""
+    },
+    {
+     "page": 184,
+     "category": "legacy_krutidev",
+     "nchars": 1275,
+     "legacy_chars": 1271,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1271,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 185,
+     "category": "legacy_krutidev",
+     "nchars": 1583,
+     "legacy_chars": 1579,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1579,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 186,
+     "category": "legacy_krutidev",
+     "nchars": 946,
+     "legacy_chars": 942,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 942,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 187,
+     "category": "legacy_krutidev",
+     "nchars": 1355,
+     "legacy_chars": 1351,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1351,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 188,
+     "category": "legacy_krutidev",
+     "nchars": 261,
+     "legacy_chars": 257,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 257,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 189,
+     "category": "legacy_krutidev",
+     "nchars": 637,
+     "legacy_chars": 621,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 621,
+      "CIDFont+F7": 12,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 190,
+     "category": "legacy_krutidev",
+     "nchars": 1325,
+     "legacy_chars": 1321,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1321,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 191,
+     "category": "legacy_krutidev",
+     "nchars": 869,
+     "legacy_chars": 865,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 865,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 192,
+     "category": "legacy_krutidev",
+     "nchars": 1075,
+     "legacy_chars": 1071,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 1071,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 193,
+     "category": "legacy_krutidev",
+     "nchars": 949,
+     "legacy_chars": 943,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 943,
+      "CIDFont+F3": 4,
+      "CIDFont+F7": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 194,
+     "category": "legacy_krutidev",
+     "nchars": 223,
+     "legacy_chars": 219,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 219,
+      "CIDFont+F3": 4
+     },
+     "note": ""
+    },
+    {
+     "page": 195,
+     "category": "legacy_krutidev",
+     "nchars": 69,
+     "legacy_chars": 66,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "CIDFont+F1": 66,
+      "CIDFont+F3": 3
+     },
+     "note": ""
+    },
+    {
+     "page": 196,
+     "category": "unicode_devanagari",
+     "nchars": 7,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 7,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kokila-Bold": 7
+     },
+     "note": "Unicode glyph mapping is mangled for conjuncts (e.g. text reads ददल्ली/तीथध/ववकर्सत); do NOT import; use OCR"
+    },
+    {
+     "page": 197,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.9,
+     "fonts": {},
+     "note": ""
+    },
+    {
+     "page": 198,
+     "category": "unicode_devanagari",
+     "nchars": 6,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 5,
+     "n_images": 1,
+     "image_area_fraction": 0.78,
+     "fonts": {
+      "Mangal": 6
+     },
+     "note": "Unicode glyph mapping is mangled for conjuncts (e.g. text reads ददल्ली/तीथध/ववकर्सत); do NOT import; use OCR"
+    },
+    {
+     "page": 199,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.98,
+     "fonts": {},
+     "note": ""
+    },
+    {
+     "page": 200,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.98,
+     "fonts": {},
+     "note": ""
+    },
+    {
+     "page": 201,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.98,
+     "fonts": {},
+     "note": ""
+    },
+    {
+     "page": 202,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.98,
+     "fonts": {},
+     "note": ""
+    },
+    {
+     "page": 203,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.98,
+     "fonts": {},
+     "note": ""
+    },
+    {
+     "page": 204,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.98,
+     "fonts": {},
+     "note": ""
+    },
+    {
+     "page": 205,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.98,
+     "fonts": {},
+     "note": ""
+    },
+    {
+     "page": 206,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.98,
+     "fonts": {},
+     "note": ""
+    },
+    {
+     "page": 207,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.98,
+     "fonts": {},
+     "note": ""
+    },
+    {
+     "page": 208,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 2,
+     "image_area_fraction": 0.99,
+     "fonts": {},
+     "note": ""
+    },
+    {
+     "page": 209,
+     "category": "unicode_devanagari",
+     "nchars": 512,
+     "legacy_chars": 0,
+     "latin_chars": 225,
+     "unicode_devanagari_chars": 213,
+     "n_images": 5,
+     "image_area_fraction": 0.7,
+     "fonts": {
+      "Mangal": 165,
+      "Calibri": 133,
+      "GillSansMT": 92,
+      "Mangal-Bold": 36,
+      "Calibri-Light": 36
+     },
+     "note": "Unicode glyph mapping is mangled for conjuncts (e.g. text reads ददल्ली/तीथध/ववकर्सत); do NOT import; use OCR"
+    },
+    {
+     "page": 210,
+     "category": "unicode_devanagari",
+     "nchars": 320,
+     "legacy_chars": 48,
+     "latin_chars": 32,
+     "unicode_devanagari_chars": 138,
+     "n_images": 4,
+     "image_area_fraction": 0.74,
+     "fonts": {
+      "Mangal-Bold": 161,
+      "Calibri-Light": 63,
+      "KrutiDev010": 48,
+      "Calibri": 32,
+      "Mangal": 16
+     },
+     "note": "Unicode glyph mapping is mangled for conjuncts (e.g. text reads ददल्ली/तीथध/ववकर्सत); do NOT import; use OCR"
+    },
+    {
+     "page": 211,
+     "category": "unicode_devanagari",
+     "nchars": 240,
+     "legacy_chars": 3,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 212,
+     "n_images": 7,
+     "image_area_fraction": 0.69,
+     "fonts": {
+      "Mangal-Bold": 155,
+      "Mangal": 82,
+      "KrutiDev010": 3
+     },
+     "note": "Unicode glyph mapping is mangled for conjuncts (e.g. text reads ददल्ली/तीथध/ववकर्सत); do NOT import; use OCR"
+    },
+    {
+     "page": 212,
+     "category": "unicode_devanagari",
+     "nchars": 1004,
+     "legacy_chars": 257,
+     "latin_chars": 280,
+     "unicode_devanagari_chars": 424,
+     "n_images": 3,
+     "image_area_fraction": 0.6,
+     "fonts": {
+      "Mangal": 333,
+      "KrutiDev010": 257,
+      "GillSansMT": 246,
+      "Mangal-Bold": 124,
+      "Calibri": 34
+     },
+     "note": "Unicode glyph mapping is mangled for conjuncts (e.g. text reads ददल्ली/तीथध/ववकर्सत); do NOT import; use OCR"
+    },
+    {
+     "page": 213,
+     "category": "unicode_devanagari",
+     "nchars": 86,
+     "legacy_chars": 4,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 60,
+     "n_images": 10,
+     "image_area_fraction": 0.81,
+     "fonts": {
+      "Mangal": 63,
+      "Calibri-Bold": 19,
+      "KrutiDev010": 4
+     },
+     "note": "Unicode glyph mapping is mangled for conjuncts (e.g. text reads ददल्ली/तीथध/ववकर्सत); do NOT import; use OCR"
+    },
+    {
+     "page": 214,
+     "category": "legacy_krutidev",
+     "nchars": 94,
+     "legacy_chars": 59,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 25,
+     "n_images": 15,
+     "image_area_fraction": 0.72,
+     "fonts": {
+      "KrutiDev010": 59,
+      "Mangal-Bold": 13,
+      "Mangal": 9,
+      "Aparajita": 7,
+      "ArialMT": 6
+     },
+     "note": "also a few Unicode Devanagari chars (cid fonts)"
+    },
+    {
+     "page": 215,
+     "category": "latin_text",
+     "nchars": 531,
+     "legacy_chars": 6,
+     "latin_chars": 471,
+     "unicode_devanagari_chars": 50,
+     "n_images": 20,
+     "image_area_fraction": 0.5,
+     "fonts": {
+      "Calibri": 470,
+      "Mangal": 48,
+      "KrutiDev010": 6,
+      "Aparajita": 6,
+      "GillSansMT": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 216,
+     "category": "unicode_devanagari",
+     "nchars": 612,
+     "legacy_chars": 0,
+     "latin_chars": 45,
+     "unicode_devanagari_chars": 398,
+     "n_images": 9,
+     "image_area_fraction": 0.66,
+     "fonts": {
+      "Mangal": 555,
+      "GillSansMT": 23,
+      "Calibri": 22,
+      "ArialMT": 12
+     },
+     "note": "Unicode glyph mapping is mangled for conjuncts (e.g. text reads ददल्ली/तीथध/ववकर्सत); do NOT import; use OCR"
+    },
+    {
+     "page": 217,
+     "category": "unicode_devanagari",
+     "nchars": 67,
+     "legacy_chars": 0,
+     "latin_chars": 20,
+     "unicode_devanagari_chars": 42,
+     "n_images": 1,
+     "image_area_fraction": 0.82,
+     "fonts": {
+      "Mangal": 47,
+      "Calibri": 19,
+      "GillSansMT": 1
+     },
+     "note": "Unicode glyph mapping is mangled for conjuncts (e.g. text reads ददल्ली/तीथध/ववकर्सत); do NOT import; use OCR"
+    },
+    {
+     "page": 218,
+     "category": "unicode_devanagari",
+     "nchars": 64,
+     "legacy_chars": 0,
+     "latin_chars": 29,
+     "unicode_devanagari_chars": 32,
+     "n_images": 3,
+     "image_area_fraction": 0.73,
+     "fonts": {
+      "Calibri": 28,
+      "Aparajita": 18,
+      "Mangal": 17,
+      "GillSansMT": 1
+     },
+     "note": "Unicode glyph mapping is mangled for conjuncts (e.g. text reads ददल्ली/तीथध/ववकर्सत); do NOT import; use OCR"
+    },
+    {
+     "page": 219,
+     "category": "unicode_devanagari",
+     "nchars": 161,
+     "legacy_chars": 0,
+     "latin_chars": 43,
+     "unicode_devanagari_chars": 92,
+     "n_images": 7,
+     "image_area_fraction": 0.59,
+     "fonts": {
+      "Mangal": 80,
+      "Calibri": 43,
+      "Aparajita": 38
+     },
+     "note": "Unicode glyph mapping is mangled for conjuncts (e.g. text reads ददल्ली/तीथध/ववकर्सत); do NOT import; use OCR"
+    },
+    {
+     "page": 220,
+     "category": "latin_text",
+     "nchars": 825,
+     "legacy_chars": 0,
+     "latin_chars": 776,
+     "unicode_devanagari_chars": 44,
+     "n_images": 1,
+     "image_area_fraction": 0.3,
+     "fonts": {
+      "CenturyGothic-Bold": 547,
+      "CenturyGothic": 196,
+      "Aparajita": 49,
+      "Calibri": 33
+     },
+     "note": ""
+    },
+    {
+     "page": 221,
+     "category": "latin_text",
+     "nchars": 161,
+     "legacy_chars": 0,
+     "latin_chars": 154,
+     "unicode_devanagari_chars": 7,
+     "n_images": 1,
+     "image_area_fraction": 0.65,
+     "fonts": {
+      "Calibri": 154,
+      "Mangal": 7
+     },
+     "note": ""
+    },
+    {
+     "page": 222,
+     "category": "latin_text",
+     "nchars": 202,
+     "legacy_chars": 0,
+     "latin_chars": 195,
+     "unicode_devanagari_chars": 7,
+     "n_images": 1,
+     "image_area_fraction": 0.6,
+     "fonts": {
+      "Calibri": 195,
+      "Mangal": 7
+     },
+     "note": ""
+    },
+    {
+     "page": 223,
+     "category": "latin_text",
+     "nchars": 203,
+     "legacy_chars": 0,
+     "latin_chars": 196,
+     "unicode_devanagari_chars": 7,
+     "n_images": 1,
+     "image_area_fraction": 0.64,
+     "fonts": {
+      "Calibri": 196,
+      "Mangal": 7
+     },
+     "note": ""
+    },
+    {
+     "page": 224,
+     "category": "unicode_devanagari",
+     "nchars": 23,
+     "legacy_chars": 0,
+     "latin_chars": 8,
+     "unicode_devanagari_chars": 12,
+     "n_images": 1,
+     "image_area_fraction": 0.84,
+     "fonts": {
+      "Mangal": 15,
+      "Calibri": 8
+     },
+     "note": "Unicode glyph mapping is mangled for conjuncts (e.g. text reads ददल्ली/तीथध/ववकर्सत); do NOT import; use OCR"
+    },
+    {
+     "page": 225,
+     "category": "unicode_devanagari",
+     "nchars": 143,
+     "legacy_chars": 0,
+     "latin_chars": 85,
+     "unicode_devanagari_chars": 49,
+     "n_images": 1,
+     "image_area_fraction": 0.76,
+     "fonts": {
+      "Calibri": 85,
+      "Aparajita": 58
+     },
+     "note": "Unicode glyph mapping is mangled for conjuncts (e.g. text reads ददल्ली/तीथध/ववकर्सत); do NOT import; use OCR"
+    },
+    {
+     "page": 226,
+     "category": "latin_text",
+     "nchars": 61,
+     "legacy_chars": 0,
+     "latin_chars": 61,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 1.01,
+     "fonts": {
+      "Helvetica-Bold": 38,
+      "Helvetica": 23
+     },
+     "note": ""
+    },
+    {
+     "page": 227,
+     "category": "latin_text",
+     "nchars": 64,
+     "legacy_chars": 0,
+     "latin_chars": 64,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 1.01,
+     "fonts": {
+      "Helvetica": 35,
+      "Helvetica-Bold": 29
+     },
+     "note": ""
+    },
+    {
+     "page": 228,
+     "category": "mixed_image_with_text",
+     "nchars": 44,
+     "legacy_chars": 0,
+     "latin_chars": 44,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 1.01,
+     "fonts": {
+      "Helvetica-Bold": 29,
+      "Helvetica": 15
+     },
+     "note": ""
+    },
+    {
+     "page": 229,
+     "category": "latin_text",
+     "nchars": 66,
+     "legacy_chars": 0,
+     "latin_chars": 66,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 1.01,
+     "fonts": {
+      "Helvetica": 37,
+      "Helvetica-Bold": 29
+     },
+     "note": ""
+    },
+    {
+     "page": 230,
+     "category": "latin_text",
+     "nchars": 63,
+     "legacy_chars": 0,
+     "latin_chars": 63,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 1.01,
+     "fonts": {
+      "Helvetica": 34,
+      "Helvetica-Bold": 29
+     },
+     "note": ""
+    },
+    {
+     "page": 231,
+     "category": "latin_text",
+     "nchars": 66,
+     "legacy_chars": 0,
+     "latin_chars": 66,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 1.01,
+     "fonts": {
+      "Helvetica": 37,
+      "Helvetica-Bold": 29
+     },
+     "note": ""
+    },
+    {
+     "page": 232,
+     "category": "mixed_image_with_text",
+     "nchars": 52,
+     "legacy_chars": 0,
+     "latin_chars": 52,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 1.01,
+     "fonts": {
+      "Helvetica-Bold": 29,
+      "Helvetica": 23
+     },
+     "note": ""
+    },
+    {
+     "page": 233,
+     "category": "mixed_image_with_text",
+     "nchars": 29,
+     "legacy_chars": 0,
+     "latin_chars": 29,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 1.01,
+     "fonts": {
+      "Helvetica-Bold": 29
+     },
+     "note": ""
+    },
+    {
+     "page": 234,
+     "category": "mixed_image_with_text",
+     "nchars": 29,
+     "legacy_chars": 0,
+     "latin_chars": 29,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 1.01,
+     "fonts": {
+      "Helvetica-Bold": 29
+     },
+     "note": ""
+    },
+    {
+     "page": 235,
+     "category": "mixed_image_with_text",
+     "nchars": 29,
+     "legacy_chars": 0,
+     "latin_chars": 29,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 1.01,
+     "fonts": {
+      "Helvetica-Bold": 29
+     },
+     "note": ""
+    },
+    {
+     "page": 236,
+     "category": "mixed_image_with_text",
+     "nchars": 29,
+     "legacy_chars": 0,
+     "latin_chars": 29,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 1.01,
+     "fonts": {
+      "Helvetica-Bold": 29
+     },
+     "note": ""
+    },
+    {
+     "page": 237,
+     "category": "mixed_image_with_text",
+     "nchars": 29,
+     "legacy_chars": 0,
+     "latin_chars": 29,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 1.01,
+     "fonts": {
+      "Helvetica-Bold": 29
+     },
+     "note": ""
+    },
+    {
+     "page": 238,
+     "category": "latin_text",
+     "nchars": 2956,
+     "legacy_chars": 0,
+     "latin_chars": 2888,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2888,
+      "Calibri-Bold": 68
+     },
+     "note": ""
+    },
+    {
+     "page": 239,
+     "category": "latin_text",
+     "nchars": 2794,
+     "legacy_chars": 0,
+     "latin_chars": 2794,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2794
+     },
+     "note": ""
+    },
+    {
+     "page": 240,
+     "category": "latin_text",
+     "nchars": 2526,
+     "legacy_chars": 0,
+     "latin_chars": 2526,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2526
+     },
+     "note": ""
+    },
+    {
+     "page": 241,
+     "category": "latin_text",
+     "nchars": 2500,
+     "legacy_chars": 0,
+     "latin_chars": 2500,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2500
+     },
+     "note": ""
+    },
+    {
+     "page": 242,
+     "category": "latin_text",
+     "nchars": 2036,
+     "legacy_chars": 0,
+     "latin_chars": 2036,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2036
+     },
+     "note": ""
+    },
+    {
+     "page": 243,
+     "category": "latin_text",
+     "nchars": 2536,
+     "legacy_chars": 0,
+     "latin_chars": 2536,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2536
+     },
+     "note": ""
+    },
+    {
+     "page": 244,
+     "category": "latin_text",
+     "nchars": 2538,
+     "legacy_chars": 0,
+     "latin_chars": 2538,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2538
+     },
+     "note": ""
+    },
+    {
+     "page": 245,
+     "category": "latin_text",
+     "nchars": 2119,
+     "legacy_chars": 0,
+     "latin_chars": 2119,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2119
+     },
+     "note": ""
+    },
+    {
+     "page": 246,
+     "category": "latin_text",
+     "nchars": 3789,
+     "legacy_chars": 0,
+     "latin_chars": 3721,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 3721,
+      "Calibri-Bold": 68
+     },
+     "note": ""
+    },
+    {
+     "page": 247,
+     "category": "latin_text",
+     "nchars": 2399,
+     "legacy_chars": 0,
+     "latin_chars": 2399,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2399
+     },
+     "note": ""
+    },
+    {
+     "page": 248,
+     "category": "latin_text",
+     "nchars": 3067,
+     "legacy_chars": 0,
+     "latin_chars": 2999,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2999,
+      "Calibri-Bold": 68
+     },
+     "note": ""
+    },
+    {
+     "page": 249,
+     "category": "latin_text",
+     "nchars": 1306,
+     "legacy_chars": 0,
+     "latin_chars": 1306,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 1306
+     },
+     "note": ""
+    },
+    {
+     "page": 250,
+     "category": "latin_text",
+     "nchars": 2688,
+     "legacy_chars": 0,
+     "latin_chars": 2620,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2620,
+      "Calibri-Bold": 68
+     },
+     "note": ""
+    },
+    {
+     "page": 251,
+     "category": "latin_text",
+     "nchars": 2332,
+     "legacy_chars": 0,
+     "latin_chars": 2332,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2332
+     },
+     "note": ""
+    },
+    {
+     "page": 252,
+     "category": "latin_text",
+     "nchars": 2155,
+     "legacy_chars": 0,
+     "latin_chars": 2155,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2155
+     },
+     "note": ""
+    },
+    {
+     "page": 253,
+     "category": "latin_text",
+     "nchars": 2372,
+     "legacy_chars": 0,
+     "latin_chars": 2372,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2372
+     },
+     "note": ""
+    },
+    {
+     "page": 254,
+     "category": "latin_text",
+     "nchars": 2418,
+     "legacy_chars": 0,
+     "latin_chars": 2418,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2418
+     },
+     "note": ""
+    },
+    {
+     "page": 255,
+     "category": "latin_text",
+     "nchars": 2586,
+     "legacy_chars": 0,
+     "latin_chars": 2586,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2586
+     },
+     "note": ""
+    },
+    {
+     "page": 256,
+     "category": "latin_text",
+     "nchars": 2736,
+     "legacy_chars": 0,
+     "latin_chars": 2736,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2736
+     },
+     "note": ""
+    },
+    {
+     "page": 257,
+     "category": "latin_text",
+     "nchars": 2381,
+     "legacy_chars": 0,
+     "latin_chars": 2381,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2381
+     },
+     "note": ""
+    },
+    {
+     "page": 258,
+     "category": "latin_text",
+     "nchars": 2684,
+     "legacy_chars": 0,
+     "latin_chars": 2684,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2684
+     },
+     "note": ""
+    },
+    {
+     "page": 259,
+     "category": "latin_text",
+     "nchars": 2229,
+     "legacy_chars": 0,
+     "latin_chars": 2229,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2229
+     },
+     "note": ""
+    },
+    {
+     "page": 260,
+     "category": "latin_text",
+     "nchars": 2354,
+     "legacy_chars": 0,
+     "latin_chars": 2354,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2354
+     },
+     "note": ""
+    },
+    {
+     "page": 261,
+     "category": "latin_text",
+     "nchars": 2555,
+     "legacy_chars": 0,
+     "latin_chars": 2555,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2555
+     },
+     "note": ""
+    },
+    {
+     "page": 262,
+     "category": "latin_text",
+     "nchars": 2349,
+     "legacy_chars": 0,
+     "latin_chars": 2349,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2349
+     },
+     "note": ""
+    },
+    {
+     "page": 263,
+     "category": "latin_text",
+     "nchars": 2204,
+     "legacy_chars": 0,
+     "latin_chars": 2204,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2204
+     },
+     "note": ""
+    },
+    {
+     "page": 264,
+     "category": "latin_text",
+     "nchars": 2297,
+     "legacy_chars": 0,
+     "latin_chars": 2297,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2297
+     },
+     "note": ""
+    },
+    {
+     "page": 265,
+     "category": "latin_text",
+     "nchars": 2251,
+     "legacy_chars": 0,
+     "latin_chars": 2251,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Calibri": 2251
+     },
+     "note": ""
+    },
+    {
+     "page": 266,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.1,
+     "fonts": {},
+     "note": ""
+    }
+   ]
+  },
+  "ब्रज के शोध कार्यो के लेखों का संकलन.pdf": {
+   "n_pages": 5,
+   "category_counts": {
+    "scanned_image": 5
+   },
+   "pages": [
+    {
+     "page": 1,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.94,
+     "fonts": {},
+     "note": ""
+    },
+    {
+     "page": 2,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.94,
+     "fonts": {},
+     "note": ""
+    },
+    {
+     "page": 3,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.94,
+     "fonts": {},
+     "note": ""
+    },
+    {
+     "page": 4,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.94,
+     "fonts": {},
+     "note": ""
+    },
+    {
+     "page": 5,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.94,
+     "fonts": {},
+     "note": ""
+    }
+   ]
+  },
+  "upbtvpbooklets.pdf": {
+   "n_pages": 69,
+   "category_counts": {
+    "legacy_krutidev": 68,
+    "scanned_image": 1
+   },
+   "pages": [
+    {
+     "page": 1,
+     "category": "legacy_krutidev",
+     "nchars": 139,
+     "legacy_chars": 139,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 8,
+     "image_area_fraction": 0.9,
+     "fonts": {
+      "Kruti Dev 010": 139
+     },
+     "note": ""
+    },
+    {
+     "page": 2,
+     "category": "legacy_krutidev",
+     "nchars": 582,
+     "legacy_chars": 511,
+     "latin_chars": 71,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kruti Dev 010": 511,
+      "Calibri,Bold": 71
+     },
+     "note": ""
+    },
+    {
+     "page": 3,
+     "category": "legacy_krutidev",
+     "nchars": 1095,
+     "legacy_chars": 920,
+     "latin_chars": 175,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kruti Dev 010": 920,
+      "Calibri": 175
+     },
+     "note": ""
+    },
+    {
+     "page": 4,
+     "category": "legacy_krutidev",
+     "nchars": 950,
+     "legacy_chars": 805,
+     "latin_chars": 145,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kruti Dev 010": 805,
+      "Calibri": 144,
+      "Times New Roman,Bold": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 5,
+     "category": "legacy_krutidev",
+     "nchars": 962,
+     "legacy_chars": 821,
+     "latin_chars": 141,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kruti Dev 010": 821,
+      "Calibri": 140,
+      "Times New Roman,Bold": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 6,
+     "category": "legacy_krutidev",
+     "nchars": 1228,
+     "legacy_chars": 1034,
+     "latin_chars": 194,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kruti Dev 010": 1034,
+      "Calibri": 194
+     },
+     "note": ""
+    },
+    {
+     "page": 7,
+     "category": "legacy_krutidev",
+     "nchars": 1160,
+     "legacy_chars": 959,
+     "latin_chars": 201,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kruti Dev 010": 959,
+      "Calibri": 201
+     },
+     "note": ""
+    },
+    {
+     "page": 8,
+     "category": "legacy_krutidev",
+     "nchars": 1259,
+     "legacy_chars": 1069,
+     "latin_chars": 190,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kruti Dev 010": 1069,
+      "Calibri": 190
+     },
+     "note": ""
+    },
+    {
+     "page": 9,
+     "category": "legacy_krutidev",
+     "nchars": 1188,
+     "legacy_chars": 1006,
+     "latin_chars": 182,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kruti Dev 010": 1006,
+      "Calibri": 182
+     },
+     "note": ""
+    },
+    {
+     "page": 10,
+     "category": "legacy_krutidev",
+     "nchars": 762,
+     "legacy_chars": 650,
+     "latin_chars": 112,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kruti Dev 010": 650,
+      "Calibri": 95,
+      "Calibri,Bold": 17
+     },
+     "note": ""
+    },
+    {
+     "page": 11,
+     "category": "legacy_krutidev",
+     "nchars": 948,
+     "legacy_chars": 810,
+     "latin_chars": 138,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kruti Dev 010": 810,
+      "Calibri": 138
+     },
+     "note": ""
+    },
+    {
+     "page": 12,
+     "category": "legacy_krutidev",
+     "nchars": 909,
+     "legacy_chars": 775,
+     "latin_chars": 134,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kruti Dev 010": 775,
+      "Calibri": 134
+     },
+     "note": ""
+    },
+    {
+     "page": 13,
+     "category": "legacy_krutidev",
+     "nchars": 669,
+     "legacy_chars": 577,
+     "latin_chars": 92,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kruti Dev 010": 577,
+      "Calibri": 92
+     },
+     "note": ""
+    },
+    {
+     "page": 14,
+     "category": "legacy_krutidev",
+     "nchars": 1061,
+     "legacy_chars": 1014,
+     "latin_chars": 47,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kruti Dev 010": 1014,
+      "Calibri": 47
+     },
+     "note": ""
+    },
+    {
+     "page": 15,
+     "category": "legacy_krutidev",
+     "nchars": 219,
+     "legacy_chars": 194,
+     "latin_chars": 25,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kruti Dev 010": 194,
+      "Calibri": 25
+     },
+     "note": ""
+    },
+    {
+     "page": 16,
+     "category": "legacy_krutidev",
+     "nchars": 999,
+     "legacy_chars": 938,
+     "latin_chars": 61,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kruti Dev 010": 938,
+      "Calibri": 61
+     },
+     "note": ""
+    },
+    {
+     "page": 17,
+     "category": "legacy_krutidev",
+     "nchars": 324,
+     "legacy_chars": 301,
+     "latin_chars": 23,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kruti Dev 010": 301,
+      "Calibri": 23
+     },
+     "note": ""
+    },
+    {
+     "page": 18,
+     "category": "legacy_krutidev",
+     "nchars": 549,
+     "legacy_chars": 549,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 0,
+     "image_area_fraction": 0.0,
+     "fonts": {
+      "Kruti Dev 010": 549
+     },
+     "note": ""
+    },
+    {
+     "page": 19,
+     "category": "legacy_krutidev",
+     "nchars": 113,
+     "legacy_chars": 113,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 6,
+     "image_area_fraction": 0.87,
+     "fonts": {
+      "Kruti Dev 010": 113
+     },
+     "note": ""
+    },
+    {
+     "page": 20,
+     "category": "legacy_krutidev",
+     "nchars": 162,
+     "legacy_chars": 162,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 5,
+     "image_area_fraction": 0.78,
+     "fonts": {
+      "Kruti Dev 010": 162
+     },
+     "note": ""
+    },
+    {
+     "page": 21,
+     "category": "legacy_krutidev",
+     "nchars": 220,
+     "legacy_chars": 220,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 6,
+     "image_area_fraction": 0.69,
+     "fonts": {
+      "Kruti Dev 010": 220
+     },
+     "note": ""
+    },
+    {
+     "page": 22,
+     "category": "legacy_krutidev",
+     "nchars": 160,
+     "legacy_chars": 160,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 4,
+     "image_area_fraction": 0.79,
+     "fonts": {
+      "Kruti Dev 010": 160
+     },
+     "note": ""
+    },
+    {
+     "page": 23,
+     "category": "legacy_krutidev",
+     "nchars": 121,
+     "legacy_chars": 121,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 0.86,
+     "fonts": {
+      "Kruti Dev 010": 121
+     },
+     "note": ""
+    },
+    {
+     "page": 24,
+     "category": "legacy_krutidev",
+     "nchars": 94,
+     "legacy_chars": 94,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 5,
+     "image_area_fraction": 0.87,
+     "fonts": {
+      "Kruti Dev 010": 94
+     },
+     "note": ""
+    },
+    {
+     "page": 25,
+     "category": "legacy_krutidev",
+     "nchars": 168,
+     "legacy_chars": 168,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 5,
+     "image_area_fraction": 0.78,
+     "fonts": {
+      "Kruti Dev 010": 168
+     },
+     "note": ""
+    },
+    {
+     "page": 26,
+     "category": "legacy_krutidev",
+     "nchars": 67,
+     "legacy_chars": 67,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 5,
+     "image_area_fraction": 0.75,
+     "fonts": {
+      "Kruti Dev 010": 67
+     },
+     "note": ""
+    },
+    {
+     "page": 27,
+     "category": "legacy_krutidev",
+     "nchars": 220,
+     "legacy_chars": 220,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 2,
+     "image_area_fraction": 0.6,
+     "fonts": {
+      "Kruti Dev 010": 220
+     },
+     "note": ""
+    },
+    {
+     "page": 28,
+     "category": "legacy_krutidev",
+     "nchars": 144,
+     "legacy_chars": 144,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 4,
+     "image_area_fraction": 0.79,
+     "fonts": {
+      "Kruti Dev 010": 144
+     },
+     "note": ""
+    },
+    {
+     "page": 29,
+     "category": "legacy_krutidev",
+     "nchars": 153,
+     "legacy_chars": 153,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 4,
+     "image_area_fraction": 0.82,
+     "fonts": {
+      "Kruti Dev 010": 153
+     },
+     "note": ""
+    },
+    {
+     "page": 30,
+     "category": "legacy_krutidev",
+     "nchars": 180,
+     "legacy_chars": 180,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 5,
+     "image_area_fraction": 0.73,
+     "fonts": {
+      "Kruti Dev 010": 180
+     },
+     "note": ""
+    },
+    {
+     "page": 31,
+     "category": "legacy_krutidev",
+     "nchars": 143,
+     "legacy_chars": 143,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 4,
+     "image_area_fraction": 0.84,
+     "fonts": {
+      "Kruti Dev 010": 143
+     },
+     "note": ""
+    },
+    {
+     "page": 32,
+     "category": "legacy_krutidev",
+     "nchars": 156,
+     "legacy_chars": 156,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 4,
+     "image_area_fraction": 0.54,
+     "fonts": {
+      "Kruti Dev 010": 156
+     },
+     "note": ""
+    },
+    {
+     "page": 33,
+     "category": "legacy_krutidev",
+     "nchars": 141,
+     "legacy_chars": 141,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 5,
+     "image_area_fraction": 0.85,
+     "fonts": {
+      "Kruti Dev 010": 141
+     },
+     "note": ""
+    },
+    {
+     "page": 34,
+     "category": "legacy_krutidev",
+     "nchars": 155,
+     "legacy_chars": 155,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 0.81,
+     "fonts": {
+      "Kruti Dev 010": 155
+     },
+     "note": ""
+    },
+    {
+     "page": 35,
+     "category": "legacy_krutidev",
+     "nchars": 176,
+     "legacy_chars": 176,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 5,
+     "image_area_fraction": 0.8,
+     "fonts": {
+      "Kruti Dev 010": 176
+     },
+     "note": ""
+    },
+    {
+     "page": 36,
+     "category": "legacy_krutidev",
+     "nchars": 149,
+     "legacy_chars": 149,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.64,
+     "fonts": {
+      "Kruti Dev 010": 149
+     },
+     "note": ""
+    },
+    {
+     "page": 37,
+     "category": "legacy_krutidev",
+     "nchars": 135,
+     "legacy_chars": 135,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 2,
+     "image_area_fraction": 0.79,
+     "fonts": {
+      "Kruti Dev 010": 135
+     },
+     "note": ""
+    },
+    {
+     "page": 38,
+     "category": "legacy_krutidev",
+     "nchars": 108,
+     "legacy_chars": 108,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 4,
+     "image_area_fraction": 0.84,
+     "fonts": {
+      "Kruti Dev 010": 108
+     },
+     "note": ""
+    },
+    {
+     "page": 39,
+     "category": "legacy_krutidev",
+     "nchars": 169,
+     "legacy_chars": 169,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 7,
+     "image_area_fraction": 0.8,
+     "fonts": {
+      "Kruti Dev 010": 169
+     },
+     "note": ""
+    },
+    {
+     "page": 40,
+     "category": "legacy_krutidev",
+     "nchars": 157,
+     "legacy_chars": 157,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 4,
+     "image_area_fraction": 0.81,
+     "fonts": {
+      "Kruti Dev 010": 157
+     },
+     "note": ""
+    },
+    {
+     "page": 41,
+     "category": "legacy_krutidev",
+     "nchars": 165,
+     "legacy_chars": 165,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 5,
+     "image_area_fraction": 0.8,
+     "fonts": {
+      "Kruti Dev 010": 165
+     },
+     "note": ""
+    },
+    {
+     "page": 42,
+     "category": "legacy_krutidev",
+     "nchars": 224,
+     "legacy_chars": 224,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 0.77,
+     "fonts": {
+      "Kruti Dev 010": 224
+     },
+     "note": ""
+    },
+    {
+     "page": 43,
+     "category": "legacy_krutidev",
+     "nchars": 138,
+     "legacy_chars": 138,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 0.85,
+     "fonts": {
+      "Kruti Dev 010": 138
+     },
+     "note": ""
+    },
+    {
+     "page": 44,
+     "category": "legacy_krutidev",
+     "nchars": 159,
+     "legacy_chars": 159,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.69,
+     "fonts": {
+      "Kruti Dev 010": 159
+     },
+     "note": ""
+    },
+    {
+     "page": 45,
+     "category": "legacy_krutidev",
+     "nchars": 143,
+     "legacy_chars": 143,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 0.84,
+     "fonts": {
+      "Kruti Dev 010": 143
+     },
+     "note": ""
+    },
+    {
+     "page": 46,
+     "category": "legacy_krutidev",
+     "nchars": 146,
+     "legacy_chars": 146,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 4,
+     "image_area_fraction": 0.85,
+     "fonts": {
+      "Kruti Dev 010": 146
+     },
+     "note": ""
+    },
+    {
+     "page": 47,
+     "category": "legacy_krutidev",
+     "nchars": 76,
+     "legacy_chars": 76,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 0.88,
+     "fonts": {
+      "Kruti Dev 010": 76
+     },
+     "note": ""
+    },
+    {
+     "page": 48,
+     "category": "legacy_krutidev",
+     "nchars": 174,
+     "legacy_chars": 174,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 4,
+     "image_area_fraction": 0.65,
+     "fonts": {
+      "Kruti Dev 010": 174
+     },
+     "note": ""
+    },
+    {
+     "page": 49,
+     "category": "legacy_krutidev",
+     "nchars": 146,
+     "legacy_chars": 146,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 0.74,
+     "fonts": {
+      "Kruti Dev 010": 146
+     },
+     "note": ""
+    },
+    {
+     "page": 50,
+     "category": "legacy_krutidev",
+     "nchars": 186,
+     "legacy_chars": 186,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 4,
+     "image_area_fraction": 0.76,
+     "fonts": {
+      "Kruti Dev 010": 186
+     },
+     "note": ""
+    },
+    {
+     "page": 51,
+     "category": "legacy_krutidev",
+     "nchars": 195,
+     "legacy_chars": 195,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 2,
+     "image_area_fraction": 0.62,
+     "fonts": {
+      "Kruti Dev 010": 195
+     },
+     "note": ""
+    },
+    {
+     "page": 52,
+     "category": "legacy_krutidev",
+     "nchars": 88,
+     "legacy_chars": 88,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 2,
+     "image_area_fraction": 0.52,
+     "fonts": {
+      "Kruti Dev 010": 88
+     },
+     "note": ""
+    },
+    {
+     "page": 53,
+     "category": "legacy_krutidev",
+     "nchars": 158,
+     "legacy_chars": 158,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 5,
+     "image_area_fraction": 0.77,
+     "fonts": {
+      "Kruti Dev 010": 158
+     },
+     "note": ""
+    },
+    {
+     "page": 54,
+     "category": "legacy_krutidev",
+     "nchars": 142,
+     "legacy_chars": 142,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 4,
+     "image_area_fraction": 0.79,
+     "fonts": {
+      "Kruti Dev 010": 142
+     },
+     "note": ""
+    },
+    {
+     "page": 55,
+     "category": "legacy_krutidev",
+     "nchars": 153,
+     "legacy_chars": 153,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 5,
+     "image_area_fraction": 0.72,
+     "fonts": {
+      "Kruti Dev 010": 153
+     },
+     "note": ""
+    },
+    {
+     "page": 56,
+     "category": "legacy_krutidev",
+     "nchars": 83,
+     "legacy_chars": 83,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 2,
+     "image_area_fraction": 0.36,
+     "fonts": {
+      "Kruti Dev 010": 83
+     },
+     "note": ""
+    },
+    {
+     "page": 57,
+     "category": "legacy_krutidev",
+     "nchars": 225,
+     "legacy_chars": 225,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 4,
+     "image_area_fraction": 0.55,
+     "fonts": {
+      "Kruti Dev 010": 225
+     },
+     "note": ""
+    },
+    {
+     "page": 58,
+     "category": "legacy_krutidev",
+     "nchars": 146,
+     "legacy_chars": 146,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 6,
+     "image_area_fraction": 0.77,
+     "fonts": {
+      "Kruti Dev 010": 146
+     },
+     "note": ""
+    },
+    {
+     "page": 59,
+     "category": "legacy_krutidev",
+     "nchars": 185,
+     "legacy_chars": 185,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 5,
+     "image_area_fraction": 0.64,
+     "fonts": {
+      "Kruti Dev 010": 185
+     },
+     "note": ""
+    },
+    {
+     "page": 60,
+     "category": "legacy_krutidev",
+     "nchars": 121,
+     "legacy_chars": 121,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 4,
+     "image_area_fraction": 0.83,
+     "fonts": {
+      "Kruti Dev 010": 121
+     },
+     "note": ""
+    },
+    {
+     "page": 61,
+     "category": "legacy_krutidev",
+     "nchars": 226,
+     "legacy_chars": 224,
+     "latin_chars": 2,
+     "unicode_devanagari_chars": 0,
+     "n_images": 4,
+     "image_area_fraction": 0.75,
+     "fonts": {
+      "Kruti Dev 010": 224,
+      "Calibri,Bold": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 62,
+     "category": "legacy_krutidev",
+     "nchars": 171,
+     "legacy_chars": 169,
+     "latin_chars": 2,
+     "unicode_devanagari_chars": 0,
+     "n_images": 5,
+     "image_area_fraction": 0.67,
+     "fonts": {
+      "Kruti Dev 010": 169,
+      "Calibri,Bold": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 63,
+     "category": "legacy_krutidev",
+     "nchars": 111,
+     "legacy_chars": 110,
+     "latin_chars": 1,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 0.41,
+     "fonts": {
+      "Kruti Dev 010": 110,
+      "Calibri,Bold": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 64,
+     "category": "legacy_krutidev",
+     "nchars": 84,
+     "legacy_chars": 83,
+     "latin_chars": 1,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 0.82,
+     "fonts": {
+      "Kruti Dev 010": 83,
+      "Calibri,Bold": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 65,
+     "category": "legacy_krutidev",
+     "nchars": 91,
+     "legacy_chars": 90,
+     "latin_chars": 1,
+     "unicode_devanagari_chars": 0,
+     "n_images": 4,
+     "image_area_fraction": 0.76,
+     "fonts": {
+      "Kruti Dev 010": 90,
+      "Calibri,Bold": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 66,
+     "category": "legacy_krutidev",
+     "nchars": 172,
+     "legacy_chars": 170,
+     "latin_chars": 2,
+     "unicode_devanagari_chars": 0,
+     "n_images": 4,
+     "image_area_fraction": 0.79,
+     "fonts": {
+      "Kruti Dev 010": 170,
+      "Calibri,Bold": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 67,
+     "category": "legacy_krutidev",
+     "nchars": 338,
+     "legacy_chars": 336,
+     "latin_chars": 2,
+     "unicode_devanagari_chars": 0,
+     "n_images": 5,
+     "image_area_fraction": 0.6,
+     "fonts": {
+      "Kruti Dev 010": 336,
+      "Calibri,Bold": 2
+     },
+     "note": ""
+    },
+    {
+     "page": 68,
+     "category": "legacy_krutidev",
+     "nchars": 117,
+     "legacy_chars": 116,
+     "latin_chars": 1,
+     "unicode_devanagari_chars": 0,
+     "n_images": 3,
+     "image_area_fraction": 0.65,
+     "fonts": {
+      "Kruti Dev 010": 116,
+      "Calibri,Bold": 1
+     },
+     "note": ""
+    },
+    {
+     "page": 69,
+     "category": "scanned_image",
+     "nchars": 0,
+     "legacy_chars": 0,
+     "latin_chars": 0,
+     "unicode_devanagari_chars": 0,
+     "n_images": 1,
+     "image_area_fraction": 0.15,
+     "fonts": {},
+     "note": ""
+    }
+   ]
+  }
+ }
+}

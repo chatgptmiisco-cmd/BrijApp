@@ -13,9 +13,11 @@ from __future__ import annotations
 
 import logging
 import math
+import os
 import tempfile
 import threading
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
@@ -34,12 +36,27 @@ HEARTBEAT_S = 60
 # free credits and the billed amount are separate facts that only Modal's billing data can give.
 USD_INR = 85
 CPU_PER_S = 2 * 0.0000131 + 4 * 0.00000222   # 2 cores, 4 GiB
-GPU_L4_PER_S = 0.000206
+# Mode B runs ACE-Step on Modal CPU (no GPU, no payment card): 8 cores and 32 GiB, measured peak RAM 19 GiB.
+MODE_B_CPU_PER_S = 8 * 0.0000131 + 32 * 0.00000222
+MODE_B_RESOURCE = "cpu_8core_32gib"
+# Free-credit protection for Mode B. A finished AI song costs roughly $0.04 (15 s) to $0.4 (75 s) of list-price credit.
+# The worker refuses new Mode B work once this many AI songs exist in the calendar month (counted from bhajan_outputs, which the
+# worker may read). Set MODE_B_MONTHLY_SONGS in the Modal secret to change it; 0 refuses everything.
+MODE_B_MONTHLY_SONGS = int(os.environ.get("MODE_B_MONTHLY_SONGS", "60"))
 
 
 def estimate_cost_paise(mode: str, seconds: float) -> int:
-    per_s = GPU_L4_PER_S if mode == "ai_voice" else CPU_PER_S
+    per_s = MODE_B_CPU_PER_S if mode == "ai_voice" else CPU_PER_S
     return int(math.ceil(per_s * seconds * USD_INR * 100))
+
+
+def mode_b_budget_ok(db: Backend, cap: int | None = None) -> bool:
+    cap = MODE_B_MONTHLY_SONGS if cap is None else cap
+    if cap <= 0:
+        return False
+    start = datetime.now(timezone.utc).strftime("%Y-%m-01T00:00:00Z")
+    rows = db.select("bhajan_outputs", {"is_ai_generated": "eq.true", "created_at": f"gte.{start}", "select": "id", "limit": str(cap)}) or []
+    return len(rows) < cap
 
 
 class Cancelled(Exception):
@@ -93,7 +110,7 @@ def run_job(job_id: str, db: Backend, expected_mode: str, provider: AceStepProvi
     def usage(extra: dict | None = None) -> tuple[dict, int]:
         secs = time.time() - t0
         gross = estimate_cost_paise(job["mode"], secs)
-        return {"resource": "gpu_l4" if job["mode"] == "ai_voice" else "cpu_2core_4gib", "wall_seconds": round(secs, 1),
+        return {"resource": MODE_B_RESOURCE if job["mode"] == "ai_voice" else "cpu_2core_4gib", "wall_seconds": round(secs, 1),
                 "container_age_s_at_start": container_age, "attempt": attempt, "estimated_gross_cost_paise": gross,
                 "basis": "list price estimate, not billed amount", **(extra or {})}, gross
 
@@ -114,16 +131,21 @@ def run_job(job_id: str, db: Backend, expected_mode: str, provider: AceStepProvi
             src = Path(tmp) / f"source.{rec['format']}"
             src.write_bytes(db.download(rec["storage_path"]))
             source = load_mono(src)  # decodes by content; rejects bad / too short / too long audio
+            if job["mode"] == "ai_voice":
+                if len(source) / SR > mode_b.MAX_SOURCE_S:
+                    return fail("too_long", False)       # refused before any model time is spent
+                if not mode_b_budget_ok(db):
+                    return fail("budget_exhausted", False)
             out_mp3 = Path(tmp) / "out.mp3"
             lyrics_version = None
 
             if job["mode"] == "own_voice":
                 stage("PROCESSING_VOCALS")
                 inst = tuple(params["instruments"]) if params.get("instruments") else None
-                res = mode_a.run(source, style, inst, params.get("enhancement", "balanced"), tonic_note=params.get("tonic"))
+                res = mode_a.run(source, style, inst, params.get("enhancement", "balanced"), tonic_note=params.get("tonic"), tune=float(params.get("tune", 0.0)))
                 stage("VALIDATING")
                 quality = validate.check_output(res.audio, res.vocal_only, res.accompaniment)
-                audio, ai, model = res.audio, False, "bhajan-hybrid-0.1"
+                audio, ai, model = res.audio, False, "bhajan-hybrid-0.2-stereo"
             else:
                 row = (db.select("bhajan_lyrics", {"bhajan_id": f"eq.{job['bhajan_id']}", "kind": "eq.user", "order": "version.desc", "limit": "1", "select": "body,version,language"}) or [None])[0]
                 if not row or not row["body"].strip():
@@ -131,7 +153,7 @@ def run_job(job_id: str, db: Backend, expected_mode: str, provider: AceStepProvi
                 lyrics_version = row["version"]
                 stage("GENERATING_AI_VOCALS")
                 prov = provider or AceStepProvider()
-                res_b = mode_b.run(src, row["body"], style, prov, params.get("voice", "soft"), row.get("language") or "hi", float(params.get("strength", 0.8)), Path(tmp), params.get("seed"))
+                res_b = mode_b.run(src, row["body"], style, prov, params.get("voice", "soft"), row.get("language") or "hi", float(params.get("strength", 0.8)), Path(tmp), params.get("seed"), tuple(params["instruments"]) if params.get("instruments") else None, params.get("steps"))
                 stage("VALIDATING")
                 quality = validate.check_output(res_b.audio)
                 audio, ai, model = res_b.audio, True, f"{res_b.report['provider']}:{res_b.report['model']}"

@@ -1,0 +1,21 @@
+{
+ "osm_pbf:node/7386313578": "Warkhera: claims are about Ar-khera (different name); point lies far west of the Mathura villages Growse describes",
+ "osm_pbf:node/8209419992": "Chaumunha: claim places Cauma on the Mathura-Delhi highway ~8 miles from Mathura; point is ~50 km north-east",
+ "osm_pbf:node/8357032709": "Abhaipur: claims put Abhay-pura in Mat and Sa'dabad parganas (east of the Yamuna); point is at 77.14 E, far west",
+ "osm_pbf:node/8892652883": "Rajpur: claims put Raj-pur next to Brinda-ban; point is ~47 km north of Vrindavan",
+ "BRJ-01285": "Radha Govind Temple (Govardhan): the only claim (vmp_4:111) is about the Radha-Govinda temple in Jaipur",
+ "osm_pbf:node/6359401718": "Dabhara: claim puts Dabhararo two miles south of Varsana; point is ~30 km south-west",
+ "osm_pbf:node/6359401719": "Poonchhri: claim is Puchhri at the tail of Giriraj (Punchhari ~77.43 E per pack points); point is ~25 km west",
+ "osm_pbf:node/6376745134": "Mohanpur: claim concerns Aurangabad (also called Mohanpur); identity of this hamlet with it is not shown",
+ "osm_pbf:node/7386317898": "Dheemri: claim is a Gujar village in Mathura district bought by Lala Babu; point at 77.09 E appears outside the district",
+ "osm_pbf:node/7391442445": "Bela: Bel-ban claim; match of this far-western village (77.10 E) with Bel-ban is doubtful",
+ "osm_pbf:node/7391488465": "Barada: claim places Bara at the north-east corner of Vraja in Aligarh district; point is in the far south-west",
+ "osm_pbf:node/7391488466": "Pisai: claim puts Pisai 1.5 miles north of Karehla (near Kaman/Barsana); point is ~35 km south",
+ "osm_pbf:node/8355197157": "Tamrauli: claim is about Tarauli (different name), one mile east of Barauli; Barauli's pack point is ~37 km away",
+ "osm_pbf:node/8355660411": "Mukandpura: claim is Mukund-pur (Mathura district list); point lies in the Deeg area and names differ",
+ "osm_pbf:node/8355934352": "Malipura: claim is Mallpura, a suburb of Mathura; point is ~30 km west of Mathura",
+ "osm_pbf:node/8365250715": "Karanpura: claim is about Karnaul (different name); point lies far south-west",
+ "osm_pbf:node/8892081137": "Bhanera: claim is Banera of the Chhata-pargana Gauruas; point lies east of the Yamuna",
+ "osm_pbf:node/8892081213": "Jatwar: claim is Jatwari in Chhata pargana; point lies east of the Yamuna and name differs",
+ "osm_pbf:node/8892652910": "Sujanpur: claim is about Sujauli (different name)"
+}

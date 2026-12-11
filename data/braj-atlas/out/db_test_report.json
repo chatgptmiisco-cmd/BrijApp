@@ -1,0 +1,213 @@
+{
+ "database": "PostgreSQL 16.16 + PostGIS 3.4.2 (WSL Ubuntu 24.04, local only)",
+ "places": 2171,
+ "source_records": 11079,
+ "pass": 34,
+ "fail": 0,
+ "tests": [
+  {
+   "test": "migration applies cleanly on PostgreSQL 16 + PostGIS",
+   "result": "PASS",
+   "detail": "stubs + proposed migration executed without error"
+  },
+  {
+   "test": "atlas schema tables created",
+   "result": "PASS",
+   "detail": "26 base tables (26 declared)"
+  },
+  {
+   "test": "source records loaded (raw payload preserved)",
+   "result": "PASS",
+   "detail": "11079 source_records (OSM Overpass copies keyed 'overpass:' to coexist with PBF ids)"
+  },
+  {
+   "test": "places loaded incl. places WITHOUT coordinates",
+   "result": "PASS",
+   "detail": "1901 located + 270 documented-without-coordinates = 2171"
+  },
+  {
+   "test": "null centroid allowed (documented place awaiting geolocation)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "geometry column types/SRID",
+   "result": "PASS",
+   "detail": [
+    [
+     "geographic_boundaries",
+     "MULTIPOLYGON",
+     4326
+    ],
+    [
+     "parikrama_routes",
+     "MULTILINESTRING",
+     4326
+    ],
+    [
+     "place_geometries",
+     "GEOMETRY",
+     4326
+    ],
+    [
+     "places",
+     "POINT",
+     4326
+    ],
+    [
+     "source_records",
+     "GEOMETRY",
+     4326
+    ]
+   ]
+  },
+  {
+   "test": "GiST spatial indexes present",
+   "result": "PASS",
+   "detail": [
+    "source_records_geom_gix",
+    "geographic_boundaries_gix",
+    "places_centroid_gix",
+    "places_centroid_geog_gix",
+    "place_geometries_gix"
+   ]
+  },
+  {
+   "test": "nearby query can use geography GiST index",
+   "result": "PASS",
+   "detail": "Index Scan using places_centroid_geog_gix on places  (cost=0.27..20.79 rows=1 width=393)   Index Cond: ((centroid)::geog"
+  },
+  {
+   "test": "nearby_places returns ordered results within radius",
+   "result": "PASS",
+   "detail": "200 places within 3 km; 0.0-2178.5 m"
+  },
+  {
+   "test": "category filter in nearby_places",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "multilingual (Devanagari) names stored and searchable",
+   "result": "PASS",
+   "detail": "82 Devanagari names, e.g. प्रिया कुण्ड"
+  },
+  {
+   "test": "multiple source records per canonical place",
+   "result": "PASS",
+   "detail": "46 places with >=2 source records; max ('brj-00623', 3)"
+  },
+  {
+   "test": "field-level verification: location verified, darshan_timings absent (unknown stays unknown)",
+   "result": "PASS",
+   "detail": {
+    "location": "cross_source_corroborated"
+   }
+  },
+  {
+   "test": "reject field_verified without reviewer/date/evidence",
+   "result": "PASS",
+   "detail": "ERROR:  new row for relation \"verifications\" violates check constraint \"verifications_check\""
+  },
+  {
+   "test": "reject unknown verification status",
+   "result": "PASS",
+   "detail": "ERROR:  new row for relation \"verifications\" violates check constraint \"verifications_status_check\""
+  },
+  {
+   "test": "reject scriptural claim without a religious_reference",
+   "result": "PASS",
+   "detail": "ERROR:  new row for relation \"historical_claims\" violates check constraint \"historical_claims_check\""
+  },
+  {
+   "test": "reject AI-generated media",
+   "result": "PASS",
+   "detail": "ERROR:  new row for relation \"place_media\" violates check constraint \"place_media_is_ai_generated_check\""
+  },
+  {
+   "test": "reject published place without published_at",
+   "result": "PASS",
+   "detail": "ERROR:  new row for relation \"places\" violates check constraint \"places_check\""
+  },
+  {
+   "test": "reject out-of-range centroid",
+   "result": "PASS",
+   "detail": "ERROR:  new row for relation \"places\" violates check constraint \"places_centroid_check\""
+  },
+  {
+   "test": "reject a Point in the route geometry column (type enforcement)",
+   "result": "PASS",
+   "detail": "ERROR:  Geometry type (Point) does not match column type (MultiLineString)"
+  },
+  {
+   "test": "accept field_verified WITH reviewer + date + evidence (rolled back; no real field verification exists)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "duplicate merge is reversible and audited",
+   "result": "PASS",
+   "detail": "history=['merge', 'unmerge']; source links kept while merged=1"
+  },
+  {
+   "test": "reject merging a place into itself",
+   "result": "PASS",
+   "detail": "ERROR:  cannot merge a place into itself"
+  },
+  {
+   "test": "real OSM route geometry stored as MultiLineString; length plausible vs Mathura NIC 21 km",
+   "result": "PASS",
+   "detail": "20.56 km (NIC states 21 km)"
+  },
+  {
+   "test": "route stop references a canonical place",
+   "result": "PASS",
+   "detail": "Kusum Sarovar"
+  },
+  {
+   "test": "RLS+licence gate: anon sees published OSM-sourced place",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "RLS+licence gate: anon does NOT see published place whose only source is UPBTVP (permission pending)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "RLS+licence gate: anon sees mixed place (has a public-redistributable source)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "RLS: anon sees only published places",
+   "result": "PASS",
+   "detail": "2 visible of 2171"
+  },
+  {
+   "test": "anon cannot read raw source_records",
+   "result": "PASS",
+   "detail": "ERROR:  permission denied for table source_records"
+  },
+  {
+   "test": "anon cannot write places",
+   "result": "PASS",
+   "detail": "ERROR:  permission denied for table places"
+  },
+  {
+   "test": "authenticated user can submit a pending contribution",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "contribution cannot self-approve (must be pending)",
+   "result": "PASS",
+   "detail": "ERROR:  new row violates row-level security policy for table \"community_contribu"
+  },
+  {
+   "test": "data quality issues recorded for source coordinate defects",
+   "result": "PASS",
+   "detail": "127 rows"
+  }
+ ]
+}

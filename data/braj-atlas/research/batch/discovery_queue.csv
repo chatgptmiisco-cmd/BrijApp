@@ -1,0 +1,1283 @@
+place_printed,settlement,kind,n_claims,claim_ids
+Seth's temple (Rang Ji),Brinda-ban,temple,14,growse_4:138;growse_4:139;growse_4:140;growse_4:141;growse_4:142;growse_4:143;growse_4:144;growse_4:145;growse_4:146;growse_4:147;growse_4:148;growse_4:199;growse_4:221;growse_4:229
+Jamalpur mound,Mathura,monument,12,growse_2:235;growse_2:236;growse_2:238;growse_2:239;growse_2:240;growse_2:243;growse_2:244;growse_2:252;growse_2:258;growse_2:259;growse_2:260;growse_2:261
+Kesava Deva temple,Mathura,temple,11,growse_2:313;growse_2:314;growse_2:315;growse_2:316;growse_2:317;growse_2:318;growse_2:320;growse_2:368;growse_3:19;growse_3:72;growse_3:152
+Akrura-ghata,Akrura-gaon,ghat,11,vmp_3:231;vmp_3:232;vmp_3:233;vmp_3:234;vmp_3:235;vmp_3:236;vmp_3:237;vmp_3:238;vmp_3:239;vmp_3:240;vmp_3:241
+Dotana,Dotana,village,9,growse_1:76;growse_5:263;growse_5:413;growse_5:415;growse_5:416;growse_5:417;growse_5:418;growse_5:419;growse_5:420
+Braj-mandal,Braj,route,9,growse_2:6;growse_2:8;growse_2:26;growse_2:54;growse_2:55;growse_2:56;growse_2:58;growse_2:208;growse_2:222
+Chhatthi Palna,Maha-ban,monument,9,growse_4:355;growse_4:356;growse_4:357;growse_4:358;growse_4:359;growse_4:360;growse_4:361;growse_4:362;growse_4:363
+Baladeva temple,Baladeva,temple,9,growse_5:12;growse_5:13;growse_5:14;growse_5:15;growse_5:16;growse_5:20;growse_5:21;growse_5:22;growse_5:24
+Sa'dabad,Sa'dabad,town,8,growse_1:2;growse_1:10;growse_1:50;growse_1:101;growse_5:293;growse_6:139;growse_6:144;growse_6:148
+Rama-ghata,Obe,ghat,7,vmp_3:3;vmp_3:4;vmp_3:5;vmp_3:6;vmp_3:7;vmp_3:8;vmp_3:86
+Noh-jhil,Noh-jhil,town,6,growse_1:9;growse_5:312;growse_5:313;growse_5:314;growse_5:315;growse_6:104
+Kosi pargana,Kosi,other,6,growse_1:151;growse_5:357;growse_5:358;growse_5:359;growse_5:368;growse_5:429
+Aksayavata,Kasrata,tree,6,vmp_3:24;vmp_3:25;vmp_3:26;vmp_3:27;vmp_3:29;vmp_3:30
+Durvasa Asrama,,ashram,6,vmp_3:143;vmp_3:144;vmp_3:145;vmp_3:146;vmp_3:147;vmp_3:163
+Pisaya,Pisaya,van,5,growse_2:119;growse_5:343;growse_5:344;growse_5:345;growse_6:170
+Loha-ban,Loha-ban,van,5,growse_2:156;growse_2:206;growse_5:272;growse_5:273;growse_5:274
+Viharavana,,van,5,vmp_1:248;vmp_3:19;vmp_3:20;vmp_3:21;vmp_3:22
+Dharma-kunda (Kamyavana),Kama,kund,5,vmp_1:503;vmp_1:518;vmp_1:519;vmp_1:520;vmp_1:521
+Vatsavana,Basai-gaon,van,5,vmp_3:46;vmp_3:47;vmp_3:48;vmp_3:49;vmp_3:89
+Sri Govindadeva Temple,Vrindavana,temple,5,vmp_4:108;vmp_4:109;vmp_4:110;vmp_4:112;vmp_4:268
+Chaumuha sarae,Chaumuha,monument,4,growse_1:80;growse_1:82;growse_6:7;growse_6:8
+Nari-semri,Nari-semri,village,4,growse_2:138;growse_2:139;growse_2:142;growse_2:144
+Bathen,Bathen,village,4,growse_2:218;growse_2:219;growse_2:221;growse_5:320
+Ras Mandal,Brinda-ban,other,4,growse_4:184;growse_4:187;growse_4:216;growse_4:288
+Gokul-nath temple,Jatipura,temple,4,growse_5:46;growse_5:47;growse_5:48;growse_5:49
+Ayra-khera,Ayra-khera,village,4,growse_6:120;growse_6:121;growse_6:123;growse_6:124
+Dhruva-tirtha,Mathura,ghat,4,vmp_1:88;vmp_1:89;vmp_1:90;vmp_1:174
+Koti-tirtha,Mathura,ghat,4,vmp_1:93;vmp_1:110;vmp_1:177;vmp_1:190
+Jnana-vapi,Mathura,kund,4,vmp_1:136;vmp_1:137;vmp_1:138;vmp_1:139
+Raghunatha dasa Gosvami's bhajana-kuti,Radha-kunda,ashram,4,vmp_1:301;vmp_1:311;vmp_1:314;vmp_1:315
+Sesasai,Sesasai,village,4,vmp_2:315;vmp_2:316;vmp_2:317;vmp_2:318
+Bhadravana,,van,4,vmp_3:90;vmp_3:91;vmp_3:92;vmp_3:93
+Sri Rupa-Sanatana Gaudiya Matha,Vrindavana,ashram,4,vmp_4:40;vmp_4:41;vmp_4:42;vmp_4:188
+Imlitala,Vrindavana,tree,4,vmp_4:43;vmp_4:44;vmp_4:45;vmp_4:48
+Sringaravata,Vrindavana,tree,4,vmp_4:53;vmp_4:54;vmp_4:55;vmp_4:263
+Bharat-pur,Bharat-pur,town,3,growse_1:114;growse_1:115;growse_1:136
+Bhadra-ban,Mat,van,3,growse_1:183;growse_1:184;growse_2:148
+Chain Ghat,Brinda-ban,ghat,3,growse_1:189;growse_1:195;growse_4:217
+Kubja's well,Mathura,other,3,growse_1:197;growse_2:340;growse_2:341
+Tal-ban,Tal-ban,van,3,growse_2:1;growse_2:2;growse_2:187
+Bathan,Bathan,village,3,growse_2:51;growse_5:395;growse_5:396
+Ban-jatra,Braj,route,3,growse_2:61;growse_2:62;growse_2:175
+Chatur-bhuj temple,Paitha,temple,3,growse_2:93;growse_5:250;growse_5:251
+Phalen,Phalen,village,3,growse_2:212;growse_2:214;growse_5:349
+Maha Vidya Devi temple,Mathura,temple,3,growse_2:354;growse_2:355;growse_2:356
+Shaikh Ghat,Mathura,ghat,3,growse_2:403;growse_2:404;growse_2:405
+Garur Gobind shrine,Chhatikra,temple,3,growse_3:139;growse_3:140;growse_3:141
+Temple of Bhat-rond,Akrur,temple,3,growse_3:161;growse_3:162;growse_3:163
+Nidh-ban,Brinda-ban,van,3,growse_3:230;growse_3:231;growse_4:272
+Bhim's Chhattri,Brinda-ban,monument,3,growse_4:43;growse_4:44;growse_4:45
+Radha Bagh,Brinda-ban,upvan,3,growse_4:54;growse_4:56;growse_4:319
+Praskandan Ghat,Brinda-ban,ghat,3,growse_4:66;growse_4:68;growse_4:235
+Chinta-haran ghat,Maha-ban,ghat,3,growse_4:398;growse_4:399;growse_4:400
+Koila Sarae,Koila,monument,3,growse_4:406;growse_4:407;growse_4:408
+Giri-raj parikrama,Gobardhan,route,3,growse_5:53;growse_5:54;growse_5:55
+Aurangabad,Aurangabad,town,3,growse_6:68;growse_6:69;growse_6:71
+Dargah of Makhdum Shah Hasan Ghori,Noh-jhil,other,3,growse_6:107;growse_6:108;growse_6:110
+Brahma-parvata,Varsana,hill,3,vmp_1:41;vmp_2:84;vmp_2:86
+Risi-tirtha,Mathura,ghat,3,vmp_1:91;vmp_1:175;vmp_1:192
+Bodhi-tirtha,Mathura,ghat,3,vmp_1:94;vmp_1:95;vmp_1:178
+Nava-tirtha,Mathura,ghat,3,vmp_1:96;vmp_1:179;vmp_1:193
+Sarasvati-patana-tirtha,Mathura,ghat,3,vmp_1:104;vmp_1:105;vmp_1:186
+Sri Kesavaji Gaudiya Matha,Mathura,ashram,3,vmp_1:129;vmp_1:130;vmp_1:131
+Paitha-grama,Paitha,village,3,vmp_1:424;vmp_1:425;vmp_1:426
+Sri Vrinda-devi and Sri Govindadeva temple,Kama,temple,3,vmp_1:513;vmp_1:514;vmp_1:515
+Uddhava-kyari (Visakha-kunja),Nandagaon,other,3,vmp_2:222;vmp_2:223;vmp_2:224
+Ranavadi,Ranavadi,village,3,vmp_2:289;vmp_2:290;vmp_2:291
+Cira-ghata,Siyaro,ghat,3,vmp_3:37;vmp_3:38;vmp_3:88
+Venu-kupa,Bhandiravana,other,3,vmp_3:104;vmp_3:105;vmp_3:106
+Ayore-grama,Alipura,village,3,vmp_3:148;vmp_3:149;vmp_3:150
+Sri Sanatana Gosvami's place of bhajana,Gokula,other,3,vmp_3:190;vmp_3:191;vmp_3:230
+Bhojana-sthala,Bhatrola-gaon,other,3,vmp_3:244;vmp_3:245;vmp_3:246
+Sonaraka,Vrindavana,other,3,vmp_4:14;vmp_4:15;vmp_4:16
+Keli-kadamba tree (Kaliya-hrada),Vrindavana,tree,3,vmp_4:19;vmp_4:201;vmp_4:265
+Advaitavata,Vrindavana,tree,3,vmp_4:26;vmp_4:27;vmp_4:262
+Jhadu-mandala,Vrindavana,other,3,vmp_4:50;vmp_4:51;vmp_4:52
+Cira-ghata,Vrindavana,ghat,3,vmp_4:57;vmp_4:58;vmp_4:228
+Dhira-samira,Vrindavana,upvan,3,vmp_4:70;vmp_4:71;vmp_4:74
+Bankhandi Mahadeva,Vrindavana,temple,3,vmp_4:182;vmp_4:183;vmp_4:261
+Sri Radha-Vinoda Jamai Thakura (Tadasa-vala Temple),Vrindavana,temple,3,vmp_4:185;vmp_4:186;vmp_4:187
+Srila Bilvamangala's place of bhajana,Vrindavana,other,3,vmp_4:202;vmp_4:203;vmp_4:204
+Delhi road,Mathura,route,2,growse_1:71;growse_1:72
+Badan Sinh's mansion,Sahar,monument,2,growse_1:109;growse_1:110
+Braj,Braj,other,2,growse_1:159;growse_2:35
+Jog Ghat,Mathura,ghat,2,growse_1:168;growse_2:391
+Chir Ghat,Siyara,ghat,2,growse_1:188;growse_5:352
+Barsana hill,Barsana,hill,2,growse_2:7;growse_6:167
+Five-headed Naga at Jait,Jait,monument,2,growse_2:21;growse_2:22
+Radha Raman temple,Sanket,temple,2,growse_2:36;growse_2:37
+Doman-ban,Nand-ganw,van,2,growse_2:45;growse_2:46
+Sita Ram temple,Bathi,temple,2,growse_2:78;growse_2:79
+Paitha,Paitha,village,2,growse_2:92;growse_5:252
+Kot-ban,Kot-ban,van,2,growse_2:126;growse_5:397
+Akrur,Akrur,village,2,growse_2:136;growse_4:183
+Bhatrond,Bhatrond,temple,2,growse_2:137;growse_2:145
+Devi temple,Nari-semri,temple,2,growse_2:140;growse_2:141
+Larli Ji temple,Raval,temple,2,growse_2:172;growse_2:173
+Bhadra-ban,Bhadra-ban,van,2,growse_2:192;growse_3:181
+Circular Road mound,Mathura,monument,2,growse_2:254;growse_2:255
+Chaupal near Balbhadra Kund,Mathura,monument,2,growse_2:279;growse_2:280
+Chauwara mounds,Mathura,monument,2,growse_2:292;growse_2:293
+Kans ka Tila,Mathura,hill,2,growse_2:300;growse_2:301
+Kesava Deva temple (modern),Mathura,temple,2,growse_2:325;growse_2:326
+Gokarnesvar,Mathura,temple,2,growse_2:347;growse_2:348
+Gargi Sargi,Mathura,temple,2,growse_2:349;growse_2:350
+Sarasvati-kund,Mathura,kund,2,growse_2:352;growse_2:353
+Kans Khar,Mathura,river,2,growse_2:384;growse_2:385
+Dasasvamedh Ghat,Mathura,ghat,2,growse_2:398;growse_3:121
+Dhara-patan Ghat,Mathura,ghat,2,growse_2:407;growse_2:408
+Dhruva Ghat,Mathura,ghat,2,growse_2:409;growse_3:87
+Tinduk Ghat,Mathura,ghat,2,growse_2:413;growse_5:324
+River-bank cenotaphs,Mathura,monument,2,growse_3:3;growse_3:4
+Main thoroughfares of Mathura,Mathura,route,2,growse_3:23;growse_3:25
+Kukargama,Kukargama,village,2,growse_3:49;growse_3:53
+Shrine of Kukar Devi,Kukargama,temple,2,growse_3:50;growse_3:51
+Dargah at Noh-jhil,Noh-jhil,monument,2,growse_3:61;growse_4:353
+Temple of Bhairav Nath,Mathura,temple,2,growse_3:99;growse_3:100
+Kewar-ban,Brinda-ban,van,2,growse_3:179;growse_3:180
+Temple of Ram Ji (Maluk Dasi house),Brinda-ban,temple,2,growse_4:3;growse_4:4
+Jau,Jau,village,2,growse_4:118;growse_5:339
+Ghera of Sawai Jay Sinh,Brinda-ban,monument,2,growse_4:158;growse_4:159
+Rani Lachhmi's kunj,Brinda-ban,monument,2,growse_4:164;growse_4:165
+Temple of Dhir Samir,Brinda-ban,temple,2,growse_4:168;growse_4:169
+Mauni Das ki tatti,Brinda-ban,other,2,growse_4:202;growse_4:316
+Chir Ghat,Brinda-ban,ghat,2,growse_4:256;growse_4:277
+Loi Bazar,Brinda-ban,other,2,growse_4:307;growse_4:321
+Bundele ka Bagh,Brinda-ban,other,2,growse_4:312;growse_4:320
+Putana khar,Maha-ban,other,2,growse_4:392;growse_4:393
+Dargah of Shah Gilan,Maha-ban,monument,2,growse_4:418;growse_4:419
+Tank of Seth Chunna,Gokul,kund,2,growse_4:426;growse_4:427
+Manasi Ganga,Gobardhan,kund,2,growse_5:61;growse_5:62
+Brahma-ka-pahar,Barsana,hill,2,growse_5:103;growse_5:132
+Bihari temple at Pan Sarovar,Nand-ganw,temple,2,growse_5:161;growse_5:162
+Naugama,Naugama,village,2,growse_5:233;growse_6:5
+Chamar-garhi,Chamar-garhi,village,2,growse_5:278;growse_5:361
+Mabhai,Kosi,kund,2,growse_5:385;growse_5:386
+Balbhadra-Kund,Bathan,kund,2,growse_5:399;growse_5:400
+Padar Ganga,Bathan,van,2,growse_5:401;growse_5:402
+Shah-pur,Shah-pur,village,2,growse_5:430;growse_5:431
+Radha Ballabh shrine site,Sahar,temple,2,growse_6:34;growse_6:35
+Bihari Ji temple,Sehi (Bachh-ban),temple,2,growse_6:39;growse_6:40
+Pargana Mat,Mat,other,2,growse_6:83;growse_6:85
+Noh-jhil fort,Noh-jhil,monument,2,growse_6:105;growse_6:106
+Bhadra Kali Mata terrace,Sahpau,temple,2,growse_6:152;growse_6:153
+Charan Pahar,Barsana,hill,2,growse_6:168;growse_6:169
+Visnu-parvata,Varsana,hill,2,vmp_1:3;vmp_1:40
+Vraja-mandala (borders),,other,2,vmp_1:6;vmp_1:7
+Sakhigiri-parvata,Uncagaon,hill,2,vmp_1:39;vmp_2:60
+Dhruva-ghata,Mathura,ghat,2,vmp_1:45;vmp_1:71
+Avimukta-tirtha,Mathura,ghat,2,vmp_1:77;vmp_1:167
+Guhya-tirtha,Mathura,ghat,2,vmp_1:78;vmp_1:168
+Kankhala-tirtha,Mathura,ghat,2,vmp_1:80;vmp_1:170
+Tinduka-tirtha,Mathura,ghat,2,vmp_1:82;vmp_1:171
+Vata-svami-tirtha,Mathura,ghat,2,vmp_1:87;vmp_1:173
+Moksa-tirtha,Mathura,ghat,2,vmp_1:92;vmp_1:176
+Dharapatana-tirtha,Mathura,ghat,2,vmp_1:99;vmp_1:181
+Naga-tirtha,Mathura,ghat,2,vmp_1:100;vmp_1:182
+Ghanta-bharanaka-tirtha,Mathura,ghat,2,vmp_1:101;vmp_1:183
+Brahma-tirtha,Mathura,ghat,2,vmp_1:102;vmp_1:184
+Dasasvamedha-tirtha,Mathura,ghat,2,vmp_1:108;vmp_1:188
+Vighna-raja-tirtha,Mathura,ghat,2,vmp_1:109;vmp_1:189
+Gokarna-tirtha,Mathura,ghat,2,vmp_1:111;vmp_1:191
+Ranga-bhumi,Mathura,other,2,vmp_1:124;vmp_1:126
+Kamsa-tila,Mathura,other,2,vmp_1:127;vmp_1:128
+Kumudini-kunda,Kumudavana,kund,2,vmp_1:215;vmp_1:216
+Datiha,Datiha,village,2,vmp_1:219;vmp_1:220
+Garuda-Govinda,Chattikara,temple,2,vmp_1:224;vmp_1:225
+Khecari-gaon,Khecari-gaon,village,2,vmp_1:229;vmp_1:230
+Sankarsana-kunda (Bahulavana),Bati,kund,2,vmp_1:238;vmp_1:239
+Lagmohana-kunda,Radha-kunda,kund,2,vmp_1:312;vmp_1:313
+Ratna-simhasana,Govardhana,other,2,vmp_1:384;vmp_1:385
+Palei,Palei,village,2,vmp_1:391;vmp_1:392
+Paranga-ghata,Govardhana,ghat,2,vmp_1:404;vmp_1:405
+Nima-gaon,Nima-gaon,village,2,vmp_1:459;vmp_1:460
+Kyon Nai,Konai,village,2,vmp_1:468;vmp_1:469
+Beheja,Beheja,village,2,vmp_1:474;vmp_1:475
+Sanara-sikhara,Khoha,hill,2,vmp_1:490;vmp_1:491
+Yasoda-kunda,Kamyavana,kund,2,vmp_2:5;vmp_2:6
+Gaya-kunda,Kamyavana,kund,2,vmp_2:7;vmp_2:8
+Narada-kunda,Kamyavana,kund,2,vmp_2:11;vmp_2:12
+Sri Prabodhananda Sarasvati's place of bhajana,Kamyavana,baithak,2,vmp_2:25;vmp_2:26
+Kadamba-khandi (Sunahara),Sunahara,upvan,2,vmp_2:54;vmp_2:55
+Dauji Temple (Uncagaon),Uncagaon,temple,2,vmp_2:67;vmp_2:68
+Lalita-sthala (Atora-parvata),Uncagaon,hill,2,vmp_2:72;vmp_2:73
+Mukta-kunda,Varsana,kund,2,vmp_2:94;vmp_2:117
+Ciksauli,Ciksauli,village,2,vmp_2:108;vmp_2:109
+Meherana-gaon,Meherana,village,2,vmp_2:136;vmp_2:138
+Bichora,Bichora,village,2,vmp_2:144;vmp_2:145
+Nanda-baithaka,Nandagaon,baithak,2,vmp_2:178;vmp_2:179
+Nanda-baga,Nandagaon,upvan,2,vmp_2:210;vmp_2:211
+Jogiya-sthala,Nandagaon,baithak,2,vmp_2:214;vmp_2:215
+Anjanauka,Anjanauka,village,2,vmp_2:263;vmp_2:264
+Umrao,Umrao,village,2,vmp_2:282;vmp_2:283
+Khadiravana (Khayaro),Khayaro,van,2,vmp_2:295;vmp_2:297
+Badi-baithana,Baithana,village,2,vmp_2:302;vmp_2:303
+[place continued from preceding page],,village,2,vmp_3:1;vmp_3:2
+Brahma-ghata,near Rama-ghata,ghat,2,vmp_3:11;vmp_3:12
+Kacchavana,near Rama-ghata,van,2,vmp_3:13;vmp_3:14
+Bhusanavana,near Kacchavana,van,2,vmp_3:15;vmp_3:16
+Gunjavana,near Bhusanavana,van,2,vmp_3:17;vmp_3:18
+Munjatavi,Agiyara,van,2,vmp_3:32;vmp_3:33
+Tapovana,,van,2,vmp_3:34;vmp_3:35
+Nanda-ghata,,ghat,2,vmp_3:40;vmp_3:41
+Jiva Gosvami's cave,Nanda-ghata,other,2,vmp_3:42;vmp_3:43
+Unai,Janai-gaon,village,2,vmp_3:54;vmp_3:55
+Parkhama,,village,2,vmp_3:57;vmp_3:58
+Seyano,Sihona,village,2,vmp_3:70;vmp_3:71
+Atasa,Atasa-gaon,village,2,vmp_3:75;vmp_3:76
+Devi-atasa,Devi-atasa,village,2,vmp_3:77;vmp_3:78
+Bhadra-sarovara,Bhadravana,kund,2,vmp_3:94;vmp_3:95
+Sri Baladeva temple (Bhandiravana),Bhandiravana,temple,2,vmp_3:107;vmp_3:108
+Chaheri-gaon,Bijauli,village,2,vmp_3:109;vmp_3:110
+Rasa-sthali Vamsivata,Bhandiravana,tree,2,vmp_3:111;vmp_3:112
+Temple of Sridama,Bhandiravana,temple,2,vmp_3:113;vmp_3:114
+Syama-talaiya,Bhandiravana,kund,2,vmp_3:115;vmp_3:116
+Krisna-kunda (Gangrali),Gangrali-gaon,kund,2,vmp_3:124;vmp_3:125
+Bandi-Anandi,Bandi-Anandi,village,2,vmp_3:154;vmp_3:155
+Putana-uddhara-sthala,Gokula,other,2,vmp_3:178;vmp_3:179
+Sakata-bhanjana-sthana,Gokula,other,2,vmp_3:180;vmp_3:181
+Trinavarta-badha-sthala,Gokula,other,2,vmp_3:182;vmp_3:229
+Devanagara,Devanagara,village,2,vmp_3:202;vmp_3:203
+Nanda-bhavana,Gokula,temple,2,vmp_3:208;vmp_3:228
+Yajna-sthala,near Akrura-ghata,other,2,vmp_3:242;vmp_3:243
+Bhagavati Yamuna,Vrindavana,river,2,vmp_4:11;vmp_4:12
+Kaliya-hrada,Vrindavana,ghat,2,vmp_4:17;vmp_4:18
+Kaliya-daha,Vrindavana,ghat,2,vmp_4:20;vmp_4:47
+Imlitala-ghata,Vrindavana,ghat,2,vmp_4:46;vmp_4:225
+Visakha-kunda,Vrindavana,kund,2,vmp_4:66;vmp_4:67
+Nidhuvana,Vrindavana,upvan,2,vmp_4:68;vmp_4:208
+Sri Gopala-guru Gosvami's place of bhajana,Vrindavana,other,2,vmp_4:75;vmp_4:76
+Venu-kupa,Vrindavana,other,2,vmp_4:93;vmp_4:253
+Sri Sanatana Gosvami's samadhi,Vrindavana,samadhi,2,vmp_4:123;vmp_4:239
+Sri Saksi-gopala Temple,Vrindavana,temple,2,vmp_4:150;vmp_4:151
+Bhramara-ghata,Vrindavana,ghat,2,vmp_4:157;vmp_4:229
+Atalavana,Vrindavana,upvan,2,vmp_4:192;vmp_4:193
+Kevarivana,Vrindavana,upvan,2,vmp_4:194;vmp_4:195
+Radha-kupa,Vrindavana,other,2,vmp_4:197;vmp_4:256
+Gopalavana,Vrindavana,upvan,2,vmp_4:205;vmp_4:206
+Radhavana,Vrindavana,upvan,2,vmp_4:209;vmp_4:210
+Papadavana,Vrindavana,upvan,2,vmp_4:214;vmp_4:215
+Kaliya-damana-ghata,Vrindavana,ghat,2,vmp_4:218;vmp_4:219
+Piloli,Kosi pargana,village,1,growse_1:19
+Ayra-khera,Maha-ban pargana,village,1,growse_1:21
+Madem villages,Maha-ban pargana,village,1,growse_1:22
+Noh,Noh-jhil,town,1,growse_1:23
+Chhata pargana,Chhata,other,1,growse_1:28
+Nari,Chhata pargana,village,1,growse_1:29
+Banera,Chhata pargana,village,1,growse_1:31
+"Jain temple, Ghiya mandi",Mathura,temple,1,growse_1:37
+"Jain temple, Chaubes' quarter",Mathura,temple,1,growse_1:38
+"Jain temple, Kosi",Kosi,temple,1,growse_1:39
+"Jain temple, Sahpau",Sahpau,temple,1,growse_1:40
+Shahpur,Shahpur,town,1,growse_1:41
+Seth's house,Mathura,other,1,growse_1:46
+Mathura bridge,Mathura,monument,1,growse_1:48
+"Gobind Sinh's house, Brinda-ban",Brinda-ban,other,1,growse_1:53
+Raja Hari Narayan Sinh's house,Brinda-ban,other,1,growse_1:54
+Chhata and Kosi parganas,Chhata,other,1,growse_1:55
+Sa'dabad estate,Sa'dabad,other,1,growse_1:56
+Nanau,Sa'dabad pargana,village,1,growse_1:57
+Chhava and Dauhai,Sa'dabad pargana,village,1,growse_1:58
+Bahardoi and Narayanpur,Sa'dabad pargana,village,1,growse_1:59
+Agra Canal,Western Mathura,route,1,growse_1:60
+"Mat branch, Ganges Canal",Noh-jhil / Mat,route,1,growse_1:61
+Mathura poorhouse,Mathura,other,1,growse_1:66
+Jait tank,Jait,kund,1,growse_1:67
+Jamalpur mounds,Mathura,monument,1,growse_1:69
+Mathura and Achnera Railway,Mathura,route,1,growse_1:70
+Jamal-pur sarae,Mathura,monument,1,growse_1:77
+Akbarpur bauli,Akbarpur,kund,1,growse_1:86
+Sahora,Maha-ban pargana,village,1,growse_1:99
+"Castle Hill, Kamar",Kamar,hill,1,growse_1:112
+Wayar,Wayar,town,1,growse_1:113
+Ratn Sinh's chhattri,Brinda-ban,samadhi,1,growse_1:119
+Battle of Dig,Dig,other,1,growse_1:132
+Cantonment Cemetery,Mathura,other,1,growse_1:133
+Bharat-pur fort,Bharat-pur,monument,1,growse_1:134
+Manasi Ganga chhattris,Gobardhan,samadhi,1,growse_1:135
+Dhadhu,Sa'dabad pargana,village,1,growse_1:137
+Mathura treasury and Court-house,Mathura,other,1,growse_1:140
+Burlton's tomb,Mathura,samadhi,1,growse_1:141
+Dudhadhari,Mathura,other,1,growse_1:145
+Court-house and district offices,Mathura,other,1,growse_1:152
+Mathura and Brinda-ban,Mathura,other,1,growse_1:157
+Uttaresvar Ghat,Gokul,ghat,1,growse_1:167
+Trinavart cell,Mahaban,temple,1,growse_1:170
+Jugal arjun ki thaur,Mahaban,tree,1,growse_1:171
+Mekh-ban,Mat,van,1,growse_1:185
+Akrur,between Mathura and Brinda-ban,village,1,growse_1:196
+Parvati pillar,Mathura,other,1,growse_1:198
+Rang-Bhumi,Mathura,other,1,growse_1:199
+"Mathura, Brinda-ban and Gobardhan",Braj,other,1,growse_2:9
+Rakhya at Kamar,Kamar,van,1,growse_2:11
+Rakhya and kadamb-khandi of Pisaya and Karahla,Pisaya / Karahla,van,1,growse_2:12
+Nand-Ghat,Bhau-ganw,ghat,1,growse_2:20
+Tank at Jait,Jait,kund,1,growse_2:23
+Pai-ban,Paiganw,van,1,growse_2:24
+Anjan pokhar,Ajnokh,kund,1,growse_2:28
+Houses of Jauhari Mall,Sanket,monument,1,growse_2:42
+Rundki jhundki pond,Nand-ganw,kund,1,growse_2:48
+Kamal-pur grove,Nand-ganw,van,1,growse_2:49
+Bal-bhadra kund,Bathan,kund,1,growse_2:52
+Ban-jatra,Mathura,route,1,growse_2:63
+Madhu-kund,Maholi,kund,1,growse_2:70
+Chatur-bhuj temple,Maholi,temple,1,growse_2:71
+Bahula Gae shrine,Bathi,temple,1,growse_2:76
+Fort at Bathi,Bathi,monument,1,growse_2:80
+Radha Krishan temple,Bathi,temple,1,growse_2:81
+Murli Manohar temple,Bathi,temple,1,growse_2:82
+Madhuri-kund,Gobardhan,kund,1,growse_2:88
+Mor-ban,Gobardhan,van,1,growse_2:89
+Mohesvar Mahadeva,Parsoli,temple,1,growse_2:95
+Moha-ban,Parsoli,van,1,growse_2:96
+Gobind Deva and Baladeva temples,Anyor,temple,1,growse_2:98
+Sundar-sila,Gobardhan,other,1,growse_2:101
+Luk-luk cave,Kam-ban,other,1,growse_2:104
+Aghasur's cave,Kam-ban,other,1,growse_2:105
+Baladeva temple,Uncha-ganw,temple,1,growse_2:106
+Pan-Sarovar,Nand-ganw,kund,1,growse_2:113
+Karhela-kund,Little Mama,kund,1,growse_2:115
+Pisaya,Pisaya,village,1,growse_2:118
+Kishori-kund,Pisaya,kund,1,growse_2:120
+Javak-ban,Jau,van,1,growse_2:122
+Kokila-ban,Bathan,van,1,growse_2:123
+Khel-ban,Shergarh,van,1,growse_2:129
+Bihar-ban,Pir-pur,van,1,growse_2:130
+Chirghat,Siyara,ghat,1,growse_2:131
+Nand-ghat,Bhay-ganw,ghat,1,growse_2:132
+Bhay-ganw,Bhay-ganw,village,1,growse_2:133
+Bachh-ban,Bachh-ban,van,1,growse_2:134
+Bhandir-ban,Mat,van,1,growse_2:149
+Dangoli,Dangoli,village,1,growse_2:150
+Man-sarovar wood,Pani-ganw,van,1,growse_2:154
+Piparauli,Piparauli,village,1,growse_2:155
+Gopinath temple,Loha-ban,temple,1,growse_2:157
+Lohasur Daitya figure,Loha-ban,monument,1,growse_2:158
+Gop kua,Loha-ban,other,1,growse_2:159
+Krishna-kund,Loha-ban,kund,1,growse_2:160
+Burhiya-ka-khera,Burhiya-ka-khera,village,1,growse_2:164
+Bandi-ganw,Bandi-ganw,village,1,growse_2:165
+Chinta-haran ghat,Hathaura,ghat,1,growse_2:167
+Four dwelling-places of Krishna and Radha,Braj,other,1,growse_2:177
+Vraja-bhakti-vilasa,Radha-kund,other,1,growse_2:178
+Vraja-bhakti-vilasa list of bans,Braj,route,1,growse_2:179
+Kumud-ban,Kumud-ban,van,1,growse_2:188
+Chhatra-ban,Chhatra-ban,van,1,growse_2:190
+Bel-ban,Bel-ban,van,1,growse_2:194
+Paramananda-ban,Paramananda-ban,van,1,growse_2:195
+Hasya-ban,Hasya-ban,van,1,growse_2:199
+Upahara-ban,Upahara-ban,van,1,growse_2:200
+Jahnu-ban,Jahnu-ban,van,1,growse_2:201
+Bhuvana-ban,Bhuvana-ban,van,1,growse_2:202
+Kam-ban (prati-ban),Kam-ban,van,1,growse_2:203
+Surabhi-ban,Gobardhan,van,1,growse_2:205
+Prahlad-kund,Phalen,kund,1,growse_2:213
+Stupas of Mathura (Fa Hian),Mathura,monument,1,growse_2:224
+Stupas of Mathura (Hwen Thsang),Mathura,monument,1,growse_2:226
+Monastery of Upagupta,Mathura,monument,1,growse_2:227
+Cave of Upagupta,Mathura,other,1,growse_2:228
+Monkey tank stupa,Mathura,monument,1,growse_2:229
+Wood of the four Buddhas,Mathura,van,1,growse_2:230
+Jamalpur mound (Collector's court-house site),Mathura,monument,1,growse_2:234
+Damdama,Mathura,monument,1,growse_2:242
+Ridge between Circular Road mound and Jamalpur,Mathura,other,1,growse_2:256
+Jail mound,Mathura,monument,1,growse_2:257
+Chhatri of Chaube Genda,Mathura,monument,1,growse_2:263
+Duvasa tila,Isapur,monument,1,growse_2:281
+Isapur and Mahaban heights,Isapur,other,1,growse_2:282
+Dhul kot,Mathura,hill,1,growse_2:285
+Gartesvar,Mathura,temple,1,growse_2:286
+Chauwara mounds tank,Mathura,kund,1,growse_2:294
+Mound between Kankali Tila and Chauwara,Mathura,monument,1,growse_2:295
+Mound at Makoli/Pali-khera boundary pillar,Mathura,monument,1,growse_2:296
+Village Devi at Dhan Sinh,Dhan Sinh,monument,1,growse_2:299
+Kailas and Mahal hills,Mathura,hill,1,growse_2:302
+Jaysinhpura khera,Mathura,hill,1,growse_2:306
+Katra,Mathura,monument,1,growse_2:319
+Mound behind Potara-kund,Mathura,monument,1,growse_2:331
+Shrines at Balbhadra Kund,Mathura,temple,1,growse_2:338
+Kazi's Bagh,Mathura,monument,1,growse_2:339
+Shahganj sarae,Mathura,monument,1,growse_2:342
+Chhattri in Muhammadan burial-ground,Mathura,monument,1,growse_2:343
+Sarasvati Sangam bridge,Mathura,monument,1,growse_2:344
+Mahadeva temple of Ajudhya Prasad,Mathura,temple,1,growse_2:345
+Sri Gopal's garden and ghat,Mathura,ghat,1,growse_2:346
+Ram Lila ground,Mathura,other,1,growse_2:351
+Jaysinh-pura Khera,Mathura,monument,1,growse_2:357
+Senapati's ghat,Mathura,ghat,1,growse_2:358
+Achalesvar,Mathura,temple,1,growse_2:364
+Dirgha Vishnu temple,Mathura,temple,1,growse_2:365
+House of Raja Patni Mall,Mathura,monument,1,growse_2:366
+Vira-bhadra shrine,Mathura,temple,1,growse_2:367
+Siva tal,Mathura,kund,1,growse_2:369
+Bankhandi Mahadeva,Mathura,temple,1,growse_2:370
+Bihari shrine mound,Mathura,monument,1,growse_2:371
+Manoharpur mosque,Manoharpur,monument,1,growse_2:372
+Katra-to-river road,Mathura,route,1,growse_2:374
+Square at river end,Mathura,monument,1,growse_2:375
+Pontoon bridge,Mathura,monument,1,growse_2:376
+Old hall of audience,Mathura,monument,1,growse_2:381
+Balabhadra Ghat,Mathura,ghat,1,growse_2:390
+Manasa Ghat,Mathura,ghat,1,growse_2:397
+Krishna-Ganga Ghat,Mathura,ghat,1,growse_2:401
+Kalinjaresvar,Mathura,temple,1,growse_2:402
+Ghantabharan Ghat,Mathura,ghat,1,growse_2:406
+Asikunda Ghat,Mathura,ghat,1,growse_2:414
+River-side street (ghats),Mathura,ghat,1,growse_3:5
+"House of Purushottam Lal, the Gokul Gosain",Mathura,other,1,growse_3:6
+Bengali ghat,Mathura,ghat,1,growse_3:7
+Sadr Bazar,Mathura,other,1,growse_3:8
+Jamuna bagh,Mathura,upvan,1,growse_3:9
+"Chhattri of Mani Ram, Jamuna bagh",Mathura,monument,1,growse_3:10
+Sutherland obelisk garden,Mathura,monument,1,growse_3:11
+Kushk Mahalla,Mathura,other,1,growse_3:18
+Sitala ghat,Mathura,hill,1,growse_3:24
+Chaube Ji ka Burj,Mathura,other,1,growse_3:26
+Temple near the turn to the Sati Burj,Mathura,temple,1,growse_3:27
+Palace of the Bharat-pur princes,Mathura,other,1,growse_3:31
+Mansion of Seth Lakhmi Chand,Mathura,other,1,growse_3:32
+Temple near the Chhata Bazar (Deva Chand Bohra),Mathura,temple,1,growse_3:33
+Mathura temples (general),Mathura,temple,1,growse_3:34
+City gates of Mathura,Mathura,other,1,growse_3:35
+Mathura city crafts,Mathura,other,1,growse_3:37
+Kans-ka-tila,Mathura,hill,1,growse_3:39
+Museum (Thornhill's Folly),Mathura,monument,1,growse_3:44
+Inscribed statue base (Huvishka year 50),Mathura,other,1,growse_3:45
+Old city wall site,Mathura,other,1,growse_3:46
+Tahsili gateway,Mathura,other,1,growse_3:47
+"Dog's grave, Kukargama",Kukargama,other,1,growse_3:52
+Kurha pond,Kukargama,kund,1,growse_3:54
+Jamalpur mounds,Mathura,other,1,growse_3:58
+Chhatthi Palna,Maha-ban,temple,1,growse_3:60
+Brinda-ban temples of Akbar's reign,Brinda-ban,temple,1,growse_3:62
+Ganga Mohan Kunj,Brinda-ban,temple,1,growse_3:64
+High Street temples,Mathura,temple,1,growse_3:67
+Public Garden,Mathura,upvan,1,growse_3:68
+City quarters (mahallas) of Mathura,Mathura,other,1,growse_3:73
+Krishan Ganga,Mathura,ghat,1,growse_3:75
+Hanuman tila,Mathura,hill,1,growse_3:77
+Asi-kunda Ghat,Mathura,ghat,1,growse_3:79
+Gosain Ghat,Mathura,ghat,1,growse_3:81
+Kampu Ghat,Mathura,ghat,1,growse_3:86
+Bal tila,Mathura,hill,1,growse_3:89
+Gata sram,Mathura,temple,1,growse_3:90
+Ratn kund,Mathura,kund,1,growse_3:91
+Nakarchi tila,Mathura,hill,1,growse_3:92
+Kans-khar,Mathura,other,1,growse_3:93
+Ramji-dwara,Mathura,temple,1,growse_3:94
+Dharmsala Raja Awa,Mathura,other,1,growse_3:95
+Temple of Radha Kishan,Mathura,temple,1,growse_3:96
+Temple of Bala Deva (Khans-khar Bazar),Mathura,temple,1,growse_3:98
+Temple of Gata-sram,Mathura,temple,1,growse_3:101
+House of Seth Lakhmi Chand,Mathura,other,1,growse_3:103
+Temple of Madan Mohan (Sami Ghat),Mathura,temple,1,growse_3:104
+Temple of Gobardhan Nath (Seth Babu),Mathura,temple,1,growse_3:105
+Temple of Bihari Ji (Sami Ghat),Mathura,temple,1,growse_3:106
+Temple of Gobind Deva (Nakarchi tila),Mathura,temple,1,growse_3:107
+Temple of Gopi-nath (Sami Ghat),Mathura,temple,1,growse_3:108
+Temple of Baladeva (near Hardinge Arch),Mathura,temple,1,growse_3:109
+Temple of Mohan Ji (Daukala Kunj),Mathura,temple,1,growse_3:110
+Temple of Madan Mohan (Asikunda Mahalla),Mathura,temple,1,growse_3:111
+Temple of Gobardhan Nath (Kans-khar),Mathura,temple,1,growse_3:112
+Temple of Dirgha Vishnu,Mathura,temple,1,growse_3:113
+Temple of Mahavidya Devi,Mathura,temple,1,growse_3:117
+Ram Ji Dwara,Mathura,temple,1,growse_3:118
+"Gor-para, Manik Chauk and Dwarakadhis temple",Mathura,other,1,growse_3:119
+Ban-bihar perambulation of Mathura,Mathura,route,1,growse_3:120
+Gokarnesvar hill,Mathura,hill,1,growse_3:122
+Mathura temples (Jal-jatra),Mathura,temple,1,growse_3:123
+Sarasvati kund,Mathura,kund,1,growse_3:126
+Gyan-bauli,Mathura,kund,1,growse_3:131
+"Madhu-ban, Tal-ban and Kumud-ban",Mathura,van,1,growse_3:135
+River-side ghats (Pairaki festival),Mathura,ghat,1,growse_3:136
+Gobind-kund,Chhatikra,kund,1,growse_3:142
+Plain near the temple of Mahavidya,Mathura,other,1,growse_3:144
+Street under the Jama Masjid,Mathura,other,1,growse_3:145
+Mathura temples,Mathura,temple,1,growse_3:146
+Brinda-ban gate,Mathura,other,1,growse_3:147
+Gopal Bagh,Mathura,upvan,1,growse_3:148
+Mathura-Brinda-ban high road,Mathura,route,1,growse_3:156
+Bridge on the Mathura-Brinda-ban road,Mathura,monument,1,growse_3:157
+Tank on the Mathura-Brinda-ban road,Mathura,kund,1,growse_3:158
+Garden of Seth Kushal,Brinda-ban,upvan,1,growse_3:159
+Baoli of Ahalya Bai,Brinda-ban,kund,1,growse_3:160
+Bhat-rond,Akrur,other,1,growse_3:164
+Gardens beyond Madan Mohan,Brinda-ban,upvan,1,growse_3:175
+Temple of Davanal Bihari,Brinda-ban,temple,1,growse_3:182
+Tehri Raja's garden,Brinda-ban,upvan,1,growse_3:183
+Nimbarak sect,Mathura,other,1,growse_3:192
+Sacred groves of the district,Mathura,van,1,growse_3:193
+Madhva temples,Brinda-ban,temple,1,growse_3:196
+Charthaval,Charthaval,village,1,growse_3:205
+Jugal ghat,Brinda-ban,ghat,1,growse_3:207
+Koliya ghat,Brinda-ban,ghat,1,growse_3:208
+Temple of Radha Mohan,Brinda-ban,temple,1,growse_3:209
+Monument of Hari Vans,Brinda-ban,samadhi,1,growse_3:212
+Samadhi of Vyas Ji,Brinda-ban,samadhi,1,growse_3:215
+Haridaspur,Haridaspur,village,1,growse_3:220
+Rajpur,Rajpur,village,1,growse_3:221
+Bhat-rond,Akrur,temple,1,growse_3:228
+Bihari ghat,Brinda-ban,ghat,1,growse_3:229
+Shrine of Brinda Devi,Brinda-ban,temple,1,growse_4:6
+Temple of Gopi-nath,Brinda-ban,temple,1,growse_4:13
+Patal Devi,Brinda-ban,temple,1,growse_4:31
+Temple of Ban Bihari,Brinda-ban,temple,1,growse_4:55
+Duhsasan hill,Brinda-ban,hill,1,growse_4:64
+Pasukandan Ghat,Brinda-ban,ghat,1,growse_4:65
+Madan Mohan (branch temple),Radha Kund,temple,1,growse_4:77
+Bam Tal,Sunrakh,kund,1,growse_4:81
+Seth's Garden,Brinda-ban,upvan,1,growse_4:89
+Five old temples of Brinda-ban,Brinda-ban,temple,1,growse_4:103
+Temple of Sringar Bat,Brinda-ban,temple,1,growse_4:105
+Lala Babu's rest-house,Brinda-ban,other,1,growse_4:114
+Braj pilgrimage villages,Mathura district,other,1,growse_4:117
+Garhi,Garhi,village,1,growse_4:123
+Kabi-pur,Kabi-pur,village,1,growse_4:127
+Pirpur,Pirpur,village,1,growse_4:128
+Gulalpur,Gulalpur,village,1,growse_4:129
+Chainar-garhi,Chainar-garhi,village,1,growse_4:130
+Dhimri,Dhimri,village,1,growse_4:131
+New temple of Radha Gopal (Braj Kishor's),Brinda-ban,temple,1,growse_4:153
+Brinda-ban ghats,Brinda-ban,ghat,1,growse_4:160
+Kadamb tree at Kali-mardan Ghat,Brinda-ban,tree,1,growse_4:162
+Rani Kishori's kunj,Brinda-ban,monument,1,growse_4:166
+Third Bharatpur kunj,Brinda-ban,monument,1,growse_4:167
+Ganga Mohan Kunj,Brinda-ban,monument,1,growse_4:170
+Mausoleum of Ratn Sinh,Brinda-ban,monument,1,growse_4:171
+Tahsili school,Brinda-ban,other,1,growse_4:173
+Dispensary,Brinda-ban,other,1,growse_4:174
+Taksal-wali Gali,Brinda-ban,other,1,growse_4:178
+Ban bihar ka parikrama,Brinda-ban,route,1,growse_4:186
+Tank behind the Seth's temple,Brinda-ban,kund,1,growse_4:189
+Sringar-bat,Brinda-ban,other,1,growse_4:200
+Bhat-rond,Brinda-ban,other,1,growse_4:215
+Man-sarovar,Man-sarovar,kund,1,growse_4:224
+Madan Ter Ghat,Brinda-ban,ghat,1,growse_4:230
+Ram-gol Ghat,Brinda-ban,ghat,1,growse_4:231
+Kali-daha Ghat,Brinda-ban,ghat,1,growse_4:232
+Gopal Ghat,Brinda-ban,ghat,1,growse_4:233
+Nabhawala Ghat,Brinda-ban,ghat,1,growse_4:234
+Suraj Ghat,Brinda-ban,ghat,1,growse_4:236
+Koriya Ghat,Brinda-ban,ghat,1,growse_4:237
+Jugal Ghat,Brinda-ban,ghat,1,growse_4:238
+Dhusar Ghat,Brinda-ban,ghat,1,growse_4:239
+Naya Ghat,Brinda-ban,ghat,1,growse_4:240
+Sriji Ghat,Brinda-ban,ghat,1,growse_4:241
+Bihar Ghat,Brinda-ban,ghat,1,growse_4:242
+Dhurawara Ghat,Brinda-ban,ghat,1,growse_4:243
+Nagari Das Ghat,Brinda-ban,ghat,1,growse_4:244
+Bhim Ghat,Brinda-ban,ghat,1,growse_4:245
+Andha Ghat,Brinda-ban,ghat,1,growse_4:246
+Tehriwara Ghat,Brinda-ban,ghat,1,growse_4:247
+Imla Ghat,Brinda-ban,ghat,1,growse_4:248
+Bardwan Ghat,Brinda-ban,ghat,1,growse_4:249
+Barwara Ghat,Brinda-ban,ghat,1,growse_4:250
+Ranawat Ghat,Brinda-ban,ghat,1,growse_4:251
+Singar Ghat,Brinda-ban,ghat,1,growse_4:252
+Ganga Mohan Ghat,Brinda-ban,ghat,1,growse_4:253
+Gobind Ghat,Brinda-ban,ghat,1,growse_4:254
+Himmat Bahadur's Ghat,Brinda-ban,ghat,1,growse_4:255
+Hanuman Ghat,Brinda-ban,ghat,1,growse_4:257
+Bhaunra Ghat,Brinda-ban,ghat,1,growse_4:258
+Kishor Rani's Ghat,Brinda-ban,ghat,1,growse_4:259
+Pandawara Ghat,Brinda-ban,ghat,1,growse_4:260
+Gopesvar Mahadeva,Brinda-ban,temple,1,growse_4:264
+Gopinath Bagh,Brinda-ban,other,1,growse_4:266
+Bazar Gopinath,Brinda-ban,other,1,growse_4:267
+Radha Nivas,Brinda-ban,other,1,growse_4:269
+Pathar-pura,Brinda-ban,other,1,growse_4:273
+Nagara Gopinath,Brinda-ban,other,1,growse_4:274
+Ghera Gopinath,Brinda-ban,other,1,growse_4:275
+Nagara Gopal,Brinda-ban,other,1,growse_4:276
+Mandi Darwaza,Brinda-ban,other,1,growse_4:278
+Ghera Gobind Ji,Brinda-ban,other,1,growse_4:279
+Nagara Gobind Ji,Brinda-ban,other,1,growse_4:280
+Gali Taksar,Brinda-ban,other,1,growse_4:281
+Ram Ji Dwara,Brinda-ban,other,1,growse_4:282
+Bazar Kanthiwara,Brinda-ban,other,1,growse_4:283
+Kunj Gali,Brinda-ban,other,1,growse_4:285
+Byas ka Ghera,Brinda-ban,other,1,growse_4:286
+Singar-bat,Brinda-ban,other,1,growse_4:287
+Kishor-pura,Brinda-ban,other,1,growse_4:289
+Dhobiwari Gali,Brinda-ban,other,1,growse_4:290
+Rangi Lal ki Gali,Brinda-ban,other,1,growse_4:291
+Sukhan Mata Gali,Brinda-ban,other,1,growse_4:292
+Purana Shahr,Brinda-ban,other,1,growse_4:293
+Lariawara Gali,Brinda-ban,other,1,growse_4:294
+Gabdua ki Gali,Brinda-ban,other,1,growse_4:295
+Gobardhan Darwaza,Brinda-ban,other,1,growse_4:296
+Ahir-para,Brinda-ban,other,1,growse_4:297
+Dusait,Brinda-ban,other,1,growse_4:298
+Mahalla Barwara,Brinda-ban,other,1,growse_4:299
+Ghera Madan Mohan,Brinda-ban,other,1,growse_4:300
+Bihari-pura,Brinda-ban,other,1,growse_4:301
+Purohit-wara,Brinda-ban,other,1,growse_4:302
+Mani-para,Brinda-ban,other,1,growse_4:303
+Gautam-para,Brinda-ban,other,1,growse_4:304
+Ath-khamba,Brinda-ban,other,1,growse_4:305
+Gobind bagh,Brinda-ban,other,1,growse_4:306
+Retiya Bazar,Brinda-ban,other,1,growse_4:308
+Ban-khandi Mahadeva,Brinda-ban,temple,1,growse_4:309
+Chhipi ki Gali,Brinda-ban,other,1,growse_4:310
+Raewari Gali,Brinda-ban,other,1,growse_4:311
+Mathura Darwaza,Brinda-ban,other,1,growse_4:313
+Ghera Sawai Jay Sinh,Brinda-ban,other,1,growse_4:314
+Dhir Samir,Brinda-ban,other,1,growse_4:315
+Gahvar-ban,Brinda-ban,van,1,growse_4:317
+Gobind kund,Brinda-ban,kund,1,growse_4:318
+Shrine of Trinavart,Maha-ban,temple,1,growse_4:335
+Shrine of Maha Mall Rae,Maha-ban,temple,1,growse_4:336
+Shrine of Rohini,Maha-ban,temple,1,growse_4:342
+Grave of Saiyid Yahya,Maha-ban,other,1,growse_4:345
+Yamal-arjuna,Maha-ban,tree,1,growse_4:372
+Nanda-kupa,Maha-ban,other,1,growse_4:373
+Chinta-harana,Maha-ban,ghat,1,growse_4:374
+Sarasvata kunda,Maha-ban,kund,1,growse_4:376
+Sarasvati sila,Maha-ban,other,1,growse_4:377
+Vishnu-kunda,Maha-ban,kund,1,growse_4:378
+Karna-kupa,Maha-ban,other,1,growse_4:379
+Krishna-kunda,Maha-ban,kund,1,growse_4:380
+Gopa-kupa,Maha-ban,other,1,growse_4:381
+Ramana-ramana-sthana,Maha-ban,other,1,growse_4:382
+Narada-sthana,Maha-ban,other,1,growse_4:383
+Putana-patana-sthana,Maha-ban,other,1,growse_4:384
+Trinavartta-patana,Maha-ban,other,1,growse_4:385
+Nanda-geha,Maha-ban,other,1,growse_4:387
+Mathuranathodbhava kshetra,Maha-ban,other,1,growse_4:389
+Janma-sthana of Shesha,Maha-ban,other,1,growse_4:390
+Khelan Ban,Maha-ban,van,1,growse_4:401
+Paras Pipar tree at Khelan Ban,Maha-ban,tree,1,growse_4:402
+Chhattris of Ali Khan's family,Maha-ban,monument,1,growse_4:404
+Mahadeva temple near Koila Sarae,Koila,temple,1,growse_4:409
+Maha-ban Parikrama,Maha-ban,route,1,growse_4:414
+Baladeva temple garden,Baladeva,upvan,1,growse_5:23
+Hans-ganj,Hans-ganj,village,1,growse_5:79
+Himmat Bahadur's ghat,Brinda-ban,ghat,1,growse_5:86
+Go-rochan,Gobardhan,kund,1,growse_5:88
+Dharm-rochan,Gobardhan,kund,1,growse_5:89
+Pap-mochan,Gobardhan,kund,1,growse_5:90
+Rin-mochan,Gobardhan,kund,1,growse_5:91
+Anupa,,other,1,growse_5:100
+Anarta,,other,1,growse_5:101
+Baladeva temple,Ucha-ganw,temple,1,growse_5:113
+Rup Ram's pavilion (police-station),Barsana,other,1,growse_5:116
+Rup Ram's cenotaphs,Barsana,samadhi,1,growse_5:118
+Rup-nagar,Rup-nagar,village,1,growse_5:122
+Chinta-Khori Kund,Khaira,kund,1,growse_5:139
+Manasa Devi temple,Nand-ganw,temple,1,growse_5:146
+Nar-sinha temple,Nand-ganw,temple,1,growse_5:147
+Gopi-nath temple,Nand-ganw,temple,1,growse_5:148
+Nritya-Gopal temple,Nand-ganw,temple,1,growse_5:149
+Giridhari temple,Nand-ganw,temple,1,growse_5:150
+Nanda-nandan temple,Nand-ganw,temple,1,growse_5:151
+Radha-Mohan temple,Nand-ganw,temple,1,growse_5:152
+Jasoda-nandan temple,Nand-ganw,temple,1,growse_5:153
+Four great lakes of Braj,,other,1,growse_5:158
+Udho ji ka kyar,Nand-ganw,van,1,growse_5:165
+Deva-pura,Deva-pura,village,1,growse_5:171
+Alha-pur,Alha-pur,village,1,growse_5:174
+A'zam-pur,A'zam-pur,village,1,growse_5:175
+Bakir-pur,Bakir-pur,village,1,growse_5:176
+Bija-pur,Bija-pur,village,1,growse_5:177
+Daum-pura,Daum-pura,village,1,growse_5:178
+Giridhar-pur,Giridhar-pur,village,1,growse_5:179
+Jay Sinh-pura,Jay Sinh-pura,village,1,growse_5:181
+Kesopur,Kesopur,village,1,growse_5:182
+Lalpur,Lalpur,village,1,growse_5:183
+Madho-pur,Madho-pur,village,1,growse_5:185
+Mukund-pur,Mukund-pur,village,1,growse_5:186
+Murshid-pur,Murshid-pur,village,1,growse_5:187
+Nabi-pur,Nabi-pur,village,1,growse_5:188
+Panna-pur,Panna-pur,village,1,growse_5:189
+Raj-pur,Raj-pur,village,1,growse_5:190
+Ram-pur,Ram-pur,village,1,growse_5:191
+Ramtal,Ram-pur,kund,1,growse_5:192
+Salim-pur,Salim-pur,village,1,growse_5:193
+Abhay-pura,Abhay-pura,village,1,growse_5:195
+Baikunth-pur,Baikunth-pur,village,1,growse_5:196
+Baland-pur,Baland-pur,village,1,growse_5:197
+Bali-pur,Bali-pur,village,1,growse_5:198
+Lal-pur (Mat),Lal-pur,village,1,growse_5:200
+Nanak-pur,Nanak-pur,village,1,growse_5:201
+Pati-pura,Pati-pura,village,1,growse_5:202
+Rae-pur,Rae-pur,village,1,growse_5:203
+Balaram-pur,Balaram-pur,village,1,growse_5:204
+Banarasi-pur,Banarasi-pur,village,1,growse_5:205
+Bichpuri,Bichpuri,village,1,growse_5:206
+'Isa-pur,'Isa-pur,village,1,growse_5:207
+Bagh-pur,Bagh-pur,village,1,growse_5:210
+Ghatam-pur,Ghatam-pur,village,1,growse_5:211
+Narayan-pur,Narayan-pur,village,1,growse_5:212
+Ram-pura,Ram-pura,village,1,growse_5:213
+Sala-pur,Sala-pur,village,1,growse_5:214
+Samad-pur,Samad-pur,village,1,growse_5:215
+Sithara-pur,Sithara-pur,village,1,growse_5:216
+Abhay-pura (Sa'dabad),Abhay-pura,village,1,growse_5:217
+Sanchi Devi temple,Sanchauli,temple,1,growse_5:219
+Sujauli,Sujauli,village,1,growse_5:220
+Taroli,Taroli,village,1,growse_5:222
+Karnaul,Karnaul,village,1,growse_5:223
+Tenti-ka-ganw,Tenti-ka-ganw,village,1,growse_5:234
+Nau-gama (Chhata),Nau-gama,village,1,growse_5:235
+Tasigau,Tasigau,village,1,growse_5:237
+Parasuram-kund,Parson,kund,1,growse_5:241
+Senwa,Senwa,village,1,growse_5:242
+Syamkund,Senwa,kund,1,growse_5:243
+Jaiswa,Jaiswa,village,1,growse_5:244
+Basaun,Basaun,village,1,growse_5:245
+Bhiun,Bhiun,village,1,growse_5:246
+Badon,Badon,village,1,growse_5:247
+Ohawa,Ohawa,village,1,growse_5:248
+Gendokhar-kund,Gindoi,kund,1,growse_5:257
+Gindoi,Gindoi,village,1,growse_5:258
+Acharya-kund,Mandoi,kund,1,growse_5:259
+Bahardoi,Bahardoi,village,1,growse_5:260
+Sihana,Sihana,village,1,growse_5:262
+Mirtana,Mirtana,village,1,growse_5:266
+Diwana,Diwana,village,1,growse_5:267
+Mai Mirza-pur,Mai Mirza-pur,village,1,growse_5:270
+Nagla Bali,Nagla Bali,village,1,growse_5:271
+Braj sacred woods and lakes,,other,1,growse_5:275
+Nilkanth-garhi,Nilkanth-garhi,village,1,growse_5:276
+Chinta-garhi,Chinta-garhi,village,1,growse_5:279
+Rustam-garhi,Rustam-garhi,village,1,growse_5:280
+Fath-garh,Fath-garh,village,1,growse_5:282
+Jat garhis,,village,1,growse_5:283
+Nainu-patti,Nainu-patti,village,1,growse_5:286
+Mangal-khoh,Mangal-khoh,village,1,growse_5:288
+A'zamabad Sarae,A'zamabad,monument,1,growse_5:290
+Jamal-pur Sarae,Jamal-pur,monument,1,growse_5:291
+A'zam-abad,A'zam-abad,village,1,growse_5:292
+Bhureka,Bhureka,village,1,growse_5:294
+Bhalai,Bhalai,village,1,growse_5:295
+Jonai,Jonai,village,1,growse_5:296
+Syamala Devi temple,Semri,temple,1,growse_5:297
+Bagharra,Bagharra,village,1,growse_5:298
+Ranera,Ranera,village,1,growse_5:300
+Rausanga,Rausanga,village,1,growse_5:310
+Harnaul,Harnaul,village,1,growse_5:311
+Chauki,Chauki,village,1,growse_5:317
+Braj,,other,1,growse_5:319
+Lohi,Lohi,village,1,growse_5:323
+Sakra-ban,Sakaraya,van,1,growse_5:325
+Koila jhil,Koila,river,1,growse_5:335
+Kukar-gama,Kukar-gama,village,1,growse_5:336
+Ainch,Ainch,village,1,growse_5:338
+Marna,Marna,village,1,growse_5:340
+Naugama (Chhata),Naugama,village,1,growse_5:347
+Lodhauli,Lodhauli,village,1,growse_5:348
+Prahlad kund,Phalen,kund,1,growse_5:350
+Siyara,Siyara,village,1,growse_5:351
+Parsua,Parsua,village,1,growse_5:353
+Chakresvar shrine,Sakitra,temple,1,growse_5:354
+Kalar sites,,other,1,growse_5:355
+Aira,Aira,village,1,growse_5:356
+Jatwari,Jatwari,village,1,growse_5:360
+Pakhar-pur,Pakhar-pur,village,1,growse_5:364
+Little Bathan,Bathan,village,1,growse_5:366
+Kosi pargana,Kosi,route,1,growse_5:369
+Kosi cattle market,Kosi,other,1,growse_5:372
+Maya-kund,Kosi,kund,1,growse_5:380
+Bisakha-kund,Kosi,kund,1,growse_5:381
+Baladeva Ganj,Kosi,other,1,growse_5:384
+"Jain temples, Kosi",Kosi,temple,1,growse_5:387
+Nem-nath temple,Kosi,temple,1,growse_5:388
+Kabir-ban,Bathan,van,1,growse_5:408
+Bichor hill,Bichor,hill,1,growse_5:412
+Dotana tank,Dotana,kund,1,growse_5:414
+Kamar rakhya,Kamar,van,1,growse_5:423
+"Bihari Ji temple, Kamar",Kamar,temple,1,growse_5:424
+Durvasas-kund,Kamar,kund,1,growse_5:425
+Madan Mohan temple,Kamar,temple,1,growse_5:428
+Pargana Chhata,Chhata,other,1,growse_6:2
+Tatar-pur,Tatar-pur,village,1,growse_6:4
+Akbar-pur,Akbar-pur,village,1,growse_6:11
+Chaumuha sculpture,Chaumuha,monument,1,growse_6:12
+Bihari Ji temple,Chaumuha,temple,1,growse_6:13
+Bihari-kund,Chaumuha,kund,1,growse_6:14
+Chhata sarae,Chhata,monument,1,growse_6:19
+Chhattra-ban,Chhata,van,1,growse_6:21
+Badan Singh's house and tank,Sahar,monument,1,growse_6:27
+Mahesar-kund,Sahar,kund,1,growse_6:30
+Manik-Das-wala-kund,Sahar,kund,1,growse_6:31
+Baladeva temple,Sahar,temple,1,growse_6:32
+Bachhal villages,Sehi,other,1,growse_6:37
+Ritharo,Sehi,kund,1,growse_6:42
+Bhabhardi,Sehi,kund,1,growse_6:43
+Indrauli,Sehi,other,1,growse_6:45
+Hanuman temple,Sehi,temple,1,growse_6:46
+Khumani's shrine,Sehi,other,1,growse_6:47
+Sehi mosque,Sehi,other,1,growse_6:48
+Sher-garh fort,Sher-garh,monument,1,growse_6:51
+Parsvanath temple,Sher-garh,temple,1,growse_6:53
+Pargana Mathura,Mathura,other,1,growse_6:54
+Kota,Kota,village,1,growse_6:56
+Agra Canal (Mathura pargana),Mathura,other,1,growse_6:57
+Baladeva temple,Aring,temple,1,growse_6:63
+Bihari Ji temple,Aring,temple,1,growse_6:64
+Pipalesvar Mahadeva temple,Aring,temple,1,growse_6:65
+Mathura-Aring-Gobardhan avenue,Aring,route,1,growse_6:67
+Aurangabad mosque,Aurangabad,other,1,growse_6:70
+Gunsara tank,Gunsara,kund,1,growse_6:79
+Gunsara garden,Gunsara,upvan,1,growse_6:80
+Mahadeva temple and tank,Sonkh,temple,1,growse_6:81
+Sonkh-Gobardhan avenue,Sonkh,route,1,growse_6:82
+Noh-jhil lake,Noh-jhil,other,1,growse_6:86
+Dhundal Nala,Noh-jhil,river,1,growse_6:87
+Musmina embankment,Musmina,other,1,growse_6:88
+Moti-jhil,Mat,other,1,growse_6:90
+"Bihari temple, Bhandir-ban",Chhahiri (Mat),temple,1,growse_6:96
+Sridama shrine,Chhahiri (Mat),temple,1,growse_6:97
+Radha Mohan shrine,Mat,temple,1,growse_6:98
+Gopal shrine,Mat,temple,1,growse_6:99
+Mahadeva shrine,Mat,temple,1,growse_6:100
+Noh-khera,Noh-khera (Jalesar),village,1,growse_6:109
+Noh-jhil bazar temples,Noh-jhil,temple,1,growse_6:111
+Surir temples,Surir,temple,1,growse_6:114
+Pargana Maha-ban,Maha-ban,other,1,growse_6:116
+Maha-ban river crossings,Maha-ban,route,1,growse_6:117
+Gokharauli,Gokharauli,village,1,growse_6:119
+Niwari (Nimwari),Lalpur (Ayra-khera),upvan,1,growse_6:122
+Bhura khera,Bhura,other,1,growse_6:125
+Ayra-khera circle,Ayra-khera,other,1,growse_6:126
+Ar-khera,Ar-khera,village,1,growse_6:127
+Barahi Devi mela,Ar-khera,other,1,growse_6:128
+Madem,Madem,village,1,growse_6:129
+Small-pox goddess shrine,Madem (Chhikara/Bansingha),temple,1,growse_6:130
+Raya fort,Raya,monument,1,growse_6:133
+Khema-ra,Raya,kund,1,growse_6:135
+Rawa,Raya,kund,1,growse_6:136
+Pargana Sa'dabad,Sa'dabad,other,1,growse_6:138
+Sa'dabad tahsili,Sa'dabad,monument,1,growse_6:140
+Sa'dabad temple,Sa'dabad,temple,1,growse_6:141
+Sa'dabad mosques,Sa'dabad,other,1,growse_6:142
+Bisawar and Kursanda,Sa'dabad,village,1,growse_6:143
+Mahadeva temples,Sa'dabad,temple,1,growse_6:145
+Hanuman temple,Sa'dabad,temple,1,growse_6:146
+Murli Manohar temple,Sa'dabad,temple,1,growse_6:147
+Sahpau,Sahpau,village,1,growse_6:149
+Nem-nath temple,Sahpau,temple,1,growse_6:150
+Sahpau fort site,Sahpau,monument,1,growse_6:151
+Sati memorial,Sahpau,monument,1,growse_6:154
+"Cantonment garden, Mathura",Mathura,upvan,1,growse_6:161
+Konai rakhya,Konai,van,1,growse_6:162
+Mathura-Delhi road avenue,Mathura,route,1,growse_6:163
+Naugama,Naugama (Chhata pargana),village,1,growse_6:164
+Chhonkar tree,Mathura district,tree,1,growse_6:166
+Laliyari trees,Barsana,tree,1,growse_6:171
+Khelan-ban,Maha-ban,van,1,growse_6:173
+Pilu woods,Chhata,van,1,growse_6:174
+Mathura-Brinda-ban route,Mathura,route,1,growse_6:178
+Varsana (mountain range),Varsana,hill,1,vmp_1:1
+Nandisvara Hill,Nandagrama,hill,1,vmp_1:4
+Bara,,village,1,vmp_1:8
+Batesvara,,village,1,vmp_1:10
+Hasyavana,,van,1,vmp_1:11
+Janhuvana,,van,1,vmp_1:12
+Parvatavana,,van,1,vmp_1:13
+Suryapattanavana,,van,1,vmp_1:14
+Setu-kandara-parvata,Adi-badri-narayana,hill,1,vmp_1:24
+Sangrasikara-parvata,Jhulana-sthana,hill,1,vmp_1:25
+Nila-parvata,Sanara-sikhara,hill,1,vmp_1:26
+Anandadri-parvata,Sanara-sikhara,hill,1,vmp_1:27
+Indrasena-parvata,Kamyavana,hill,1,vmp_1:30
+Vyomasura-gufa,Kamyavana,hill,1,vmp_1:31
+Visnu-cihna-pada-parvata,Kamyavana,hill,1,vmp_1:33
+Lukluki-kandara,Kamyavana,hill,1,vmp_1:34
+Bajani-sila,Kamyavana,other,1,vmp_1:35
+Suvarnacala,Sunahara-gaon,hill,1,vmp_1:36
+Carana-pahadi,Nandagaon,hill,1,vmp_1:37
+Atora-parvata,Uncagaon,hill,1,vmp_1:38
+Nandisvara,Nandagaon,hill,1,vmp_1:42
+Mathura (island in the Yamuna),Mathura,other,1,vmp_1:50
+Sri Krisna Janma-sthana,Mathura,temple,1,vmp_1:62
+Rajadhana,Rajadhana,village,1,vmp_1:63
+Adikesava Temple,"Mallapura, Mathura",temple,1,vmp_1:64
+Mallapura,Mathura,other,1,vmp_1:66
+Yamuna ghatas of Mathura,Mathura,ghat,1,vmp_1:76
+Bengali-ghata,Mathura,ghat,1,vmp_1:81
+Bali Maharaja and Vamanadeva temple (near Surya-tirtha),Mathura,temple,1,vmp_1:86
+Island near Krisna-ganga-ghata,Mathura,other,1,vmp_1:106
+Pipalesvara Mahadeva,Mathura,temple,1,vmp_1:113
+Veni-Madhava,Mathura,temple,1,vmp_1:114
+Ramesvara,Mathura,temple,1,vmp_1:115
+Dauji,Mathura,temple,1,vmp_1:116
+Madana-mohana,Mathura,temple,1,vmp_1:117
+Sapta-risi-tila,Mathura,other,1,vmp_1:119
+Bali Maharaja-tila,Mathura,other,1,vmp_1:120
+Akrura-bhavana,Mathura,other,1,vmp_1:121
+Kubja-kupa,Mathura,other,1,vmp_1:122
+Patala-devi,Mathura,temple,1,vmp_1:135
+Mahavidya-devi,Mathura,temple,1,vmp_1:141
+Sarasvati-kunda,Mathura,kund,1,vmp_1:142
+Camunda-devi,Mathura,temple,1,vmp_1:143
+Rajaka-badha-tila,Mathura,other,1,vmp_1:144
+Gokarna Mahadeva,Mathura,temple,1,vmp_1:145
+Nilakanthesvara Mahadeva,Mathura,temple,1,vmp_1:146
+Ghantakarna,Mathura,other,1,vmp_1:150
+Mukti-tirtha,Mathura,ghat,1,vmp_1:151
+Vaikuntha-ghata,Mathura,ghat,1,vmp_1:152
+Vasudeva-ghata,Mathura,ghat,1,vmp_1:154
+Gatasrama-Narayana Temple,Mathura,temple,1,vmp_1:156
+Carcika-devi,Mathura,temple,1,vmp_1:157
+Sapta-samudri-kupa,Mathura,other,1,vmp_1:158
+Siva-tala,Mathura,kund,1,vmp_1:159
+Dirgha-Visnu,Mathura,temple,1,vmp_1:160
+Mathura-devi,Mathura,temple,1,vmp_1:161
+Sri Padmanabha temple,"Caubeya-pada, Mathura",temple,1,vmp_1:162
+Varaha temples (Adi-varaha and Sveta-varaha),"Manika-choka, Mathura",temple,1,vmp_1:163
+Adi-varaha,Mathura,temple,1,vmp_1:164
+Samyamana-tirtha,Mathura,ghat,1,vmp_1:180
+Soma-tirtha,Mathura,ghat,1,vmp_1:185
+Adi-varahadeva,Mathura,temple,1,vmp_1:202
+Madhu-kunda,Maholi,kund,1,vmp_1:203
+Lavanasura's cave,Maholi,other,1,vmp_1:204
+Satrughna temple,Maholi,temple,1,vmp_1:205
+Dauji temple (Madhuvana),Maholi,temple,1,vmp_1:208
+Balabhadra-kunda (Talavana),Talavana,kund,1,vmp_1:213
+Gandharva-kunda,Ganesara-gaon,kund,1,vmp_1:228
+Sakna-gaon,Sakna-gaon,village,1,vmp_1:243
+Tarasa-kunda,Tosa-gaon,kund,1,vmp_1:245
+Jakhina-grama,Jakhina-grama,village,1,vmp_1:246
+Balabhadra-kunda (Jakhina-grama),Jakhina-grama,kund,1,vmp_1:247
+Vihara-kunda (Viharavana),Viharavana,kund,1,vmp_1:249
+Kadamba grove (Viharavana),Viharavana,tree,1,vmp_1:250
+Balabhadra-kunda (Basaunti),Basati,kund,1,vmp_1:254
+Madhuri-kunda,,kund,1,vmp_1:258
+Mayura-grama,Mayura-grama,village,1,vmp_1:259
+Mayura-kunda,Mayura-grama,kund,1,vmp_1:260
+Chakna-grama,Chakna-grama,village,1,vmp_1:261
+Tamala-tala,Radha-kunda,baithak,1,vmp_1:274
+Lalitanandada-kunja,Radha-kunda,other,1,vmp_1:280
+Visakhanandada-kunja,Radha-kunda,other,1,vmp_1:281
+Citranandada-kunja,Radha-kunda,other,1,vmp_1:282
+Indulekhanandada-kunja,Radha-kunda,other,1,vmp_1:283
+Campakalatanandada-kunja,Radha-kunda,other,1,vmp_1:284
+Rangadevi-sukhada-kunja,Radha-kunda,other,1,vmp_1:285
+Tungavidyanandada-kunja,Radha-kunda,other,1,vmp_1:286
+Sudevi-sukhada-kunja,Radha-kunda,other,1,vmp_1:287
+Anangamanjari-anandada-kunja,Radha-kunda,other,1,vmp_1:288
+Madhumangalanandada-kunja,Radha-kunda,other,1,vmp_1:290
+Ujjvalanandada-kunja,Radha-kunda,other,1,vmp_1:291
+Arjunanandada-kunja,Radha-kunda,other,1,vmp_1:292
+Gandharvanandada-kunja,Radha-kunda,other,1,vmp_1:293
+Vidagdhanandada-kunja,Radha-kunda,other,1,vmp_1:294
+Bhringanandada-kunja,Radha-kunda,other,1,vmp_1:295
+Kokilanandada-kunja,Radha-kunda,other,1,vmp_1:296
+Daksasanandananda-kunja,Radha-kunda,other,1,vmp_1:297
+Sangama (Yogapitha),Radha-kunda,other,1,vmp_1:298
+Jhulana-tala,Radha-kunda,other,1,vmp_1:300
+Ancient Sri Radha-Krisna temple,Radha-kunda,temple,1,vmp_1:302
+Sri Syamasundara temple,Radha-kunda,temple,1,vmp_1:303
+Srinivasa Acarya's place of bhajana,Radha-kunda,ashram,1,vmp_1:305
+Jahnava Thakurani's ghata and baithaka,Radha-kunda,baithak,1,vmp_1:306
+Sri Gopinatha temple,Radha-kunda,temple,1,vmp_1:307
+Sri Govindadeva temple,Radha-kunda,temple,1,vmp_1:309
+Gopala Bhatta Gosvami's bhajana-kuti,Radha-kunda,ashram,1,vmp_1:310
+"Samadhis of Raghunatha Bhatta, Raghunatha dasa and Krisnadasa Kaviraja",Radha-kunda,samadhi,1,vmp_1:316
+Visvanatha Cakravarti Thakura's bhajana-kuti,Radha-kunda,ashram,1,vmp_1:317
+Krisnadasa Kaviraja Gosvami's bhajana-kuti,Radha-kunda,ashram,1,vmp_1:318
+Sri Gadadhara-Caitanya temple,Radha-kunda,temple,1,vmp_1:319
+Gopi-kupa,Radha-kunda,other,1,vmp_1:321
+Jihva-sila,Radha-kunda,other,1,vmp_1:322
+Narahari Sarkara's kunja,Radha-kunda,other,1,vmp_1:324
+Sri Radha-Vinoda-bihariji and Sri Sitanatha temples,Radha-kunda,temple,1,vmp_1:326
+Samadhi of Sri Rajendra Gosvami,Radha-kunda,samadhi,1,vmp_1:327
+Sri Radha-Kunjabihari Gaudiya Matha,Radha-kunda,ashram,1,vmp_1:328
+Bhaktivinoda Thakura's bhajana-kuti,Radha-kunda,ashram,1,vmp_1:329
+Sivakhora,Radha-kunda,other,1,vmp_1:330
+Govinda-ghata,Radha-kunda,ghat,1,vmp_1:334
+Manasa-pavana-ghata,Radha-kunda,ghat,1,vmp_1:335
+Panca Pandava-ghata,Radha-kunda,ghat,1,vmp_1:336
+Chohara tree at Gadadhara-Caitanya temple,Radha-kunda,tree,1,vmp_1:337
+Madhumangala-ghata,Radha-kunda,ghat,1,vmp_1:338
+Jiva Gosvami-ghata,Radha-kunda,ghat,1,vmp_1:339
+Gaya-ghata,Radha-kunda,ghat,1,vmp_1:340
+Asta-sakhi-ghata,Radha-kunda,ghat,1,vmp_1:341
+Tamala-tala-ghata,Radha-kunda,ghat,1,vmp_1:342
+Vallabha-ghata,Radha-kunda,ghat,1,vmp_1:343
+Madana-mohana-ghata,Radha-kunda,ghat,1,vmp_1:344
+Sangama-ghata,Radha-kunda,ghat,1,vmp_1:345
+Rasavadi-ghata,Radha-kunda,ghat,1,vmp_1:346
+Jhulana-ghata,Radha-kunda,ghat,1,vmp_1:347
+Jahnava-ghata,Radha-kunda,ghat,1,vmp_1:348
+Vajranabha-kunda,Radha-kunda,kund,1,vmp_1:349
+Kankana-kunda,Radha-kunda,kund,1,vmp_1:350
+Samadhis at Radha-kunda (detailed map),Radha-kunda,samadhi,1,vmp_1:352
+Pandava tree,Radha-kunda,tree,1,vmp_1:353
+Rasa-mandala (South of Sri Radha-kunda),Radha-kunda,other,1,vmp_1:354
+Rasa-mandala (North-east of Radha-kunda behind Govindadeva temple),Radha-kunda,other,1,vmp_1:355
+"Rasa-mandala (Northern village, south of Bhanukhora)",Radha-kunda,other,1,vmp_1:356
+"Rasa-mandala (Northern Syama-kunda, north of Radha-Vallabha-ghata)",Radha-kunda,other,1,vmp_1:357
+Rasa-mandala (Nandini-ghera),Radha-kunda,other,1,vmp_1:358
+Rasa-mandala (Lalita-bihariji temple),Radha-kunda,other,1,vmp_1:359
+Kundesvara Mahadeva,Radha-kunda,temple,1,vmp_1:360
+Mahadeva (north of Sivakhora),Radha-kunda,temple,1,vmp_1:361
+Mahadeva (Radha-Ramanaji temple),Radha-kunda,temple,1,vmp_1:362
+Mahadeva (north of Syama-kunda),Radha-kunda,temple,1,vmp_1:363
+Bankhandi Mahadeva,Radha-kunda,temple,1,vmp_1:364
+Mahimesvara Mahadeva,Radha-kunda,temple,1,vmp_1:365
+Mahadeva (Vallabhacarya's baithaka),Radha-kunda,temple,1,vmp_1:366
+Mukharai,Mukharai,village,1,vmp_1:375
+Mukhara-devi temple,Mukharai,temple,1,vmp_1:376
+Narada-kunda,Govardhana,kund,1,vmp_1:383
+Syama-kuti,Govardhana,other,1,vmp_1:386
+Bajani-sila (Syama-kuti),Govardhana,other,1,vmp_1:387
+Killola-kunda (Govardhana),Govardhana,kund,1,vmp_1:390
+Sri Gaura-Nityananda temple,Govardhana,temple,1,vmp_1:409
+Indradhvaja-vedi,Govardhana,other,1,vmp_1:412
+Rina Mochana and Papa Mochana-kunda,Govardhana,kund,1,vmp_1:413
+Dana-nivartana-kunda,Govardhana,kund,1,vmp_1:417
+Sringara Temple,Parasauli,temple,1,vmp_1:420
+Vallabhacarya's baithaka (Parasauli),Parasauli,baithak,1,vmp_1:421
+Sankarsana-kunda (Parasauli),Parasauli,kund,1,vmp_1:423
+Bajani-sila (Anyora),Anyora,other,1,vmp_1:432
+Sri Nathaji,Jatipura,temple,1,vmp_1:436
+Raghava Pandita's cave,Punchari,other,1,vmp_1:442
+Krisna's crown imprint,Punchari,other,1,vmp_1:443
+Annakuta-sthali,Jatipura,other,1,vmp_1:451
+Bilachu-kunda,Govardhana,kund,1,vmp_1:452
+Sakhi-sthali,Sakhithara,village,1,vmp_1:453
+Sakra-kunda,Sakrava,kund,1,vmp_1:455
+Patala-grama,Padara,village,1,vmp_1:461
+Deravali,Deravali,village,1,vmp_1:462
+Madana-rana-vatika,Bharana,other,1,vmp_1:466
+Gulala-kunda,Gantholi,kund,1,vmp_1:473
+Devasirsa-sthana,,village,1,vmp_1:476
+Suryapatanavana,Sanvarikhera,van,1,vmp_1:478
+Adi-badri,Adi-badri,temple,1,vmp_1:484
+Tapta-kunda (Adi-badri),Adi-badri,kund,1,vmp_1:485
+Budhe-badri,Adi-badri,temple,1,vmp_1:486
+Alipura,Alipura,village,1,vmp_1:487
+Nara-Narayana-parvata,Adi-badri,hill,1,vmp_1:488
+Yamunotri (Adi-badri),Adi-badri,kund,1,vmp_1:489
+Godristivana,Guhana,van,1,vmp_1:493
+Balarama's place (Kamyavana),Kama,hill,1,vmp_1:504
+Prabhalalli,Kama,kund,1,vmp_1:505
+Bhadresvara Siva,Kama,temple,1,vmp_1:506
+Radha-puskarini,Kama,kund,1,vmp_1:507
+Kusa-sthali,Kama,other,1,vmp_1:508
+Panca Tirtha-sarovara,Kamyavana,kund,1,vmp_2:2
+Prayaga-kunda,Kamyavana,kund,1,vmp_2:9
+Dvaraka-kunda,Kamyavana,kund,1,vmp_2:10
+Manokamana-kunda,Kamyavana,kund,1,vmp_2:13
+Kama-sarovara,Kamyavana,kund,1,vmp_2:14
+Setubandha-sarovara,Kamyavana,kund,1,vmp_2:15
+Ramesvara Mahadeva,Kamyavana,temple,1,vmp_2:16
+Lankapuri,Kamyavana,hill,1,vmp_2:17
+Luk-luki-kunda,Kamyavana,kund,1,vmp_2:18
+Dhyana-kunda,Kamyavana,kund,1,vmp_2:19
+Luk-luka-kandara,Kamyavana,other,1,vmp_2:20
+Vihvala-kunda,Kamyavana,kund,1,vmp_2:22
+Kundas of the five sakhas,Agravali,kund,1,vmp_2:23
+Yasodhara-kunda,Kamyavana,kund,1,vmp_2:24
+Footprint of Sri Baladeva Prabhu,Kamyavana,other,1,vmp_2:32
+Bajani-sila (Bhojana-thali),Kamyavana,other,1,vmp_2:34
+Ksirasagara,Kamyavana,kund,1,vmp_2:35
+Sri Gopinathaji temple,Kamyavana,temple,1,vmp_2:36
+Santanu-kunda,Kamyavana,kund,1,vmp_2:37
+Kundas near Bhojana-thali,Kamyavana,kund,1,vmp_2:38
+Parasurama's place of austerity,Kamyavana,hill,1,vmp_2:39
+Kamyavana deities,Kamyavana,temple,1,vmp_2:40
+Gates of Kamyavana,Kama,route,1,vmp_2:41
+Dig Gate,Kama,other,1,vmp_2:42
+Lanka Gate,Kama,other,1,vmp_2:43
+Amera Gate,Kama,other,1,vmp_2:44
+Devi Gate,Kama,other,1,vmp_2:45
+Delhi Gate,Kama,other,1,vmp_2:46
+Ramaji Gate,Kama,other,1,vmp_2:47
+Mathura Gate,Kama,other,1,vmp_2:48
+Dhuleda-gaon,Dhuleda,village,1,vmp_2:49
+Udha,Udha,village,1,vmp_2:50
+Atora,Atora,village,1,vmp_2:51
+Nabhaji's place of bhajana,Sunahara,baithak,1,vmp_2:56
+Phisalani-sila (Sakhigiri),Uncagaon,hill,1,vmp_2:61
+Citra-silas,Uncagaon,other,1,vmp_2:62
+Gopi-puskarini,Uncagaon,kund,1,vmp_2:64
+Sakhi-kupa,Uncagaon,kund,1,vmp_2:65
+Triveni-kupa,Uncagaon,kund,1,vmp_2:66
+Vraja-bhakti-vilasa,,other,1,vmp_2:71
+Venisankara Mahadeva,Uncagaon,temple,1,vmp_2:76
+Varsana (Brahma's hill),Varsana,hill,1,vmp_2:81
+Varsana parikrama,Varsana,route,1,vmp_2:83
+Mayura-sarovara,Varsana,kund,1,vmp_2:87
+Four sarovaras of Varsana,Varsana,kund,1,vmp_2:89
+Vihara-kunda,Varsana,kund,1,vmp_2:90
+Dabhararo,Dabhararo,village,1,vmp_2:115
+Rasoli,Rasoli,village,1,vmp_2:116
+Vrajesvara Mahadeva,Varsana,temple,1,vmp_2:121
+Gopala Bhatta Gosvami's bhajana-kuti (Sanket),Sanket,baithak,1,vmp_2:129
+Sanket-devi (Sri Vira-devi) temple,Sanket,temple,1,vmp_2:130
+Candravali-kunda,Rithaura,kund,1,vmp_2:134
+Bhandokhora,Bhandokhora,village,1,vmp_2:135
+Ksirasagara (Meherana),Meherana,kund,1,vmp_2:137
+Surya-kunda (Satoya),Satoya,kund,1,vmp_2:140
+Tiloyara,Tiloyara,village,1,vmp_2:142
+Sringaravata,Sringaravata,village,1,vmp_2:143
+Andhopa,Andhopa,village,1,vmp_2:146
+Pandavavana,Hodal,van,1,vmp_2:150
+Kunjaravana,Hodal,van,1,vmp_2:151
+Daigaon,Daigaon,village,1,vmp_2:152
+Sitala-kunda (Daigaon),Daigaon,kund,1,vmp_2:153
+Haroyana-grama,Piparavara,village,1,vmp_2:155
+Gendo,Gendo,village,1,vmp_2:157
+Nandisvara Hill,Nandagaon,hill,1,vmp_2:162
+Tadaga-tirtha,Nandagaon,kund,1,vmp_2:163
+Nandisvara Mahadeva,Nandagaon,temple,1,vmp_2:170
+Radha-baga,Nandagaon,upvan,1,vmp_2:171
+The path to the forest (Nanda-bhavana),Nandagaon,route,1,vmp_2:172
+The place where Radhika was bidden farewell,Nandagaon,other,1,vmp_2:173
+The place where yoghurt was churned,Nandagaon,other,1,vmp_2:174
+Purnamasi's arrival path,Nandagaon,route,1,vmp_2:175
+Nanda-kunda temple,Nandagaon,temple,1,vmp_2:177
+Cave near Yasoda-kunda,Nandagaon,other,1,vmp_2:181
+Karoharo-kunda,Nandagaon,kund,1,vmp_2:182
+Carana-pahadi (Nandagaon),Nandagaon,hill,1,vmp_2:186
+Posts for binding the cows,Nandagaon,other,1,vmp_2:187
+Vrinda-devi Kunja,Nandagaon,other,1,vmp_2:188
+Caudokhara,Nandagaon,kund,1,vmp_2:189
+Srila Sanatana Gosvami's bhajana-kuti (Nandagaon),Nandagaon,baithak,1,vmp_2:193
+Pavana-bihari temple,Nandagaon,temple,1,vmp_2:194
+Sri Vallabhacarya's sitting-place (Pavana-sarovara),Nandagaon,baithak,1,vmp_2:195
+Kadamba-khandi (Pavana-sarovara),Nandagaon,upvan,1,vmp_2:196
+Tadaga-tirtha (Khunnahara-kunda),Nandagaon,kund,1,vmp_2:197
+Dhovani-kunda,Nandagaon,kund,1,vmp_2:198
+Phulvari-kunda,Nandagaon,kund,1,vmp_2:200
+Vilasavata,Nandagaon,tree,1,vmp_2:201
+Sahasi-kunda,Nandagaon,kund,1,vmp_2:202
+Syamapipari-kunda,Nandagaon,kund,1,vmp_2:203
+Chacha-kunda (Jhagadaki-kunda),Nandagaon,kund,1,vmp_2:218
+Narada-kunda (Nandagaon),Nandagaon,kund,1,vmp_2:221
+Purnamasi's cave,Nandagaon,other,1,vmp_2:225
+Nandimukhi's place of residence,Nandagaon,other,1,vmp_2:226
+Domanavana,Nandagaon,van,1,vmp_2:227
+Runaki-Jhunaki-kunda,Nandagaon,kund,1,vmp_2:228
+Jatila's house (Jatila ki Haveli),Javata,temple,1,vmp_2:239
+Vatsakhora,Javata,other,1,vmp_2:240
+Beriya,Javata,other,1,vmp_2:241
+Panihari-kunda (Javata),Javata,kund,1,vmp_2:242
+Mukhara's pathway,Javata,route,1,vmp_2:243
+Kutila dusana-sthana,Javata,other,1,vmp_2:244
+Radhika gamana-patha,Javata,route,1,vmp_2:245
+Pivana-kunda,Javata,kund,1,vmp_2:246
+Ladali-kunda,Javata,kund,1,vmp_2:248
+The place where a boon was given,Javata,other,1,vmp_2:249
+Gocarana-patha (Javata),Javata,route,1,vmp_2:250
+Rasa-mandala (Javata),Javata,other,1,vmp_2:252
+Padmavati vivaha-sthala,Javata,other,1,vmp_2:253
+Ratnakara-sarovara (Kokilavana),Kokilavana,kund,1,vmp_2:261
+Rasa-mandala (Kokilavana),Kokilavana,other,1,vmp_2:262
+Akrura-sthana,Bijavari,other,1,vmp_2:268
+Si,Si,village,1,vmp_2:270
+Ludhauli,Ludhauli,village,1,vmp_2:275
+Pisai,Pisai,village,1,vmp_2:276
+Rama-kunda (Sankhi),Sankhi,kund,1,vmp_2:279
+Kisori-kunda (Umrao),Umrao,kund,1,vmp_2:284
+Dhanasinga,Dhanasinga,village,1,vmp_2:285
+Nari-Semari,Nari-Semari,village,1,vmp_2:292
+Nari-Semari,Nari,village,1,vmp_2:293
+Nari,Nari,village,1,vmp_2:294
+Sangama-kunda,Khayaro,kund,1,vmp_2:296
+Bakthara,Bakthara,village,1,vmp_2:298
+Neochaka,Neochaka,village,1,vmp_2:299
+Khanpura,Khanpura,village,1,vmp_2:301
+Choti-baithana,Baithana,village,1,vmp_2:304
+Carana-ganga,Baithana,kund,1,vmp_2:308
+Rasauli,Rasauli,village,1,vmp_2:309
+Basosi,Basosi,village,1,vmp_2:312
+Khami-gaon (Khambahara),Khami-gaon,village,1,vmp_2:319
+Khayero (Kharero),Kharero,village,1,vmp_2:320
+Banachauli,Banachauli,village,1,vmp_2:321
+Ujani,Ujani,village,1,vmp_2:322
+Asvattha tree near Balarama temple,Obe,tree,1,vmp_3:9
+Balarama temple (Rama-ghata),Obe,temple,1,vmp_3:10
+Vihara-kunda,Viharavana,kund,1,vmp_3:23
+Kasrata,Kasrata,village,1,vmp_3:28
+Agiyara-gaon,Agiyara,village,1,vmp_3:31
+Gopi-ghata,near Tapovana,ghat,1,vmp_3:36
+Katyayani-devi temple (Cira-ghata),Siyaro,temple,1,vmp_3:39
+Bhaiya,Bhaya-gaon,village,1,vmp_3:44
+Sri Vallabhacarya's baithaka (Vatsavana),Basai-gaon,baithak,1,vmp_3:50
+Sri Vatsa-bihariji temple,Basai-gaon,temple,1,vmp_3:51
+Gvala-kunda,Basai-gaon,kund,1,vmp_3:52
+Haribol-tirtha,Basai-gaon,other,1,vmp_3:53
+Balahara,,village,1,vmp_3:56
+Ajhai,Ajhai,village,1,vmp_3:64
+Tarauli,Tarauli,village,1,vmp_3:72
+Tamalavana and Krisna-kunda-tila,,van,1,vmp_3:74
+Sakaroya,Sakaroya,village,1,vmp_3:80
+Harasali,Harasali,village,1,vmp_3:84
+Gocarana-sthala,Bhadravana,other,1,vmp_3:96
+Bhandiravata,Bhandiravana,tree,1,vmp_3:103
+Baladeva temple (Mata-gaon),Mata-gaon,temple,1,vmp_3:120
+Krisna-kunda (Baelvana),Baelvana,kund,1,vmp_3:135
+Sri Vallabhacarya's baithaka (Baelvana),Baelvana,baithak,1,vmp_3:136
+Lohasura's cave,Lohavana,other,1,vmp_3:141
+Sri Gopinatha (Lohavana),Lohavana,temple,1,vmp_3:142
+Mathura Ksetra (Mahavana),Gokula,other,1,vmp_3:169
+Danta-dhavana-tila,Gokula,hill,1,vmp_3:173
+Nanda Baba's residence,Gokula,monument,1,vmp_3:174
+Dadhi-manthana-sthala,Gokula,other,1,vmp_3:183
+Yamalarjuna-uddhara-sthala,Gokula,other,1,vmp_3:185
+Nanda Baba's cowshed (gosala),Gokula,other,1,vmp_3:186
+Malla-tirtha,Gokula,other,1,vmp_3:187
+Gopisvara Mahadeva (Malla-tirtha),Gokula,temple,1,vmp_3:188
+Nanda-kupa,Gokula,other,1,vmp_3:189
+Nanda Raya's baithaka (Hataura),Hataura,baithak,1,vmp_3:204
+Sri Thakurani-ghata,Gokula,ghat,1,vmp_3:213
+Govinda-ghata,Gokula,ghat,1,vmp_3:214
+Yasoda-ghata,Gokula,ghat,1,vmp_3:216
+Bajana-tila,Gokula,hill,1,vmp_3:217
+Simhapaudi,Gokula,other,1,vmp_3:218
+Place where Nanda Maharaja kept his cart,Gokula,other,1,vmp_3:219
+Naurangabada,Naurangabada,village,1,vmp_3:220
+Dvadasaditya-tila,Vrindavana,hill,1,vmp_4:24
+Praskandana-ksetra,Vrindavana,other,1,vmp_4:25
+"Dana-gali, Mana-gali, Gumana-gali & Kunja-gali",Vrindavana,other,1,vmp_4:29
+Mana-gali,Vrindavana,other,1,vmp_4:30
+Dana-gali,Vrindavana,other,1,vmp_4:31
+Gumana-gali,Vrindavana,other,1,vmp_4:32
+Kunja-gali,Vrindavana,other,1,vmp_4:33
+Sri Dana-bihari,Vrindavana,temple,1,vmp_4:34
+Lalita-kunda,Vrindavana,kund,1,vmp_4:38
+Keli-kadamba tree (Lalita-kunda),Vrindavana,tree,1,vmp_4:39
+Imlitala,Vrindavana,temple,1,vmp_4:49
+Svami Haridasa's samadhi,Vrindavana,samadhi,1,vmp_4:69
+Dhira-samira,Vrindavana,temple,1,vmp_4:72
+Sri Gauridasa Pandita's samadhi,Vrindavana,samadhi,1,vmp_4:73
+Mana-bhanjana-sthala,Vrindavana,other,1,vmp_4:77
+Vrindavana parikrama,Vrindavana,route,1,vmp_4:102
+Sri Radha-Govinda (Jaipura),Jaipura,temple,1,vmp_4:111
+Govardhana parikrama,Govardhana,route,1,vmp_4:114
+Caube's house (Mathura),Mathura,other,1,vmp_4:115
+Grantha-samadhi (Madana-mohana),Vrindavana,samadhi,1,vmp_4:124
+Madhu Pandita's samadhi,Vrindavana,samadhi,1,vmp_4:131
+Sri Jiva Gosvami's samadhi,Vrindavana,samadhi,1,vmp_4:135
+Sri Krisnadasa Kaviraja Gosvami's samadhi,Vrindavana,samadhi,1,vmp_4:136
+Sri Rupa Gosvami's bhajana-kuti & samadhi,Vrindavana,samadhi,1,vmp_4:137
+Sri Bhugarbha Gosvami's samadhi,Vrindavana,samadhi,1,vmp_4:138
+Kisori-kunda,Umrao-gaon,kund,1,vmp_4:146
+Sri Syamananda Prabhu's samadhi,Vrindavana,samadhi,1,vmp_4:155
+Sri Radha-Madhava Temple,Vrindavana,temple,1,vmp_4:156
+Sri Yugala-Kisoraji,Vrindavana,temple,1,vmp_4:165
+Sri Vyasaji's samadhi,Vrindavana,samadhi,1,vmp_4:166
+Sri Yugala-Kisoraji (third),Vrindavana,temple,1,vmp_4:168
+Sahaji Temple,Vrindavana,temple,1,vmp_4:170
+Sriji Temple,Vrindavana,temple,1,vmp_4:174
+Varddhamana Maharaja-kunja,Vrindavana,temple,1,vmp_4:175
+Sahajapura Temple,Vrindavana,temple,1,vmp_4:178
+Maharani Svarnamayi Temple,Vrindavana,temple,1,vmp_4:179
+Savamana Salagrama,Vrindavana,temple,1,vmp_4:181
+Viharavana,Vrindavana,upvan,1,vmp_4:196
+Sri Bhagavat-nivasa,Vrindavana,ashram,1,vmp_4:198
+Gocaranavana,Vrindavana,upvan,1,vmp_4:199
+Kaliya-damanavana,Vrindavana,upvan,1,vmp_4:200
+Jhulanavana,Vrindavana,upvan,1,vmp_4:212
+Gahvaravana,Vrindavana,upvan,1,vmp_4:213
+Vihara-ghata,Vrindavana,ghat,1,vmp_4:223
+Andhera-ghata,Vrindavana,ghat,1,vmp_4:224
+Sringara-ghata,Vrindavana,ghat,1,vmp_4:226
+Govinda-ghata,Vrindavana,ghat,1,vmp_4:227
+Dhira-samira-ghata,Vrindavana,ghat,1,vmp_4:231
+Radha-baga-ghata,Vrindavana,ghat,1,vmp_4:232
+Adi-badri-ghata,Vrindavana,ghat,1,vmp_4:234
+Raja-ghata,Vrindavana,ghat,1,vmp_4:235
+Samadhi (definition),Vrindavana,other,1,vmp_4:238
+Sri Rupa Gosvami's samadhi,Vrindavana,samadhi,1,vmp_4:240
+Lokanatha Gosvami's samadhi,Vrindavana,samadhi,1,vmp_4:241
+Sri Raghunatha Bhatta Gosvami's samadhi (64 mahantas),Vrindavana,samadhi,1,vmp_4:242
+Srinivasa Acarya's samadhi,Vrindavana,samadhi,1,vmp_4:243
+Sri Syamananda Prabhu's samaja-badi,Vrindavana,samadhi,1,vmp_4:244
+Sri Hitahari-vamsa Gosvami's place,Vrindavana,samadhi,1,vmp_4:246
+Suradasa Madana-mohanaji's place,Vrindavana,samadhi,1,vmp_4:247
+Gajaraja-kunda,Vrindavana,kund,1,vmp_4:250
+Sapta-samudrika-kupa,Vrindavana,other,1,vmp_4:254
+Gopa-kupa,Vrindavana,other,1,vmp_4:255
+Patala-devi,Vrindavana,temple,1,vmp_4:257
+Annapurna-devi,Vrindavana,temple,1,vmp_4:258
+Paurnamasi-devi,Vrindavana,temple,1,vmp_4:259
+Gopisvara Mahadeva,Vrindavana,temple,1,vmp_4:260
+Vamsivata,Vrindavana,tree,1,vmp_4:264
+Dola-kadamba,Vrindavana,tree,1,vmp_4:267

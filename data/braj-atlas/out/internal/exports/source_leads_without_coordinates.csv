@@ -1,0 +1,271 @@
+﻿canonical_code,name_primary,category_code,settlement,geo_basis,data_origin
+NOCOORD:braj_foundation_public:anjani-kund-chameli-van,Anjani Kund Chameli Van,kund,,,braj_foundation_public
+NOCOORD:braj_foundation_public:brahm-van-chaumuha-mathura,"Brahm Van, Chaumuha",forest_grove,Mathura,,braj_foundation_public
+NOCOORD:braj_foundation_public:brahma-kund-vrindavan,Brahma Kund,kund,Vrindavan,,braj_foundation_public
+NOCOORD:braj_foundation_public:gauri-kund,Gauri Kund,kund,,,braj_foundation_public
+NOCOORD:braj_foundation_public:koiley-ghat-mathura,Koiley Ghat,ghat,Mathura,,braj_foundation_public
+NOCOORD:braj_foundation_public:ram-taal-kund-sunrakh,"Ram Taal Kund, Sunrakh",kund,,,braj_foundation_public
+NOCOORD:braj_foundation_public:rinmochan-kund-goverdhan,Rinmochan Kund,kund,Goverdhan,,braj_foundation_public
+NOCOORD:braj_foundation_public:rudra-kund-jatipura-govardhan,"Rudra Kund, Jatipura",kund,Govardhan,,braj_foundation_public
+NOCOORD:braj_foundation_public:sankarshan-kund-anyor-goverdhan,"Sankarshan Kund, Anyor",kund,Goverdhan,,braj_foundation_public
+NOCOORD:braj_foundation_public:seva-kunj-vrindavan,Seva Kunj,heritage_structure,Vrindavan,,braj_foundation_public
+NOCOORD:traditional_docs:dai_deck_p13_map:01,Sheshayi,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:02,Kotwan,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:03,Paigaon,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:04,Shergarh,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:05,Kosi Kalan,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:06,Bathain Kalan,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:07,Kokilavan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:08,Nandgaon,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:09,Barsana,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:10,Bakshvan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:11,Bhadravan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:12,Bhandirvan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:13,Mantvan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:14,Belvan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:15,Cheer Ghat,ghat,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:16,Vrindavan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:17,Raya,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:18,Lohaban,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:19,Mathura,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:20,Shantanu Kund,kund,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:21,Bahulavan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:22,Radha Kund,kund,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:23,Mukharai,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:24,Jatipura,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:25,Chandra Sarovar,kund,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:26,Madhuvan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:27,Kumudvan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:28,Talavan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:29,Gokul,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:30,Mahaaban,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p13_map:31,Baldeo,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p15_padav:belvan,Belvan,padav_sthal,,,traditional_docs
+NOCOORD:traditional_docs:dai_deck_p15_padav:bhandirvan,Bhandirvan,padav_sthal,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:1.1,Mathura,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:1.2,Vrindavan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:1.3,Goverdhan,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:1.4,Barsana,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:1.5,Nandgaon,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:1.6,Gokul,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:1.7,Mahavan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:1.8,Baldeo,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:2.1,Danghati Temple,ghat,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:2.2,Jatipura,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:2.3,Poonchri Kalotha (Rajasthan),unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:2.4,Kusum Sarovar,kund,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:2.5,Radhakund,kund,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:2.6,Mansiganga,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:2.7,Udbhavkund,kund,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:2.8,Govind Kund,kund,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:3.1,Shri Banke Bihari Mandir,temple,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:3.2,Madan Mohan Mandir,temple,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:3.3,Kesighat,ghat,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:3.4,Neemkarori Baba Ashram,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:3.5,Ramanreti,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:4.1,Sankari Khor,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:4.2,Radha Rani Temple,temple,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:4.3,Priya Kund,kund,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:4.4,Dangarh,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:4.5,Mangarh,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:4.6,Vilasgarh,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:5.1,Vishram Ghat,ghat,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:5.2,Kankali Devi,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:5.3,Bhuteshwar Mahadev,temple,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:5.4,Rangeshwar Mahadev,temple,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:5.5,Saraswati Kund,kund,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:6.1,Yashoda Kund,kund,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:6.2,Moti Kund,kund,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:6.3,Lalita Kund,kund,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:6.4,Mor Kund,kund,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:6.5,Charan Pahadi,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:6.6,Pawan Sarovar Nand Mandir,kund,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:7.1,Bajrang Ghat,ghat,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:7.2,Putna Kund,kund,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:7.3,Harihar Tila,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:7.4,Ramanreti,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:7.5,Shrikund,kund,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:7.6,Gop Talai,kund,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:7.7,Kamal Kund,kund,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:7.8,Thakurani Ghat,ghat,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:7.9,Yashoda Ghat,ghat,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:8.1,Ksheer Sagar,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:8.2,Dauji Temple,temple,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:9.1,Kokilavan Bihari,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:mathura_nic_major_place:9.2,Shani Dev Temple Surya Kund,kund,,,traditional_docs
+NOCOORD:traditional_docs:twelve_vans_iskcondesiretree:01,Mahavana,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:twelve_vans_iskcondesiretree:02,Kamyavana,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:twelve_vans_iskcondesiretree:03,Madhuvana,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:twelve_vans_iskcondesiretree:04,Talavana,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:twelve_vans_iskcondesiretree:05,Kumudavana,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:twelve_vans_iskcondesiretree:06,Bhandirvana,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:twelve_vans_iskcondesiretree:07,Vrindavana,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:twelve_vans_iskcondesiretree:08,Khadiravana,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:twelve_vans_iskcondesiretree:09,Lohavana,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:twelve_vans_iskcondesiretree:10,Bhadravana,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:twelve_vans_iskcondesiretree:11,Bahulavana,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:twelve_vans_iskcondesiretree:12,Baelvana,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:01,Belvan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:02,Bhandir Van,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:03,Bansivat,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:04,Radharani Mansarovar,kund,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:05,Raval,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:06,Bandi Anandi,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:07,Dau Ji Baldev,temple,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:08,Chintaharan Mahadev,temple,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:09,Brahmandghat,ghat,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:10,Madhuvan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:11,Talavan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:12,Kumudvan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:13,Shantanu Kund,kund,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:14,Bahulavan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:15,Paintha Gram,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:16,Shyam Dhak,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:17,Buda Badri,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:18,Bkedarnath,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:19,Kedarnath,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:20,Kamvan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:21,Unchagaon,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:22,Kangankund,kund,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:23,Kamai,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:24,Chiksauli,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:25,Tung Vidya Sakhi,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:26,Rangdevi Sakhi,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:27,Prem Sarovar,kund,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:28,Nand Baba Mandir Nandgaon,temple,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:29,Vrinda Kund,kund,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:30,Pavan Sarovar,kund,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:31,Asheshwar Mahadev,temple,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:32,Ter Kadambh,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:33,Gidoh,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:34,Mahaprabhu Ji Ki Baithak,baithak,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:35,Shesh Shahi Madir,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:36,Nandvan Dham Kotvan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:37,Kosi,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:38,Falen,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:39,Paigaon,unclassified_documented_place,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:40,Khelan Van,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:41,Aaincha Dau Ji,temple,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:42,Vihar Van,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:43,Tapovan,forest_grove,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:44,Cheer Ghat,ghat,,,traditional_docs
+NOCOORD:traditional_docs:upbtvp_84kos_2022:45,Garud Govind,unclassified_documented_place,,,traditional_docs
+NOCOORD:upbtvp_bdp:BDP_Brsn_067,Krishna Bagh,heritage_structure,Barsana,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_094,Neh Nikunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_095,Residence,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_096,Residence,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_097,Madhav Bhawan,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_098,Braj Mohan Ji Maharaj Temple,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_099,Krishna Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_100,Shri Kaali Peeth,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_101,Shri Laxmi Narsingh Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_102,Murari Mohan Niwas,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_103,Shri Kunj Bihari Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_104,Khapatia Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_105,Raja Mahendra Pratap Public School,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_106,Prem Mahavidyalaya,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_107,Atal Bi hari Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_109,Krishna Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_111,Radha Vanshi Gopal Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_112,Kishori Mohan Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_113,Radha Madhav Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_114,Shri Ji Mohan Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_115,Shah Ji ka Purana Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_116,Shri Radha Gokulanand Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_117,Patnimal Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_118,Shri Shyama Raman Ji Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_119,Shadbhuj Mahaprabhu Ji Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_121,Girdhari Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_122,Braj Kala Sanskriti Sansthan,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_124,Thakur Janaki Raman Ji Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_125,Haveli,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_126,Jai Singh Ghera Ashram,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_127,Pracheen Yamuna Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_128,Brajraj Rajeshwar Chir Bihari Ji Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_129,Aarti Dwar,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_130,Govind Ghat,ghat,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_132,Lalit Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_133,Ganga Mohan Kachheri,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_134,Shringar Vat Dharamshala,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_135,Shringar Vat Ghat,ghat,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_136,Shringar Vat Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_137,Bengali Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_138,Ranapati Ghat,ghat,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_139,Guru Prasad Rai Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_140,Gal Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_141,Pranav Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_142,Pavilion,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_143,Vijay Govind Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_144,Pracheen Nanci Bhawan Makhan Chor Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_145,lmlitala Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_146,Chitrakut Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_147,Haveli,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_148,Residence,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_149,Manipuri Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_150,Sewa Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_151,Shri Radha Girdhari Ji Maharaj Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_153,Shri Shyam Sundar Prakatya Sthal,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_154,Ram Mandir Complex,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_155,Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_157,Shaligram Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_158,Amritsar wali Dharamshala,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_159,Narayan Dharamshala,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_160,Akhand Shri Gopal Mahayagya,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_161,Shri Lala Pokharmal Parmeshwari Das Dharamshala,pond_lake,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_162,Shop House,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_163,Sri Sri Radha Venu Gopal Ji Maharaj Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_164,Shri Radha Nanci Kumar Ji Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_165,Shop House,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_166,Shop House,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_167,Shri Ji ki Chhoti Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_168,Datia wali Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_169,Nikunj Bihari Jayanti,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_170,Shri Thakur Rasik Bihari Ji Maharaj Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_171,Lala Gokul Chandra Dharamshala,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_172,Naveli Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_173,Khilan Bihari,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_174,Laddoo Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_175,Nagar Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_176,Bihar Ghat and Bihareshwar Mandir,ghat,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_177,Baluthiya Kathi,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_178,Chhota Raas Mandal/Radha Rani Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_179,Mira Niwas,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_180,Shri Radha Yashomati Nandan Lal Joo Maharaj Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_181,Shri Kaliya Mardan Ji Maharaj Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_182,Shri Naamdev Kaladhari Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_183,Rihaish,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_184,Residence,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_185,Residence,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_186,Yamuna Pulin and Yugal Ghat,ghat,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_187,Mahal,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_188,Estate Babulal Agarwal Rahish - Haveli and Temple,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_189,Radha Vallabh Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_190,Shri Radha Vallabh Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_191,Residence,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_192,Thakur Madan Mohan Lal Ji Maharaj,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_193,Sanatan Jyotish Sansthan,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_194,Shri Bhagwan Bhajan Ashram,ashram_math,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_195,Residence,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_196,Balli Ganj,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_197,Shop House - Krishna Mukut Wala,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_198,Thakur Shri Radha Bi hari Ji Maharaj/Chhoti Sarkar,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_199,Thakur Shri Radha Kant Ji Maharaj/Badi Sarkar,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_200,Mandir Sh r i Girdha ri Ji,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_201,Shop House,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_202,Shop House,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_203,Residence,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_204,Shri Chandravali Devi Bhawan,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_205,Residence,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_206,Residence,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_207,Residence,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_208,Residence,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_209,Residence,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_210,Residence,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_212,Banke Bihari Sub- Post Office,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_213,Residence,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_214,Pavilion,other_heritage,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_215,Shri Radha Madan Mohan Ji Mandir,temple,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_216,Kaliya Ghat/Kali Mardan Ghat/ Kalidah Ghat,ghat,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_217,Reva Naresh Samadhi,samadhi,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_218,Guiab Kunj,heritage_structure,Vrindavan,,upbtvp_bdp
+NOCOORD:upbtvp_bdp:BDP_Vdvn_219,Haveli,heritage_structure,Vrindavan,,upbtvp_bdp
