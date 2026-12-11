@@ -9,10 +9,10 @@ on the user's phone. No Modal, no Supabase storage, no Edge Function, no paid AP
 
 | Item | Implemented | Compiled | Tested locally | Tested on a device | Musically evaluated | Production-ready |
 |---|---|---|---|---|---|---|
-| Shared C++ engine (analysis, arrangement, mix, master) | yes | yes (Android NDK, 3 ABIs) | yes, 56 regression checks | Android **emulator** only (x86_64, 2 GB RAM, Android 16) | **no, owner listening pending** | no |
+| Shared C++ engine (analysis, arrangement, mix, master) | yes | yes (Android NDK, 3 ABIs) | yes, 83 desktop regression checks | Android **emulator** only (x86_64, 2 GB RAM, Android 16) | **no, owner listening pending** | no |
 | Android module (Kotlin: decode, JNI, AAC/M4A encode) | yes | see section 8 | n/a | see section 8 | no | no |
 | iOS module (Swift + Obj-C++) | yes | **NOT compiled** (no Mac here) | no | no | no | no |
-| App integration (existing screens, local job engine) | yes | type-checks | 305 app tests pass | see section 8 | no | no |
+| App integration (existing screens, local job engine) | yes | type-checks | app tests pass (see section 9) | see section 8 | no | no |
 | Real phone (any model) | n/a | n/a | n/a | **not done** | n/a | no |
 
 Nothing here may be called production-ready until it has run on a real Android phone and a real iPhone and the owner has
@@ -85,8 +85,8 @@ shows only the ten instruments the engine plays for "My own voice" (a test fails
 
 ## 7. Tests
 
-Run the engine tests on a connected Android emulator or phone: `modules/expo-bhajan-engine/tools/run-tests-on-emulator.sh`.
-App tests: `npm test` in `apps/mobile` (305 passing at this commit, including the local-engine driver and the app-versus-engine
+Run the engine tests on a PC with g++ (`cpp/engine_tests.cpp`, see tools/bench-desktop.sh for the build line) or on a connected Android device: `modules/expo-bhajan-engine/tools/run-tests-on-emulator.sh`.
+App tests: `npm test` in `apps/mobile` (all passing at this commit, including the local-engine driver and the app-versus-engine
 instrument-list check).
 
 ## 8. Device results, performance, memory, size, offline, network
@@ -110,6 +110,8 @@ JavaScript served from a Metro server.
 Not done, so NOT claimed: any real Android phone, any iPhone, a 3-minute recording, peak memory, battery, app-size impact,
 background/kill/low-storage recovery on a device, cancel on a device, the 2-4 GB budget-phone minimum (unmeasured, so no
 minimum is stated), and any listening judgement (owner listening pending).
+
+Sections 1 to 8 describe the work as first built; sections 9 and 10 supersede them where they differ (instrument and style list, memory, cancel, recovery, key preview).
 
 Defects found and fixed during this run: the screen still said "Your recording is sent privately to the Mera Bhajan studio"
 for My own voice (now hidden when My own voice is offered); the first import attempt lost the app to an unrelated emulator

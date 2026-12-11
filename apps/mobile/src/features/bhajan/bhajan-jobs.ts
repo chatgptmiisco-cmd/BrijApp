@@ -66,9 +66,6 @@ export function viewOf(job: LocalJob): JobView {
   }
 }
 
-/** Nothing more will happen to this job: it is not resumed or polled. */
-export const isFinished = (job: LocalJob): boolean => job.phase === 'DONE';
-
 export type ErrorKind =
   | 'not_enabled' | 'mode_off' | 'consent' | 'limit' | 'network' | 'sign_in' | 'bad_audio' | 'unsupported_format'
   | 'upload_failed' | 'too_long' | 'cancelled' | 'low_storage' | 'low_memory' | 'needs_update' | 'interrupted' | 'save_failed' | 'other';

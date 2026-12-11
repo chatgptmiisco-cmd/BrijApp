@@ -2,7 +2,6 @@ import { requireNativeModule } from 'expo-modules-core';
 
 /** Real processing stages reported by the native engine (the engine itself, then the encoder). */
 export type EngineStage = 'prepare' | 'analyse' | 'melody' | 'instruments' | 'accompaniment' | 'mix' | 'master' | 'save';
-export const STAGE_ORDER: readonly EngineStage[] = ['prepare', 'analyse', 'melody', 'instruments', 'accompaniment', 'mix', 'master', 'save'];
 
 export interface EngineCapabilities {
   platform: 'android' | 'ios';

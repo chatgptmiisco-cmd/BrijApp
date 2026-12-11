@@ -29,9 +29,6 @@ export const RENDERED_INSTRUMENTS: readonly InstrumentId[] = [
 /** The few styles offered for "My own voice" in the first release (all four use only the instruments above). */
 export const OWN_VOICE_STYLES: readonly StyleId[] = ['braj', 'krishna', 'radha', 'classical'];
 
-/** The nine main devotional instruments; the rest are "more". */
-export const PRIMARY_INSTRUMENTS: readonly InstrumentId[] = INSTRUMENT_IDS.slice(0, 9);
-
 export type StyleId =
   | 'braj' | 'krishna' | 'radha' | 'temple' | 'classical' | 'mahamantra' | 'rasik' | 'morning'
   | 'aarti' | 'viraha' | 'sankirtan' | 'meditative' | 'gujarati' | 'folk' | 'acoustic' | 'ashtayam';
