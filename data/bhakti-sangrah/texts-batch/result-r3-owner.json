@@ -1,0 +1,29 @@
+{
+ "items": [
+  {
+   "id": "tulsi-pranam-mantra",
+   "textOriginal": "वृन्दायै तुलसीदेव्यै प्रियायै केशवस्य च।\nविष्णुभक्तिप्रदे देवि सत्यवत्यै नमो नमः॥",
+   "script": "devanagari",
+   "traditionalSource": "Traditional Vaishnava Tulasi Pranama (owner-supplied text; exact Purana/stotra source not verified)",
+   "author": "traditional",
+   "editionTitle": "supplied by the project owner",
+   "publicationYear": null,
+   "sourceUrl": "owner-supplied",
+   "sourceSite": "project owner",
+   "rightsBasis": "short traditional verse supplied by the owner; no old print located that names its source (searched Brihat Stotra Ratnakara 1892-1957 and others)",
+   "licenceClass": "unclear",
+   "variant": "as supplied; not merged with the Pundarika Tulasi Stotra closing verse (separate composition)",
+   "verification": "owner_supplied_source_not_verified",
+   "completeness": "complete",
+   "meaning": {
+    "en": "Salutations again and again to Vrinda, to the goddess Tulasi, who is dear to Lord Keshava (Krishna), and to Satyavati, O goddess, giver of devotion to Vishnu.",
+    "hi": "वृन्दा, भगवान केशव को प्रिय तुलसी देवी को बारम्बार नमस्कार है; हे देवी, आप विष्णु की भक्ति देने वाली हैं, सत्यवती को भी बारम्बार प्रणाम।",
+    "gu": "વૃંદા, ભગવાન કેશવને પ્રિય તુલસી દેવીને વારંવાર નમસ્કાર છે; હે દેવી, તમે વિષ્ણુની ભક્તિ આપનારાં છો, સત્યવતીને પણ વારંવાર પ્રણામ."
+   },
+   "meaningKind": "general",
+   "notes": "Owner decision 2026-12-11. Source unverified; keep as draft.",
+   "overwrite": true
+  }
+ ],
+ "blocked": []
+}

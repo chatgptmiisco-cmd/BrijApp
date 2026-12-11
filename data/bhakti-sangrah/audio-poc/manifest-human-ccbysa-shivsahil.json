@@ -1,0 +1,131 @@
+{
+ "engineKey": "human-ccbysa-shivsahil",
+ "items": [
+  {
+   "id": "om-namah-shivaya/human-ccbysa-shivsahil/human/voice-only_processed",
+   "compositionId": "om-namah-shivaya",
+   "kind": "human-processed",
+   "engine": "Human recording (Wikimedia Commons shivsahil) + local processing chain",
+   "voiceType": "human",
+   "variant": "voice-only_processed",
+   "path": "om-namah-shivaya/human-ccbysa-shivsahil/human/voice-only_processed.mp3",
+   "bytes": 62424,
+   "sha256": "ca3a0ddcb6cb3ad42f7a333682a33caeaa05ef211fd123b62eba7418b176a9ef",
+   "format": "MP3 96 kbps mono 44.1 kHz",
+   "params": {
+    "chain": "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.1,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.3,areverse,highpass=f=70,afftdn=nr=10:nf=-40,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=1:g=1.5"
+   },
+   "licence": "CC-BY-SA-4.0(see-note): rights chain NOT verified; unpublished",
+   "note": "Human recitation; processed only. Rights chain and pronunciation review still required.",
+   "status": {
+    "audioGenerated": false,
+    "licenceVerified": false,
+    "textVerified": false,
+    "pronunciationReviewed": false,
+    "qualityReviewed": false,
+    "playbackTestedDevice": false,
+    "approvedForProduction": false,
+    "rejected": false
+   },
+   "durationSec": 5.12,
+   "lufs": -15.85,
+   "truePeakDb": -1.94,
+   "lra": 0.4
+  },
+  {
+   "id": "om-namah-shivaya/human-ccbysa-shivsahil/human/musical_processed",
+   "compositionId": "om-namah-shivaya",
+   "kind": "human-processed",
+   "engine": "Human recording (Wikimedia Commons shivsahil) + local processing chain",
+   "voiceType": "human",
+   "variant": "musical_processed",
+   "path": "om-namah-shivaya/human-ccbysa-shivsahil/human/musical_processed.mp3",
+   "bytes": 134208,
+   "sha256": "ea32a4bcacc80ca83437fe0c6d761ed9906da2854a45901ff01b919e1f3a11e6",
+   "format": "MP3 96 kbps mono 44.1 kHz",
+   "params": {
+    "tanpuraSaHz": 130.8,
+    "accompaniment": "procedural tanpura + manjira + harmonium-like reed pad + faint room tone + one bell, reverb 14%; no flute/real temple ambience (no licensed assets)"
+   },
+   "licence": "CC-BY-SA-4.0(see-note): rights chain NOT verified; unpublished",
+   "note": "Human recitation; processed only. Rights chain and pronunciation review still required.",
+   "status": {
+    "audioGenerated": false,
+    "licenceVerified": false,
+    "textVerified": false,
+    "pronunciationReviewed": false,
+    "qualityReviewed": false,
+    "playbackTestedDevice": false,
+    "approvedForProduction": false,
+    "rejected": false
+   },
+   "durationSec": 11.12,
+   "lufs": -17.4,
+   "truePeakDb": -1.93,
+   "lra": 8.2
+  },
+  {
+   "id": "om-namah-shivaya/human-ccbysa-shivsahil/human/jaap-single-repetition",
+   "compositionId": "om-namah-shivaya",
+   "kind": "human-processed",
+   "engine": "Human recording (Wikimedia Commons shivsahil) + local processing chain",
+   "voiceType": "human",
+   "variant": "jaap-single-repetition",
+   "path": "om-namah-shivaya/human-ccbysa-shivsahil/human/jaap-single-repetition.mp3",
+   "bytes": 62110,
+   "sha256": "0767db3b73da28ebed56252676dee2e9cc588bd839155c0f1bc5149f149861ea",
+   "format": "MP3 96 kbps mono 44.1 kHz",
+   "params": {
+    "note": "first repetition if the recording has pauses >= 0.8 s, else the whole clip"
+   },
+   "licence": "CC-BY-SA-4.0(see-note): rights chain NOT verified; unpublished",
+   "note": "Human recitation; processed only. Rights chain and pronunciation review still required.",
+   "status": {
+    "audioGenerated": false,
+    "licenceVerified": false,
+    "textVerified": false,
+    "pronunciationReviewed": false,
+    "qualityReviewed": false,
+    "playbackTestedDevice": false,
+    "approvedForProduction": false,
+    "rejected": false
+   },
+   "durationSec": 5.11,
+   "lufs": -15.89,
+   "truePeakDb": -1.94,
+   "lra": 0.3
+  },
+  {
+   "id": "om-namah-shivaya/human-ccbysa-shivsahil/human/jaap-loop-seamless",
+   "compositionId": "om-namah-shivaya",
+   "kind": "human-processed",
+   "engine": "Human recording (Wikimedia Commons shivsahil) + local processing chain",
+   "voiceType": "human",
+   "variant": "jaap-loop-seamless",
+   "path": "om-namah-shivaya/human-ccbysa-shivsahil/human/jaap-loop-seamless.mp3",
+   "bytes": 58035,
+   "sha256": "fdb37e9e237c888d03a470dfe448efd1e7f074c6390ac6f74f803c85fd2c2917",
+   "format": "MP3 96 kbps mono 44.1 kHz",
+   "params": {
+    "crossfadeSec": 0.35,
+    "note": "tail crossfaded into head; repeat gaplessly"
+   },
+   "licence": "CC-BY-SA-4.0(see-note): rights chain NOT verified; unpublished",
+   "note": "Human recitation; processed only. Rights chain and pronunciation review still required.",
+   "status": {
+    "audioGenerated": false,
+    "licenceVerified": false,
+    "textVerified": false,
+    "pronunciationReviewed": false,
+    "qualityReviewed": false,
+    "playbackTestedDevice": false,
+    "approvedForProduction": false,
+    "rejected": false
+   },
+   "durationSec": 4.77,
+   "lufs": -16.16,
+   "truePeakDb": -1.95,
+   "lra": 0.7
+  }
+ ]
+}

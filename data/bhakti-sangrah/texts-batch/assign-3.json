@@ -1,0 +1,242 @@
+[
+ {
+  "id": "morning-prayers",
+  "title": {
+   "en": "Morning Prayers (Prabhat Prarthana)",
+   "hi": "प्रातः प्रार्थना",
+   "gu": "પ્રાતઃ પ્રાર્થના",
+   "hinglish": null
+  },
+  "category": "daily_prayer",
+  "deity": "other",
+  "traditionalSource": "Compiled traditional verses (compilation to be reviewed)"
+ },
+ {
+  "id": "evening-prayers",
+  "title": {
+   "en": "Evening Prayers (Sandhya Prarthana)",
+   "hi": "सायं प्रार्थना",
+   "gu": "સાયં પ્રાર્થના",
+   "hinglish": null
+  },
+  "category": "daily_prayer",
+  "deity": "other",
+  "traditionalSource": "Compiled traditional verses (compilation to be reviewed)"
+ },
+ {
+  "id": "prabhati-slokas-kara-darshanam",
+  "title": {
+   "en": "Kara Darshan and Prabhati Shlokas",
+   "hi": "कर दर्शन प्रभाती श्लोक",
+   "gu": "કર દર્શન પ્રભાતી શ્લોક",
+   "hinglish": null
+  },
+  "category": "shlokas",
+  "deity": "other",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "shanta-akaram-bhujagashayanam",
+  "title": {
+   "en": "Shantakaram Bhujagashayanam",
+   "hi": "शान्ताकारं भुजगशयनं",
+   "gu": "શાન્તાકારં ભુજગશયનં",
+   "hinglish": null
+  },
+  "category": "shlokas",
+  "deity": "vishnu",
+  "traditionalSource": "Traditional Vishnu dhyana shloka"
+ },
+ {
+  "id": "sarasvati-namastubhyam",
+  "title": {
+   "en": "Saraswati Namastubhyam (Vidyarambha)",
+   "hi": "सरस्वति नमस्तुभ्यं",
+   "gu": "સરસ્વતિ નમસ્તુભ્યં",
+   "hinglish": null
+  },
+  "category": "shlokas",
+  "deity": "saraswati",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "tvameva-mata",
+  "title": {
+   "en": "Tvameva Mata Cha Pita Tvameva",
+   "hi": "त्वमेव माता च पिता त्वमेव",
+   "gu": "ત્વમેવ માતા ચ પિતા ત્વમેવ",
+   "hinglish": null
+  },
+  "category": "shlokas",
+  "deity": "other",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "vasudevasutam-devam",
+  "title": {
+   "en": "Vasudeva Sutam Devam",
+   "hi": "वसुदेवसुतं देवं",
+   "gu": "વસુદેવસુતં દેવં",
+   "hinglish": null
+  },
+  "category": "shlokas",
+  "deity": "krishna",
+  "traditionalSource": "Traditional (Krishnashtakam opening)"
+ },
+ {
+  "id": "surya-namaskar-mantras",
+  "title": {
+   "en": "Surya Namaskar Mantras",
+   "hi": "सूर्य नमस्कार मंत्र",
+   "gu": "સૂર્ય નમસ્કાર મંત્ર",
+   "hinglish": null
+  },
+  "category": "vedic_chant",
+  "deity": "surya",
+  "traditionalSource": "Traditional 12 names"
+ },
+ {
+  "id": "shri-ganesh-vandana",
+  "title": {
+   "en": "Shri Ganesh Vandana (Gajananam Bhootaganadi)",
+   "hi": "गजाननं भूतगणादिसेवितं",
+   "gu": "ગજાનનં ભૂતગણાદિસેવિતં",
+   "hinglish": null
+  },
+  "category": "shlokas",
+  "deity": "ganesha",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "rudram-namakam",
+  "title": {
+   "en": "Shri Rudram (Namakam)",
+   "hi": "श्री रुद्रम् नमकम्",
+   "gu": "શ્રી રુદ્રમ્ નમકમ્",
+   "hinglish": null
+  },
+  "category": "vedic_chant",
+  "deity": "shiva",
+  "traditionalSource": "Krishna Yajurveda (Taittiriya Samhita 4.5)"
+ },
+ {
+  "id": "narayana-suktam",
+  "title": {
+   "en": "Narayana Suktam",
+   "hi": "नारायण सूक्त",
+   "gu": "નારાયણ સૂક્ત",
+   "hinglish": null
+  },
+  "category": "vedic_chant",
+  "deity": "vishnu",
+  "traditionalSource": "Taittiriya Aranyaka"
+ },
+ {
+  "id": "medha-suktam",
+  "title": {
+   "en": "Medha Suktam",
+   "hi": "मेधा सूक्त",
+   "gu": "મેધા સૂક્ત",
+   "hinglish": null
+  },
+  "category": "vedic_chant",
+  "deity": "saraswati",
+  "traditionalSource": "Mahanarayana Upanishad"
+ },
+ {
+  "id": "devi-suktam",
+  "title": {
+   "en": "Devi Suktam",
+   "hi": "देवी सूक्त",
+   "gu": "દેવી સૂક્ત",
+   "hinglish": null
+  },
+  "category": "vedic_chant",
+  "deity": "durga",
+  "traditionalSource": "Rigveda 10.125"
+ },
+ {
+  "id": "shiv-chalisa",
+  "title": {
+   "en": "Shiv Chalisa",
+   "hi": "शिव चालीसा",
+   "gu": "શિવ ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "shiva",
+  "traditionalSource": "Traditional chalisa"
+ },
+ {
+  "id": "om-jai-shiv-omkara",
+  "title": {
+   "en": "Om Jai Shiv Omkara",
+   "hi": "ॐ जय शिव ओंकारा",
+   "gu": "ૐ જય શિવ ઓમકારા",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "shiva",
+  "traditionalSource": "Traditional aarti (authorship to be verified)"
+ },
+ {
+  "id": "dwadash-jyotirlinga-stotram",
+  "title": {
+   "en": "Dwadasha Jyotirlinga Stotram",
+   "hi": "द्वादश ज्योतिर्लिंग स्तोत्रम्",
+   "gu": "દ્વાદશ જ્યોતિર્લિંગ સ્તોત્રમ્",
+   "hinglish": null
+  },
+  "category": "stotra",
+  "deity": "shiva",
+  "traditionalSource": "Attributed to Adi Shankaracharya"
+ },
+ {
+  "id": "shiv-gayatri",
+  "title": {
+   "en": "Shiva Gayatri Mantra",
+   "hi": "शिव गायत्री मंत्र",
+   "gu": "શિવ ગાયત્રી મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "shiva",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "parvati-chalisa",
+  "title": {
+   "en": "Parvati Chalisa",
+   "hi": "पार्वती चालीसा",
+   "gu": "પાર્વતી ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "parvati",
+  "traditionalSource": "Traditional chalisa"
+ },
+ {
+  "id": "gauri-stuti",
+  "title": {
+   "en": "Gauri Stuti (Jai Jai Giribar Raj Kishori)",
+   "hi": "जय जय गिरिबरराज किशोरी",
+   "gu": "જય જય ગિરિવરરાજ કિશોરી",
+   "hinglish": null
+  },
+  "category": "stotra",
+  "deity": "parvati",
+  "traditionalSource": "Tulsidas, Ramcharitmanas Balakanda"
+ },
+ {
+  "id": "shri-ram-jai-ram-jai-jai-ram",
+  "title": {
+   "en": "Shri Ram Jai Ram Jai Jai Ram",
+   "hi": "श्री राम जय राम जय जय राम",
+   "gu": "શ્રી રામ જય રામ જય જય રામ",
+   "hinglish": null
+  },
+  "category": "naam_jaap",
+  "deity": "ram",
+  "traditionalSource": "Traditional Ram taraka mantra"
+ }
+]

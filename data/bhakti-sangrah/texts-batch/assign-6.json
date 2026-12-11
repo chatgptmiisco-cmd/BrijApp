@@ -1,0 +1,194 @@
+[
+ {
+  "id": "shani-mantra",
+  "title": {
+   "en": "Shani Mantra",
+   "hi": "शनि मंत्र",
+   "gu": "શનિ મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "shani",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "shani-chalisa",
+  "title": {
+   "en": "Shani Chalisa",
+   "hi": "शनि चालीसा",
+   "gu": "શનિ ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "shani",
+  "traditionalSource": "Traditional chalisa"
+ },
+ {
+  "id": "shani-aarti",
+  "title": {
+   "en": "Shani Dev Aarti (Jai Jai Shani Dev)",
+   "hi": "शनि देव आरती",
+   "gu": "શનિ દેવ આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "shani",
+  "traditionalSource": "Traditional aarti"
+ },
+ {
+  "id": "guru-aarti",
+  "title": {
+   "en": "Guru Aarti (Om Jai Guru Deva)",
+   "hi": "गुरु आरती",
+   "gu": "ગુરુ આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "other",
+  "traditionalSource": "Traditional aarti"
+ },
+ {
+  "id": "sai-aarti",
+  "title": {
+   "en": "Aarti Sai Baba",
+   "hi": "साईं आरती",
+   "gu": "સાંઈ આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "other",
+  "traditionalSource": "Traditional aarti (Madhyahna aarti text)"
+ },
+ {
+  "id": "dattatreya-mantra",
+  "title": {
+   "en": "Om Dram Dattatreyaya Namah",
+   "hi": "ॐ द्रां दत्तात्रेयाय नमः",
+   "gu": "ૐ દ્રાં દત્તાત્રેયાય નમઃ",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "other",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "kartikeya-mantra",
+  "title": {
+   "en": "Kartikeya (Murugan) Mantra",
+   "hi": "कार्तिकेय मंत्र",
+   "gu": "કાર્તિકેય મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "other",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "mangal-bhavan-amangal-hari",
+  "title": {
+   "en": "Mangal Bhavan Amangal Hari",
+   "hi": "मंगल भवन अमंगल हारी",
+   "gu": "મંગલ ભવન અમંગલ હારી",
+   "hinglish": null
+  },
+  "category": "bhajan",
+  "deity": "ram",
+  "traditionalSource": "Tulsidas, Ramcharitmanas Balakanda"
+ },
+ {
+  "id": "dhyana-om-meditation",
+  "title": {
+   "en": "Om Meditation (long)",
+   "hi": "ॐ ध्यान",
+   "gu": "ૐ ધ્યાન",
+   "hinglish": null
+  },
+  "category": "meditation",
+  "deity": "other",
+  "traditionalSource": "Pranava meditation (no text)"
+ },
+ {
+  "id": "shanti-mantra-sarvesham",
+  "title": {
+   "en": "Sarveshaam Svasti Bhavatu",
+   "hi": "सर्वेषां स्वस्तिर्भवतु",
+   "gu": "સર્વેષાં સ્વસ્તિર્ભવતુ",
+   "hinglish": null
+  },
+  "category": "shanti_path",
+  "deity": "other",
+  "traditionalSource": "Traditional shanti mantra"
+ },
+ {
+  "id": "lakshmi-narayan-naam",
+  "title": {
+   "en": "Lakshmi Narayan Naam Jaap",
+   "hi": "लक्ष्मी नारायण नाम जाप",
+   "gu": "લક્ષ્મી નારાયણ નામ જાપ",
+   "hinglish": null
+  },
+  "category": "naam_jaap",
+  "deity": "vishnu",
+  "traditionalSource": "Naam tradition"
+ },
+ {
+  "id": "radha-vallabh-naam",
+  "title": {
+   "en": "Shri Radha Vallabh Shri Harivansh",
+   "hi": "श्री राधा वल्लभ श्री हरिवंश",
+   "gu": "શ્રી રાધા વલ્લભ શ્રી હરિવંશ",
+   "hinglish": null
+  },
+  "category": "naam_jaap",
+  "deity": "radha",
+  "traditionalSource": "Radha Vallabh sampraday naam"
+ },
+ {
+  "id": "radhe-radhe-shyam-dhun",
+  "title": {
+   "en": "Radhe Radhe Shyam Naam Dhun",
+   "hi": "राधे राधे श्याम धुन",
+   "gu": "રાધે રાધે શ્યામ ધૂન",
+   "hinglish": null
+  },
+  "category": "dhun",
+  "deity": "radha",
+  "traditionalSource": "Traditional dhun"
+ },
+ {
+  "id": "braj-ras-holi-bhajan",
+  "title": {
+   "en": "Braj Holi Rasiya (Rasiya geet)",
+   "hi": "ब्रज रसिया",
+   "gu": "વ્રજ રસિયા",
+   "hinglish": null
+  },
+  "category": "braj_ras",
+  "deity": "krishna",
+  "traditionalSource": "Braj folk tradition (individual compositions to be sourced)"
+ },
+ {
+  "id": "braj-ras-sanjhi",
+  "title": {
+   "en": "Sanjhi Pad (Braj Ras)",
+   "hi": "सांझी पद",
+   "gu": "સાંઝી પદ",
+   "hinglish": null
+  },
+  "category": "braj_ras",
+  "deity": "radha",
+  "traditionalSource": "Braj tradition (specific padas to be sourced)"
+ },
+ {
+  "id": "braj-ras-vrindavan-pad",
+  "title": {
+   "en": "Vrindavan Pad (Sur / Haridas / Hit Harivansh)",
+   "hi": "वृन्दावन पद",
+   "gu": "વૃંદાવન પદ",
+   "hinglish": null
+  },
+  "category": "braj_ras",
+  "deity": "radha",
+  "traditionalSource": "Braj poets (specific padas to be sourced)"
+ }
+]

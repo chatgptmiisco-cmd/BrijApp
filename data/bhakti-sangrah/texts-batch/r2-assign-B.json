@@ -1,0 +1,366 @@
+[
+ {
+  "id": "aarti-kunj-bihari-ki",
+  "title": {
+   "en": "Aarti Kunj Bihari Ki",
+   "hi": "आरती कुंज बिहारी की",
+   "gu": "આરતી કુંજ બિહારીની",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "krishna",
+  "traditionalSource": "Traditional aarti",
+  "earlierBlocker": "Text located only on commercial devotional sites with blanket copyright footers (BhaktiBharat, Drikpanchang); no Wikisource/open copy or author attribution found for this traditional aarti. Not copied."
+ },
+ {
+  "id": "banke-bihari-aarti",
+  "title": {
+   "en": "Banke Bihari Aarti",
+   "hi": "बांके बिहारी आरती",
+   "gu": "બાંકે બિહારી આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "banke_bihari",
+  "traditionalSource": "Traditional aarti",
+  "earlierBlocker": "No reliable open source located (only commercial sites; not fetched). Several different aartis circulate under this name; variant unclear."
+ },
+ {
+  "id": "yamuna-aarti",
+  "title": {
+   "en": "Yamuna Aarti",
+   "hi": "यमुना आरती",
+   "gu": "યમુના આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "yamuna",
+  "traditionalSource": "Traditional aarti",
+  "earlierBlocker": "No reliable open source located; several different \"Yamuna Maiya/ Jai Yamuna Maiya\" aartis exist and only copyright-claiming sites appear."
+ },
+ {
+  "id": "govardhan-aarti",
+  "title": {
+   "en": "Govardhan Aarti",
+   "hi": "गोवर्धन आरती",
+   "gu": "ગોવર્ધન આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "govardhan",
+  "traditionalSource": "Traditional aarti (Giriraj Dharan)",
+  "earlierBlocker": "No reliable open source located; several different aartis (Giriraj Dharan) circulate only on copyright-claiming sites."
+ },
+ {
+  "id": "shri-radha-chalisa",
+  "title": {
+   "en": "Shri Radha Chalisa",
+   "hi": "श्री राधा चालीसा",
+   "gu": "શ્રી રાધા ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "radha",
+  "traditionalSource": "Traditional chalisa",
+  "earlierBlocker": "Only commercial sites with blanket copyright and sanskritdocuments.org (forbids AI ingestion) located; no open Wikisource/archive copy and no reliable author attribution."
+ },
+ {
+  "id": "shri-krishna-chalisa",
+  "title": {
+   "en": "Shri Krishna Chalisa",
+   "hi": "श्री कृष्ण चालीसा",
+   "gu": "શ્રી કૃષ્ણ ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "krishna",
+  "traditionalSource": "Traditional chalisa",
+  "earlierBlocker": "Text exists only on sanskritdocuments.org (terms: automated scraping/AI ingestion prohibited), BhaktiBharat, Aaj Tak, AstroSage (copyright footers); no open copy or reliable author attribution found."
+ },
+ {
+  "id": "shri-nathji-aarti",
+  "title": {
+   "en": "Shri Nathji Aarti",
+   "hi": "श्रीनाथजी आरती",
+   "gu": "શ્રીનાથજી આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "shrinathji",
+  "traditionalSource": "Pushtimarg tradition",
+  "earlierBlocker": "Text not located in a reliable open source: web searches returned only Shrinathji/Pushtimarg overview pages and commercial aarti sites, no Devanagari aarti text with a reuse-friendly licence; Pushtimarg-specific aarti pages could not be reached. Also unclear which composition (Mangala/other pad) is meant."
+ },
+ {
+  "id": "khatu-shyam-aarti",
+  "title": {
+   "en": "Khatu Shyam Aarti (Om Jai Shyam Hare)",
+   "hi": "खाटू श्याम आरती",
+   "gu": "ખાટુ શ્યામ આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "khatu_shyam",
+  "traditionalSource": "Traditional aarti",
+  "earlierBlocker": "source page claims copyright; no open source found"
+ },
+ {
+  "id": "tulsi-aarti",
+  "title": {
+   "en": "Tulsi Aarti",
+   "hi": "तुलसी आरती",
+   "gu": "તુલસી આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "tulsi",
+  "traditionalSource": "Traditional aarti",
+  "earlierBlocker": "source page claims copyright; no open source found"
+ },
+ {
+  "id": "shiv-chalisa",
+  "title": {
+   "en": "Shiv Chalisa",
+   "hi": "शिव चालीसा",
+   "gu": "શિવ ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "shiva",
+  "traditionalSource": "Traditional chalisa",
+  "earlierBlocker": "Full 40-chaupai text could not be retrieved verbatim; bharatdiscovery.org page is marked all rights reserved and sanskritdocuments.org forbids automated ingestion; no Wikisource page found. Author per bharatdiscovery: Ayodhyadas (signature), not verified."
+ },
+ {
+  "id": "om-jai-shiv-omkara",
+  "title": {
+   "en": "Om Jai Shiv Omkara",
+   "hi": "ॐ जय शिव ओंकारा",
+   "gu": "ૐ જય શિવ ઓમકારા",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "shiva",
+  "traditionalSource": "Traditional aarti (authorship to be verified)",
+  "earlierBlocker": "No reliable open source located; authorship uncertain (commonly attributed to Shivanand Swami, 19th c.) and variants differ; no Wikisource page found."
+ },
+ {
+  "id": "parvati-chalisa",
+  "title": {
+   "en": "Parvati Chalisa",
+   "hi": "पार्वती चालीसा",
+   "gu": "પાર્વતી ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "parvati",
+  "traditionalSource": "Traditional chalisa",
+  "earlierBlocker": "No open-licence source located (hi.wikisource search had no hit); only devotional sites with unclear terms and possible 20th-century authorship."
+ },
+ {
+  "id": "om-jai-jagdish-hare",
+  "title": {
+   "en": "Om Jai Jagdish Hare",
+   "hi": "ॐ जय जगदीश हरे",
+   "gu": "ૐ જય જગદીશ હરે",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "vishnu",
+  "traditionalSource": "Text attributed to Shardha Ram Phillauri (to be verified)",
+  "earlierBlocker": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+ },
+ {
+  "id": "vishnu-chalisa",
+  "title": {
+   "en": "Vishnu Chalisa",
+   "hi": "विष्णु चालीसा",
+   "gu": "વિષ્ણુ ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "vishnu",
+  "traditionalSource": "Traditional chalisa",
+  "earlierBlocker": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+ },
+ {
+  "id": "ekadashi-aarti",
+  "title": {
+   "en": "Ekadashi Mata Aarti",
+   "hi": "एकादशी माता आरती",
+   "gu": "એકાદશી માતા આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "vishnu",
+  "traditionalSource": "Traditional aarti",
+  "earlierBlocker": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+ },
+ {
+  "id": "durga-aarti",
+  "title": {
+   "en": "Durga Aarti (Jai Ambe Gauri)",
+   "hi": "दुर्गा आरती जय अम्बे गौरी",
+   "gu": "દુર્ગા આરતી જય અંબે ગૌરી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "durga",
+  "traditionalSource": "Traditional aarti",
+  "earlierBlocker": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+ },
+ {
+  "id": "lakshmi-aarti",
+  "title": {
+   "en": "Lakshmi Aarti (Om Jai Lakshmi Mata)",
+   "hi": "लक्ष्मी आरती",
+   "gu": "લક્ષ્મી આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "lakshmi",
+  "traditionalSource": "Traditional aarti",
+  "earlierBlocker": "Om Jai Lakshmi Mata text only on commercial devotional sites with all-rights-reserved terms; no Wikisource or open-licence page located."
+ },
+ {
+  "id": "kali-chalisa",
+  "title": {
+   "en": "Kali Chalisa",
+   "hi": "काली चालीसा",
+   "gu": "કાળી ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "kali",
+  "traditionalSource": "Traditional chalisa",
+  "earlierBlocker": "Text only on commercial devotional sites; not on Hindi/Gujarati/Sanskrit Wikisource; sanskritdocuments.org forbids automated copying; bharatdiscovery.org is all rights reserved."
+ },
+ {
+  "id": "santoshi-mata-aarti",
+  "title": {
+   "en": "Santoshi Mata Aarti",
+   "hi": "संतोषी माता आरती",
+   "gu": "સંતોષી માતા આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "durga",
+  "traditionalSource": "Traditional aarti",
+  "earlierBlocker": "Santoshi Mata worship dates from the 1960s-70s (film era); aarti text found only on commercial sites, possibly modern authorship; no open-licence source."
+ },
+ {
+  "id": "ambe-maa-aarti",
+  "title": {
+   "en": "Ambe Maa Aarti (Gujarati)",
+   "hi": "अंबे माँ की आरती (गुजराती)",
+   "gu": "અંબે માની આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "durga",
+  "traditionalSource": "Traditional Gujarati aarti",
+  "earlierBlocker": "Jay Adhya Shakti text not found on Gujarati Wikisource (search returned nothing); authorship (attributed to a 20th-century composer in some sources) and licence unverified."
+ },
+ {
+  "id": "gayatri-chalisa",
+  "title": {
+   "en": "Gayatri Chalisa",
+   "hi": "गायत्री चालीसा",
+   "gu": "ગાયત્રી ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "gayatri",
+  "traditionalSource": "Traditional chalisa",
+  "earlierBlocker": "author unknown and terms unclear"
+ },
+ {
+  "id": "gayatri-aarti",
+  "title": {
+   "en": "Gayatri Aarti",
+   "hi": "गायत्री आरती",
+   "gu": "ગાયત્રી આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "gayatri",
+  "traditionalSource": "Traditional aarti",
+  "earlierBlocker": "Not located on Wikisource; only on commercial devotional sites; possibly Gayatri Pariwar (20th century) authorship."
+ },
+ {
+  "id": "ganesh-chalisa",
+  "title": {
+   "en": "Ganesh Chalisa",
+   "hi": "गणेश चालीसा",
+   "gu": "ગણેશ ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "ganesha",
+  "traditionalSource": "Traditional chalisa",
+  "earlierBlocker": "text names a probably 20th-century author; copyright status unclear"
+ },
+ {
+  "id": "surya-aarti",
+  "title": {
+   "en": "Surya Dev Aarti (Om Jai Surya Bhagwan)",
+   "hi": "सूर्य देव आरती",
+   "gu": "સૂર્ય દેવ આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "surya",
+  "traditionalSource": "Traditional aarti",
+  "earlierBlocker": "Om Jai Surya Bhagwan aarti only on commercial devotional sites; no open-licence source located."
+ },
+ {
+  "id": "shani-chalisa",
+  "title": {
+   "en": "Shani Chalisa",
+   "hi": "शनि चालीसा",
+   "gu": "શનિ ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "shani",
+  "traditionalSource": "Traditional chalisa",
+  "earlierBlocker": "No open/public-domain source found. Sanskritdocuments forbids copying/ingestion; Bharat Discovery says 'all rights reserved'; Bhakti Bharat/news sites claim copyright; not on Hindi or Gujarati Wikisource. Sources also differ in wording."
+ },
+ {
+  "id": "shani-aarti",
+  "title": {
+   "en": "Shani Dev Aarti (Jai Jai Shani Dev)",
+   "hi": "शनि देव आरती",
+   "gu": "શનિ દેવ આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "shani",
+  "traditionalSource": "Traditional aarti",
+  "earlierBlocker": "Text not located on Wikisource or any site with stated reuse terms; only commercial/devotional portals with copyright notices."
+ },
+ {
+  "id": "guru-aarti",
+  "title": {
+   "en": "Guru Aarti (Om Jai Guru Deva)",
+   "hi": "गुरु आरती",
+   "gu": "ગુરુ આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "other",
+  "traditionalSource": "Traditional aarti",
+  "earlierBlocker": "Text not located on Wikisource (hi/gu) or any open-licence source; only portals without reuse terms."
+ },
+ {
+  "id": "sai-aarti",
+  "title": {
+   "en": "Aarti Sai Baba",
+   "hi": "साईं आरती",
+   "gu": "સાંઈ આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "other",
+  "traditionalSource": "Traditional aarti (Madhyahna aarti text)",
+  "earlierBlocker": "Aarti attributed to Madhav Adkar (composed c.1903-04 per a search summary); not found on an open source, authorship/copyright status unclear, only portal and trust PDFs found."
+ }
+]

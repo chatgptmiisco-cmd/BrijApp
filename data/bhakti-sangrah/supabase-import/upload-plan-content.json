@@ -1,0 +1,281 @@
+{
+ "files": [
+  {
+   "file": "artwork/radha.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/radha-7ea3f2edf6.jpg",
+   "mime": "image/jpeg",
+   "bytes": 50424,
+   "sha256": "7ea3f2edf68fb984f74595b8d66a7988874c4a77c80dc80f0453c655d2f7daa9"
+  },
+  {
+   "file": "artwork/krishna.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/krishna-52cb2aa237.jpg",
+   "mime": "image/jpeg",
+   "bytes": 79281,
+   "sha256": "52cb2aa2374c67cd45be332653002a3d5db30e22b7f496f30af76bb06412d86e"
+  },
+  {
+   "file": "artwork/shrinathji.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/shrinathji-addffcf940.jpg",
+   "mime": "image/jpeg",
+   "bytes": 113338,
+   "sha256": "addffcf9405b1dea8a2306cc07d60b925f51947ddff7694f79a20b11e7f031f0"
+  },
+  {
+   "file": "artwork/govardhan.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/govardhan-62cab2cb48.jpg",
+   "mime": "image/jpeg",
+   "bytes": 135074,
+   "sha256": "62cab2cb48b4edfdd4a8a984df2b762341c6fb7908efaa5ca04069bdc652775d"
+  },
+  {
+   "file": "artwork/yamuna.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/yamuna-6def558744.jpg",
+   "mime": "image/jpeg",
+   "bytes": 137952,
+   "sha256": "6def5587440a72c47258f741b1152e3e1ac5e5d03ee63e340fc06a17aebb2d7d"
+  },
+  {
+   "file": "artwork/tulsi.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/tulsi-bba97e2b10.jpg",
+   "mime": "image/jpeg",
+   "bytes": 224095,
+   "sha256": "bba97e2b106a18f4e2b7bdba016fb25096834eae9dad4f319300fed067c0a587"
+  },
+  {
+   "file": "artwork/ram.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/ram-5754357bc5.jpg",
+   "mime": "image/jpeg",
+   "bytes": 98999,
+   "sha256": "5754357bc58a48549370416f5f85e499f7bd4a0dd79d7fe362fb8a3816318a2a"
+  },
+  {
+   "file": "artwork/sita.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/sita-e272c6a2e0.jpg",
+   "mime": "image/jpeg",
+   "bytes": 108798,
+   "sha256": "e272c6a2e0a5b65a751e2e61d9d3bb08be6b14ad72a121679855105aef8d50d3"
+  },
+  {
+   "file": "artwork/hanuman.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/hanuman-09d2c95e3c.jpg",
+   "mime": "image/jpeg",
+   "bytes": 60232,
+   "sha256": "09d2c95e3c24932a4c959dda985c1596c74d68f9e92efe9cb3c39b6576bfd240"
+  },
+  {
+   "file": "artwork/shiva.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/shiva-454233760e.jpg",
+   "mime": "image/jpeg",
+   "bytes": 80878,
+   "sha256": "454233760e42433756c69362cff1fdf829042a00297f418191c9d75982306d0f"
+  },
+  {
+   "file": "artwork/parvati.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/parvati-c57c0ece6b.jpg",
+   "mime": "image/jpeg",
+   "bytes": 80651,
+   "sha256": "c57c0ece6b25a48b2e8d5c31d49d9c302824d7982d2fb03b5ba80cbd22281543"
+  },
+  {
+   "file": "artwork/ganesha.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/ganesha-63f61baa43.jpg",
+   "mime": "image/jpeg",
+   "bytes": 97068,
+   "sha256": "63f61baa4344fdb306858197b7fc6b02548401341d7f88ab96d76b839c8d86b3"
+  },
+  {
+   "file": "artwork/lakshmi.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/lakshmi-f4dc554ac8.jpg",
+   "mime": "image/jpeg",
+   "bytes": 83481,
+   "sha256": "f4dc554ac868cb0c59fc7b9f023544a8180a551930b28d04b16dbb0fbb658905"
+  },
+  {
+   "file": "artwork/durga.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/durga-404bae6701.jpg",
+   "mime": "image/jpeg",
+   "bytes": 55475,
+   "sha256": "404bae670167ee73d99a788464d16b822c504b2f7aab125f05a7d1fbd419425e"
+  },
+  {
+   "file": "artwork/kali.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/kali-0f830a8a2c.jpg",
+   "mime": "image/jpeg",
+   "bytes": 127097,
+   "sha256": "0f830a8a2c7a6d59effbb0c494e0e811007c2b329ca9f6b2a6ad17a968b1aa1a"
+  },
+  {
+   "file": "artwork/saraswati.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/saraswati-33e2fc9915.jpg",
+   "mime": "image/jpeg",
+   "bytes": 150058,
+   "sha256": "33e2fc991596fcc44730745dc2d36fbb6756cdb769977cbf780530ce8718f549"
+  },
+  {
+   "file": "artwork/gayatri.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/gayatri-e72e0eb134.jpg",
+   "mime": "image/jpeg",
+   "bytes": 105414,
+   "sha256": "e72e0eb134e8fd6c9d7d2b1cda8753b5144a7e9ffa9edb28aa9805aafc7552e7"
+  },
+  {
+   "file": "artwork/vishnu.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/vishnu-63902a8447.jpg",
+   "mime": "image/jpeg",
+   "bytes": 67575,
+   "sha256": "63902a844766ee4715b2c95a94d37907910c469668295c79a9367c998ca100a7"
+  },
+  {
+   "file": "artwork/jagannath.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/jagannath-e712f57a0d.jpg",
+   "mime": "image/jpeg",
+   "bytes": 142986,
+   "sha256": "e712f57a0df0fdb43d7e1075693f61323f436099dddd509bef58c36662a2f3e9"
+  },
+  {
+   "file": "artwork/shani.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/shani-fac3308811.jpg",
+   "mime": "image/jpeg",
+   "bytes": 113899,
+   "sha256": "fac3308811b119aec82f840043eaff40d14e96b88884dbd5ee7574a8de717756"
+  },
+  {
+   "file": "artwork/surya.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/surya-954466fb61.jpg",
+   "mime": "image/jpeg",
+   "bytes": 145761,
+   "sha256": "954466fb61b8e6c12bdaf9ed9263adc11993e76067ec943cabccaa4135db85fe"
+  },
+  {
+   "file": "artwork/khatu_shyam.jpg",
+   "bucket": "bhakti-artwork",
+   "path": "deity/khatu_shyam-5afb81537a.jpg",
+   "mime": "image/jpeg",
+   "bytes": 165834,
+   "sha256": "5afb81537a53b71faebd2a2a8388508160d15d7934f52df1f65001119ef719ef"
+  },
+  {
+   "file": "audio-poc/acquired/om-chanting/om-chanting_cc0_titodutta.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-chanting/recording-251e6b9fb7.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 16030,
+   "sha256": "251e6b9fb7cdad2bca8a535f3f229ebd70d6737e8a8d4670d8010a62c08ba864",
+   "compositionId": "om-chanting",
+   "source": "acquired"
+  },
+  {
+   "file": "audio-poc/acquired/guru-brahma-guru-vishnu/guru-stotram_cc0_atmananda.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "guru-brahma-guru-vishnu/recording-205858dbb5.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 3510587,
+   "sha256": "205858dbb501f57b2ece4dbaddac1941585fb8c7edd9ee3b50727dcc13363d4a",
+   "compositionId": "guru-brahma-guru-vishnu",
+   "source": "acquired"
+  },
+  {
+   "file": "audio-poc/acquired/shiv-tandav-stotram/shivatandav_pd_vinayjoshi.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "shiv-tandav-stotram/recording-e8c0d33e32.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 3115961,
+   "sha256": "e8c0d33e32d513ce4eb9aa98e6b7a0d823cb73b16484a434d6bdda1510c67a90",
+   "compositionId": "shiv-tandav-stotram",
+   "source": "acquired"
+  },
+  {
+   "file": "audio-poc/acquired/santoshi-mata-aarti/santoshi-aarti_cc0_harionsharan.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "santoshi-mata-aarti/recording-e49059ad7c.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 1815658,
+   "sha256": "e49059ad7ce32298b2a5abc71d57824ddbc0dd345f731a9a543240ff90153ff8",
+   "compositionId": "santoshi-mata-aarti",
+   "source": "acquired"
+  }
+ ],
+ "blocked": {
+  "shri-krishna-sharanam-mama": "Only attestation found in an open text is Lakshminarayana Samhita 1.228.30 ('ashtakshara mantra \"shrikrishnah sharanam mama\"') whose date is uncertain/likely late, and no old source ties it to the Pushtimarg Ashtakshara tradition. Not collected.",
+  "aarti-kunj-bihari-ki": "Not found in any pre-1930 printed source checked. The 1913 Sanatandharmbhajanmala has a different Krishna aarti ('तन मन धन न्योछावर कीजे'), not 'आरती कुंज बिहारी की'. Authorship unknown/disputed (sometimes credited to Swami Haridas, unverified); no old print, so cannot establish public-domain status.",
+  "banke-bihari-aarti": "No old printed source found: not present in the 1913 Sanatandharmbhajanmala or the 1914 Bhajanratnavali (the latter's Saturday aarti is a Narasimha aarti, not this text). Authorship/age unknown or possibly 20th century, so it stays blocked.",
+  "yamuna-aarti": "No old printed source found: not present in the 1913 Sanatandharmbhajanmala or the 1914 Bhajanratnavali (the latter's Saturday aarti is a Narasimha aarti, not this text). Authorship/age unknown or possibly 20th century, so it stays blocked.",
+  "govardhan-aarti": "No old printed source found: not present in the 1913 Sanatandharmbhajanmala or the 1914 Bhajanratnavali (the latter's Saturday aarti is a Narasimha aarti, not this text). Authorship/age unknown or possibly 20th century, so it stays blocked.",
+  "radhashtakam": "Ambiguous title (many different Radhashtakams by different authors); no single old documented text identified in Brihat Stotra Ratnakara editions or Wikisource. Needs caller to name the author/incipit.",
+  "govardhanashtakam": "No Govardhanashtakam found in old prints checked. Gujarati Wikisource has Vallabhacharya's 'Giriraj Dharyashtakam' (8 verses, https://gu.wikisource.org/wiki/ગિરિરાજધાર્યાષ્ટકમ્, CC BY-SA) which is a different composition; not substituted. Offer: caller can approve it.",
+  "shri-radha-chalisa": "Chalisa form of this text is generally 20th century (named authors such as Ayodhyadas for Shiv Chalisa are not dated) and no pre-1930 print found; no old source, stays blocked. Not found in the old collections checked (Sanatandharmbhajanmala 1913, Bhajanratnavali 1914 contain no chalisas).",
+  "shri-krishna-chalisa": "Chalisa form of this text is generally 20th century (named authors such as Ayodhyadas for Shiv Chalisa are not dated) and no pre-1930 print found; no old source, stays blocked. Not found in the old collections checked (Sanatandharmbhajanmala 1913, Bhajanratnavali 1914 contain no chalisas).",
+  "shri-nathji-aarti": "No old printed source found: not present in the 1913 Sanatandharmbhajanmala or the 1914 Bhajanratnavali (the latter's Saturday aarti is a Narasimha aarti, not this text). Authorship/age unknown or possibly 20th century, so it stays blocked.",
+  "shyam-baba-naam-jaap": "Khatu Shyam worship is modern; no old documented text.",
+  "krishna-govind-hare-murari": "Title mixes two pieces of unclear authorship; no old documented text.",
+  "morning-prayers": "The only old printed defined set found (Pratahsmarana Stotra attributed to Shankara, 3 verses, 1910 print, sa.wikisource pages of \"Shankaracharya-virachitani stotrani, part 2\", pp.124-125) is a single named stotra, not the undefined morning-prayer compilation of the catalogue; and its Wikisource transcription and the low-resolution 1910 scan both lack legible visargas/anusvaras (e.g. \"prata smarami\"), so a correct text could only be completed from memory, which is not allowed. Individual verses are covered under prabhati-slokas-kara-darshanam.",
+  "evening-prayers": "Undefined compilation; no old printed Nitya-karma/Sayam-smarana collection giving one defined set was located.",
+  "shiv-chalisa": "Not found in any DLI Gujarati pamphlet checked. dli.ernet.255047 'Shankar Stotra Ane Arti' contains Sanskrit stotras (Shiv tandava etc.) and an aarti but no Shiv Chalisa; no date visible. DLI titles are transliterated Latin (searches in Gujarati/Devanagari script return 0).",
+  "parvati-chalisa": "Chalisa form of this text is generally 20th century (named authors such as Ayodhyadas for Shiv Chalisa are not dated) and no pre-1930 print found; no old source, stays blocked. Not found in the old collections checked (Sanatandharmbhajanmala 1913, Bhajanratnavali 1914 contain no chalisas).",
+  "sita-ram-naam-jaap": "No old text or tradition source located that states a single repetition unit for this jaap; a name formula was not copied from memory. (Ramcharitmanas has Sitaram phrases but not as a defined jaap unit.)",
+  "raghupati-raghav-raja-ram": "Attribution to Lakshmanacharya (Namaramayana) is unverified and probably 19th/20th c.; the Gandhian version is 20th century. Earliest print found is the 1932 Ashram Bhajanavali (OCR only, single line) with no author/date proof; not enough to establish public domain status.",
+  "hanuman-aarti": "\"Aarti kije Hanuman lala ki\" has no verifiable author/date; no old print found. Likely a later composition; not safe to treat as public domain without an old print.",
+  "jai-hanuman-naam-jaap": "No old text or tradition source found stating the repetition unit; not written from memory.",
+  "sita-chalisa": "Chalisa is a modern devotional composition with unknown author/date; no old print found and no Wikisource page.",
+  "vishnu-chalisa": "Chalisa form of this text is generally 20th century (named authors such as Ayodhyadas for Shiv Chalisa are not dated) and no pre-1930 print found; no old source, stays blocked. Not found in the old collections checked (Sanatandharmbhajanmala 1913, Bhajanratnavali 1914 contain no chalisas).",
+  "ekadashi-aarti": "No old printed source found: not present in the 1913 Sanatandharmbhajanmala or the 1914 Bhajanratnavali (the latter's Saturday aarti is a Narasimha aarti, not this text). Authorship/age unknown or possibly 20th century, so it stays blocked.",
+  "mahishasura-mardini-stotram": "Authorship and age not established: the full text (Ayi giri nandini, attributed to Ramakrishna Kavi) was found only in a 1960s-era Devipushpanjali commentary edition (archive.org devipushpanjali-ramakrishna-kavi), a 1991 Kashikananda Giri commentary print, and an Sanskrit Wikisource transcription (rev 420408) that names no edition and has an obviously corrupt verse 11. No pre-1930 printed collection (Brihat Stotra Ratnakara 1904, Stotra Kalpatru 1913, Stotra Ratnakar 1913, Stotra Ratnamala 1918, Brahat Stotra Sarit Sagara 1927, Devi Stotra Ratnavali 1910) contains it by OCR search. Since the composer is unknown in date and the available editions are modern, public-domain status cannot be verified.",
+  "lakshmi-aarti": "Text located but not usable: 'जय लक्ष्मी माता' (तुमको निशि दिन सेवत हर विष्णु धाता) appears in Marwadi Bhajan Sagar, comp. Singhaniya Raghunath Prasad, Calcutta (Rajasthan Research Society), 1930, archive.org id in.ernet.dli.2015.540884, hit 'No. 1054 Shri Lakshmiji ki aarti', djvu lines ~27743-27775 (approx. printed pp.707-708). It is signed 'रामप्रताप' (Ramprataap, the same author who signs the Parvati aarti as 'रामप्रताप शर्म्मा'), dates unknown and the print is 1930, so the composition may be 20th-century and its public-domain status cannot be established. Not copied. A rights-owner/legal decision could still allow it using that page.",
+  "lakshmi-mantra": "Catalogue item is the Lakshmi beeja mantra (Shreem etc.), a tantric seed formula; no old documented printed text containing it as a defined composition was found, and choosing Shri Sukta would be a different item from \"Lakshmi Beej Mantra\".",
+  "kali-chalisa": "Chalisa form of this text is generally 20th century (named authors such as Ayodhyadas for Shiv Chalisa are not dated) and no pre-1930 print found; no old source, stays blocked. Not found in the old collections checked (Sanatandharmbhajanmala 1913, Bhajanratnavali 1914 contain no chalisas).",
+  "kali-mantra": "Generic id; no specific old documented verse identified (Kreem Kalikayai Namah style seed formulas have no cited old print); no Kali gayatri with an old edition was found.",
+  "santoshi-mata-aarti": "No old printed source found: not present in the 1913 Sanatandharmbhajanmala or the 1914 Bhajanratnavali (the latter's Saturday aarti is a Narasimha aarti, not this text). Authorship/age unknown or possibly 20th century, so it stays blocked.",
+  "ambe-maa-aarti": "No old printed source found: not present in the 1913 Sanatandharmbhajanmala or the 1914 Bhajanratnavali (the latter's Saturday aarti is a Narasimha aarti, not this text). Authorship/age unknown or possibly 20th century, so it stays blocked.",
+  "gayatri-aarti": "No old printed source found: not present in the 1913 Sanatandharmbhajanmala or the 1914 Bhajanratnavali (the latter's Saturday aarti is a Narasimha aarti, not this text). Authorship/age unknown or possibly 20th century, so it stays blocked.",
+  "surya-aarti": "No old printed source found: not present in the 1913 Sanatandharmbhajanmala or the 1914 Bhajanratnavali (the latter's Saturday aarti is a Narasimha aarti, not this text). Authorship/age unknown or possibly 20th century, so it stays blocked.",
+  "shani-chalisa": "Chalisa form of this text is generally 20th century (named authors such as Ayodhyadas for Shiv Chalisa are not dated) and no pre-1930 print found; no old source, stays blocked. Not found in the old collections checked (Sanatandharmbhajanmala 1913, Bhajanratnavali 1914 contain no chalisas).",
+  "shani-aarti": "No old printed source found: not present in the 1913 Sanatandharmbhajanmala or the 1914 Bhajanratnavali (the latter's Saturday aarti is a Narasimha aarti, not this text). Authorship/age unknown or possibly 20th century, so it stays blocked.",
+  "guru-aarti": "No old printed source found: not present in the 1913 Sanatandharmbhajanmala or the 1914 Bhajanratnavali (the latter's Saturday aarti is a Narasimha aarti, not this text). Authorship/age unknown or possibly 20th century, so it stays blocked.",
+  "sai-aarti": "No old printed source found: not present in the 1913 Sanatandharmbhajanmala or the 1914 Bhajanratnavali (the latter's Saturday aarti is a Narasimha aarti, not this text). Authorship/age unknown or possibly 20th century, so it stays blocked.",
+  "dhyana-om-meditation": "No text by design (silent pranava meditation).",
+  "lakshmi-narayan-naam": "Generic naam; no specific old documented text.",
+  "radha-vallabh-naam": "Sampradaya naam; no old printed text with a verifiable form located.",
+  "radhe-radhe-shyam-dhun": "Generic dhun; no old documented text.",
+  "braj-ras-holi-bhajan": "Genre placeholder; no specific pada identified.",
+  "braj-ras-sanjhi": "Genre placeholder; no specific pada identified.",
+  "braj-ras-vrindavan-pad": "Genre placeholder for several poets; no specific pada identified.",
+  "khatu-shyam-aarti": "source page claims copyright; no open source found",
+  "tulsi-aarti": "source page claims copyright; no open source found",
+  "gayatri-chalisa": "author unknown and terms unclear",
+  "ganesh-chalisa": "text names a probably 20th-century author; copyright status unclear",
+  "damodarashtakam": "only source fetched (shlokam.org) bans scripted/AI use of its content",
+  "radha-kripa-kataksha-stotra": "only source (bhaktibharat) carries a blanket copyright notice",
+  "krishna-kripa-kataksha-stotra": "text found is the Krishnashtakam; match with this title unconfirmed",
+  "mere-to-giridhar-gopal": "source page claims all rights reserved; no open source found",
+  "jai-shri-radhe": "Devanagari would be our own spelling of a Latin-script source",
+  "radhe-krishna-naam-jaap": "Devanagari would be our own spelling of a Latin-script source",
+  "jaya-radha-madhava": "only a Latin-script source; Devanagari would be our own transliteration",
+  "shani-mantra": "only a Wikipedia infobox citing a lyrics site; no reliable source",
+  "hanuman-aarti-aarti-kijai-hanuman-lala-ki": "Not found. Hanuman Chalisa pamphlets dli.ernet.518125 contains a different Gujarati 'જય દેવ જય દેવ' Hanuman aarti signed by a named modern author (Chunilal; publisher advert at end lists 'Swarajya-Kirtan', so likely 1920s-30s), not the Hindi text 'आरती कीजै हनुमान लला की'; no date or rights basis, not transcribed. No DLI scan checked contains the Hindi aarti.",
+  "parvati-vishnu-ganesh-gayatri-shani-kali-sita-chalisa": "No such chalisa pamphlet exists among DLI titles found: 'chalisa' search returns only 8 hits, all Hanuman Chalisa editions (517225, 518125/255022, 253394/517226, 411537, 412406/249967). 'Shani' hits are unrelated (almanac/novel/Persian divan). No candidates for the others.",
+  "hanuman-chalisa-other-DLI-editions": "Other DLI Hanuman Chalisa pamphlets (517225, 518125, 253394, 411537 satik with modern Gujarati meaning, 515919) were looked at only for title page/OCR; all undated, none with a visible pre-1930 date, and 411537 includes modern Gujarati commentary, so no further text imported (Hanuman Chalisa already covered by result-r2-A).",
+  "hari-naam-sankirtan": "agent substituted the Hare Krishna maha-mantra for 'Hari Bol' (no fixed text); the maha-mantra already exists as its own composition"
+ }
+}

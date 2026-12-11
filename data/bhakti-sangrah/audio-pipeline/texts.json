@@ -1,0 +1,19 @@
+{
+ "_note": "Texts for the 5 POC compositions. Verse text was cross-checked against Sanskrit Wikisource (sa.wikisource.org) pages quoted in sources. NOT yet verified by a Sanskrit scholar or against a printed edition (Gita Press / Vedic samhita edition). textVerified=false everywhere.",
+ "gayatri-mantra": {"phrases": ["ॐ भूर्भुवः स्वः", "तत्सवितुर्वरेण्यं", "भर्गो देवस्य धीमहि", "धियो यो नः प्रचोदयात्"], "pauses": [0.6, 0.45, 0.45, 1.0],
+   "sources": ["Rigveda 3.62.10 (the opening 'om bhur bhuvah svah' is the traditional vyahriti prefix, not part of the Rigveda verse)", "https://sa.wikisource.org/wiki/गायत्री_मन्त्र_घनपाठ", "https://sa.wikisource.org/wiki/सामवेदः/कौथुमीया/संहिता/ग्रामगेयः/प्रपाठकः_०१/गायत्रम्"],
+   "variations": "Some recitations omit the vyahritis or add 'om' before and after; Samaveda text has chant-notation marks. Vedic recitation uses svara (udatta/anudatta/svarita) which this POC does NOT render.",
+   "translit": "oṃ bhūr bhuvaḥ svaḥ | tat savitur vareṇyaṃ | bhargo devasya dhīmahi | dhiyo yo naḥ pracodayāt ||"},
+ "om-namah-shivaya": {"phrases": ["ॐ नमः शिवाय"], "pauses": [0.9],
+   "sources": ["Krishna Yajurveda, Taittiriya Samhita 4.5.8.1 (Shri Rudram, Namakam) for 'namah shivaya'; 'Om' prefix per Shaiva tradition", "https://en.wikipedia.org/wiki/Om_Namah_Shivaya (secondary)"],
+   "variations": "Written 'Om Namah Shivaya' / 'Aum Namah Shivay'; Hindi speakers drop the final 'a' of 'Shivaya'.", "translit": "oṃ namaḥ śivāya"},
+ "radhe-radhe-naam-jaap": {"phrases": ["राधे राधे"], "pauses": [0.8],
+   "sources": ["Living naam tradition of Braj; no scriptural verse. Text is a devotional name, not a quoted composition."],
+   "variations": "Also 'Radhe Radhe Shyam', 'Jai Shri Radhe'. 'राधे' is the vocative of 'राधा'.", "translit": "rādhe rādhe"},
+ "hare-krishna-mahamantra": {"phrases": ["हरे कृष्ण हरे कृष्ण", "कृष्ण कृष्ण हरे हरे", "हरे राम हरे राम", "राम राम हरे हरे"], "pauses": [0.35, 0.5, 0.35, 1.0],
+   "sources": ["Kali-Santarana Upanishad (Krishna Yajurveda), traditional attribution", "https://en.wikipedia.org/wiki/Hare_Krishna_(mantra) (secondary)"],
+   "variations": "Gaudiya order shown (Hare Krishna first). Some editions of the Upanishad and other traditions give the Hare Rama half first. Both are traditional; do not 'correct' one to the other.", "translit": "hare kṛṣṇa hare kṛṣṇa | kṛṣṇa kṛṣṇa hare hare | hare rāma hare rāma | rāma rāma hare hare"},
+ "mahamrityunjaya-mantra": {"phrases": ["ॐ त्र्यम्बकं यजामहे", "सुगन्धिं पुष्टिवर्धनम्", "उर्वारुकमिव बन्धनान्", "मृत्योर्मुक्षीय मामृतात्"], "pauses": [0.5, 0.6, 0.45, 1.0],
+   "sources": ["Rigveda 7.59.12 (also Yajurveda; Taittiriya Samhita 1.8.6.2)", "https://sa.wikisource.org/wiki/महामृत्युंजय_घनपाठ", "https://sa.wikisource.org/wiki/महामृत्युञ्जयमन्त्र:"],
+   "variations": "Samhita sandhi is 'बन्धनान्मृत्योर्मुक्षीय मामृतात्' (read as written here); some editions print 'माऽमृतात्'. Phrase breaks here are for breath only. Many printed versions prefix 'ॐ'.", "translit": "oṃ tryambakaṃ yajāmahe | sugandhiṃ puṣṭivardhanam | urvārukam iva bandhanān | mṛtyor mukṣīya māmṛtāt ||"}
+}

@@ -1,0 +1,242 @@
+[
+ {
+  "id": "mere-to-giridhar-gopal",
+  "title": {
+   "en": "Mere To Giridhar Gopal",
+   "hi": "मेरे तो गिरधर गोपाल",
+   "gu": "મેરે તો ગિરધર ગોપાલ",
+   "hinglish": null
+  },
+  "category": "bhajan",
+  "deity": "krishna",
+  "traditionalSource": "Attributed to Mirabai (text; any tune has its own rights)"
+ },
+ {
+  "id": "jaya-radha-madhava",
+  "title": {
+   "en": "Jaya Radha Madhava",
+   "hi": "जय राधा माधव",
+   "gu": "જય રાધા માધવ",
+   "hinglish": null
+  },
+  "category": "dhun",
+  "deity": "radha",
+  "traditionalSource": "Traditional kirtan"
+ },
+ {
+  "id": "shri-nathji-aarti",
+  "title": {
+   "en": "Shri Nathji Aarti",
+   "hi": "श्रीनाथजी आरती",
+   "gu": "શ્રીનાથજી આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "shrinathji",
+  "traditionalSource": "Pushtimarg tradition"
+ },
+ {
+  "id": "khatu-shyam-aarti",
+  "title": {
+   "en": "Khatu Shyam Aarti (Om Jai Shyam Hare)",
+   "hi": "खाटू श्याम आरती",
+   "gu": "ખાટુ શ્યામ આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "khatu_shyam",
+  "traditionalSource": "Traditional aarti"
+ },
+ {
+  "id": "shyam-baba-naam-jaap",
+  "title": {
+   "en": "Shyam Baba Naam Jaap",
+   "hi": "श्याम बाबा नाम जाप",
+   "gu": "શ્યામ બાબા નામ જાપ",
+   "hinglish": null
+  },
+  "category": "naam_jaap",
+  "deity": "khatu_shyam",
+  "traditionalSource": "Naam tradition"
+ },
+ {
+  "id": "tulsi-aarti",
+  "title": {
+   "en": "Tulsi Aarti",
+   "hi": "तुलसी आरती",
+   "gu": "તુલસી આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "tulsi",
+  "traditionalSource": "Traditional aarti"
+ },
+ {
+  "id": "tulsi-pranam-mantra",
+  "title": {
+   "en": "Tulsi Pranam Mantra",
+   "hi": "तुलसी प्रणाम मंत्र",
+   "gu": "તુલસી પ્રણામ મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "tulsi",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "krishna-govind-hare-murari",
+  "title": {
+   "en": "Hey Govind Hey Gopal / Govind Hare Murari",
+   "hi": "हे गोविन्द हे गोपाल",
+   "gu": "હે ગોવિંદ હે ગોપાલ",
+   "hinglish": null
+  },
+  "category": "dhun",
+  "deity": "krishna",
+  "traditionalSource": "Traditional dhun"
+ },
+ {
+  "id": "hari-naam-sankirtan",
+  "title": {
+   "en": "Hari Bol Naam Sankirtan",
+   "hi": "हरि बोल नाम संकीर्तन",
+   "gu": "હરિ બોલ નામ સંકીર્તન",
+   "hinglish": null
+  },
+  "category": "dhun",
+  "deity": "krishna",
+  "traditionalSource": "Naam sankirtan"
+ },
+ {
+  "id": "om-chanting",
+  "title": {
+   "en": "Om Chanting",
+   "hi": "ॐ उच्चारण",
+   "gu": "ૐ ઉચ્ચારણ",
+   "hinglish": null
+  },
+  "category": "meditation",
+  "deity": "other",
+  "traditionalSource": "Pranava, Mandukya Upanishad"
+ },
+ {
+  "id": "asato-ma-sadgamaya",
+  "title": {
+   "en": "Asato Ma Sadgamaya",
+   "hi": "असतो मा सद्गमय",
+   "gu": "અસતો મા સદ્ગમય",
+   "hinglish": null
+  },
+  "category": "shanti_path",
+  "deity": "other",
+  "traditionalSource": "Brihadaranyaka Upanishad 1.3.28"
+ },
+ {
+  "id": "sarve-bhavantu-sukhinah",
+  "title": {
+   "en": "Sarve Bhavantu Sukhinah",
+   "hi": "सर्वे भवन्तु सुखिनः",
+   "gu": "સર્વે ભવન્તુ સુખિનઃ",
+   "hinglish": null
+  },
+  "category": "shanti_path",
+  "deity": "other",
+  "traditionalSource": "Traditional shanti verse (exact source to be verified)"
+ },
+ {
+  "id": "guru-brahma-guru-vishnu",
+  "title": {
+   "en": "Guru Brahma Guru Vishnu (Guru Stotram)",
+   "hi": "गुरुर्ब्रह्मा गुरुर्विष्णुः",
+   "gu": "ગુરુર્બ્રહ્મા ગુરુર્વિષ્ણુ",
+   "hinglish": null
+  },
+  "category": "stotra",
+  "deity": "other",
+  "traditionalSource": "Guru Gita (Skanda Purana)"
+ },
+ {
+  "id": "karagre-vasate-lakshmi",
+  "title": {
+   "en": "Karagre Vasate Lakshmi",
+   "hi": "कराग्रे वसते लक्ष्मीः",
+   "gu": "કરાગ્રે વસતે લક્ષ્મી",
+   "hinglish": null
+  },
+  "category": "daily_prayer",
+  "deity": "lakshmi",
+  "traditionalSource": "Traditional morning verse"
+ },
+ {
+  "id": "samudra-vasane-devi",
+  "title": {
+   "en": "Samudra Vasane Devi (Bhumi Vandana)",
+   "hi": "समुद्रवसने देवि",
+   "gu": "સમુદ્રવસને દેવિ",
+   "hinglish": null
+  },
+  "category": "daily_prayer",
+  "deity": "other",
+  "traditionalSource": "Traditional prayer to Mother Earth"
+ },
+ {
+  "id": "deep-jyoti-mantra",
+  "title": {
+   "en": "Deep Jyoti Mantra (Shubham Karoti)",
+   "hi": "दीप ज्योति मंत्र",
+   "gu": "દીપ જ્યોતિ મંત્ર",
+   "hinglish": null
+  },
+  "category": "daily_prayer",
+  "deity": "other",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "bhojan-mantra",
+  "title": {
+   "en": "Bhojan Mantra (Brahmarpanam)",
+   "hi": "भोजन मंत्र",
+   "gu": "ભોજન મંત્ર",
+   "hinglish": null
+  },
+  "category": "daily_prayer",
+  "deity": "other",
+  "traditionalSource": "Bhagavad Gita 4.24 and traditional"
+ },
+ {
+  "id": "kshama-prarthana",
+  "title": {
+   "en": "Kshama Prarthana",
+   "hi": "क्षमा प्रार्थना",
+   "gu": "ક્ષમા પ્રાર્થના",
+   "hinglish": null
+  },
+  "category": "daily_prayer",
+  "deity": "other",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "shanti-path",
+  "title": {
+   "en": "Shanti Path",
+   "hi": "शांति पाठ",
+   "gu": "શાંતિ પાઠ",
+   "hinglish": null
+  },
+  "category": "shanti_path",
+  "deity": "other",
+  "traditionalSource": "Vedic shanti mantras (Dyauh Shantih)"
+ },
+ {
+  "id": "purnamadah-purnamidam",
+  "title": {
+   "en": "Purnamadah Purnamidam",
+   "hi": "पूर्णमदः पूर्णमिदम्",
+   "gu": "પૂર્ણમદઃ પૂર્ણમિદમ્",
+   "hinglish": null
+  },
+  "category": "shanti_path",
+  "deity": "other",
+  "traditionalSource": "Isha Upanishad invocation / Brihadaranyaka 5.1.1"
+ }
+]

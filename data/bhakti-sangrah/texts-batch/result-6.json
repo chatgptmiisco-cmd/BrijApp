@@ -1,0 +1,112 @@
+{
+ "items": [
+  {
+   "id": "mangal-bhavan-amangal-hari",
+   "textOriginal": "बन्दउँ बाल-रूप सोइ रामू। सब सिधि सुलभ जपत जिसु नामू॥\nमङ्गल-भवन अमङ्गल-हारी। द्रवउ सो दसरथ अजिर-बिहारी॥",
+   "script": "devanagari",
+   "traditionalSource": "Ramcharitmanas, Balakanda, Tulsidas (as given on the Wikisource page)",
+   "sourceUrl": "https://hi.wikisource.org/wiki/रामचरितमानस/बालकाण्ड/मानस_का_साङ्गरूपक_वर्णन",
+   "sourceSite": "Hindi Wikisource (Ramcharitmanas, 1925 edition)",
+   "sourceLicence": "Page footer: text available under Creative Commons Attribution-ShareAlike; additional terms may apply. Underlying work (Tulsidas) is public domain.",
+   "licenceClass": "open_licence",
+   "variant": "1925 edition text on Hindi Wikisource, with its orthography (conjunct nasals written as ङ्). This is the original chaupai (Balakanda); the popular bhajan form adds refrains that are not part of this verse and were not included. Second couplet cross-confirmed by Wikisource search snippet.",
+   "completeness": "complete",
+   "meaning": {
+    "en": "The poet bows to Ram in his child form, whose name is easy to remember and holds all that is good. He is described as a source of auspiciousness who removes what is inauspicious. The prayer asks that the child Ram, who plays in the courtyard of King Dasharath, be kind and gracious.",
+    "hi": "कवि बाल-रूप श्रीराम को प्रणाम करता है, जिनका नाम जपना सरल और कल्याणकारी माना गया है। उन्हें मंगल का घर और अमंगल को दूर करने वाला कहा गया है। प्रार्थना है कि राजा दशरथ के आँगन में खेलने वाले वे बाल राम कृपा करें।",
+    "gu": "કવિ બાળ-રૂપ શ્રીરામને પ્રણામ કરે છે, જેમનું નામ જપવું સરળ અને કલ્યાણકારી મનાય છે. તેમને મંગલના ધામ અને અમંગલ દૂર કરનારા કહ્યા છે. પ્રાર્થના છે કે રાજા દશરથના આંગણામાં રમતા તે બાળ રામ કૃપા કરે."
+   },
+   "meaningKind": "general",
+   "notes": "Only the 2 original lines (one chaupai pair) are given; the widely sung bhajan with refrains is a later arrangement."
+  },
+  {
+   "id": "shanti-mantra-sarvesham",
+   "textOriginal": "ॐ सर्वेषां स्वस्तिर्भवतु।\nसर्वेषां शान्तिर्भवतु।\nसर्वेषां पूर्णं भवतु।\nसर्वेषां मङ्गलं भवतु।\nॐ शान्तिः शान्तिः शान्तिः॥",
+   "script": "devanagari",
+   "traditionalSource": "Traditional shanti mantra (Wikipedia lists it under its Puranic section without citing a specific Purana)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Shanti_Mantras",
+   "sourceSite": "English Wikipedia (Shanti Mantras)",
+   "sourceLicence": "Wikipedia text under CC BY-SA; short traditional mantra text, underlying work traditional/ancient.",
+   "licenceClass": "open_licence",
+   "variant": "As on Wikipedia; its source Devanagari had a stray combining mark after the anusvara-position, normalised to ां. Exact scriptural origin not established; a second site (shlokam.org) gives the same four-line wording.",
+   "completeness": "complete",
+   "meaning": {
+    "en": "This short prayer wishes well-being for everyone, then peace, then fullness, then auspiciousness for all. It ends with the word for peace chanted three times, for peace in body, mind and surroundings.",
+    "hi": "यह छोटी प्रार्थना सबके लिए कल्याण, शांति, पूर्णता और मंगल की कामना करती है। अंत में शांति शब्द तीन बार बोला जाता है, जो तन, मन और परिवेश की शांति का प्रतीक है।",
+    "gu": "આ નાની પ્રાર્થના સૌના માટે કલ્યાણ, શાંતિ, પૂર્ણતા અને મંગલની કામના કરે છે. અંતે શાંતિ શબ્દ ત્રણ વાર બોલાય છે, જે તન, મન અને આસપાસની શાંતિનું પ્રતીક છે."
+   },
+   "meaningKind": "general",
+   "notes": ""
+  },
+  {
+   "id": "dattatreya-mantra",
+   "textOriginal": "ॐ द्रां दत्तात्रेयाय नमः",
+   "script": "devanagari",
+   "traditionalSource": "Traditional mantra (Wikipedia infobox)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Dattatreya",
+   "sourceSite": "English Wikipedia (Dattatreya)",
+   "sourceLicence": "Wikipedia text under CC BY-SA; single short mantra phrase.",
+   "licenceClass": "open_licence",
+   "variant": "Wikipedia infobox gives it in Latin script as 'Om Drāṃ Dattātreyāya Namah'; Devanagari form is a direct transliteration (also matches the title in the assignment).",
+   "completeness": "complete",
+   "meaning": {
+    "en": "A short salutation to Dattatreya, the teacher-deity honoured as a union of the three great divine forms. 'Dram' is a seed syllable, and 'namah' means 'I bow'.",
+    "hi": "यह दत्तात्रेय को किया गया संक्षिप्त नमन है, जिन्हें गुरु-स्वरूप देवता और त्रिदेवों का एकरूप माना जाता है। 'द्रां' बीज अक्षर है और 'नमः' का अर्थ है 'मैं प्रणाम करता हूँ'।",
+    "gu": "આ દત્તાત્રેયને કરાયેલું ટૂંકું નમન છે, જેમને ગુરુ-સ્વરૂપ દેવ અને ત્રિદેવના એકરૂપ મનાય છે. 'દ્રાં' બીજ અક્ષર છે અને 'નમઃ' એટલે 'હું પ્રણામ કરું છું'."
+   },
+   "meaningKind": "general",
+   "notes": "Naam jaap unit: the single line."
+  },
+  {
+   "id": "kartikeya-mantra",
+   "textOriginal": "ॐ शरवणभव",
+   "script": "devanagari",
+   "traditionalSource": "Traditional mantra (Wikipedia infobox)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Kartikeya",
+   "sourceSite": "English Wikipedia (Kartikeya)",
+   "sourceLicence": "Wikipedia text under CC BY-SA; single short mantra phrase.",
+   "licenceClass": "open_licence",
+   "variant": "Wikipedia gives only the Latin form 'Om Saravana Bhava' (Tamil tradition); Devanagari is my transliteration. The longer 'ॐ शरवणभवाय नमः' form was not confirmed on the page, so it is not used. Importer may want light human review.",
+   "completeness": "complete",
+   "meaning": {
+    "en": "This mantra repeats one of the names of Kartikeya (Murugan), 'born among the reeds', after the sacred syllable Om. It is a simple calling on the deity by name.",
+    "hi": "यह मंत्र ॐ के बाद कार्तिकेय (मुरुगन) के एक नाम 'शरवण में जन्मे' का स्मरण है। यह देवता को नाम से पुकारने का सरल रूप है।",
+    "gu": "આ મંત્ર ૐ પછી કાર્તિકેય (મુરુગન)ના એક નામ 'સરકંડામાં જન્મેલા'નું સ્મરણ છે. તે દેવને નામથી યાદ કરવાનું સરળ સ્વરૂપ છે."
+   },
+   "meaningKind": "general",
+   "notes": ""
+  },
+  {
+   "id": "shani-mantra",
+   "textOriginal": "ॐ शं शनैश्चराय नमः",
+   "script": "devanagari",
+   "traditionalSource": "Traditional mantra (Wikipedia infobox)",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Shani",
+   "sourceSite": "English Wikipedia (Shani)",
+   "sourceLicence": "Wikipedia text under CC BY-SA; single short mantra phrase.",
+   "licenceClass": "open_licence",
+   "variant": "Wikipedia infobox gives Latin 'Om Sham Shanaishchara Namah' (itself citing a lyrics site); Devanagari is a direct transliteration. Not the longer Navagraha/Dasharatha stotra verses.",
+   "completeness": "complete",
+   "meaning": {
+    "en": "A short salutation to Shani, also called Shanaishchara, the slow-moving deity linked with the planet Saturn. 'Sham' is a seed syllable and 'namah' means 'I bow'.",
+    "hi": "यह शनि, जिन्हें शनैश्चर भी कहा जाता है, को किया गया संक्षिप्त नमन है। 'शं' बीज अक्षर है और 'नमः' का अर्थ है 'मैं प्रणाम करता हूँ'।",
+    "gu": "આ શનિ, જેમને શનૈશ્ચર પણ કહેવાય છે, તેમને કરાયેલું ટૂંકું નમન છે. 'શં' બીજ અક્ષર છે અને 'નમઃ' એટલે 'હું પ્રણામ કરું છું'."
+   },
+   "meaningKind": "general",
+   "notes": ""
+  }
+ ],
+ "blocked": [
+  {"id": "shani-chalisa", "reason": "No open/public-domain source found. Sanskritdocuments forbids copying/ingestion; Bharat Discovery says 'all rights reserved'; Bhakti Bharat/news sites claim copyright; not on Hindi or Gujarati Wikisource. Sources also differ in wording."},
+  {"id": "shani-aarti", "reason": "Text not located on Wikisource or any site with stated reuse terms; only commercial/devotional portals with copyright notices."},
+  {"id": "guru-aarti", "reason": "Text not located on Wikisource (hi/gu) or any open-licence source; only portals without reuse terms."},
+  {"id": "sai-aarti", "reason": "Aarti attributed to Madhav Adkar (composed c.1903-04 per a search summary); not found on an open source, authorship/copyright status unclear, only portal and trust PDFs found."},
+  {"id": "dhyana-om-meditation", "reason": "A silent pranava meditation with no text; no source text exists to copy."},
+  {"id": "lakshmi-narayan-naam", "reason": "No reliable source stating the exact naam repetition unit; not located in an open source."},
+  {"id": "radha-vallabh-naam", "reason": "Naam not found in Devanagari on Wikipedia's Radha Vallabh Sampradaya page or any open source checked."},
+  {"id": "radhe-radhe-shyam-dhun", "reason": "Generic traditional dhun; no authoritative open source located for a fixed text."},
+  {"id": "braj-ras-holi-bhajan", "reason": "Placeholder for a genre (Braj rasiya folk songs); no specific composition identified, and no open source found for a particular rasiya."},
+  {"id": "braj-ras-sanjhi", "reason": "Placeholder for a genre (sanjhi padas); no specific composition identified or sourced from an open source."},
+  {"id": "braj-ras-vrindavan-pad", "reason": "Placeholder for several poets' padas (Sur/Haridas/Hit Harivansh); no specific pada identified in this batch; needs a specific composition and source before collection."}
+ ]
+}

@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter, type Href } from 'expo-router';
+import { previewFeaturesEnabled } from '@/core/config/feature-flags';
 import {
   ChevronRight,
   Clock,
@@ -17,6 +18,7 @@ import {
   Sun,
   Sunrise,
   type LucideIcon,
+  Library,
 } from 'lucide-react-native';
 import { useCallback, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -604,6 +606,18 @@ function Modules() {
           onPress={() => router.push('/bhajan' as Href)}
         />
       </Animated.View>
+
+      {previewFeaturesEnabled() ? (
+        <Animated.View entering={enter(4)}>
+          <SevaRow
+            title={t('bhakti.title')}
+            subtitle={t('bhakti.sub')}
+            icon={Library}
+            plain
+            onPress={() => router.push('/bhakti' as Href)}
+          />
+        </Animated.View>
+      ) : null}
     </View>
   );
 }

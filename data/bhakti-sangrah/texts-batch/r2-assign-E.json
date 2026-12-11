@@ -1,0 +1,171 @@
+[
+ {
+  "id": "morning-prayers",
+  "title": {
+   "en": "Morning Prayers (Prabhat Prarthana)",
+   "hi": "प्रातः प्रार्थना",
+   "gu": "પ્રાતઃ પ્રાર્થના",
+   "hinglish": null
+  },
+  "category": "daily_prayer",
+  "deity": "other",
+  "traditionalSource": "Compiled traditional verses (compilation to be reviewed)",
+  "earlierBlocker": "Assignment is an undefined 'compiled' set of verses (compilation to be reviewed); no single source text identifies its contents, so no authentic fixed composition could be sourced. Individual component verses are covered under prabhati-slokas-kara-darshanam."
+ },
+ {
+  "id": "evening-prayers",
+  "title": {
+   "en": "Evening Prayers (Sandhya Prarthana)",
+   "hi": "सायं प्रार्थना",
+   "gu": "સાયં પ્રાર્થના",
+   "hinglish": null
+  },
+  "category": "daily_prayer",
+  "deity": "other",
+  "traditionalSource": "Compiled traditional verses (compilation to be reviewed)",
+  "earlierBlocker": "Assignment is an undefined 'compiled' set of verses; no single source defines the composition and none was located."
+ },
+ {
+  "id": "tvameva-mata",
+  "title": {
+   "en": "Tvameva Mata Cha Pita Tvameva",
+   "hi": "त्वमेव माता च पिता त्वमेव",
+   "gu": "ત્વમેવ માતા ચ પિતા ત્વમેવ",
+   "hinglish": null
+  },
+  "category": "shlokas",
+  "deity": "other",
+  "traditionalSource": "Traditional",
+  "earlierBlocker": "same: shlokam.org terms ban scripted use"
+ },
+ {
+  "id": "shiv-gayatri",
+  "title": {
+   "en": "Shiva Gayatri Mantra",
+   "hi": "शिव गायत्री मंत्र",
+   "gu": "શિવ ગાયત્રી મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "shiva",
+  "traditionalSource": "Traditional",
+  "earlierBlocker": "only source found (drikpanchang) claims copyright on its data"
+ },
+ {
+  "id": "vishnu-stuti-shuklambaradharam",
+  "title": {
+   "en": "Shuklambaradharam Vishnum",
+   "hi": "शुक्लाम्बरधरं विष्णुं",
+   "gu": "શુક્લામ્બરધરં વિષ્ણું",
+   "hinglish": null
+  },
+  "category": "shlokas",
+  "deity": "vishnu",
+  "traditionalSource": "Traditional",
+  "earlierBlocker": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+ },
+ {
+  "id": "mahishasura-mardini-stotram",
+  "title": {
+   "en": "Mahishasura Mardini Stotram (Ayigiri Nandini)",
+   "hi": "महिषासुरमर्दिनी स्तोत्रम्",
+   "gu": "મહિષાસુરમર્દિની સ્તોત્રમ્",
+   "hinglish": null
+  },
+  "category": "stotra",
+  "deity": "durga",
+  "traditionalSource": "Traditional (authorship disputed)",
+  "earlierBlocker": "Full text found only on commercial/devotional sites (drikpanchang.com copyrighted; shlokam.org, greenmesg.org, vedicmarga etc. with no open licence); not on Sanskrit/Hindi/Gujarati Wikisource; sanskritdocuments.org forbids automated copying and AI ingestion."
+ },
+ {
+  "id": "saraswati-mantra",
+  "title": {
+   "en": "Saraswati Mantra",
+   "hi": "सरस्वती मंत्र",
+   "gu": "સરસ્વતી મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "saraswati",
+  "traditionalSource": "Traditional",
+  "earlierBlocker": "Item does not name a specific mantra; no single authoritative open-licence source located for the intended text (Om Aim Saraswatyai Namah style). Needs the exact mantra to be specified."
+ },
+ {
+  "id": "lakshmi-mantra",
+  "title": {
+   "en": "Lakshmi Beej Mantra",
+   "hi": "लक्ष्मी बीज मंत्र",
+   "gu": "લક્ષ્મી બીજ મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "lakshmi",
+  "traditionalSource": "Traditional",
+  "earlierBlocker": "Item ambiguous (Lakshmi beej mantra: Shreem / Om Shreem Hreem Shreem Kamale...); no open-licence source page located in the sources reachable."
+ },
+ {
+  "id": "kali-mantra",
+  "title": {
+   "en": "Kali Mantra",
+   "hi": "काली मंत्र",
+   "gu": "કાળી મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "kali",
+  "traditionalSource": "Traditional",
+  "earlierBlocker": "Item does not name a specific mantra (e.g. Kreem Kalikayai Namah); no open-licence source located."
+ },
+ {
+  "id": "surya-mantra",
+  "title": {
+   "en": "Surya Mantra",
+   "hi": "सूर्य मंत्र",
+   "gu": "સૂર્ય મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "surya",
+  "traditionalSource": "Traditional",
+  "earlierBlocker": "Item does not name a specific mantra; no single authoritative open-licence source selected (candidates such as Om Ghrini Surya Adityah from the Suryopanishad were not fetched and verified)."
+ },
+ {
+  "id": "shani-mantra",
+  "title": {
+   "en": "Shani Mantra",
+   "hi": "शनि मंत्र",
+   "gu": "શનિ મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "shani",
+  "traditionalSource": "Traditional",
+  "earlierBlocker": "only a Wikipedia infobox citing a lyrics site; no reliable source"
+ },
+ {
+  "id": "kartikeya-mantra",
+  "title": {
+   "en": "Kartikeya (Murugan) Mantra",
+   "hi": "कार्तिकेय मंत्र",
+   "gu": "કાર્તિકેય મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "other",
+  "traditionalSource": "Traditional",
+  "earlierBlocker": "Devanagari is a guessed transliteration of a Latin-script string; no authoritative source"
+ },
+ {
+  "id": "dhyana-om-meditation",
+  "title": {
+   "en": "Om Meditation (long)",
+   "hi": "ॐ ध्यान",
+   "gu": "ૐ ધ્યાન",
+   "hinglish": null
+  },
+  "category": "meditation",
+  "deity": "other",
+  "traditionalSource": "Pranava meditation (no text)",
+  "earlierBlocker": "A silent pranava meditation with no text; no source text exists to copy."
+ }
+]

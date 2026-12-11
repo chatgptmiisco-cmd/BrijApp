@@ -1,0 +1,85 @@
+{
+ "items": [],
+ "blocked": [
+  {
+   "id": "sita-ram-naam-jaap",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  },
+  {
+   "id": "shri-ramchandra-kripalu",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  },
+  {
+   "id": "raghupati-raghav-raja-ram",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  },
+  {
+   "id": "hanuman-chalisa",
+   "reason": "Hindi/Sanskrit/Gujarati Wikisource have no page for it; Sanskrit Documents has it but its terms restrict reuse/bulk extraction for AI; the fetch tool would not return verbatim verse text; archive.org Gita Press scans only reachable as image/OCR PDFs, not reliably copyable."
+  },
+  {
+   "id": "bajrang-baan",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  },
+  {
+   "id": "hanuman-ashtak",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  },
+  {
+   "id": "hanuman-aarti",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  },
+  {
+   "id": "jai-hanuman-naam-jaap",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  },
+  {
+   "id": "hanuman-gayatri",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  },
+  {
+   "id": "sundarkand-path",
+   "reason": "Hindi Wikisource Ramcharitmanas only has Balkand assembled as text; Sundarkand exists only as separate scan pages (pp. 781-848, 1925 Belvedere Press, public domain) not fetched/verified."
+  },
+  {
+   "id": "ram-aarti-aarti-shri-ramayan-ji",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  },
+  {
+   "id": "sita-chalisa",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  },
+  {
+   "id": "ram-gayatri",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  },
+  {
+   "id": "om-namo-bhagavate-vasudevaya",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  },
+  {
+   "id": "om-namo-narayanaya",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  },
+  {
+   "id": "om-jai-jagdish-hare",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  },
+  {
+   "id": "vishnu-stuti-shuklambaradharam",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  },
+  {
+   "id": "vishnu-chalisa",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  },
+  {
+   "id": "ekadashi-aarti",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  },
+  {
+   "id": "durga-aarti",
+   "reason": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+  }
+ ]
+}

@@ -48,3 +48,15 @@ __pycache__/
 backups/
 *-backups/
 mera-braj-backups/
+
+# Braj Atlas: bulky raw downloads (re-fetchable; hashes in data/braj-atlas/manifest.jsonl) and extracted PDF text
+data/braj-atlas/raw/
+data/braj-atlas/text/
+data/braj-atlas/*.log
+
+# Internal Braj Atlas bundle: dev/staging only, never committed or shipped (contains restricted-tier records)
+apps/mobile/src/features/atlas/atlas-internal.generated.json
+
+# Bhakti Sangrah: bulky re-fetchable scan downloads and raw TTS output (source URLs/pages are recorded in texts-batch/result-*.json)
+data/bhakti-sangrah/texts-batch/work-*/
+data/bhakti-sangrah/audio-poc/_raw/

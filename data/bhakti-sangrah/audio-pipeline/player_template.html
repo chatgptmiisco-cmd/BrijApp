@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bhakti Sangrah — audio comparison (local)</title>
+<style>
+:root{--bg:#FDF6EF;--ink:#2b1a14;--p:#8C1F30;--mut:#6d5a52;--card:#fff;--line:#e6d6c8;--ok:#2d6a3e;--bad:#a32020;--warn:#9a6a00}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:18px 20px;background:var(--p);color:#fff}h1{margin:0;font-size:20px}header p{margin:4px 0 0;opacity:.85;font-size:14px}
+main{max-width:980px;margin:0 auto;padding:16px}
+select,button,textarea{font:inherit}select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.text{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:19px}
+.text small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.filters label{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:16px}.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;margin-right:6px;background:#eee}
+.tag.orig{background:#dff0e2;color:var(--ok)}.tag.gen{background:#fdeccc;color:var(--warn)}
+audio{width:100%;margin:8px 0}details{margin-top:6px;font-size:13px;color:var(--mut)}pre{white-space:pre-wrap;background:#f6efe8;padding:8px;border-radius:6px;font-size:12px}
+.st{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.st span{font-size:12px;padding:2px 8px;border-radius:6px;border:1px solid var(--line)}.st .y{background:#dff0e2}.st .n{background:#f7e3e3;color:var(--bad)}
+.fb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.fb button{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}.fb button.sel{background:var(--p);color:#fff}
+textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:6px}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;justify-content:space-between;align-items:center}
+.btn{padding:10px 16px;border:0;border-radius:8px;background:var(--p);color:#fff;cursor:pointer}
+.warn{background:#fff6e0;border:1px solid #ecd493;border-radius:8px;padding:10px 12px;font-size:14px}
+</style></head><body>
+<header><h1>Bhakti Sangrah — audio comparison (local, development only)</h1><p>Works offline from this file. Nothing here is approved or published. Ratings stay in your browser until you export them.</p><p><b>Listen first:</b> (1) engine "Indic Tiny TTS Hindi" — radhe-radhe-naam-jaap, om-namah-shivaya, gayatri-mantra (male/female, voice-only and musical); (2) "Human recording + local processing" — gayatri-mantra and om-namah-shivaya, <i>voice-only_processed</i> vs <i>musical_processed</i>; (3) eSpeak-NG items are the <b>rejected robotic baseline</b>, for comparison only. Machine checks (clipping/loudness/duration) passed; nobody has yet reviewed pronunciation or devotional quality.</p></header>
+<main>
+<div class="warn"><b>Read first:</b> generated samples are experiments. None has had a pronunciation review, a licence sign-off or device testing. Automated numbers (loudness, duration) are not a quality judgement; your ears and a Sanskrit reviewer are.</div>
+<p><label for="comp"><b>Composition</b></label><select id="comp"></select></p>
+<div id="text" class="text"></div>
+<div class="filters" id="filters"></div>
+<p><label><b>Technology</b> <select id="eng" style="width:auto"></select></label> <label><b>Show</b> <select id="cls" style="width:auto"><option value="">all ratings</option><option value="preferred">Preferred</option><option value="needs_improvement">Needs improvement</option><option value="rejected">Rejected</option><option value="needs_pron_review">Requires pronunciation review</option><option value="unrated">Not yet rated</option></select></label></p>
+<div id="list"></div>
+</main>
+<div class="bar"><span id="count"></span><span><button class="btn" id="export">Export my feedback (JSON)</button></span></div>
+<script>
+const ITEMS=__MANIFEST__, TITLES=__TITLES__, TEXTS=__TEXTS__;
+const KEY="bhakti-poc-feedback-v1"; let FB=JSON.parse(localStorage.getItem(KEY)||"{}");
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(FB));count()};
+ITEMS.forEach(i=>{i.engineKey=i.kind==="original"?"Human originals":i.kind==="human-processed"?"Human recording + local processing":(i.engine||"").split(",")[0].replace(/\s*\(.*$/,"")});const comp=document.getElementById("comp"), list=document.getElementById("list"), filt=document.getElementById("filters");
+Object.keys(TITLES).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=TITLES[k]+" ("+ITEMS.filter(i=>i.compositionId===k).length+" samples)";comp.appendChild(o)});
+const FILTERS=[["reco","★ Recommended for listening"],["all","All"],["original","Human originals"],["generated","AI/synthesised"],["male","Male"],["female","Female"],["voice-only","Voice only"],["musical","With music"],["jaap","Single-rep jaap"],["continuous","Continuous"]];
+const eng=document.getElementById("eng");eng.innerHTML='<option value="">all technologies</option>'+[...new Set(ITEMS.map(i=>i.engineKey))].map(k=>`<option>${k}</option>`).join("");eng.onchange=()=>render();document.getElementById("cls").onchange=()=>render();
+let f="reco"; FILTERS.forEach(([k,l])=>{const b=document.createElement("label");b.innerHTML=`<input type="radio" name="f" value="${k}" ${k==="reco"?"checked":""}> ${l}`;b.onclick=()=>{f=k;render()};filt.appendChild(b)});
+function match(i){const e=document.getElementById("eng").value;if(e&&i.engineKey!==e)return false;const cl=document.getElementById("cls").value,fb=(FB[i.id]||{});if(cl==="unrated"&&fb.cls)return false;if(cl&&cl!=="unrated"&&fb.cls!==cl)return false;if(f==="all")return true;if(f==="original"||f==="generated")return i.kind===f;if(f==="male"||f==="female")return i.voiceType===f;if(f==="voice-only")return i.variant.includes("voice-only");if(f==="musical")return i.variant.startsWith("musical")||i.variant.includes("_musical");if(f==="jaap")return i.variant.includes("jaap");if(f==="continuous")return i.variant.includes("continuous");return true}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function render(){const c=comp.value,t=TEXTS[c];
+ document.getElementById("text").innerHTML=t?`<div>${esc(t.phrases.join(" । "))}</div><small>${esc(t.translit)}<br>Source: ${esc(t.sources[0])}<br>Variations: ${esc(t.variations)}<br><b>Text verification: NOT done by a scholar.</b></small>`:"";
+ const rows=ITEMS.filter(i=>i.compositionId===c&&match(i)).sort((x,y)=>x.engineKey.localeCompare(y.engineKey));let lastE=""; list.innerHTML="";
+ if(!rows.length){list.innerHTML='<div class="card">No samples for this filter. (Radhe Radhe has no human original: none with a clean licence was found.)</div>'}
+ rows.forEach(i=>{if(i.engineKey!==lastE){lastE=i.engineKey;const h=document.createElement("h2");h.style.cssText="margin:18px 0 0;font-size:17px;color:var(--p)";h.textContent=lastE;list.appendChild(h)}const s=i.status,d=document.createElement("div");d.className="card";const fb=FB[i.id]||{};
+  const flags=[["Generated","audioGenerated"],["Licence verified","licenceVerified"],["Text verified","textVerified"],["Pronunciation reviewed","pronunciationReviewed"],["Quality reviewed","qualityReviewed"],["Device tested","playbackTestedDevice"],["Approved for production","approvedForProduction"]].map(([l,k])=>`<span class="${s[k]?"y":"n"}">${l}: ${s[k]?"yes":"no"}</span>`).join("");
+  d.innerHTML=`<h3><span class="tag ${i.kind==="original"?"orig":"gen"}">${i.kind==="original"?"Human original":"Generated"}</span>${esc(i.voiceType)} · ${esc(i.variant)}</h3>
+  <div style="font-size:13px;color:var(--mut)">${esc(i.engine)} · ${i.durationSec}s · ${Math.round(i.bytes/1024)} KB · ${esc(i.format)}${i.lufs!=null?` · ${i.lufs} LUFS, peak ${i.truePeakDb} dB`:""}</div>
+  <audio controls preload="none" src="${encodeURI(i.path)}"></audio>
+  <div class="st">${flags}</div><div style="font-size:13px"><b>Licence:</b> ${esc(i.licence)}</div><div style="font-size:13px;color:var(--mut)">${esc(i.note||"")}</div>
+  <details><summary>Generation parameters / provenance</summary><pre>${esc(JSON.stringify(i.params,null,1))}\nsha256: ${i.sha256}\npath: ${esc(i.path)}</pre></details>
+  <div class="fb">${[["nat","Naturalness"],["pron","Pronunciation"],["dev","Devotional feeling"],["qual","Audio quality"],["overall","Overall preference"]].map(([k,l])=>`<span style="display:inline-flex;gap:3px;align-items:center;margin-right:10px">${l}: ${[1,2,3,4,5].map(n=>`<button data-k="${k}" data-n="${n}" class="${fb[k]==n?"sel":""}">${n}</button>`).join("")}</span>`).join("")}</div>
+  <div class="fb">${[["preferred","Preferred"],["needs_improvement","Needs improvement"],["rejected","Rejected"],["needs_pron_review","Requires pronunciation review"]].map(([k,l])=>`<button data-k="cls" data-n="${k}" class="${fb.cls==k?"sel":""}">${l}</button>`).join("")}</div>
+  <textarea rows="2" placeholder="Your notes (devotional feel, rhythm, wrong words, music balance...)">${esc(fb.note||"")}</textarea>`;
+  d.querySelectorAll(".fb button").forEach(b=>b.onclick=()=>{FB[i.id]=Object.assign(FB[i.id]||{},{[b.dataset.k]:b.dataset.n});save();render()});
+  d.querySelector("textarea").onchange=e=>{FB[i.id]=Object.assign(FB[i.id]||{},{note:e.target.value});save()};
+  d.querySelector("audio").onplay=e=>document.querySelectorAll("audio").forEach(a=>{if(a!==e.target)a.pause()});
+  list.appendChild(d)});count()}
+function count(){document.getElementById("count").textContent=Object.keys(FB).length+" samples rated · "+Object.values(FB).filter(x=>x.cls==="preferred").length+" preferred · "+Object.values(FB).filter(x=>x.cls==="rejected").length+" rejected"}
+document.getElementById("export").onclick=()=>{const b=new Blob([JSON.stringify({exported:new Date().toISOString(),feedback:FB},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="bhakti-poc-feedback.json";a.click()};
+
+// Recommended = strongest TECHNICALLY valid candidates (machine QC passed) from each approach, one voice-only + one musical per voice/engine. NOT a claim about which sounds best: that needs your listening.
+function isReco(i){const e=i.engine||"";const v=i.variant;if(i.kind==="original")return true;
+ if(e.startsWith("eSpeak"))return v==="voice-only_slow-chant"&&i.voiceType==="male";
+ if(e.startsWith("Human recording ("))return v==="voice-only_processed"||v==="musical_processed";
+ if(e.startsWith("Kokoro"))return v==="voice-only_slow-chant"||v==="musical_slow-chant"||v==="jaap-single-repetition";
+ return v==="voice-only_slow-chant"||v==="musical_slow-chant"||v==="jaap-single-repetition"}
+const _match=match; match=function(i){return f==="reco"?isRecoOnly(i):_match(i)};
+function isRecoOnly(i){const e=document.getElementById("eng").value;if(e&&i.engineKey!==e)return false;return isReco(i)}
+comp.onchange=render;render();
+</script></body></html>

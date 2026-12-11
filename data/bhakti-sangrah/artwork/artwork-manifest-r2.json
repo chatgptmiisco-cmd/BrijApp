@@ -1,0 +1,88 @@
+{
+  "items": [
+    {
+      "deityId": "gayatri",
+      "file": "gayatri.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gayatri1.jpg",
+      "title": "Gayatri (Gayatri Mantra)",
+      "author": "Raja Ravi Varma",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Gayatri (Gayatri Mantra) by Raja Ravi Varma - Public domain - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Gayatri1.jpg)",
+      "sha256": "e72e0eb134e8fd6c9d7d2b1cda8753b5144a7e9ffa9edb28aa9805aafc7552e7",
+      "width": 452,
+      "height": 635
+    },
+    {
+      "deityId": "vishnu",
+      "file": "vishnu.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Seshanarayana_(Oleographic_print).jpg",
+      "title": "Seshanarayana (Vishnu with Lakshmi and Shesha)",
+      "author": "Raja Ravi Varma",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Seshanarayana (Vishnu with Lakshmi and Shesha) by Raja Ravi Varma - Public domain - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Seshanarayana_(Oleographic_print).jpg)",
+      "sha256": "63902a844766ee4715b2c95a94d37907910c469668295c79a9367c998ca100a7",
+      "width": 480,
+      "height": 669
+    },
+    {
+      "deityId": "jagannath",
+      "file": "jagannath.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jaggerynauth,_Kalighat_Painting.jpg",
+      "title": "Jagannath, Balabhadra and Subhadra (Kalighat painting)",
+      "author": "Rajan Guptta",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+      "attribution": "Jagannath, Balabhadra and Subhadra (Kalighat painting) by Rajan Guptta - CC BY 4.0 - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Jaggerynauth,_Kalighat_Painting.jpg)",
+      "sha256": "e712f57a0df0fdb43d7e1075693f61323f436099dddd509bef58c36662a2f3e9",
+      "width": 531,
+      "height": 800
+    },
+    {
+      "deityId": "shani",
+      "file": "shani.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shani_graha.JPG",
+      "title": "Shani graha",
+      "author": "E. A. Rodrigues",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Shani graha by E. A. Rodrigues - Public domain - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Shani_graha.JPG)",
+      "sha256": "fac3308811b119aec82f840043eaff40d14e96b88884dbd5ee7574a8de717756",
+      "width": 685,
+      "height": 800
+    },
+    {
+      "deityId": "surya",
+      "file": "surya.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Surya_or_the_Sun_God,_Konark.jpg",
+      "title": "Surya or the Sun God, Konark",
+      "author": "Raveesh Vyas",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "attribution": "Surya or the Sun God, Konark by Raveesh Vyas - CC BY-SA 2.0 - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Surya_or_the_Sun_God,_Konark.jpg)",
+      "sha256": "954466fb61b8e6c12bdaf9ed9263adc11993e76067ec943cabccaa4135db85fe",
+      "width": 600,
+      "height": 800
+    },
+    {
+      "deityId": "khatu_shyam",
+      "file": "khatu_shyam.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Khatu_shyam_sikar.jpg",
+      "title": "Khatu Shyam",
+      "author": "Dhruvi agarwal",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attribution": "Khatu Shyam by Dhruvi agarwal - CC BY-SA 4.0 - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Khatu_shyam_sikar.jpg)",
+      "sha256": "5afb81537a53b71faebd2a2a8388508160d15d7934f52df1f65001119ef719ef",
+      "width": 600,
+      "height": 800
+    }
+  ],
+  "pending": [
+    {
+      "deityId": "banke_bihari",
+      "reason": "Only CC-licensed Commons photos found are temple/idol snapshots whose subject could not be verified as the Vrindavan Banke Bihari (one is Radha Sneh Bihari, one is a flute-holding Krishna idol, one a cow). No verified free artwork."
+    }
+  ]
+}

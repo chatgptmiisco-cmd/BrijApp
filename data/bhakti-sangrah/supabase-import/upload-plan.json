@@ -1,0 +1,971 @@
+{
+ "files": [
+  {
+   "file": "audio-poc/gayatri-mantra/human-cc0-rameshvar/human/voice-only_processed.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/human-processed-human-voice-only_processed-193400ab19.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 262731,
+   "sha256": "193400ab19999bdab3627d5d021af844fb6079c6e55f637363394f4b7eefd3ec",
+   "compositionId": "gayatri-mantra",
+   "source": "human-processed"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/human-cc0-rameshvar/human/musical_processed.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/human-processed-human-musical_processed-241fd22239.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 334829,
+   "sha256": "241fd22239634d532f75ef26b4a4a605a875accb287d66610467eeda42439a50",
+   "compositionId": "gayatri-mantra",
+   "source": "human-processed"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/human-cc0-rameshvar/human/jaap-loop-seamless.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/human-processed-human-jaap-loop-seamless-de3a1601b2.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 258656,
+   "sha256": "de3a1601b29c52db78ca59cd2c9dde74b6fbdf7408395841152ed8748d5ba0d7",
+   "compositionId": "gayatri-mantra",
+   "source": "human-processed"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/human-ccbysa-shivsahil/human/voice-only_processed.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/human-processed-human-voice-only_processed-ca3a0ddcb6.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 62424,
+   "sha256": "ca3a0ddcb6cb3ad42f7a333682a33caeaa05ef211fd123b62eba7418b176a9ef",
+   "compositionId": "om-namah-shivaya",
+   "source": "human-processed"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/human-ccbysa-shivsahil/human/musical_processed.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/human-processed-human-musical_processed-ea32a4bcac.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 134208,
+   "sha256": "ea32a4bcacc80ca83437fe0c6d761ed9906da2854a45901ff01b919e1f3a11e6",
+   "compositionId": "om-namah-shivaya",
+   "source": "human-processed"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/human-ccbysa-shivsahil/human/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/human-processed-human-jaap-single-repetition-0767db3b73.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 62110,
+   "sha256": "0767db3b73da28ebed56252676dee2e9cc588bd839155c0f1bc5149f149861ea",
+   "compositionId": "om-namah-shivaya",
+   "source": "human-processed"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/human-ccbysa-shivsahil/human/jaap-loop-seamless.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/human-processed-human-jaap-loop-seamless-fdb37e9e23.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 58035,
+   "sha256": "fdb37e9e237c888d03a470dfe448efd1e7f074c6390ac6f74f803c85fd2c2917",
+   "compositionId": "om-namah-shivaya",
+   "source": "human-processed"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/indic-tiny-tts-hi/female/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/tiny-tts-female-voice-only_slow-chant-53fbb84cea.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 110698,
+   "sha256": "53fbb84ceaf0d18c906e7f29463671401bbb30137edfff064be43e8d5b2f7c52",
+   "compositionId": "gayatri-mantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/indic-tiny-tts-hi/female/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/tiny-tts-female-musical_slow-chant-7c5937c33a.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 176527,
+   "sha256": "7c5937c33a182540cb2c0c8cdd05d27a7c0086620cb86af0f80801c67229f6c2",
+   "compositionId": "gayatri-mantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/indic-tiny-tts-hi/female/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/tiny-tts-female-jaap-single-repetition-c0d6b8f69d.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 95025,
+   "sha256": "c0d6b8f69d89eae81eb397d7ad5184a5f5de048f77a2524953da5de0554c02ab",
+   "compositionId": "gayatri-mantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/indic-tiny-tts-hi/female/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/tiny-tts-female-continuous-11x_musical-feec4845c2.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 1314734,
+   "sha256": "feec4845c2c8a171ef952c4d605ee6d043d7ab8c85cd0e85f228cc7c7a2cfb35",
+   "compositionId": "gayatri-mantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/indic-tiny-tts-hi/male/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/tiny-tts-male-voice-only_slow-chant-20827f5d6d.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 114460,
+   "sha256": "20827f5d6dbb39b656d41150d9ecc21a9ae4fd9363f6b2d915366d0354741f93",
+   "compositionId": "gayatri-mantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/indic-tiny-tts-hi/male/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/tiny-tts-male-musical_slow-chant-6a4adb1446.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 180288,
+   "sha256": "6a4adb14463f34e58e141e93018db9956f93d8872428f519067fa383f489b97f",
+   "compositionId": "gayatri-mantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/indic-tiny-tts-hi/male/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/tiny-tts-male-jaap-single-repetition-4ab72d10bb.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 98786,
+   "sha256": "4ab72d10bbe75a9304fd31d237fdcfaae2163564f40a28315eba9abcf4850444",
+   "compositionId": "gayatri-mantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/indic-tiny-tts-hi/male/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/tiny-tts-male-continuous-11x_musical-fba778d254.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 1355172,
+   "sha256": "fba778d25406494d1b33632c7f75668ad7299759d54d95d6eaa28812b62f3f6d",
+   "compositionId": "gayatri-mantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/hare-krishna-mahamantra/indic-tiny-tts-hi/female/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "hare-krishna-mahamantra/tiny-tts-female-voice-only_slow-chant-01012f2cda.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 105369,
+   "sha256": "01012f2cda3708bf67647b79123bda054bc76d613948ab18ffc579621aaef7e7",
+   "compositionId": "hare-krishna-mahamantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/hare-krishna-mahamantra/indic-tiny-tts-hi/female/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "hare-krishna-mahamantra/tiny-tts-female-musical_slow-chant-571df00f2c.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 171198,
+   "sha256": "571df00f2cdd591c8ea9e55da5d5602d45252a945ef5d5ee042a3c96a2ecef83",
+   "compositionId": "hare-krishna-mahamantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/hare-krishna-mahamantra/indic-tiny-tts-hi/female/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "hare-krishna-mahamantra/tiny-tts-female-jaap-single-repetition-2a17804be7.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 92830,
+   "sha256": "2a17804be7bf1733f5b9c1dc531060f93469632b5f25acff8e10f2061158aae4",
+   "compositionId": "hare-krishna-mahamantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/hare-krishna-mahamantra/indic-tiny-tts-hi/female/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "hare-krishna-mahamantra/tiny-tts-female-continuous-11x_musical-96876e1666.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 1256115,
+   "sha256": "96876e16669bced90e189739fc10fae5c8570578c959e5d265fa1db85fbf13a6",
+   "compositionId": "hare-krishna-mahamantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/hare-krishna-mahamantra/indic-tiny-tts-hi/male/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "hare-krishna-mahamantra/tiny-tts-male-voice-only_slow-chant-2cd8c13b9e.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 104742,
+   "sha256": "2cd8c13b9e0a479d6622bc1e5375ccd378d4c2a25fab42db99f83bcaf17861ed",
+   "compositionId": "hare-krishna-mahamantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/hare-krishna-mahamantra/indic-tiny-tts-hi/male/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "hare-krishna-mahamantra/tiny-tts-male-musical_slow-chant-89c998dee3.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 170571,
+   "sha256": "89c998dee34b7d8f972c52c78eb5c221e80b60f3c9d821d97de05bf1b7ffbc14",
+   "compositionId": "hare-krishna-mahamantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/hare-krishna-mahamantra/indic-tiny-tts-hi/male/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "hare-krishna-mahamantra/tiny-tts-male-jaap-single-repetition-d20fbd0314.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 92204,
+   "sha256": "d20fbd0314e3d12fb7f20c5e55c09b991358c33cc829544b866b944a65c253a5",
+   "compositionId": "hare-krishna-mahamantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/hare-krishna-mahamantra/indic-tiny-tts-hi/male/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "hare-krishna-mahamantra/tiny-tts-male-continuous-11x_musical-da660db5d9.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 1249219,
+   "sha256": "da660db5d99b4a63b30916009f57fe5776a4171457217c9c421a8a0e1176b339",
+   "compositionId": "hare-krishna-mahamantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/mahamrityunjaya-mantra/indic-tiny-tts-hi/female/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "mahamrityunjaya-mantra/tiny-tts-female-voice-only_slow-chant-ea26a35933.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 122924,
+   "sha256": "ea26a35933a0080fae900d66c27bb1f7d09c8d3f8cb07106f7e1fe64f3e316c5",
+   "compositionId": "mahamrityunjaya-mantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/mahamrityunjaya-mantra/indic-tiny-tts-hi/female/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "mahamrityunjaya-mantra/tiny-tts-female-musical_slow-chant-f1ba33b0a1.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 189066,
+   "sha256": "f1ba33b0a1f3edb07eba4f34097a0f114a2f7c6fb8f3a7d5726fad94074d4260",
+   "compositionId": "mahamrityunjaya-mantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/mahamrityunjaya-mantra/indic-tiny-tts-hi/female/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "mahamrityunjaya-mantra/tiny-tts-female-jaap-single-repetition-3499cb46f6.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 106937,
+   "sha256": "3499cb46f68d9facb1969df6b79cff4b0c5c3722f2d7e82598be818d5973c24a",
+   "compositionId": "mahamrityunjaya-mantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/mahamrityunjaya-mantra/indic-tiny-tts-hi/female/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "mahamrityunjaya-mantra/tiny-tts-female-continuous-11x_musical-4ab4269a0a.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 1449839,
+   "sha256": "4ab4269a0ad4b2f69c2cd6ae609752d107032abe4fd367394b8b35c2b409f444",
+   "compositionId": "mahamrityunjaya-mantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/mahamrityunjaya-mantra/indic-tiny-tts-hi/male/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "mahamrityunjaya-mantra/tiny-tts-male-voice-only_slow-chant-1858afecc9.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 129193,
+   "sha256": "1858afecc98750a454dc8a9a6e9c02deb9d3ad54a07e1e934d4ee0cbb5838cb8",
+   "compositionId": "mahamrityunjaya-mantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/mahamrityunjaya-mantra/indic-tiny-tts-hi/male/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "mahamrityunjaya-mantra/tiny-tts-male-musical_slow-chant-cd4079982d.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 195335,
+   "sha256": "cd4079982d4f969e586dfc744e33b4c940d7ebf093182633247dee6507efdd90",
+   "compositionId": "mahamrityunjaya-mantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/mahamrityunjaya-mantra/indic-tiny-tts-hi/male/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "mahamrityunjaya-mantra/tiny-tts-male-jaap-single-repetition-a41ce69f2b.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 113206,
+   "sha256": "a41ce69f2b9740578587055a929a647ea20d34b8e1bbfb37de9423f9c7b058fd",
+   "compositionId": "mahamrityunjaya-mantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/mahamrityunjaya-mantra/indic-tiny-tts-hi/male/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "mahamrityunjaya-mantra/tiny-tts-male-continuous-11x_musical-e865216314.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 1519116,
+   "sha256": "e8652163143e8a533dca391b61d11c3c57ee19c7badd813032dbabe7d5e1a6e9",
+   "compositionId": "mahamrityunjaya-mantra",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/indic-tiny-tts-hi/female/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/tiny-tts-female-voice-only_slow-chant-688a062af9.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 21046,
+   "sha256": "688a062af90bac40d5543bc07ac3a321221a4dd7a562a89f33026ab0330f754d",
+   "compositionId": "om-namah-shivaya",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/indic-tiny-tts-hi/female/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/tiny-tts-female-musical_slow-chant-c28b1f4e9e.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 87188,
+   "sha256": "c28b1f4e9e9959b656e0f0c45c4b4f4c4bc79c5ef0fab864160cc614a1c7ff66",
+   "compositionId": "om-namah-shivaya",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/indic-tiny-tts-hi/female/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/tiny-tts-female-jaap-single-repetition-f7c818887a.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 20733,
+   "sha256": "f7c818887af92210f934211ff6563173cd422e863cf91e4130c29876fe3590af",
+   "compositionId": "om-namah-shivaya",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/indic-tiny-tts-hi/female/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/tiny-tts-female-continuous-11x_musical-b082460b94.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 329186,
+   "sha256": "b082460b9410a27202a0e20d0bc450d2cf6206948da357ba42c8def9c3ba1eaf",
+   "compositionId": "om-namah-shivaya",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/indic-tiny-tts-hi/male/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/tiny-tts-male-voice-only_slow-chant-4ebf7dd354.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 23240,
+   "sha256": "4ebf7dd3543d47ad98147d894c3ad3f1c9ca97b5d2bbdd0271f724206b4fcfd4",
+   "compositionId": "om-namah-shivaya",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/indic-tiny-tts-hi/male/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/tiny-tts-male-musical_slow-chant-c667a217b1.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 89069,
+   "sha256": "c667a217b106faa40c946cb0bf4cc63a95449670f339f3f1da54794f47de58b9",
+   "compositionId": "om-namah-shivaya",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/indic-tiny-tts-hi/male/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/tiny-tts-male-jaap-single-repetition-feebf6b49e.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 22927,
+   "sha256": "feebf6b49ecd706ce53b9f56f43fcea0c70ff026fe7ceed7cbd72a4d956627cc",
+   "compositionId": "om-namah-shivaya",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/indic-tiny-tts-hi/male/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/tiny-tts-male-continuous-11x_musical-c358316f2e.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 352383,
+   "sha256": "c358316f2e38c0c373b5175bfa91737d12cf7697f0636b6a60aa9d20d0e4d9b4",
+   "compositionId": "om-namah-shivaya",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/radhe-radhe-naam-jaap/indic-tiny-tts-hi/female/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "radhe-radhe-naam-jaap/tiny-tts-female-voice-only_slow-chant-e5d00f1ed0.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 15404,
+   "sha256": "e5d00f1ed02535489770b1f1eef907622ea47056fdea1c6cdce0472d643cbe75",
+   "compositionId": "radhe-radhe-naam-jaap",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/radhe-radhe-naam-jaap/indic-tiny-tts-hi/female/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "radhe-radhe-naam-jaap/tiny-tts-female-musical_slow-chant-07cbcd8bee.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 81546,
+   "sha256": "07cbcd8beec37d8ad7c963e425b39c2d121cf43e0ec3fd64a480a48fdd148952",
+   "compositionId": "radhe-radhe-naam-jaap",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/radhe-radhe-naam-jaap/indic-tiny-tts-hi/female/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "radhe-radhe-naam-jaap/tiny-tts-female-jaap-single-repetition-54b49feb23.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 15090,
+   "sha256": "54b49feb23bf617959c8e01e68bc7530e894d54d46d53dfa40d50aca91d2f5e9",
+   "compositionId": "radhe-radhe-naam-jaap",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/radhe-radhe-naam-jaap/indic-tiny-tts-hi/female/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "radhe-radhe-naam-jaap/tiny-tts-female-continuous-11x_musical-f972c83171.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 267746,
+   "sha256": "f972c83171ccfbd67867e18ab5ad139424833cb04f8a51fe0d120c3c389877e9",
+   "compositionId": "radhe-radhe-naam-jaap",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/radhe-radhe-naam-jaap/indic-tiny-tts-hi/male/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "radhe-radhe-naam-jaap/tiny-tts-male-voice-only_slow-chant-905586c831.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 15404,
+   "sha256": "905586c831f979d7f4c94ad097445a247cf5dcd98e21191ee462ab76a4e35018",
+   "compositionId": "radhe-radhe-naam-jaap",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/radhe-radhe-naam-jaap/indic-tiny-tts-hi/male/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "radhe-radhe-naam-jaap/tiny-tts-male-musical_slow-chant-d749d2b5f2.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 81546,
+   "sha256": "d749d2b5f280b129090c7e14a348441b34e15e701ab6f7dcff4009971515e450",
+   "compositionId": "radhe-radhe-naam-jaap",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/radhe-radhe-naam-jaap/indic-tiny-tts-hi/male/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "radhe-radhe-naam-jaap/tiny-tts-male-jaap-single-repetition-5e5898f5dc.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 15090,
+   "sha256": "5e5898f5dc5c0902dbf25dbbc15b5fa44ad1e17d39c2f837b485cfcf6fba724b",
+   "compositionId": "radhe-radhe-naam-jaap",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/radhe-radhe-naam-jaap/indic-tiny-tts-hi/male/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "radhe-radhe-naam-jaap/tiny-tts-male-continuous-11x_musical-8b2299871e.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 267433,
+   "sha256": "8b2299871ed2d6b3774907fb5a4834eade72608a965667a7fef015351fd5dc99",
+   "compositionId": "radhe-radhe-naam-jaap",
+   "source": "tiny-tts"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/kokoro-hi-hf_alpha/female/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/kokoro-female-voice-only_slow-chant-66e02ac7c0.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 143613,
+   "sha256": "66e02ac7c06cb28912c41f50dfa3329041db0dfca06fdaa47b02837374a262f7",
+   "compositionId": "gayatri-mantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/kokoro-hi-hf_alpha/female/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/kokoro-female-musical_slow-chant-741fc9b426.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 209755,
+   "sha256": "741fc9b4263314938a607591a5ae7e8aefd1dcf7345a6c2885863978f7eec4d9",
+   "compositionId": "gayatri-mantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/kokoro-hi-hf_alpha/female/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/kokoro-female-jaap-single-repetition-1bfa803707.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 127939,
+   "sha256": "1bfa803707d8af9437d303890932e4707b6965041e1efcef80b1efdac7e2c848",
+   "compositionId": "gayatri-mantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/kokoro-hi-hf_alpha/female/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/kokoro-female-continuous-11x_musical-350dc78088.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 1677732,
+   "sha256": "350dc780880d9aab02d460d644833571c9ac1c629153a1b70441e11b42af5980",
+   "compositionId": "gayatri-mantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/hare-krishna-mahamantra/kokoro-hi-hf_alpha/female/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "hare-krishna-mahamantra/kokoro-female-voice-only_slow-chant-4ad0282340.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 139537,
+   "sha256": "4ad02823400dcd217cf3d3a749e307925f94b57fd8bbb293011befae1ae5f177",
+   "compositionId": "hare-krishna-mahamantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/hare-krishna-mahamantra/kokoro-hi-hf_alpha/female/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "hare-krishna-mahamantra/kokoro-female-musical_slow-chant-c4c1aa9c53.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 205679,
+   "sha256": "c4c1aa9c53f16ab219b6ab8fc086c885a1f4c546f62afc8a95ab516368d2a599",
+   "compositionId": "hare-krishna-mahamantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/hare-krishna-mahamantra/kokoro-hi-hf_alpha/female/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "hare-krishna-mahamantra/kokoro-female-jaap-single-repetition-71dc9afed9.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 126999,
+   "sha256": "71dc9afed95beb1101d5c343a1d98bbfe99b739c0d8e5273c9ffadc66749fb3e",
+   "compositionId": "hare-krishna-mahamantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/hare-krishna-mahamantra/kokoro-hi-hf_alpha/female/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "hare-krishna-mahamantra/kokoro-female-continuous-11x_musical-4137ae78b1.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 1633219,
+   "sha256": "4137ae78b1400ec336d316b48fe0884e05b173c1ad9c2c5d02716a8de2f0822a",
+   "compositionId": "hare-krishna-mahamantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/mahamrityunjaya-mantra/kokoro-hi-hf_alpha/female/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "mahamrityunjaya-mantra/kokoro-female-voice-only_slow-chant-b22af90dc5.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 157719,
+   "sha256": "b22af90dc5b16e43123ef702307bd06fd758fdc7f7db0d0a5df3b5e0d361a6f1",
+   "compositionId": "mahamrityunjaya-mantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/mahamrityunjaya-mantra/kokoro-hi-hf_alpha/female/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "mahamrityunjaya-mantra/kokoro-female-musical_slow-chant-e3a2f8d283.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 223547,
+   "sha256": "e3a2f8d2834ce0b691f4a2bde1cd0190fb9959523b5b487dc56caeb780cdb274",
+   "compositionId": "mahamrityunjaya-mantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/mahamrityunjaya-mantra/kokoro-hi-hf_alpha/female/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "mahamrityunjaya-mantra/kokoro-female-jaap-single-repetition-a177c3a0c0.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 141418,
+   "sha256": "a177c3a0c09722404519b2c16c8e46eadee9dd9ebf8454c7a0d04b3f15338b02",
+   "compositionId": "mahamrityunjaya-mantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/mahamrityunjaya-mantra/kokoro-hi-hf_alpha/female/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "mahamrityunjaya-mantra/kokoro-female-continuous-11x_musical-43e8cc1848.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 1830705,
+   "sha256": "43e8cc1848be6e010b4b9c7f852d40b1e32b62729dd69a5d2bea7d4fdf654f3e",
+   "compositionId": "mahamrityunjaya-mantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/kokoro-hi-hf_alpha/female/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/kokoro-female-voice-only_slow-chant-ce155b0be1.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 26062,
+   "sha256": "ce155b0be1da15ae1b4e11f924c58921e449171a596e4028d0fe06c56042631b",
+   "compositionId": "om-namah-shivaya",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/kokoro-hi-hf_alpha/female/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/kokoro-female-musical_slow-chant-8e5f60ca47.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 92204,
+   "sha256": "8e5f60ca471d560e7751c98b73b5f0e6640478a41616b64794f7081bd2677d07",
+   "compositionId": "om-namah-shivaya",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/kokoro-hi-hf_alpha/female/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/kokoro-female-jaap-single-repetition-b7343b1d0d.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 25748,
+   "sha256": "b7343b1d0d9ead9d73ee0b668493fa355f4f4d964f45ecd648e6995c756ee78d",
+   "compositionId": "om-namah-shivaya",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/kokoro-hi-hf_alpha/female/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/kokoro-female-continuous-11x_musical-f06dbe9063.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 384357,
+   "sha256": "f06dbe9063498f3cd1426d089707bc8142a5c0f03a2842222023a1ff2c8be271",
+   "compositionId": "om-namah-shivaya",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/radhe-radhe-naam-jaap/kokoro-hi-hf_alpha/female/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "radhe-radhe-naam-jaap/kokoro-female-voice-only_slow-chant-80cb153e98.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 24494,
+   "sha256": "80cb153e982dd9674080e6da0e797e89b66dd0e38bcc7a30c73353d3137b6a14",
+   "compositionId": "radhe-radhe-naam-jaap",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/radhe-radhe-naam-jaap/kokoro-hi-hf_alpha/female/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "radhe-radhe-naam-jaap/kokoro-female-musical_slow-chant-4356cc6606.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 90636,
+   "sha256": "4356cc6606fb4bd4f33bb789ef062db51e4c1c2b4fc744af096bfe44a130e550",
+   "compositionId": "radhe-radhe-naam-jaap",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/radhe-radhe-naam-jaap/kokoro-hi-hf_alpha/female/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "radhe-radhe-naam-jaap/kokoro-female-jaap-single-repetition-43e792566b.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 24181,
+   "sha256": "43e792566b11a52fbe4ef54a5ad30a922c51143a8a474c1ff9181302faf1a010",
+   "compositionId": "radhe-radhe-naam-jaap",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/radhe-radhe-naam-jaap/kokoro-hi-hf_alpha/female/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "radhe-radhe-naam-jaap/kokoro-female-continuous-11x_musical-a82e2fe977.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 367116,
+   "sha256": "a82e2fe97704d3f94b293f1e740a723068cc4b9f75d80bb5e775773d92b894c9",
+   "compositionId": "radhe-radhe-naam-jaap",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/kokoro-hi-hm_omega/male/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/kokoro-male-voice-only_slow-chant-54eb681daa.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 138284,
+   "sha256": "54eb681daaad350e76dfd7df9a3e0653fd0e27c3e76ff2bd0f79cde2f529b970",
+   "compositionId": "gayatri-mantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/kokoro-hi-hm_omega/male/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/kokoro-male-musical_slow-chant-cd49a29778.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 204112,
+   "sha256": "cd49a29778bfae65796c8073b9a44e3c2e64e0b664558eab79ee8ebf85d32f34",
+   "compositionId": "gayatri-mantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/kokoro-hi-hm_omega/male/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/kokoro-male-jaap-single-repetition-cc54f2bdae.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 122924,
+   "sha256": "cc54f2bdae0044c36fb090b85e4a3f24b095f651736091500599d351f04fb9b4",
+   "compositionId": "gayatri-mantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/gayatri-mantra/kokoro-hi-hm_omega/male/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/kokoro-male-continuous-11x_musical-73054d9b3c.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 1618173,
+   "sha256": "73054d9b3c63f691573c60718df65f8b848d090598ed2422290ebbb4fffdaaba",
+   "compositionId": "gayatri-mantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/hare-krishna-mahamantra/kokoro-hi-hm_omega/male/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "hare-krishna-mahamantra/kokoro-male-voice-only_slow-chant-f2594a423e.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 138597,
+   "sha256": "f2594a423e55f3f3d3bc66835c6da75fd714ca71bb88a551c041f95085832242",
+   "compositionId": "hare-krishna-mahamantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/hare-krishna-mahamantra/kokoro-hi-hm_omega/male/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "hare-krishna-mahamantra/kokoro-male-musical_slow-chant-4f69a0d322.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 204426,
+   "sha256": "4f69a0d322d0ff5d91b360d0b069423a68b31fc8a754a681199564ab5be2790d",
+   "compositionId": "hare-krishna-mahamantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/hare-krishna-mahamantra/kokoro-hi-hm_omega/male/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "hare-krishna-mahamantra/kokoro-male-jaap-single-repetition-ea41be8676.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 126058,
+   "sha256": "ea41be86768e4e4120617a2c64015f1590f37a3d01b27803192ca47ea63c52ce",
+   "compositionId": "hare-krishna-mahamantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/hare-krishna-mahamantra/kokoro-hi-hm_omega/male/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "hare-krishna-mahamantra/kokoro-male-continuous-11x_musical-b61a3b0dc9.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 1621621,
+   "sha256": "b61a3b0dc9a500fca5d87b00d1586ed50de8a0aad93a8e426767da7344bbf383",
+   "compositionId": "hare-krishna-mahamantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/mahamrityunjaya-mantra/kokoro-hi-hm_omega/male/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "mahamrityunjaya-mantra/kokoro-male-voice-only_slow-chant-5e95c90a02.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 153330,
+   "sha256": "5e95c90a0280af6b1792c30b151f5c4c6c4ef8858df334fc1e95819f3f0f2617",
+   "compositionId": "mahamrityunjaya-mantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/mahamrityunjaya-mantra/kokoro-hi-hm_omega/male/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "mahamrityunjaya-mantra/kokoro-male-musical_slow-chant-90cf8a1ed6.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 219472,
+   "sha256": "90cf8a1ed6695a12530f7807a9d6b550fc50f410459bbe9d8b7b219b85b6c901",
+   "compositionId": "mahamrityunjaya-mantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/mahamrityunjaya-mantra/kokoro-hi-hm_omega/male/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "mahamrityunjaya-mantra/kokoro-male-jaap-single-repetition-a9efcf26ea.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 137343,
+   "sha256": "a9efcf26eaa81505ee9fb6c0311b3678dc153c13732624945ce306b4fc6edf1e",
+   "compositionId": "mahamrityunjaya-mantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/mahamrityunjaya-mantra/kokoro-hi-hm_omega/male/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "mahamrityunjaya-mantra/kokoro-male-continuous-11x_musical-8188f77aae.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 1785252,
+   "sha256": "8188f77aae750c7608e97feaa2e28744202a8d3b4dc8430b26adb69d8007fc5b",
+   "compositionId": "mahamrityunjaya-mantra",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/kokoro-hi-hm_omega/male/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/kokoro-male-voice-only_slow-chant-0b2bd19fd4.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 23867,
+   "sha256": "0b2bd19fd49bef4fd00218ba582a6aa91f4ba78d184ea3b71d3e61ee930ec38f",
+   "compositionId": "om-namah-shivaya",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/kokoro-hi-hm_omega/male/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/kokoro-male-musical_slow-chant-1439f59c9c.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 90009,
+   "sha256": "1439f59c9cd9f97d5341963a326f51c76c48e7e53abd16dd45f6f1db2265d9fa",
+   "compositionId": "om-namah-shivaya",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/kokoro-hi-hm_omega/male/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/kokoro-male-jaap-single-repetition-e2428a430e.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 23867,
+   "sha256": "e2428a430eeb86109bfb2e7189729d8e33e5765ba6400f566d34476b000312d9",
+   "compositionId": "om-namah-shivaya",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/om-namah-shivaya/kokoro-hi-hm_omega/male/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/kokoro-male-continuous-11x_musical-c5700582e9.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 361160,
+   "sha256": "c5700582e9a20c8ecc29721ed5b330c51e0a9e7e7d98f1724847f5738c9b1c36",
+   "compositionId": "om-namah-shivaya",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/radhe-radhe-naam-jaap/kokoro-hi-hm_omega/male/voice-only_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "radhe-radhe-naam-jaap/kokoro-male-voice-only_slow-chant-a8735d5b7f.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 22927,
+   "sha256": "a8735d5b7f8ace2cb7112ace64eeff7e9f807adeb4fcad02caa20762da6122d3",
+   "compositionId": "radhe-radhe-naam-jaap",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/radhe-radhe-naam-jaap/kokoro-hi-hm_omega/male/musical_slow-chant.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "radhe-radhe-naam-jaap/kokoro-male-musical_slow-chant-874295c780.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 89069,
+   "sha256": "874295c78036773ddcbffa19ac8e7d1860b71bbf9dd88228c0ec59c4f61b7195",
+   "compositionId": "radhe-radhe-naam-jaap",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/radhe-radhe-naam-jaap/kokoro-hi-hm_omega/male/jaap-single-repetition.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "radhe-radhe-naam-jaap/kokoro-male-jaap-single-repetition-9103b40e15.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 22613,
+   "sha256": "9103b40e156ebfd6621580cbf92a9a51511851fec8adb57a30a9a87d3d19c198",
+   "compositionId": "radhe-radhe-naam-jaap",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/radhe-radhe-naam-jaap/kokoro-hi-hm_omega/male/continuous-11x_musical.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "radhe-radhe-naam-jaap/kokoro-male-continuous-11x_musical-5eee6d653a.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 350502,
+   "sha256": "5eee6d653a85ce4dfb45a354a9dfb3b2980b3d16f0c1cf35710a431faea2f364",
+   "compositionId": "radhe-radhe-naam-jaap",
+   "source": "kokoro"
+  },
+  {
+   "file": "audio-poc/originals/gayatri-mantra_cc0_rameshvar_2021.wav",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/original-human-original-recording-ada860a9da.wav",
+   "mime": "audio/wav",
+   "bytes": 1964302,
+   "sha256": "ada860a9dace9cf1152c7179064a404b71d405163de7ea3aec3c42563e8155dd",
+   "compositionId": "gayatri-mantra",
+   "source": "original"
+  },
+  {
+   "file": "audio-poc/originals/gayatri-mantra_cc0_wilfredor.ogg",
+   "bucket": "bhakti-audio-drafts",
+   "path": "gayatri-mantra/original-human-original-recording-5ee305bed7.ogg",
+   "mime": "audio/ogg",
+   "bytes": 988195,
+   "sha256": "5ee305bed7630cc4a98803f3d00ecb3b913d643dde929209e4bc1af2efa258c3",
+   "compositionId": "gayatri-mantra",
+   "source": "original"
+  },
+  {
+   "file": "audio-poc/originals/om-namah-shivaya_ccbysa4_shivsahil.wav",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/original-human-original-recording-4d7873aa90.wav",
+   "mime": "audio/wav",
+   "bytes": 163970,
+   "sha256": "4d7873aa9083f4a3cdef08267a4af88895870e04e95e848aa4c93e035d3076c1",
+   "compositionId": "om-namah-shivaya",
+   "source": "original"
+  },
+  {
+   "file": "audio-poc/originals/hare-krishna_pd_ravanari.mp3",
+   "bucket": "bhakti-audio-drafts",
+   "path": "hare-krishna-mahamantra/original-human-original-recording-07714e648b.mp3",
+   "mime": "audio/mpeg",
+   "bytes": 3543167,
+   "sha256": "07714e648b7992a80ca7a1b872c9c7dbce18d0e554d295e88cd3c576a79b53ce",
+   "compositionId": "hare-krishna-mahamantra",
+   "source": "original"
+  },
+  {
+   "file": "audio-poc/originals/mahamrityunjaya_fal_rameshvar.ogg",
+   "bucket": "bhakti-audio-drafts",
+   "path": "mahamrityunjaya-mantra/original-human-original-recording-5277963169.ogg",
+   "mime": "audio/ogg",
+   "bytes": 514686,
+   "sha256": "52779631693f59565bd7177e978b6b0f0150623d207d36a46743e7ad595553d1",
+   "compositionId": "mahamrityunjaya-mantra",
+   "source": "original"
+  },
+  {
+   "file": "audio-poc/originals/om_cc0_titodutta.ogg",
+   "bucket": "bhakti-audio-drafts",
+   "path": "om-namah-shivaya/original-human-original-recording-6cbd3e4d14.ogg",
+   "mime": "audio/ogg",
+   "bytes": 23245,
+   "sha256": "6cbd3e4d14f64da3f5c35d7ddebfcc11aed6f25c74b799e8bca24bc40ab7a5ab",
+   "compositionId": "om-namah-shivaya",
+   "source": "original"
+  }
+ ],
+ "skippedRejectedBaseline": [
+  "gayatri-mantra/espeak-ng-hi/male/voice-only_slow-chant",
+  "gayatri-mantra/espeak-ng-hi/male/musical_slow-chant",
+  "gayatri-mantra/espeak-ng-hi/male/voice-only_recitation",
+  "gayatri-mantra/espeak-ng-hi/male/jaap-single-repetition",
+  "gayatri-mantra/espeak-ng-hi/male/continuous-11x_musical",
+  "gayatri-mantra/espeak-ng-hi/female/voice-only_slow-chant",
+  "gayatri-mantra/espeak-ng-hi/female/musical_slow-chant",
+  "om-namah-shivaya/espeak-ng-hi/male/voice-only_slow-chant",
+  "om-namah-shivaya/espeak-ng-hi/male/musical_slow-chant",
+  "om-namah-shivaya/espeak-ng-hi/male/voice-only_recitation",
+  "om-namah-shivaya/espeak-ng-hi/male/jaap-single-repetition",
+  "om-namah-shivaya/espeak-ng-hi/male/continuous-11x_musical",
+  "om-namah-shivaya/espeak-ng-hi/female/voice-only_slow-chant",
+  "om-namah-shivaya/espeak-ng-hi/female/musical_slow-chant",
+  "radhe-radhe-naam-jaap/espeak-ng-hi/male/voice-only_slow-chant",
+  "radhe-radhe-naam-jaap/espeak-ng-hi/male/musical_slow-chant",
+  "radhe-radhe-naam-jaap/espeak-ng-hi/male/voice-only_recitation",
+  "radhe-radhe-naam-jaap/espeak-ng-hi/male/jaap-single-repetition",
+  "radhe-radhe-naam-jaap/espeak-ng-hi/male/continuous-11x_musical",
+  "radhe-radhe-naam-jaap/espeak-ng-hi/female/voice-only_slow-chant",
+  "radhe-radhe-naam-jaap/espeak-ng-hi/female/musical_slow-chant",
+  "hare-krishna-mahamantra/espeak-ng-hi/male/voice-only_slow-chant",
+  "hare-krishna-mahamantra/espeak-ng-hi/male/musical_slow-chant",
+  "hare-krishna-mahamantra/espeak-ng-hi/male/voice-only_recitation",
+  "hare-krishna-mahamantra/espeak-ng-hi/male/jaap-single-repetition",
+  "hare-krishna-mahamantra/espeak-ng-hi/male/continuous-11x_musical",
+  "hare-krishna-mahamantra/espeak-ng-hi/female/voice-only_slow-chant",
+  "hare-krishna-mahamantra/espeak-ng-hi/female/musical_slow-chant",
+  "mahamrityunjaya-mantra/espeak-ng-hi/male/voice-only_slow-chant",
+  "mahamrityunjaya-mantra/espeak-ng-hi/male/musical_slow-chant",
+  "mahamrityunjaya-mantra/espeak-ng-hi/male/voice-only_recitation",
+  "mahamrityunjaya-mantra/espeak-ng-hi/male/jaap-single-repetition",
+  "mahamrityunjaya-mantra/espeak-ng-hi/male/continuous-11x_musical",
+  "mahamrityunjaya-mantra/espeak-ng-hi/female/voice-only_slow-chant",
+  "mahamrityunjaya-mantra/espeak-ng-hi/female/musical_slow-chant"
+ ]
+}

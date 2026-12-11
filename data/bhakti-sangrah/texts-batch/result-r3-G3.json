@@ -1,0 +1,383 @@
+{
+ "items": [
+  {
+   "id": "radha-naam-jaap",
+   "kind": "naam_unit",
+   "textOriginal": "राधा",
+   "script": "devanagari",
+   "evidence": [
+    {
+     "url": "catalogue.json (local)",
+     "what": "the title names exactly this chant unit"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Radha",
+     "what": "Radha is the beloved consort of Krishna; Radha Vallabha and Haridasi sampradayas worship Radha as supreme (does not itself mention the Radhe greeting)"
+    }
+   ],
+   "meaning": {
+    "en": "The name of Radha, the beloved of Krishna in the Braj tradition. Repeating it is a simple way of remembering her.",
+    "hi": "राधा, ब्रज परम्परा में श्रीकृष्ण की प्रिय राधा जी का नाम है। इसे दोहराना उनका स्मरण करने का सरल तरीका है।",
+    "gu": "રાધા એ વ્રજ પરંપરામાં શ્રીકૃષ્ણનાં પ્રિય રાધાજીનું નામ છે. તેને દોહરાવવું તેમનું સ્મરણ કરવાની સરળ રીત છે."
+   },
+   "notes": "Single name; 'राधे राधे' is the vocative form, kept as separate entry."
+  },
+  {
+   "id": "jai-shri-radhe",
+   "kind": "naam_unit",
+   "textOriginal": "जय श्री राधे",
+   "script": "devanagari",
+   "evidence": [
+    {
+     "url": "catalogue.json (local)",
+     "what": "the title names exactly this chant unit"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Radha",
+     "what": "Radha is the beloved consort of Krishna; Radha Vallabha and Haridasi sampradayas worship Radha as supreme (does not itself mention the Radhe greeting)"
+    }
+   ],
+   "meaning": {
+    "en": "A salutation meaning 'Glory to revered Radha'. Radhe is the form of Radha's name used when calling her.",
+    "hi": "'जय श्री राधे' का अर्थ है 'श्री राधा जी की जय'। 'राधे' राधा जी को पुकारने का रूप है।",
+    "gu": "'જય શ્રી રાધે' એટલે 'શ્રી રાધાજીનો જય'. 'રાધે' એ રાધાજીને બોલાવવાનું રૂપ છે."
+   },
+   "notes": ""
+  },
+  {
+   "id": "radhe-krishna-naam-jaap",
+   "kind": "naam_unit",
+   "textOriginal": "राधे कृष्ण",
+   "script": "devanagari",
+   "evidence": [
+    {
+     "url": "catalogue.json (local)",
+     "what": "the title names exactly this chant unit"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Radha",
+     "what": "Radha is the beloved consort of Krishna; Radha Vallabha and Haridasi sampradayas worship Radha as supreme (does not itself mention the Radhe greeting)"
+    }
+   ],
+   "meaning": {
+    "en": "The names of Radha and Krishna together, called out as a pair in the Vaishnava devotional tradition.",
+    "hi": "राधा और कृष्ण के नाम एक साथ, वैष्णव भक्ति परम्परा में जोड़ी के रूप में पुकारे जाते हैं।",
+    "gu": "રાધા અને કૃષ્ણનાં નામ સાથે, વૈષ્ણવ ભક્તિ પરંપરામાં જોડી તરીકે બોલાય છે."
+   },
+   "notes": ""
+  },
+  {
+   "id": "sita-ram-naam-jaap",
+   "kind": "naam_unit",
+   "textOriginal": "सीता राम",
+   "script": "devanagari",
+   "evidence": [
+    {
+     "url": "catalogue.json (local)",
+     "what": "title names the chant; widely used pair of names. No independent web source fetched (Wikipedia 'Sitaram' URL 404)"
+    }
+   ],
+   "meaning": {
+    "en": "The names of Sita and Rama together, the divine couple of the Ramayana, used as a greeting and chant in North India.",
+    "hi": "रामायण के आदर्श दम्पति सीता और राम के नाम, जो उत्तर भारत में अभिवादन और जप के रूप में बोले जाते हैं।",
+    "gu": "રામાયણના દિવ્ય દંપતી સીતા અને રામનાં નામ, જે ઉત્તર ભારતમાં અભિવાદન અને જપ તરીકે બોલાય છે."
+   },
+   "notes": "Evidence limited to title; common usage knowledge."
+  },
+  {
+   "id": "jai-hanuman-naam-jaap",
+   "kind": "naam_unit",
+   "textOriginal": "जय श्री हनुमान",
+   "script": "devanagari",
+   "evidence": [
+    {
+     "url": "catalogue.json (local)",
+     "what": "the title names exactly this chant unit"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Hanuman",
+     "what": "Hanuman is the devotee of Rama; also known as Bajrangbali (the exact salutation not found on the page)"
+    }
+   ],
+   "meaning": {
+    "en": "A salutation meaning 'Glory to revered Hanuman', the devoted servant of Rama.",
+    "hi": "'जय श्री हनुमान' का अर्थ है 'श्री हनुमान जी की जय'; हनुमान जी श्रीराम के भक्त हैं।",
+    "gu": "'જય શ્રી હનુમાન' એટલે 'શ્રી હનુમાનજીનો જય'; હનુમાનજી શ્રીરામના ભક્ત છે."
+   },
+   "notes": ""
+  },
+  {
+   "id": "shyam-baba-naam-jaap",
+   "kind": "naam_unit",
+   "textOriginal": "श्याम बाबा",
+   "script": "devanagari",
+   "evidence": [
+    {
+     "url": "catalogue.json (local)",
+     "what": "the title names exactly this chant unit"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Khatu_Shyamji",
+     "what": "Khatu Shyam ji, also called Shyam Baba, identified with Barbarika; worshipped at Khatu Shyam Temple, Rajasthan"
+    }
+   ],
+   "meaning": {
+    "en": "'Shyam Baba' is the name by which devotees call Khatu Shyam ji, worshipped at Khatu in Rajasthan and identified with Barbarika of the Mahabharata tradition.",
+    "hi": "'श्याम बाबा' खाटू श्याम जी को भक्तों द्वारा पुकारा जाने वाला नाम है, जिनकी पूजा राजस्थान के खाटू में होती है।",
+    "gu": "'શ્યામ બાબા' એ ખાટુ શ્યામજીને ભક્તો દ્વારા બોલાવાતું નામ છે, જેમની પૂજા રાજસ્થાનના ખાટુમાં થાય છે."
+   },
+   "notes": "Common chanted form is often 'जय श्री श्याम'; unit follows catalogue title. Owner may choose either."
+  },
+  {
+   "id": "lakshmi-narayan-naam",
+   "kind": "naam_unit",
+   "textOriginal": "लक्ष्मी नारायण",
+   "script": "devanagari",
+   "evidence": [
+    {
+     "url": "catalogue.json (local)",
+     "what": "the title names exactly this chant unit"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Lakshmi_Narayana",
+     "what": "Lakshmi Narayana is the joint dual form of Vishnu/Narayana and Lakshmi"
+    }
+   ],
+   "meaning": {
+    "en": "The names of Narayana (Vishnu) and his consort Lakshmi, invoked together as the divine couple.",
+    "hi": "नारायण (विष्णु) और उनकी शक्ति लक्ष्मी के नाम, जो दिव्य दम्पति के रूप में साथ पुकारे जाते हैं।",
+    "gu": "નારાયણ (વિષ્ણુ) અને તેમનાં શક્તિ લક્ષ્મીનાં નામ, જે દિવ્ય દંપતી તરીકે સાથે બોલાય છે."
+   },
+   "notes": ""
+  },
+  {
+   "id": "radha-vallabh-naam",
+   "kind": "naam_unit",
+   "textOriginal": "श्री राधा वल्लभ श्री हरिवंश",
+   "script": "devanagari",
+   "evidence": [
+    {
+     "url": "catalogue.json (local)",
+     "what": "title is exactly this chant"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Radha_Vallabh_Sampradaya",
+     "what": "Hita Harivansh (1502-1552) founded the sampradaya in 1535 at Vrindavan; the exact chant phrase is not stated on the page"
+    }
+   ],
+   "meaning": {
+    "en": "The name-chant of the Radha Vallabh tradition of Vrindavan: Radha Vallabh (Krishna, beloved of Radha) and Hit Harivansh, the founder of the tradition.",
+    "hi": "वृन्दावन की राधावल्लभ परम्परा का नाम-स्मरण: राधावल्लभ (राधा के प्रिय श्रीकृष्ण) और श्री हित हरिवंश, जो इस परम्परा के प्रवर्तक हैं।",
+    "gu": "વૃંદાવનની રાધાવલ્લભ પરંપરાનું નામસ્મરણ: રાધાવલ્લભ (રાધાના પ્રિય કૃષ્ણ) અને શ્રી હિત હરિવંશ, જે આ પરંપરાના સ્થાપક છે."
+   },
+   "notes": ""
+  },
+  {
+   "id": "radhe-radhe-shyam-dhun",
+   "kind": "naam_unit",
+   "textOriginal": "राधे राधे श्याम",
+   "script": "devanagari",
+   "evidence": [
+    {
+     "url": "catalogue.json (local)",
+     "what": "the title names exactly this chant unit"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Radha",
+     "what": "Radha is the beloved consort of Krishna; Radha Vallabha and Haridasi sampradayas worship Radha as supreme (does not itself mention the Radhe greeting)"
+    }
+   ],
+   "meaning": {
+    "en": "A repeated call to Radha and Shyam (Krishna), sung as a simple dhun.",
+    "hi": "राधा और श्याम (कृष्ण) को पुकारने की दोहराई जाने वाली सरल धुन।",
+    "gu": "રાધા અને શ્યામ (કૃષ્ણ)ને બોલાવતી, વારંવાર ગવાતી સરળ ધૂન."
+   },
+   "notes": "Title is a name-chant, so treated as naam_unit."
+  },
+  {
+   "id": "hari-naam-sankirtan",
+   "kind": "naam_unit",
+   "textOriginal": "हरि बोल",
+   "script": "devanagari",
+   "evidence": [
+    {
+     "url": "catalogue.json (local)",
+     "what": "the title names exactly this chant unit"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Kirtan",
+     "what": "Kirtan/sankirtana is call-and-response congregational chanting of divine names, also called harinam (the exact phrase 'Hari bol' is not on the page)"
+    }
+   ],
+   "meaning": {
+    "en": "'Hari' is a name of Vishnu/Krishna; 'bol' means 'say'. The phrase invites everyone to speak God's name.",
+    "hi": "'हरि' विष्णु/कृष्ण का नाम है और 'बोल' का अर्थ 'कहो' है; यह ईश्वर का नाम लेने का आह्वान है।",
+    "gu": "'હરિ' વિષ્ણુ/કૃષ્ણનું નામ છે અને 'બોલ' એટલે 'બોલો'; આ ઈશ્વરનું નામ લેવાનું આહ્વાન છે."
+   },
+   "notes": ""
+  },
+  {
+   "id": "shri-ram-jai-ram-jai-jai-ram",
+   "kind": "naam_unit",
+   "textOriginal": "श्री राम जय राम जय जय राम",
+   "script": "devanagari",
+   "evidence": [
+    {
+     "url": "catalogue.json (local)",
+     "what": "title is exactly this chant; no independent source fetched (Wikipedia page URL 404)"
+    }
+   ],
+   "meaning": {
+    "en": "A well-known chant in praise of Rama: 'Shri Ram, victory to Ram, victory, victory to Ram'.",
+    "hi": "श्रीराम की स्तुति का प्रसिद्ध नाम-जप: 'श्री राम, जय राम, जय जय राम'।",
+    "gu": "શ્રીરામની સ્તુતિનો જાણીતો નામજપ: 'શ્રી રામ, જય રામ, જય જય રામ'."
+   },
+   "notes": "No traditional source stated; evidence is title only."
+  },
+  {
+   "id": "om-chanting",
+   "kind": "naam_unit",
+   "textOriginal": "ॐ",
+   "script": "devanagari",
+   "evidence": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Om",
+     "what": "Om is often chanted independently or before a spiritual recitation, and used in meditation"
+    }
+   ],
+   "meaning": {
+    "en": "Om is the sacred syllable of Hindu tradition, chanted on its own or before prayers.",
+    "hi": "ॐ हिन्दू परम्परा का पवित्र अक्षर है, जिसे अकेले या प्रार्थना से पहले उच्चारित किया जाता है।",
+    "gu": "ૐ હિન્દુ પરંપરાનો પવિત્ર અક્ષર છે, જે એકલો અથવા પ્રાર્થના પહેલાં ઉચ્ચારાય છે."
+   },
+   "notes": "Catalogue text.original is currently None despite brief saying text exists; fill with ॐ."
+  },
+  {
+   "id": "om-namah-shivaya",
+   "kind": "naam_unit",
+   "textOriginal": "ॐ नमः शिवाय",
+   "script": "devanagari",
+   "evidence": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Om_Namah_Shivaya",
+     "what": "already in catalogue with this reference; Namakam of Taittiriya Samhita (secondary source, not re-fetched)"
+    }
+   ],
+   "meaning": {
+    "en": "A salutation to Shiva: 'Om, I bow to Shiva'.",
+    "hi": "शिव को प्रणाम: 'ॐ, शिव को नमस्कार'।",
+    "gu": "શિવને પ્રણામ: 'ૐ, શિવને નમસ્કાર'."
+   },
+   "notes": "Already has text in catalogue.",
+   "traditionalSource": "Taittiriya Samhita 4.5.8 (Shri Rudram), per catalogue"
+  },
+  {
+   "id": "radhe-radhe-naam-jaap",
+   "kind": "naam_unit",
+   "textOriginal": "राधे राधे",
+   "script": "devanagari",
+   "evidence": [
+    {
+     "url": "catalogue.json (local)",
+     "what": "the title names exactly this chant unit"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Radha",
+     "what": "Radha is the beloved consort of Krishna; Radha Vallabha and Haridasi sampradayas worship Radha as supreme (does not itself mention the Radhe greeting)"
+    }
+   ],
+   "meaning": {
+    "en": "A repeated call to Radha, the beloved of Krishna.",
+    "hi": "राधा जी को दो बार पुकारना, जो श्रीकृष्ण की प्रिय हैं।",
+    "gu": "રાધાજીને બે વાર બોલાવવું, જેઓ શ્રીકૃષ્ણનાં પ્રિય છે."
+   },
+   "notes": "Already has text in catalogue."
+  },
+  {
+   "id": "braj-ras-holi-bhajan",
+   "kind": "generic_collection",
+   "evidence": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Rasiya",
+     "what": "Rasiya is a Braj folk genre tied to Holi, many songs on Radha-Krishna, many traditional melodies"
+    }
+   ],
+   "notes": "Genre/collection; do not flag as missing scripture; no lyrics invented. Individual pads could be added later as separate entries."
+  },
+  {
+   "id": "braj-ras-sanjhi",
+   "kind": "generic_collection",
+   "evidence": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sanjhi",
+     "what": "Sanjhi is a Vraja art/worship tradition with songs sung before the design"
+    }
+   ],
+   "notes": "Genre/collection; do not flag as missing scripture; no lyrics invented. Individual pads could be added later as separate entries."
+  },
+  {
+   "id": "braj-ras-vrindavan-pad",
+   "kind": "generic_collection",
+   "evidence": [
+    {
+     "url": "catalogue.json (local)",
+     "what": "title names a genre of pads by several poets (Sur, Haridas, Hit Harivansh), not one composition"
+    }
+   ],
+   "notes": "Genre/collection; do not flag as missing scripture; no lyrics invented. Individual pads could be added later as separate entries."
+  },
+  {
+   "id": "dhyana-om-meditation",
+   "kind": "instrumental_or_silent",
+   "evidence": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Om",
+     "what": "Om used in meditation"
+    }
+   ],
+   "notes": "Long Om meditation: silent/instrumental or repeated Om audio; no text needed."
+  },
+  {
+   "id": "hare-krishna-mahamantra",
+   "kind": "complete_text",
+   "textOriginal": "हरे कृष्ण हरे कृष्ण । कृष्ण कृष्ण हरे हरे ।\nहरे राम हरे राम । राम राम हरे हरे ॥",
+   "script": "devanagari",
+   "evidence": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Hare_Krishna_(mantra)",
+     "what": "Mantra text and its oldest source, Kali-Santarana Upanishad (Brahma instructs Narada)"
+    }
+   ],
+   "traditionalSource": "Kali-Santarana Upanishad",
+   "meaning": {
+    "en": "A sixteen-word mantra calling on Hari/Krishna and Rama, repeated in the Vaishnava tradition.",
+    "hi": "सोलह शब्दों का मन्त्र जिसमें हरि, कृष्ण और राम को पुकारा जाता है; वैष्णव परम्परा में इसका जप होता है।",
+    "gu": "સોળ શબ્દોનો મંત્ર જેમાં હરિ, કૃષ્ણ અને રામને બોલાવાય છે; વૈષ્ણવ પરંપરામાં તેનો જપ થાય છે."
+   },
+   "notes": "Catalogue category is 'mahamantra'; catalogue has text already (Krishna-first order matches the common Vaishnava order; Upanishad lists Rama-first, a variant)."
+  },
+  {
+   "id": "krishna-govind-hare-murari",
+   "kind": "specific_text_missing",
+   "evidence": [
+    {
+     "url": "catalogue.json (local)",
+     "what": "title joins 'Hey Govind Hey Gopal' and 'Govind Hare Murari': a title of a specific bhajan, not a single repeated unit; refrain only would be arbitrary"
+    }
+   ],
+   "notes": "Not fetched/confirmed from an open source; no lyrics invented. Owner may instead downgrade to naam_unit with just the refrain name."
+  },
+  {
+   "id": "jaya-radha-madhava",
+   "kind": "specific_text_missing",
+   "evidence": [
+    {
+     "url": "catalogue.json (local)",
+     "what": "'Jaya Radha Madhava' is the opening of a specific modern devotional song (Jaya Radha Madhava, Jaya Kunjabihari); lyrics not found in an open source and likely recent authorship"
+    }
+   ],
+   "notes": "Not fetched/confirmed from an open source; no lyrics invented. Owner may instead downgrade to naam_unit with just the refrain name."
+  }
+ ],
+ "blocked": []
+}
