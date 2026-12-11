@@ -37,6 +37,15 @@ export interface LocalJob {
   readonly outputFile: string | null;
   readonly outputMs: number | null;
   readonly isAi: boolean;
+  /** 'device' = made on this phone (Mode A, no network); 'cloud' = the studio server. */
+  readonly engine: 'cloud' | 'device';
+  readonly engineVersion: string | null;
+  /** What the on-device engine analysed and played, as JSON (for the report, never shown raw). */
+  readonly reportJson: string | null;
+  /** The real processing stage of an on-device job (0..7), null otherwise. */
+  readonly stage: number | null;
+  /** How many times the on-device engine was started for this job (guards against a song that keeps killing the app). */
+  readonly attempts: number;
   readonly createdAt: string;
   readonly updatedAt: string;
 }
@@ -62,7 +71,7 @@ export const isFinished = (job: LocalJob): boolean => job.phase === 'DONE';
 
 export type ErrorKind =
   | 'not_enabled' | 'mode_off' | 'consent' | 'limit' | 'network' | 'sign_in' | 'bad_audio' | 'unsupported_format'
-  | 'upload_failed' | 'too_long' | 'cancelled' | 'other';
+  | 'upload_failed' | 'too_long' | 'cancelled' | 'low_storage' | 'low_memory' | 'needs_update' | 'interrupted' | 'save_failed' | 'other';
 
 /** Error codes from the Edge Function / worker, folded into messages the person can act on. */
 export function errorKind(code: string | null | undefined): ErrorKind {
@@ -71,9 +80,16 @@ export function errorKind(code: string | null | undefined): ErrorKind {
     case 'mode_disabled': return 'mode_off';
     case 'consent_or_ownership': case 'consent': return 'consent';
     case 'daily_limit': return 'limit';
+    case 'too_long': return 'too_long';
+    case 'budget_exhausted': return 'mode_off';   // the studio's monthly free allowance for AI voice is used up
     case 'network': return 'network';
     case 'not_signed_in': return 'sign_in';
-    case 'bad_audio': case 'bad_recording': case 'output_invalid': return 'bad_audio';
+    case 'engine_missing': return 'needs_update';
+    case 'low_storage': return 'low_storage';
+    case 'low_memory': return 'low_memory';
+    case 'interrupted': return 'interrupted';
+    case 'save_failed': case 'output_missing': return 'save_failed';
+    case 'bad_audio': case 'bad_recording': case 'output_invalid': case 'no_audio_track': case 'too_short': return 'bad_audio';
     case 'unsupported_format': return 'unsupported_format';
     case 'upload_failed': case 'upload_missing': return 'upload_failed';
     case 'cancelled': return 'cancelled';
@@ -84,7 +100,7 @@ export function errorKind(code: string | null | undefined): ErrorKind {
 /** Retrying the SAME request can help (a flaky network, an upload that did not finish, a worker hiccup). */
 export function isRetryable(code: string | null | undefined): boolean {
   const k = errorKind(code);
-  return k === 'network' || k === 'upload_failed' || k === 'other' || k === 'sign_in';
+  return k === 'network' || k === 'upload_failed' || k === 'other' || k === 'sign_in' || k === 'low_storage' || k === 'low_memory' || k === 'interrupted' || k === 'save_failed';
 }
 
 export const UPLOAD_FORMATS = ['m4a', 'aac', 'mp3', 'wav'] as const;

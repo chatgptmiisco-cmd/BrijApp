@@ -338,3 +338,6 @@ authenticates (401 without or with a wrong secret, 400 for a bad job id, 200 for
 scheduled function (validated once, not yet scheduled). Until the owner saves the real Supabase worker key, the Modal secret
 `mera-bhajan-supabase` holds a PLACEHOLDER and the worker cannot authenticate to Supabase (jobs would fail). No generation has been
 run; no real recording was accessed.
+
+### Mera Bhajan Mode A on device: limits (2026-12-11)
+Memory and time figures are desktop (g++ in WSL) not phone figures; no real phone or iPhone run; lifecycle recovery verified only with simulated fakes; the tonic preview is Android only; background survival without a foreground service is unproven; musical quality is unevaluated. See docs/MERA_BHAJAN_MODE_A_ON_DEVICE.md section 9.

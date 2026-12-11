@@ -443,4 +443,24 @@ CREATE TABLE local_bhajan_jobs (
 CREATE INDEX idx_local_bhajan_jobs_bhajan ON local_bhajan_jobs (owner_id, bhajan_id, created_at DESC);
 `,
   },
+  {
+    version: 17,
+    name: 'bhajan_on_device_generation',
+    // Mode A now runs on the phone. These columns tell on-device jobs from cloud ones and keep what the engine reported.
+    sql: `
+ALTER TABLE local_bhajan_jobs ADD COLUMN engine TEXT NOT NULL DEFAULT 'cloud' CHECK (engine IN ('cloud', 'device'));
+ALTER TABLE local_bhajan_jobs ADD COLUMN engine_version TEXT;
+ALTER TABLE local_bhajan_jobs ADD COLUMN report_json TEXT;
+ALTER TABLE local_bhajan_jobs ADD COLUMN stage INTEGER;
+`,
+  },
+  {
+    version: 18,
+    name: 'bhajan_on_device_attempts',
+    // How many times the engine was started for this job. An app that is killed mid-song (for instance by low memory) resumes the job,
+    // so a counter is what stops a song that keeps killing the app from being retried forever.
+    sql: `
+ALTER TABLE local_bhajan_jobs ADD COLUMN attempts INTEGER NOT NULL DEFAULT 0;
+`,
+  },
 ];

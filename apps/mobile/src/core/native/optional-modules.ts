@@ -58,6 +58,11 @@ export const optionalModules = {
     return require('expo-speech') as typeof import('expo-speech');
   }),
   viewShot: guarded(() => require('react-native-view-shot') as ViewShotModule),
+  /** The on-device music engine for Mera Bhajan "My own voice" (modules/expo-bhajan-engine). */
+  bhajanEngine: guarded(() => {
+    if (!requireOptionalNativeModule('ExpoBhajanEngine')) throw new Error('the bhajan engine is not in this build');
+    return require('../../../modules/expo-bhajan-engine') as typeof import('../../../modules/expo-bhajan-engine');
+  }),
 };
 /* eslint-enable @typescript-eslint/no-require-imports */
 

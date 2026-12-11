@@ -18,6 +18,17 @@ export const INSTRUMENT_IDS: readonly InstrumentId[] = [
   'sitar', 'sarangi', 'veena', 'santoor', 'violin', 'guitar', 'piano', 'bells', 'chorus',
 ];
 
+/**
+ * The instruments the on-device engine really plays (procedural voices; no recordings are bundled). The app offers only
+ * these for "My own voice". modules/expo-bhajan-engine keeps the same list; bhajan-catalogue.test.ts fails if they drift.
+ */
+export const RENDERED_INSTRUMENTS: readonly InstrumentId[] = [
+  'tanpura', 'harmonium', 'tabla', 'manjira',
+];
+
+/** The few styles offered for "My own voice" in the first release (all four use only the instruments above). */
+export const OWN_VOICE_STYLES: readonly StyleId[] = ['braj', 'krishna', 'radha', 'classical'];
+
 /** The nine main devotional instruments; the rest are "more". */
 export const PRIMARY_INSTRUMENTS: readonly InstrumentId[] = INSTRUMENT_IDS.slice(0, 9);
 
@@ -86,6 +97,10 @@ export interface BhajanSettings {
   readonly aiVoice: AiVoice;
   readonly fidelity: MelodyFidelity;
   readonly modes: readonly Mode[];
+  /** The person's own choice of musical foundation (Sa as a pitch class 0..11), set only through the optional tonic preview. */
+  readonly tonicPc?: number;
+  /** The person chose to keep it simple (no choice wanted): the tonic preview is not offered again for this recording. */
+  readonly tonicDismissed?: boolean;
 }
 
 export function defaultSettings(styleId: StyleId = 'braj'): BhajanSettings {
@@ -129,6 +144,8 @@ export function parseSettings(raw: string | null | undefined): BhajanSettings {
     aiVoice: isOneOf(AI_VOICES, o.aiVoice) ? o.aiVoice : 'soft',
     fidelity: isOneOf(['keep', 'improve', 'new'] as const, o.fidelity) ? o.fidelity : 'keep',
     modes: modes.length ? [...new Set(modes)] : base.modes,
+    ...(typeof o.tonicPc === 'number' && Number.isInteger(o.tonicPc) && o.tonicPc >= 0 && o.tonicPc <= 11 ? { tonicPc: o.tonicPc } : {}),
+    ...(o.tonicDismissed === true ? { tonicDismissed: true } : {}),
   };
 }
 

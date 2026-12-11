@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import { previewFeaturesEnabled } from '@/core/config/feature-flags';
 import { useIdentityStore } from '@/stores/identity-store';
 import { useServerFlagsStore } from '@/stores/server-flags-store';
-import { bhajanCloud } from './bhajan-runtime';
+import { bhajanCloud, localEngine } from './bhajan-runtime';
 import { modeAvailability, type Availability, type GenMode } from './bhajan-jobs';
 
 export interface StudioAvailability {
@@ -41,5 +41,7 @@ export function useStudioAvailability(): StudioAvailability {
 
   const buildAllows = previewFeaturesEnabled();
   const of = (mode: GenMode) => modeAvailability({ mode, flags, signedIn, allowed, buildAllows });
-  return { own_voice: of('own_voice'), ai_voice: of('ai_voice') };
+  // "My own voice" is made on the phone: no server flag, account, allowlist, quota or network is involved. It is offered
+  // whenever the engine is in this build; an older build says it needs an update (never a cloud fallback).
+  return { own_voice: localEngine.available() ? 'available' : 'off', ai_voice: of('ai_voice') };
 }

@@ -11,7 +11,7 @@ import { envResult } from '@/core/config/env';
 import '@/core/location/location-task'; // registers the background task at module scope
 import { presenceService } from '@/core/presence/presence-service';
 import { createLogger } from '@/core/telemetry/logger';
-import { bhajanEngine } from '@/features/bhajan/bhajan-runtime';
+import { bhajanEngine, localEngine } from '@/features/bhajan/bhajan-runtime';
 import { yatraRecorder } from '@/features/yatra/yatra-recorder';
 import '@/i18n';
 import { useConsentStore } from '@/stores/consent-store';
@@ -66,6 +66,11 @@ function AppRoot() {
     void bhajanEngine.resume(ownerId);
     return startCloudSyncLoop();
   }, [ownerKind, ownerId]);
+
+  // Mera Bhajan on the phone needs no account: a song interrupted by an app restart starts again from the untouched recording.
+  useEffect(() => {
+    if (ownerId) void localEngine.resume(ownerId);
+  }, [ownerId]);
 
   // Consent belongs to the active owner; reload whenever the owner changes.
   useEffect(() => {

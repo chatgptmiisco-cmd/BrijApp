@@ -711,3 +711,6 @@ and licences, brand icon/splash, and the owner's confirmation of palette role ma
 - Theme: Vrindavan primary is now #8C1F30 and background #FDF6EF (measured from the references); the design-token contrast tests pass; other themes untouched. The native splash and notification colours still use the old values until a native rebuild.
 - Checks: tsc clean, lint clean, 243 tests pass, expo export android OK. NOT done: visual comparison (needs screenshots from your phone).
 - NOT implemented yet from the brief: gold hero button and tile painting on Home beyond the slots, Yatra and journey history layout, Sankalp and Naam Jap layout, Profile and preferences layout, bell icon, map-based place browsing (needs reviewed coordinates).
+
+### Mera Bhajan Mode A on device: long recordings, recovery, key preview (2026-12-11)
+Implemented, verification pending: streaming memory reductions, in-stage cancel, file-based Android audio path, job restart recovery with crash-loop guard, optional key preview. Tested locally: 81 to 83 engine checks, 335 app tests, tsc clean. Compiled: Kotlin and arm64 native. NOT RUN: any real device. Details in docs/MERA_BHAJAN_MODE_A_ON_DEVICE.md section 9.

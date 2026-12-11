@@ -188,7 +188,7 @@ export function createGenerationEngine(env: GenerationEnv) {
 
   /** Starts a request. If this bhajan already has an unfinished request for this mode, that one is returned. */
   async function start(ownerId: string, bhajanId: string, mode: GenMode): Promise<string> {
-    const existing = (await env.store.listForBhajan(ownerId, bhajanId)).find((j) => j.mode === mode && j.phase !== 'DONE');
+    const existing = (await env.store.listForBhajan(ownerId, bhajanId)).find((j) => j.engine === 'cloud' && j.mode === mode && j.phase !== 'DONE');
     if (existing) {
       void drive(ownerId, existing.id);
       return existing.id;
@@ -219,6 +219,7 @@ export function createGenerationEngine(env: GenerationEnv) {
     /** Picks up everything unfinished (app start, coming to the foreground, opening a bhajan). */
     async resume(ownerId: string): Promise<void> {
       for (const j of await env.store.listOpen(ownerId)) {
+        if (j.engine !== 'cloud') continue; // on-device jobs belong to the local engine
         if (j.errorCode && j.phase !== 'TRACKING') continue;
         void drive(ownerId, j.id);
       }

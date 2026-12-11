@@ -13,7 +13,7 @@ const BHAJAN = '22222222-2222-4222-8222-222222222222';
 class MemStore implements JobStore {
   rows = new Map<string, LocalJob>();
   async insert(j: Pick<LocalJob, 'id' | 'ownerId' | 'bhajanId' | 'mode' | 'idempotencyKey'>, now: string) {
-    this.rows.set(j.id, { ...j, phase: 'UPLOADING', status: 'QUEUED', serverJobId: null, errorCode: null, outputPath: null, outputFile: null, outputMs: null, isAi: false, createdAt: now, updatedAt: now });
+    this.rows.set(j.id, { ...j, phase: 'UPLOADING', status: 'QUEUED', serverJobId: null, errorCode: null, outputPath: null, outputFile: null, outputMs: null, isAi: false, engine: 'cloud', engineVersion: null, reportJson: null, stage: null, attempts: 0, createdAt: now, updatedAt: now });
   }
   async get(_o: string, id: string) { return this.rows.get(id) ?? null; }
   async listForBhajan(_o: string, b: string) { return [...this.rows.values()].filter((r) => r.bhajanId === b); }
@@ -139,7 +139,7 @@ test('restart recovery: a job saved before the crash resumes with the SAME idemp
 
 test('restart while tracking: resume follows the server job without a new request', async () => {
   const store = new MemStore();
-  store.rows.set('x', { id: 'x', ownerId: OWNER, bhajanId: BHAJAN, mode: 'own_voice', idempotencyKey: 'k-12345678', phase: 'TRACKING', status: 'MIXING', serverJobId: '33333333-3333-4333-8333-333333333333', errorCode: null, outputPath: null, outputFile: null, outputMs: null, isAi: false, createdAt: 'a', updatedAt: 'a' });
+  store.rows.set('x', { id: 'x', ownerId: OWNER, bhajanId: BHAJAN, mode: 'own_voice', idempotencyKey: 'k-12345678', phase: 'TRACKING', status: 'MIXING', serverJobId: '33333333-3333-4333-8333-333333333333', errorCode: null, outputPath: null, outputFile: null, outputMs: null, isAi: false, engine: 'cloud', engineVersion: null, reportJson: null, stage: null, attempts: 0, createdAt: 'a', updatedAt: 'a' });
   const { cloud, engine } = setup({ store });
   await engine.resume(OWNER);
   const j = await settle(store, 'x');

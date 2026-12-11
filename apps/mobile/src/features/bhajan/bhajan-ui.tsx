@@ -29,13 +29,13 @@ export function useBhajans() {
 }
 
 /** Play/pause, a tappable progress bar to seek, and the elapsed and total time of one recording. */
-export function BhajanPlayer({ uri, label }: { uri: string; label: string }) {
+export function BhajanPlayer({ uri, label, onDuration }: { uri: string; label: string; onDuration?: (ms: number) => void }) {
   const audio = optionalModules.audio();
   if (!audio) return null;
-  return <PlayerInner audio={audio} uri={uri} label={label} />;
+  return <PlayerInner audio={audio} uri={uri} label={label} onDuration={onDuration} />;
 }
 
-function PlayerInner({ audio, uri, label }: { audio: typeof import('expo-audio'); uri: string; label: string }) {
+function PlayerInner({ audio, uri, label, onDuration }: { audio: typeof import('expo-audio'); uri: string; label: string; onDuration?: (ms: number) => void }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const player = audio.useAudioPlayer(uri);
@@ -47,6 +47,10 @@ function PlayerInner({ audio, uri, label }: { audio: typeof import('expo-audio')
   }, [audio]);
 
   const duration = status.duration > 0 ? status.duration : 0;
+  // The real length of the file, reported once it is loaded (lets the caller correct a wrongly saved length).
+  useEffect(() => {
+    if (duration > 0) onDuration?.(duration * 1000);
+  }, [duration, onDuration]);
   const fraction = duration > 0 ? Math.min(1, status.currentTime / duration) : 0;
 
   const toggle = () => {

@@ -53,7 +53,7 @@ export const bhajanRepository = {
     );
     return id;
   },
-  async update(ownerId: string, id: string, patch: { title?: string; settings?: BhajanSettings; lyrics?: string | null; favourite?: boolean }): Promise<void> {
+  async update(ownerId: string, id: string, patch: { title?: string; settings?: BhajanSettings; lyrics?: string | null; favourite?: boolean; durationMs?: number }): Promise<void> {
     const { db } = await getDatabase();
     const sets: string[] = [];
     const args: (string | number | null)[] = [];
@@ -61,6 +61,7 @@ export const bhajanRepository = {
     if (patch.settings) { sets.push('settings = ?'); args.push(JSON.stringify(patch.settings)); }
     if (patch.lyrics !== undefined) { sets.push('lyrics = ?'); args.push(patch.lyrics); }
     if (patch.favourite !== undefined) { sets.push('favourite = ?'); args.push(patch.favourite ? 1 : 0); }
+    if (patch.durationMs !== undefined) { sets.push('duration_ms = ?'); args.push(Math.max(0, Math.round(patch.durationMs))); }
     if (!sets.length) return;
     sets.push('updated_at = ?');
     args.push(new Date().toISOString());

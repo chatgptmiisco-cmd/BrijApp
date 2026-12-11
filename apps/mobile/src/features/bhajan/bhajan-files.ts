@@ -37,6 +37,18 @@ export function recordingUri(ownerId: string, fileName: string): string | null {
   }
 }
 
+/** Size in bytes of a stored file; 0 when it is missing or cannot be read. */
+export function fileSize(ownerId: string, fileName: string): number {
+  const d = dirFor(ownerId);
+  if (!d || fileName.includes('/')) return 0;
+  try {
+    const f = new d.FS.File(d.dir, fileName);
+    return f.exists ? f.size : 0;
+  } catch {
+    return 0;
+  }
+}
+
 export function deleteRecordingFile(ownerId: string, fileName: string): void {
   const d = dirFor(ownerId);
   if (!d || fileName.includes('/')) return;
@@ -74,6 +86,20 @@ export async function downloadGeneratedSong(ownerId: string, jobId: string, url:
     return fileName;
   } catch (error) {
     log.warn('could not download the finished song', error);
+    return null;
+  }
+}
+
+/** Where an on-device song will be written. The folder exists; the engine writes the file atomically. */
+export function localSongTarget(ownerId: string, jobId: string): { uri: string; fileName: string } | null {
+  const d = dirFor(ownerId);
+  if (!d) return null;
+  try {
+    d.dir.create({ intermediates: true, idempotent: true });
+    const fileName = `song-${jobId}.m4a`;
+    return { uri: new d.FS.File(d.dir, fileName).uri, fileName };
+  } catch (error) {
+    log.warn('could not prepare the song folder', error);
     return null;
   }
 }

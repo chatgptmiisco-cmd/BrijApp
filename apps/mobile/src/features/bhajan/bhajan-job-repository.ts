@@ -4,15 +4,17 @@ import { parseServerStatus, type GenMode, type LocalJob, type Phase, type Server
 interface Row {
   id: string; owner_id: string; bhajan_id: string; mode: GenMode; idempotency_key: string; phase: Phase; status: string;
   server_job_id: string | null; error_code: string | null; output_path: string | null; output_file: string | null;
-  output_ms: number | null; is_ai: number; created_at: string; updated_at: string;
+  output_ms: number | null; is_ai: number; engine: 'cloud' | 'device'; engine_version: string | null;
+  report_json: string | null; stage: number | null; attempts: number; created_at: string; updated_at: string;
 }
 
-const COLS = 'id, owner_id, bhajan_id, mode, idempotency_key, phase, status, server_job_id, error_code, output_path, output_file, output_ms, is_ai, created_at, updated_at';
+const COLS = 'id, owner_id, bhajan_id, mode, idempotency_key, phase, status, server_job_id, error_code, output_path, output_file, output_ms, is_ai, engine, engine_version, report_json, stage, attempts, created_at, updated_at';
 
 const toJob = (r: Row): LocalJob => ({
   id: r.id, ownerId: r.owner_id, bhajanId: r.bhajan_id, mode: r.mode, idempotencyKey: r.idempotency_key, phase: r.phase,
   status: parseServerStatus(r.status), serverJobId: r.server_job_id, errorCode: r.error_code, outputPath: r.output_path,
-  outputFile: r.output_file, outputMs: r.output_ms, isAi: r.is_ai === 1, createdAt: r.created_at, updatedAt: r.updated_at,
+  outputFile: r.output_file, outputMs: r.output_ms, isAi: r.is_ai === 1, engine: r.engine, engineVersion: r.engine_version,
+  reportJson: r.report_json, stage: r.stage, attempts: r.attempts, createdAt: r.created_at, updatedAt: r.updated_at,
 });
 
 export interface JobPatch {
@@ -24,11 +26,15 @@ export interface JobPatch {
   outputFile?: string | null;
   outputMs?: number | null;
   isAi?: boolean;
+  engineVersion?: string | null;
+  reportJson?: string | null;
+  stage?: number | null;
+  attempts?: number;
 }
 
 /** The storage the generation flow needs; an in-memory fake implements this in tests. */
 export interface JobStore {
-  insert(job: Pick<LocalJob, 'id' | 'ownerId' | 'bhajanId' | 'mode' | 'idempotencyKey'>, now: string): Promise<void>;
+  insert(job: Pick<LocalJob, 'id' | 'ownerId' | 'bhajanId' | 'mode' | 'idempotencyKey'> & { engine?: 'cloud' | 'device' }, now: string): Promise<void>;
   get(ownerId: string, id: string): Promise<LocalJob | null>;
   listForBhajan(ownerId: string, bhajanId: string): Promise<LocalJob[]>;
   listOpen(ownerId: string): Promise<LocalJob[]>;
@@ -39,9 +45,9 @@ export const bhajanJobRepository: JobStore = {
   async insert(job, now) {
     const { db } = await getDatabase();
     await db.runAsync(
-      `INSERT INTO local_bhajan_jobs (id, owner_id, bhajan_id, mode, idempotency_key, phase, status, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, 'UPLOADING', 'QUEUED', ?, ?)`,
-      job.id, job.ownerId, job.bhajanId, job.mode, job.idempotencyKey, now, now,
+      `INSERT INTO local_bhajan_jobs (id, owner_id, bhajan_id, mode, idempotency_key, phase, status, engine, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, 'QUEUED', ?, ?, ?)`,
+      job.id, job.ownerId, job.bhajanId, job.mode, job.idempotencyKey, job.engine === 'device' ? 'TRACKING' : 'UPLOADING', job.engine ?? 'cloud', now, now,
     );
   },
   async get(ownerId, id) {
@@ -75,6 +81,10 @@ export const bhajanJobRepository: JobStore = {
     if (p.outputFile !== undefined) add('output_file', p.outputFile);
     if (p.outputMs !== undefined) add('output_ms', p.outputMs);
     if (p.isAi !== undefined) add('is_ai', p.isAi ? 1 : 0);
+    if (p.engineVersion !== undefined) add('engine_version', p.engineVersion);
+    if (p.reportJson !== undefined) add('report_json', p.reportJson);
+    if (p.stage !== undefined) add('stage', p.stage);
+    if (p.attempts !== undefined) add('attempts', p.attempts);
     if (!sets.length) return;
     add('updated_at', now);
     const { db } = await getDatabase();

@@ -22,7 +22,7 @@ import { RoundBack } from '@/features/presence/town-ui';
 import { useIdentityStore } from '@/stores/identity-store';
 import { useTheme } from '@/theme/ThemeProvider';
 import {
-  AI_VOICES, effectiveInstruments, INSTRUMENT_IDS, STYLES, type BhajanSettings, type Enhancement,
+  AI_VOICES, effectiveInstruments, INSTRUMENT_IDS, OWN_VOICE_STYLES, RENDERED_INSTRUMENTS, STYLES, type BhajanSettings, type Enhancement,
   type InstrumentId, type Mode, type StyleId,
 } from './bhajan-catalogue';
 import { recordingUri } from './bhajan-files';
@@ -105,6 +105,16 @@ export function BhajanDetailScreen() {
     [ownerId, id],
   );
 
+  // A recording saved with a length of 0 (the studio refuses anything under a second) is corrected from the real
+  // length of the file as soon as the player has loaded it.
+  const storedMs = bhajan?.durationMs;
+  const healDuration = useCallback(
+    (measuredMs: number) => {
+      if (storedMs !== undefined && storedMs < 1000 && measuredMs >= 1000) void patch({ durationMs: measuredMs });
+    },
+    [storedMs, patch],
+  );
+
   if (bhajan === undefined) return <AppScreen><View /></AppScreen>;
   if (bhajan === null || !ownerId) {
     return (
@@ -142,7 +152,10 @@ export function BhajanDetailScreen() {
     router.back();
   };
 
-  const auto = effectiveInstruments(s);
+  // "My own voice" plays only the instruments the on-device engine can really render; none others are offered for it.
+  const ownOnly = !s.modes.includes('ai');
+  const playable = (list: readonly InstrumentId[]) => (ownOnly ? list.filter((i) => RENDERED_INSTRUMENTS.includes(i)) : list);
+  const auto = playable(effectiveInstruments(s));
   const section = (title: string, node: ReactNode) => (
     <View style={styles.section}>
       <AppText variant="small" weight="semibold" color="textSecondary">{title}</AppText>
@@ -167,7 +180,7 @@ export function BhajanDetailScreen() {
         </PressableScale>
       </View>
 
-      {uri ? <BhajanPlayer uri={uri} label={t('bhajan.original')} /> : null}
+      {uri ? <BhajanPlayer uri={uri} label={t('bhajan.original')} onDuration={healDuration} /> : null}
 
       <View style={styles.pair}>
         <View style={styles.grow}>
@@ -189,7 +202,7 @@ export function BhajanDetailScreen() {
       <SpiritualCard>
         {section(t('bhajan.styleLabel'), (
           <View style={styles.wrap}>
-            {STYLES.map((st) => (
+            {STYLES.filter((st) => !ownOnly || OWN_VOICE_STYLES.includes(st.id)).map((st) => (
               <Pick key={st.id} label={t(`bhajan.style.${st.id}`)} selected={s.styleId === st.id} onPress={() => set({ styleId: st.id as StyleId })} />
             ))}
           </View>
@@ -200,7 +213,7 @@ export function BhajanDetailScreen() {
         </View>
         {section(t('bhajan.instruments'), (
           <View style={styles.wrap}>
-            {(s.autoInstruments ? auto : INSTRUMENT_IDS).map((i) => (
+            {(s.autoInstruments ? auto : playable(INSTRUMENT_IDS)).map((i) => (
               <Pick
                 key={i}
                 label={t(`bhajan.inst.${i}`)}
@@ -244,7 +257,7 @@ export function BhajanDetailScreen() {
         onPress={() => void patch({ lyrics: lyrics.trim() ? lyrics : null }).then(() => toast.show(t('bhajan.lyricsSaved')))}
       />
 
-      <GenerationPanel ownerId={ownerId} bhajan={bhajan} />
+      <GenerationPanel ownerId={ownerId} bhajan={bhajan} onSettingsChange={(settings) => patch({ settings })} />
 
       <GhostButton label={t('bhajan.delete')} icon={<Trash2 size={18} color={colors.error} />} onPress={() => setConfirmDelete(true)} />
 

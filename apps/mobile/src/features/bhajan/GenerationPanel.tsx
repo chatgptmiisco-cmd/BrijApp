@@ -16,9 +16,12 @@ import { useConsentStore } from '@/stores/consent-store';
 import { toGenMode, viewOf, errorKind, isRetryable, type Availability, type ErrorKind, type GenMode, type LocalJob } from './bhajan-jobs';
 import { recordingUri } from './bhajan-files';
 import { bhajanJobRepository } from './bhajan-job-repository';
-import { bhajanEngine } from './bhajan-runtime';
+import { bhajanEngine, localEngine } from './bhajan-runtime';
+import { STAGES, STAGE_COUNT } from './local-generation';
 import type { Bhajan } from './bhajan-repository';
 import { BhajanPlayer } from './bhajan-ui';
+import type { BhajanSettings } from './bhajan-catalogue';
+import { TonicChoice } from './TonicChoice';
 import { useStudioAvailability } from './studio-capabilities';
 
 const log = createLogger('bhajan-panel');
@@ -33,8 +36,13 @@ const ERROR_KEY: Record<ErrorKind, string> = {
   network: 'bhajan.gen.errNetwork', limit: 'bhajan.gen.errLimit', consent: 'bhajan.gen.errConsent',
   not_enabled: 'bhajan.gen.errNotEnabled', mode_off: 'bhajan.gen.errModeOff', sign_in: 'bhajan.gen.errSignIn',
   bad_audio: 'bhajan.gen.errBadAudio', unsupported_format: 'bhajan.gen.errUnsupported', upload_failed: 'bhajan.gen.errUpload',
-  too_long: 'bhajan.gen.errBadAudio', cancelled: 'bhajan.gen.cancelled', other: 'bhajan.gen.errOther',
+  too_long: 'bhajan.gen.errTooLong', cancelled: 'bhajan.gen.cancelled', other: 'bhajan.gen.errOther',
+  low_storage: 'bhajan.local.errStorage', low_memory: 'bhajan.local.errMemory', needs_update: 'bhajan.needsUpdate',
+  interrupted: 'bhajan.local.errInterrupted', save_failed: 'bhajan.local.errSave',
 };
+
+/** On-device jobs (Mode A) belong to the local engine; everything else to the studio server. */
+const engineOf = (j: LocalJob) => (j.engine === 'device' ? localEngine : bhajanEngine);
 
 /** The person's requests for this bhajan, newest first. Follows the engine, and picks work back up when the app returns. */
 function useJobs(ownerId: string, bhajanId: string): LocalJob[] {
@@ -44,25 +52,30 @@ function useJobs(ownerId: string, bhajanId: string): LocalJob[] {
     useCallback(() => {
       void reload();
       void bhajanEngine.resume(ownerId);
-    }, [reload, ownerId]),
+      void localEngine.resume(ownerId);
+      void localEngine.reconcile(ownerId, bhajanId).then(reload);
+    }, [reload, ownerId, bhajanId]),
   );
   useEffect(() => {
-    const off = bhajanEngine.onChange(() => void reload());
+    const offCloud = bhajanEngine.onChange(() => void reload());
+    const offLocal = localEngine.onChange(() => void reload());
     const sub = AppState.addEventListener('change', (s) => {
       if (s === 'active') {
         void bhajanEngine.resume(ownerId);
+        void localEngine.resume(ownerId);
         void reload();
       }
     });
     return () => {
-      off();
+      offCloud();
+      offLocal();
       sub.remove();
     };
   }, [ownerId, reload]);
   return jobs;
 }
 
-export function GenerationPanel({ ownerId, bhajan }: { ownerId: string; bhajan: Bhajan }) {
+export function GenerationPanel({ ownerId, bhajan, onSettingsChange }: { ownerId: string; bhajan: Bhajan; onSettingsChange?: (next: BhajanSettings) => Promise<void> }) {
   const { t } = useTranslation();
   const toast = useToast();
   const avail = useStudioAvailability();
@@ -94,7 +107,7 @@ export function GenerationPanel({ ownerId, bhajan }: { ownerId: string; bhajan: 
   };
 
   const startModes = async (list: GenMode[]) => {
-    for (const m of list) await bhajanEngine.start(ownerId, bhajan.id, m);
+    for (const m of list) await (m === 'own_voice' ? localEngine.start(ownerId, bhajan.id) : bhajanEngine.start(ownerId, bhajan.id, m));
   };
 
   const make = async () => {
@@ -103,12 +116,16 @@ export function GenerationPanel({ ownerId, bhajan }: { ownerId: string; bhajan: 
       toast.show(t('bhajan.gen.needLyrics'), 'error');
       return;
     }
+    // Only the studio-server mode needs the cloud consent; "My own voice" never leaves the phone.
+    const cloud = toStart.filter((m) => m !== 'own_voice');
+    if (toStart.includes('own_voice')) await startModes(['own_voice']);
+    if (!cloud.length) return;
     if (!consentGranted) {
-      setPending(toStart);
+      setPending(cloud);
       setConsentOpen(true);
       return;
     }
-    await startModes(toStart);
+    await startModes(cloud);
   };
 
   const agree = async () => {
@@ -134,7 +151,7 @@ export function GenerationPanel({ ownerId, bhajan }: { ownerId: string; bhajan: 
   const share = async (uri: string) => {
     const sharing = optionalModules.sharing();
     try {
-      if (sharing && (await sharing.isAvailableAsync())) await sharing.shareAsync(uri, { mimeType: 'audio/mpeg', dialogTitle: bhajan.title });
+      if (sharing && (await sharing.isAvailableAsync())) await sharing.shareAsync(uri, { mimeType: uri.endsWith('.m4a') ? 'audio/mp4' : 'audio/mpeg', dialogTitle: bhajan.title });
       else toast.show(t('bhajan.needsUpdate'), 'error');
     } catch (error) {
       log.warn('share failed', error);
@@ -155,14 +172,17 @@ export function GenerationPanel({ ownerId, bhajan }: { ownerId: string; bhajan: 
     const a = avail[m];
     const j = latest(m);
     const view = j ? viewOf(j) : null;
-    const pct = j ? Math.round((bhajanEngine.progressOf(j.id) ?? 0) * 100) : 0;
+    const local = j?.engine === 'device';
+    const pct = j ? Math.round((engineOf(j).progressOf(j.id) ?? 0) * 100) : 0;
+    const step = Math.min(Math.max(j?.stage ?? 0, 0), STAGE_COUNT - 1);
     const kind = errorKind(j?.errorCode);
     const file = j?.outputFile ? recordingUri(ownerId, j.outputFile) : null;
     const showStatus = a === 'available' || (j && view !== null);
     return (
       <SpiritualCard key={m} tone={view === 'done' ? 'tinted' : 'plain'}>
         <AppText variant="bodyLarge" display color="heading">{title}</AppText>
-        {a !== 'available' && !j ? <AppText variant="small" color="textSecondary">{t(AVAIL_KEY[a])}</AppText> : null}
+        {a !== 'available' && !j ? <AppText variant="small" color="textSecondary">{t(m === 'own_voice' ? 'bhajan.needsUpdate' : AVAIL_KEY[a])}</AppText> : null}
+        {m === 'own_voice' && a === 'available' && !j ? <AppText variant="small" color="textSecondary">{t('bhajan.local.privacy')}</AppText> : null}
         {showStatus && view === 'uploading' ? (
           <>
             <AppText>{t('bhajan.gen.uploading', { pct })}</AppText>
@@ -171,21 +191,42 @@ export function GenerationPanel({ ownerId, bhajan }: { ownerId: string; bhajan: 
         ) : null}
         {view === 'submitting' ? <AppText>{t('bhajan.gen.submitting')}</AppText> : null}
         {view === 'waiting' ? <AppText>{t('bhajan.gen.waiting')}</AppText> : null}
-        {view === 'working' ? <AppText>{t('bhajan.gen.working')}</AppText> : null}
+        {view === 'working' && !local ? <AppText>{t('bhajan.gen.working')}</AppText> : null}
+        {view === 'working' && local ? (
+          <>
+            <AppText>{t(`bhajan.local.stage.${STAGES[step]}`)}</AppText>
+            <ProgressBar value={Math.min(1, pct / 100)} label={t('bhajan.local.step', { n: step + 1, total: STAGE_COUNT })} />
+            <AppText variant="caption" color="textSecondary">{t('bhajan.local.step', { n: step + 1, total: STAGE_COUNT })}</AppText>
+          </>
+        ) : null}
         {view === 'cancelling' ? <AppText>{t('bhajan.gen.cancelling')}</AppText> : null}
         {view === 'uploading' || view === 'submitting' || view === 'waiting' || view === 'working' ? (
           <>
-            <AppText variant="caption" color="textSecondary">{t('bhajan.gen.leaveHint')}</AppText>
-            {j ? <GhostButton label={t('bhajan.gen.stop')} onPress={() => void safely(() => bhajanEngine.cancel(ownerId, j.id))} /> : null}
+            {m === 'ai_voice' && (view === 'waiting' || view === 'working') ? <AppText variant="caption" color="textSecondary">{t('bhajan.gen.slowHint')}</AppText> : null}
+            <AppText variant="caption" color="textSecondary">{t(local ? 'bhajan.local.leaveHint' : 'bhajan.gen.leaveHint')}</AppText>
+            {j ? <GhostButton label={t('bhajan.gen.stop')} onPress={() => void safely(() => engineOf(j).cancel(ownerId, j.id))} /> : null}
           </>
         ) : null}
         {view === 'done' && j ? (
           <>
             <AppText weight="semibold">{t('bhajan.gen.done')}</AppText>
+            {local ? <AppText variant="caption" color="textSecondary">{t('bhajan.local.ownNote')}</AppText> : null}
             {file ? <BhajanPlayer uri={file} label={t(j.isAi ? 'bhajan.gen.resultAi' : 'bhajan.gen.resultOwn')} /> : <AppText variant="small" color="textSecondary">{t('bhajan.gen.waiting')}</AppText>}
             {j.isAi ? <AppText variant="caption" color="textSecondary">{t('bhajan.gen.aiNote')}</AppText> : null}
             {file ? <SecondaryButton label={t('bhajan.gen.shareSave')} icon={<Share2 size={18} />} size="sm" onPress={() => void share(file)} /> : null}
-            <GhostButton label={t('bhajan.gen.makeAgain')} onPress={() => void safely(() => bhajanEngine.retry(ownerId, j.id))} />
+            {local && onSettingsChange ? (
+              <TonicChoice
+                ownerId={ownerId}
+                fileName={bhajan.fileName}
+                settings={bhajan.settings}
+                reportJson={j.reportJson}
+                onChange={async (next) => {
+                  await onSettingsChange(next);   // saved with the recording first, then the song is made again with it
+                  await localEngine.retry(ownerId, j.id);
+                }}
+              />
+            ) : null}
+            <GhostButton label={t('bhajan.gen.makeAgain')} onPress={() => void safely(() => engineOf(j).retry(ownerId, j.id))} />
           </>
         ) : null}
         {view === 'failed' && j ? (
@@ -193,7 +234,7 @@ export function GenerationPanel({ ownerId, bhajan }: { ownerId: string; bhajan: 
             <AppText color="error">{t(ERROR_KEY[kind])}</AppText>
             {j.errorCode === 'lyrics_required' ? <AppText variant="small" color="textSecondary">{t('bhajan.gen.needLyrics')}</AppText> : null}
             {isRetryable(j.errorCode) || j.phase === 'DONE' ? (
-              <SecondaryButton label={t('bhajan.gen.tryAgain')} size="sm" onPress={() => void safely(() => bhajanEngine.retry(ownerId, j.id))} />
+              <SecondaryButton label={t('bhajan.gen.tryAgain')} size="sm" onPress={() => void safely(() => engineOf(j).retry(ownerId, j.id))} />
             ) : null}
             {kind === 'consent' && j.phase !== 'DONE' ? (
               <SecondaryButton
@@ -213,7 +254,7 @@ export function GenerationPanel({ ownerId, bhajan }: { ownerId: string; bhajan: 
         {view === 'cancelled' && j ? (
           <>
             <AppText color="textSecondary">{t('bhajan.gen.cancelled')}</AppText>
-            <GhostButton label={t('bhajan.gen.makeAgain')} onPress={() => void safely(() => bhajanEngine.retry(ownerId, j.id))} />
+            <GhostButton label={t('bhajan.gen.makeAgain')} onPress={() => void safely(() => engineOf(j).retry(ownerId, j.id))} />
           </>
         ) : null}
       </SpiritualCard>
@@ -237,7 +278,8 @@ export function GenerationPanel({ ownerId, bhajan }: { ownerId: string; bhajan: 
   return (
     <View style={styles.stack}>
       <AppText variant="bodyLarge" display color="heading">{t('bhajan.gen.title')}</AppText>
-      <AppText variant="small" color="textSecondary">{t('bhajan.gen.hint')}</AppText>
+      {/* The "sent to the studio" sentence is only true for the cloud mode; on-device My own voice sends nothing. */}
+      {!modes.includes('own_voice') ?<AppText variant="small" color="textSecondary">{t('bhajan.gen.hint')}</AppText> : null}
       {modes.map(modeCard)}
       <PrimaryButton label={t('bhajan.makeSong')} disabled={!toStart.length} onPress={() => void make()} />
       {consentGranted ? <GhostButton label={t('bhajan.gen.consentWithdraw')} onPress={() => void withdraw()} /> : null}
