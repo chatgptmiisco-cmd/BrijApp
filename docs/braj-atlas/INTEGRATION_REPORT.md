@@ -27,3 +27,7 @@ Authoritative counts: `out/internal/exports/app_bundle_manifest.json` (total 3,3
 
 ## Closure update
 Final checks, reconciliation (5,771 database rows = 3,358 included + 2,413 excluded), full-content production/dev bundle scan, photo failure states and repeatable refresh are in `FINAL_CLOSURE_REPORT.md`; owner device steps in `DEVICE_TEST_HANDOVER.md`. Item 14 and 18 stand: nothing is device-verified.
+
+
+## Supabase update
+Data source changed from the bundled file to Supabase (public tier, 1,305 entries; read through select-only RPCs, one page / place / map tile per request). Counts above describe the complete database-derived bundle; the app and Supabase hold the public tier only. See `FINAL_CLOSURE_REPORT.md`, addendum 2.

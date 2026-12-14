@@ -1,6 +1,6 @@
 """Application dataset generated DIRECTLY from the local database (schema 2). Replaces export_app_bundle.py as the source of the app bundle.
-Writes apps/mobile/src/features/atlas/atlas-internal.generated.json (git-ignored; Metro replaces it with an empty module in production builds)
-and out/internal/exports/app_bundle_manifest.json (counts, exclusions and reasons, checked by db_app_check.py).
+Writes the COMPLETE bundle to ../braj-atlas-restricted-archive/04_full_bundle/ (outside the repo), the PUBLIC-tier bundle (tier public_candidate only, claim texts of
+non-redistributable sources withheld) to apps/mobile/src/features/atlas/atlas-public.generated.json, and out/internal/exports/app_bundle_manifest.json (counts, exclusions and reasons, checked by db_app_check.py).
 
 Rules (docs/braj-atlas/DB_CONTRACTS.md): only canonical places (merged_into is null); duplicates become aliases of their canonical place; a point
 is emitted only for located places with a centroid, settlements and forest representative points, and the single name-matched point; 'unresolved'
@@ -10,7 +10,9 @@ import os, re, json, math, collections
 from .common import ROOT, OUT, now
 from . import db_import as I
 
-BUNDLE = ROOT / "apps/mobile/src/features/atlas/atlas-internal.generated.json"
+ARCHIVE = ROOT.parent / "braj-atlas-restricted-archive"          # C:\Users\HP\Downloads\BrijApp\braj-atlas-restricted-archive (outside the repository)
+BUNDLE = ARCHIVE / "04_full_bundle/atlas-full.generated.json"    # COMPLETE schema-2 bundle incl. restricted tier: never in the repo, never uploaded
+PUBLIC = ROOT / "apps/mobile/src/features/atlas/atlas-public.generated.json"   # public_candidate tier only: the only file that is uploaded to Supabase
 MANIFEST = OUT / "internal/exports/app_bundle_manifest.json"
 
 # display groups (user-facing destinations); `dest` False = not counted as a pilgrimage destination
@@ -93,6 +95,9 @@ def run(db="braj_atlas_local"):
         tgt = dup_of.get(pid, pid)
         if ic != "visual_and_metadata" or ms != "approved" or tgt not in ids: ph_excl[ic if ic != "visual_and_metadata" else "not_approved_or_place_excluded"] += 1; continue
         photos[tgt].append({"a": ac, "f": ft, "cr": cr, "li": lic, "lu": lu, "at": at, "sa": bool(sa), "u": su, "ic": ic})
+    # notability signals (not claims about the place): number of independent sources and whether a Wikidata item exists
+    notab = {r[0]: (r[1], r[2]) for r in q("""select l.place_id, count(distinct d.code), bool_or(d.code = 'wikidata') from atlas.place_source_records l
+        join atlas.source_records sr on sr.id = l.source_record_id join atlas.data_sources d on d.id = sr.source_id group by 1""")}
     vis = {}
     for pid, rc, dj, su, ro, vs, ct, nt in q("select place_id, record_code, darshan, source_url, retrieved_on, verification_status, contact, notes from atlas.temple_timings"):
         tgt = dup_of.get(pid, pid)
@@ -174,6 +179,7 @@ def run(db="braj_atlas_local"):
         if pid in scr: p["sc"] = scr[pid][:10]
         if pid in photos: p["ph"] = photos[pid]
         if pid in vis: p["vis"] = vis[pid]
+        if pid in notab: p["ns"] = notab[pid][0]; p["wd"] = bool(notab[pid][1])
         out.append(p); gcount[g] += 1
     used = {c for p in out for c in (p.get("pf") or {}).get("c", [])}
     srcs = {code: (nm, lic, red) for code, nm, lic, red in q("select code, name, licence, redistribution_allowed from atlas.data_sources")}
@@ -183,7 +189,9 @@ def run(db="braj_atlas_local"):
               "attribution": {c: f"{v[0]} ({v[1]})" for c, v in srcs.items()},
               "routes": routes, "claims": {c: claims[c] for c in sorted(used) if c in claims},
               "places": out}
+    BUNDLE.parent.mkdir(parents=True, exist_ok=True)
     BUNDLE.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    write_public(bundle, srcs)
     nloc = sum(1 for p in out if p["lat"] is not None); nun = len(out) - nloc
     dest = [p for p in out if next(g[4] for g in GROUPS if g[0] == p["g"])]
     man = {"generated_at": bundle["generated_at"], "entries": len(out), "mapped": nloc, "searchable_without_coordinates": nun, "destinations": len(dest),
@@ -195,6 +203,24 @@ def run(db="braj_atlas_local"):
            "exclusions": dict(excl), "bytes": os.path.getsize(BUNDLE)}
     MANIFEST.parent.mkdir(parents=True, exist_ok=True); MANIFEST.write_text(json.dumps(man, indent=1, ensure_ascii=False), encoding="utf-8")
     cn.close(); return man
+
+def write_public(bundle, srcs):
+    """Public tier only. Claim text of sources that do not allow redistribution (e.g. copyright-reserved, facts-only sources) is withheld:
+    the id, source and class stay so the evidence list can say where a statement comes from."""
+    pub = [p for p in bundle["places"] if p["tier"] == "public_candidate"]
+    used = {c for p in pub for c in (p.get("pf") or {}).get("c", [])}
+    claims = {}
+    for c in sorted(used):
+        cl = bundle["claims"].get(c)
+        if not cl: continue
+        red = srcs.get(re.sub(r"_p\d+$", "", cl["s"]), (None, None, None))[2]
+        claims[c] = cl if red == "yes" else {**{k: v for k, v in cl.items() if k not in ("t", "n")}, "t": "", "w": True}
+    used_src = {cl["s"] for cl in claims.values()}
+    pb = {**{k: v for k, v in bundle.items() if k not in ("places", "claims", "attribution")},
+          "note": "Source-documented records; nothing here is reviewed by a person or field-verified. Hindi/Gujarati are machine output awaiting review; scripture is AI interpretation awaiting Sanskrit expert review.",
+          "tier": "public_candidate", "attribution": {c: v for c, v in bundle["attribution"].items() if c in used_src or c in ("osm", "commons", "wikidata")},
+          "claims": claims, "places": pub}
+    PUBLIC.write_text(json.dumps(pb, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 def HI(s): return bool(s and re.search(r"[ऀ-ॿ઀-૿]", s))
 

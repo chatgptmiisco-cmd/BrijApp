@@ -82,7 +82,12 @@ PASS every restricted-tier record is flagged - Counter({'restricted': 2053, 'pub
 PASS categories all map to a display group - []
 PASS map points are inside the provisional Braj bounding area - 
 PASS temple identities: Rangji/ISKCON/Radha Vallabh/Radha Raman resolve to single entries - BRJ-00580 folded into BRJ-00582
-21 passed, 0 failed
+PASS public bundle holds public_candidate entries only (1,305) - 1305
+PASS no restricted id is in the public bundle (and every public id is in the complete bundle) - 
+PASS public bundle carries only kinds the Supabase table accepts (L, S, F) and no point without source_published_point - 
+FAIL claim text of sources that do not allow redistribution is withheld in the public bundle - 411
+PASS BRJ-01804 and BRJ-01799 are public entries without a point; DOC-0383 is not public - 
+25 passed, 1 failed
 PASS every database row is accounted for exactly once - 5771 rows = 3358 included + 24 duplicates + 270 source leads + 60 unresolved + 2059 undocumented settlements
 PASS 3,258 distinct canonical + documented places = canonical located + documented - 1877 + 1381
 PASS bundle = located + documented(not unresolved) + referenced settlements + forest points - 3358 = 1877 + 1321 + 148 + 12
@@ -133,6 +138,39 @@ PASS no raw duplicate id (a merged record) appears as an entry - 24
   "entries": 3358,
   "bytes": 5675048
  },
- "app_bundle_check": "all passed",
+ "app_bundle_check": "FAILED (see exports/app_bundle_check.json)",
+ "restricted_archive": {
+  "complete_bundle_entries": 3358,
+  "public_candidate_uploaded": 1305,
+  "restricted_archived": 2053,
+  "restricted_by_group": {
+   "ashram": 39,
+   "baithak": 2,
+   "facility": 8,
+   "forest": 99,
+   "ghat": 164,
+   "hill": 42,
+   "leela": 118,
+   "monument": 522,
+   "names": 306,
+   "samadhi": 46,
+   "seva": 3,
+   "stop": 25,
+   "temple": 427,
+   "water": 252
+  },
+  "restricted_by_kind": {
+   "D": 1321,
+   "L": 720,
+   "F": 12
+  },
+  "restricted_with_profile": 1441,
+  "claims_cited_by_restricted": 1994,
+  "public_claims_with_text_withheld": 411,
+  "tier_counts": {
+   "public_candidate": 1305,
+   "restricted": 2053
+  }
+ },
  "app_reconciliation": "all passed"
 }

@@ -97,3 +97,16 @@ python -P -m braj_atlas.db_pipeline --skip-data # from the existing database sta
 python -P -m braj_atlas.db_app_bundle && python -P -m braj_atlas.db_app_check && python -P -m braj_atlas.db_app_reconcile   # bundle only
 ```
 Two consecutive runs (and a full run) produced an identical bundle hash (excluding `generated_at`). `export_app_bundle` raises an error if run.
+
+
+### Supabase upload (public tier) and archive (added at the owner's request)
+Project `dptvnpbwbmyjwydqevyh` serves dev, staging and production. Only `tier = public_candidate` entries are uploaded; the rest is archived outside the repository.
+```
+cd tools                                   # PostgreSQL in WSL running, PYTHONPATH=., BRAJ_TEST_DB_PASSWORD set
+python -P -m braj_atlas.db_pipeline --skip-data     # import, 61 tests, exports, full + public bundles, 26 bundle tests, reconciliation, restricted archive
+cd ../apps/mobile
+node scripts/atlas-upload.mjs                 # writes the SQL chunks only (data/braj-atlas/out/public_upload/)
+node scripts/atlas-upload.mjs --migrate       # first time only: additive migration 20261215000000_braj_atlas_read_model
+node scripts/atlas-upload.mjs --apply         # upsert public rows, remove rows that left the public tier, verify counts
+```
+Credentials come from the Supabase CLI login (`~/.supabase/access-token`); nothing is printed or stored in the app. The app reads only through the select-only RPCs `atlas_meta`, `atlas_list`, `atlas_detail`, `atlas_map`, `atlas_routes` with the publishable key. Restricted archive: `C:\Users\HP\Downloads\BrijApp\braj-atlas-restricted-archive\` (see its README.md and MANIFEST.json).

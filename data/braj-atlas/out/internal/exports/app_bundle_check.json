@@ -103,5 +103,30 @@
   "test": "temple identities: Rangji/ISKCON/Radha Vallabh/Radha Raman resolve to single entries",
   "result": "PASS",
   "detail": "BRJ-00580 folded into BRJ-00582"
+ },
+ {
+  "test": "public bundle holds public_candidate entries only (1,305)",
+  "result": "PASS",
+  "detail": "1305"
+ },
+ {
+  "test": "no restricted id is in the public bundle (and every public id is in the complete bundle)",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "public bundle carries only kinds the Supabase table accepts (L, S, F) and no point without source_published_point",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "claim text of sources that do not allow redistribution is withheld in the public bundle",
+  "result": "PASS",
+  "detail": "411"
+ },
+ {
+  "test": "BRJ-01804 and BRJ-01799 are public entries without a point; DOC-0383 is not public",
+  "result": "PASS",
+  "detail": ""
  }
 ]

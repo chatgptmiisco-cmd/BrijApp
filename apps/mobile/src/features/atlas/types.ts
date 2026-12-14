@@ -126,6 +126,71 @@ export interface AtlasBundle {
   readonly groups: readonly AtlasGroup[];
   readonly attribution: Readonly<Record<string, string>>;
   readonly routes: readonly AtlasRoute[];
-  readonly claims: readonly (readonly [string, AtlasClaim])[];
+  readonly claims: Readonly<Record<string, AtlasClaim>>;
   readonly places: readonly AtlasPlace[];
+}
+
+// ---------------------------------------------------------------------------------------------
+// API payloads (development atlas service: pages, details and map tiles are fetched on demand)
+// ---------------------------------------------------------------------------------------------
+
+/** Slim list row: enough to draw a card; the full record is fetched when a place is opened. */
+export interface AtlasItem {
+  readonly id: string;
+  readonly n: AtlasPlace['n'];
+  readonly nm: AtlasPlace['nm'];
+  readonly g: string;
+  readonly k: PlaceKind;
+  readonly st: string | null;
+  readonly di: string | null;
+  readonly set: string | null;
+  readonly gp: GeoPrecision;
+  readonly lat: number | null;
+  readonly lon: number | null;
+  /** distance in metres (only in "near" queries) */
+  readonly d?: number;
+  /** Brij town the place belongs to (id of core/presence/braj-towns) */
+  readonly town?: string;
+  /** Wikimedia Commons file of the thumbnail photograph; absent: the app draws the temple illustration */
+  readonly img?: string;
+}
+
+export interface AtlasPage {
+  readonly items: readonly AtlasItem[];
+  readonly next: string | null;
+  readonly total: number;
+}
+
+export interface AtlasMeta {
+  readonly schema: number;
+  readonly note: string;
+  readonly total: number;
+  readonly mapped: number;
+  readonly groups: readonly (AtlasGroup & { readonly total: number; readonly mapped: number })[];
+  readonly regions: readonly { readonly state: string; readonly total: number; readonly districts: readonly { readonly name: string; readonly total: number }[] }[];
+  readonly hasRoutes: boolean;
+  /** famous places per town (only towns that have some) */
+  readonly towns?: readonly { readonly id: string; readonly total: number }[];
+}
+
+export interface AtlasEvidence {
+  readonly id: string;
+  readonly claim: AtlasClaim;
+  readonly source: string;
+}
+
+export interface AtlasDetail {
+  readonly place: AtlasPlace;
+  readonly evidence: readonly AtlasEvidence[];
+  readonly near: { readonly dest: readonly AtlasItem[]; readonly fac: readonly AtlasItem[] };
+}
+
+export type AtlasMapFeature =
+  | { readonly t: 'p'; readonly id: string; readonly lat: number; readonly lon: number; readonly g: string; readonly lab: string; readonly r: boolean }
+  | { readonly t: 'c'; readonly lat: number; readonly lon: number; readonly c: number };
+
+export interface AtlasMapResult {
+  readonly features: readonly AtlasMapFeature[];
+  /** number of mapped places inside the requested box */
+  readonly inBox: number;
 }

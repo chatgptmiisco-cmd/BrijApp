@@ -1,0 +1,185 @@
+tile 1/240 26,76,28,78 16
+tile 26,78,28,80 attempt 1 failed: HTTP 504
+tile 2/240 26,78,28,80 2
+tile 28,76,30,78 attempt 1 failed: HTTP 504
+tile 3/240 28,76,30,78 81
+tile 4/240 28,78,30,80 12
+tile 5/240 24,76,26,78 0
+tile 6/240 26,74,28,76 6
+tile 7/240 24,78,26,80 2
+tile 8/240 28,74,30,76 5
+tile 26,80,28,82 attempt 1 failed: HTTP 504
+tile 9/240 26,80,28,82 23
+tile 10/240 30,76,32,78 10
+tile 24,74,26,76 attempt 1 failed: HTTP 504
+tile 24,74,26,76 attempt 2 failed: HTTP 504
+tile 24,74,26,76 attempt 3 failed: HTTP 504
+tile 12/240 28,80,30,82 268
+tile 13/240 30,78,32,80 8
+tile 24,80,26,82 attempt 1 failed: HTTP 504
+tile 14/240 24,80,26,82 7
+tile 30,74,32,76 attempt 1 failed: HTTP 504
+tile 30,74,32,76 attempt 2 failed: HTTP 504
+tile 15/240 30,74,32,76 18
+tile 22,76,24,78 attempt 1 failed: HTTP 504
+tile 22,76,24,78 attempt 2 failed: HTTP 504
+tile 16/240 22,76,24,78 1
+tile 17/240 22,78,24,80 0
+tile 26,72,28,74 attempt 1 failed: HTTP 504
+tile 26,72,28,74 attempt 2 failed: HTTP 504
+tile 26,72,28,74 attempt 3 failed: HTTP 504
+tile 30,80,32,82 attempt 1 failed: HTTP 504
+tile 30,80,32,82 attempt 2 failed: HTTP 504
+tile 19/240 30,80,32,82 2
+tile 28,72,30,74 attempt 1 failed: HTTP 504
+tile 28,72,30,74 attempt 2 failed: HTTP 504
+tile 20/240 28,72,30,74 2
+tile 22,74,24,76 attempt 1 failed: HTTP 504
+tile 22,74,24,76 attempt 2 failed: HTTP 504
+tile 22,74,24,76 attempt 3 failed: HTTP 504
+tile 22/240 24,72,26,74 11
+tile 26,82,28,84 attempt 1 failed: HTTP 504
+tile 23/240 26,82,28,84 39
+tile 28,82,30,84 attempt 1 failed: HTTP 504
+tile 24/240 28,82,30,84 204
+tile 32,76,34,78 attempt 1 failed: HTTP 504
+tile 25/240 32,76,34,78 10
+tile 26/240 22,80,24,82 2
+tile 32,78,34,80 attempt 1 failed: HTTP 504
+tile 27/240 32,78,34,80 2
+tile 28/240 30,72,32,74 3
+tile 24,82,26,84 attempt 1 failed: HTTP 504
+tile 24,82,26,84 attempt 2 failed: HTTP 504
+tile 24,82,26,84 attempt 3 failed: HTTP 504
+tile 30/240 32,74,34,76 3
+tile 30,82,32,84 attempt 1 failed: HTTP 504
+tile 30,82,32,84 attempt 2 failed: HTTP 504
+tile 31/240 30,82,32,84 0
+tile 32/240 32,80,34,82 0
+tile 22,72,24,74 attempt 1 failed: HTTP 504
+tile 33/240 22,72,24,74 9
+tile 34/240 20,76,22,78 3
+tile 35/240 20,78,22,80 7
+tile 26,70,28,72 attempt 1 failed: HTTP 504
+tile 36/240 26,70,28,72 0
+tile 37/240 28,70,30,72 0
+tile 38/240 22,82,24,84 2
+tile 20,74,22,76 attempt 1 failed: HTTP 504
+tile 39/240 20,74,22,76 3
+tile 24,70,26,72 attempt 1 failed: HTTP 504
+tile 40/240 24,70,26,72 1
+tile 41/240 32,72,34,74 23
+tile 42/240 20,80,22,82 5
+tile 26,84,28,86 attempt 1 failed: HTTP 504
+tile 26,84,28,86 attempt 2 failed: HTTP 504
+tile 26,84,28,86 attempt 3 failed: HTTP 504
+tile 44/240 28,84,30,86 70
+tile 30,70,32,72 attempt 1 failed: HTTP 504
+tile 45/240 30,70,32,72 1
+tile 34,76,36,78 attempt 1 failed: HTTP 504
+tile 34,76,36,78 attempt 2 failed: HTTP 504
+tile 34,76,36,78 attempt 3 failed: HTTP 504
+tile 34,78,36,80 attempt 1 failed: HTTP 504
+tile 47/240 34,78,36,80 0
+tile 48/240 32,82,34,84 0
+tile 24,84,26,86 attempt 1 failed: HTTP 504
+tile 24,84,26,86 attempt 2 failed: HTTP 504
+tile 24,84,26,86 attempt 3 failed: HTTP 504
+tile 50/240 34,74,36,76 6
+tile 20,72,22,74 attempt 1 failed: HTTP 504
+tile 20,72,22,74 attempt 2 failed: HTTP 504
+tile 20,72,22,74 attempt 3 failed: HTTP 504
+tile 52/240 22,70,24,72 1
+tile 53/240 30,84,32,86 0
+tile 34,80,36,82 attempt 1 failed: HTTP 504
+tile 34,80,36,82 attempt 2 failed: HTTP 504
+tile 54/240 34,80,36,82 0
+tile 20,82,22,84 attempt 1 failed: HTTP 504
+tile 55/240 20,82,22,84 4
+tile 56/240 18,76,20,78 6
+tile 57/240 18,78,20,80 11
+tile 22,84,24,86 attempt 1 failed: HTTP 504
+tile 22,84,24,86 attempt 2 failed: HTTP 504
+tile 22,84,24,86 attempt 3 failed: HTTP 504
+tile 59/240 32,70,34,72 6
+tile 60/240 26,68,28,70 3
+tile 28,68,30,70 attempt 1 failed: HTTP 504
+tile 28,68,30,70 attempt 2 failed: HTTP 504
+tile 61/240 28,68,30,70 1
+tile 62/240 34,72,36,74 1
+tile 18,74,20,76 attempt 1 failed: HTTP 504
+tile 63/240 18,74,20,76 4
+tile 64/240 24,68,26,70 3
+tile 18,80,20,82 attempt 1 failed: HTTP 504
+tile 18,80,20,82 attempt 2 failed: HTTP 504
+tile 18,80,20,82 attempt 3 failed: HTTP 504
+tile 66/240 32,84,34,86 0
+tile 34,82,36,84 attempt 1 failed: HTTP 504
+tile 34,82,36,84 attempt 2 failed: HTTP 504
+tile 67/240 34,82,36,84 0
+tile 20,70,22,72 attempt 1 failed: HTTP 504
+tile 68/240 20,70,22,72 2
+tile 26,86,28,88 attempt 1 failed: HTTP 504
+tile 69/240 26,86,28,88 101
+tile 70/240 30,68,32,70 0
+tile 28,86,30,88 attempt 1 failed: HTTP 504
+tile 28,86,30,88 attempt 2 failed: HTTP 504
+tile 28,86,30,88 attempt 3 failed: HTTP 504
+tile 72/240 36,76,38,78 0
+tile 73/240 36,78,38,80 0
+tile 24,86,26,88 attempt 1 failed: HTTP 504
+tile 74/240 24,86,26,88 2
+tile 18,72,20,74 attempt 1 failed: HTTP 504
+tile 18,72,20,74 attempt 2 failed: HTTP 504
+tile 75/240 18,72,20,74 95
+tile 22,68,24,70 attempt 1 failed: HTTP 504
+tile 76/240 22,68,24,70 7
+tile 77/240 20,84,22,86 4
+tile 36,74,38,76 attempt 1 failed: HTTP 504
+tile 78/240 36,74,38,76 3
+tile 30,86,32,88 attempt 1 failed: HTTP 504
+tile 30,86,32,88 attempt 2 failed: HTTP 504
+tile 30,86,32,88 attempt 3 failed: HTTP 504
+tile 18,82,20,84 attempt 1 failed: HTTP 504
+tile 80/240 18,82,20,84 4
+tile 81/240 34,70,36,72 3
+tile 36,80,38,82 attempt 1 failed: HTTP 504
+tile 36,80,38,82 attempt 2 failed: HTTP 504
+tile 82/240 36,80,38,82 0
+tile 32,68,34,70 attempt 1 failed: HTTP 504
+tile 32,68,34,70 attempt 2 failed: HTTP 504
+tile 32,68,34,70 attempt 3 failed: HTTP 504
+tile 84/240 22,86,24,88 19
+tile 85/240 34,84,36,86 0
+tile 16,76,18,78 attempt 1 failed: HTTP 504
+tile 86/240 16,76,18,78 4
+tile 87/240 16,78,18,80 30
+tile 88/240 36,72,38,74 9
+tile 89/240 18,70,20,72 0
+tile 16,74,18,76 attempt 1 failed: HTTP 504
+tile 16,74,18,76 attempt 2 failed: HTTP 504
+tile 16,74,18,76 attempt 3 failed: HTTP 504
+tile 91/240 20,68,22,70 0
+tile 32,86,34,88 attempt 1 failed: HTTP 504
+tile 92/240 32,86,34,88 0
+tile 36,82,38,84 attempt 1 failed: HTTP 504
+tile 93/240 36,82,38,84 0
+tile 94/240 16,80,18,82 50
+tile 18,84,20,86 attempt 1 failed: HTTP 504
+tile 95/240 18,84,20,86 2
+tile 96/240 26,88,28,90 57
+tile 97/240 20,86,22,88 2
+tile 28,88,30,90 attempt 1 failed: HTTP 504
+tile 98/240 28,88,30,90 0
+tile 34,68,36,70 attempt 1 failed: HTTP 504
+tile 99/240 34,68,36,70 16
+tile 16,72,18,74 attempt 1 failed: HTTP 504
+tile 16,72,18,74 attempt 2 failed: HTTP 504
+tile 100/240 16,72,18,74 2
+tile 24,88,26,90 attempt 1 failed: HTTP 504
+tile 101/240 24,88,26,90 127
+tile 102/240 36,70,38,72 134
+tile 16,82,18,84 attempt 1 failed: HTTP 504
+tile 103/240 16,82,18,84 17
+tile 30,88,32,90 attempt 1 failed: HTTP 504
+tile 104/240 30,88,32,90 0

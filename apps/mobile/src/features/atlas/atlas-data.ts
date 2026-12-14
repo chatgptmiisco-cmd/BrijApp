@@ -1,41 +1,20 @@
-import type { AtlasBundle, AtlasClaim, AtlasPlace } from './types.ts';
-
 /**
- * Loads the INTERNAL atlas bundle. It is returned only when the build is development or staging;
- * a production build never reads it, and the file itself is git-ignored (it holds permission-pending
- * records). The require is optional: a build without the file shows an empty, explained state.
+ * Braj Atlas availability. The famous places of Braj are stored in Supabase and read through RPCs, one page / one place / one map tile at a time:
+ * nothing is bundled and the whole set is never loaded. Available in every build (dev, staging and production use the same project).
  */
 export function atlasEnabled(): boolean {
-  const env = (process.env.EXPO_PUBLIC_APP_ENV ?? '').trim();
-  return env === '' || env === 'dev' || env === 'staging';
+  return true;
 }
 
-let cached: AtlasBundle | null | undefined;
-export function loadAtlas(): AtlasBundle | null {
+/** Supabase project URL (the one shared project) when the atlas is enabled and configured, else null. */
+export function atlasBaseUrl(): string | null {
   if (!atlasEnabled()) return null;
-  if (cached !== undefined) return cached;
-  try {
-    // metro.config.js resolves this to an empty module unless EXPO_PUBLIC_APP_ENV is dev or staging.
-    const b = require('./atlas-internal.generated.json') as Partial<AtlasBundle>;
-    cached = Array.isArray(b?.places) && b.schema === 2 ? (b as AtlasBundle) : null;
-  } catch {
-    cached = null;
-  }
-  return cached;
+  const url = (process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').trim().replace(/\/+$/, '');
+  return url === '' || atlasKey() === null ? null : url;
 }
 
-let byIdCache: Map<string, AtlasPlace> | null = null;
-export function placeById(id: string): AtlasPlace | undefined {
-  const b = loadAtlas();
-  if (!b) return undefined;
-  byIdCache ??= new Map(b.places.map((p) => [p.id, p]));
-  return byIdCache.get(id);
-}
-
-let claimCache: Map<string, AtlasClaim> | null = null;
-export function claimById(id: string): AtlasClaim | undefined {
-  const b = loadAtlas();
-  if (!b) return undefined;
-  claimCache ??= new Map(b.claims);
-  return claimCache.get(id);
+/** Publishable (anon) key: public by design; the atlas tables allow read-only access to it. */
+export function atlasKey(): string | null {
+  const k = (process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '').trim();
+  return k === '' ? null : k;
 }

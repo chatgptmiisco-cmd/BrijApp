@@ -1,8 +1,6 @@
 import { Stack, usePathname } from 'expo-router';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ModuleScreen } from '@/features/modules/ModuleScreen';
-import { previewFeaturesEnabled } from '@/core/config/feature-flags';
 import { usePlaybackStore } from '@/features/shravan/playback-store';
 import { MiniPlayerBar } from '@/features/shravan/ShravanScreens';
 
@@ -14,8 +12,6 @@ export default function ShravanLayout() {
   const insets = useSafeAreaInsets();
   const pathname = usePathname();
   const playingId = usePlaybackStore((s) => s.current?.storyId);
-  // Production has no Shravan content yet: keep the plain "not available" screen.
-  if (!previewFeaturesEnabled()) return <ModuleScreen module="shravan" back />;
   const onOwnStory = playingId !== undefined && pathname === `/shravan/${playingId}`;
   return (
     <View style={{ flex: 1 }}>

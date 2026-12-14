@@ -7,12 +7,12 @@ import { AppText } from '@/components/AppText';
 import { PressableScale } from '@/components/PressableScale';
 import { StatusPill } from '@/components/StatusPill';
 import { useTheme } from '@/theme/ThemeProvider';
-import { claimById, loadAtlas } from './atlas-data';
+import { usePlaceDetail } from './atlas-hooks';
 import { GROUP_COLORS } from './map-icons';
-import { categoryLabel, displayName, groupLabel, groupOf, isMapped, nameIsMachine, nearby, precisionNote } from './search';
+import { categoryLabel, displayName, groupLabel, isMapped, nameIsMachine, precisionNote } from './search';
 import { str, verificationLabel } from './strings';
-import { citationsOf, commonsImageUrl, pickText, stripCitations } from './text';
-import type { AtlasPlace, PlacePhoto } from './types';
+import { commonsImageUrl, pickText, stripCitations } from './text';
+import type { AtlasDetail, AtlasGroup, AtlasItem, AtlasPlace, PlacePhoto } from './types';
 
 function fmtDistance(m: number): string {
   return m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`;
@@ -39,11 +39,11 @@ function Chips({ items }: { items: readonly string[] }) {
  * Dynamic place detail: a section is rendered only when the database holds meaningful data for it.
  * Machine-written Hindi/Gujarati text and AI scripture readings are labelled; nothing is invented.
  */
-export function PlaceDetail({ place: p, onOpenPlace, onShowOnMap }: { place: AtlasPlace; onOpenPlace?: (p: AtlasPlace) => void; onShowOnMap?: (p: AtlasPlace) => void }) {
+export function PlaceDetail({ detail, groups, onOpenPlace, onShowOnMap }: { detail: AtlasDetail; groups: readonly AtlasGroup[]; onOpenPlace?: (p: AtlasItem) => void; onShowOnMap?: (p: AtlasPlace) => void }) {
   const { colors, language } = useTheme();
-  const bundle = useMemo(() => loadAtlas(), []);
+  const { place: p, evidence: cites, near } = detail;
   const [allEvidence, setAllEvidence] = useState(false);
-  const group = bundle ? groupOf(bundle, p.g) : undefined;
+  const group = groups.find((g) => g.id === p.g);
   const prec = precisionNote(p, language === 'hi' ? 'hi' : 'en');
 
   const sections = useMemo(() => {
@@ -54,19 +54,6 @@ export function PlaceDetail({ place: p, onOpenPlace, onShowOnMap }: { place: Atl
     }
     return out;
   }, [p, language]);
-
-  const cites = useMemo(() => {
-    const ids = new Set<string>(p.pf?.c ?? []);
-    for (const s of sections) for (const c of citationsOf(s.text)) ids.add(c);
-    return [...ids].map((id) => ({ id, claim: claimById(id) })).filter((x): x is { id: string; claim: NonNullable<ReturnType<typeof claimById>> } => !!x.claim);
-  }, [p, sections]);
-
-  const near = useMemo(() => {
-    if (!bundle || !isMapped(p)) return { dest: [], fac: [] };
-    const dest = new Set(bundle.groups.filter((g) => g.dest && g.id !== 'village').map((g) => g.id));
-    const all = nearby(bundle.places, p.lat as number, p.lon as number, 3000, { mappedOnly: true }, 60, p.id);
-    return { dest: all.filter((x) => dest.has(x.place.g)).slice(0, 6), fac: all.filter((x) => x.place.g === 'facility').slice(0, 4) };
-  }, [bundle, p]);
 
   const names = useMemo(() => {
     const shown = displayName(p, language);
@@ -159,22 +146,22 @@ export function PlaceDetail({ place: p, onOpenPlace, onShowOnMap }: { place: Atl
       {near.dest.length > 0 ? (
         <View style={styles.block}>
           <Heading>{str('nearby', language)}</Heading>
-          {near.dest.map((x) => <NearRow key={x.place.id} place={x.place} meters={x.meters} onOpen={onOpenPlace} />)}
+          {near.dest.map((x) => <NearRow key={x.id} place={x} meters={x.d ?? 0} onOpen={onOpenPlace} />)}
         </View>
       ) : null}
       {near.fac.length > 0 ? (
         <View style={styles.block}>
           <Heading>{str('facilitiesNearby', language)}</Heading>
-          {near.fac.map((x) => <NearRow key={x.place.id} place={x.place} meters={x.meters} onOpen={onOpenPlace} />)}
+          {near.fac.map((x) => <NearRow key={x.id} place={x} meters={x.d ?? 0} onOpen={onOpenPlace} />)}
         </View>
       ) : null}
 
       {cites.length > 0 ? (
         <View style={styles.block}>
           <Heading>{str('sources', language)}</Heading>
-          {evidenceShown.map(({ id, claim }) => (
+          {evidenceShown.map(({ id, claim, source }) => (
             <View key={id} style={styles.evidence}>
-              <AppText variant="caption" weight="semibold">{bundle?.attribution[claim.s] ?? claim.s}{claim.p ? '' : ''}</AppText>
+              <AppText variant="caption" weight="semibold">{source}</AppText>
               <AppText variant="caption" color="textSecondary">{claim.c.replace(/_/g, ' ')} · {id}</AppText>
               <AppText variant="small">{claim.t}</AppText>
               {claim.n ? <AppText variant="caption" color="textSecondary">{str('conflict', language)}: {claim.n}</AppText> : null}
@@ -237,7 +224,7 @@ function PhotoCard({ photo: ph, label }: { photo: PlacePhoto; label: string }) {
   );
 }
 
-function NearRow({ place, meters, onOpen }: { place: AtlasPlace; meters: number; onOpen?: (p: AtlasPlace) => void }) {
+function NearRow({ place, meters, onOpen }: { place: AtlasItem; meters: number; onOpen?: (p: AtlasItem) => void }) {
   const { colors, language } = useTheme();
   return (
     <PressableScale onPress={() => onOpen?.(place)} style={[styles.near, { borderColor: colors.separator, backgroundColor: colors.card }]} accessibilityRole="button" accessibilityLabel={displayName(place, language)}>
@@ -250,6 +237,7 @@ function NearRow({ place, meters, onOpen }: { place: AtlasPlace; meters: number;
 
 const styles = StyleSheet.create({
   wrap: { gap: spacing.sm, paddingBottom: spacing.xl },
+  notice: { gap: spacing.sm, paddingVertical: spacing.lg },
   pillRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },
   catPill: { borderRadius: radius.pill, paddingHorizontal: spacing.md, paddingVertical: spacing.xs },
   catText: { color: '#FFFFFF' },
@@ -267,3 +255,19 @@ const styles = StyleSheet.create({
   nearName: { flex: 1 },
   dot: { width: 12, height: 12, borderRadius: 6 },
 });
+
+/** Loads one place on demand (when it is opened) and shows loading / error states instead of the record until it arrives. */
+export function PlaceDetailLoader({ id, groups, onOpenPlace, onShowOnMap }: { id: string; groups: readonly AtlasGroup[]; onOpenPlace?: (p: AtlasItem) => void; onShowOnMap?: (p: AtlasPlace) => void }) {
+  const { language } = useTheme();
+  const { detail, status, retry } = usePlaceDetail(id);
+  if (status === 'loading') return <AppText variant="small" color="textSecondary" style={styles.notice}>{str('loading', language)}</AppText>;
+  if (!detail) {
+    return (
+      <View style={styles.notice}>
+        <AppText variant="small" color="textSecondary">{str('loadFailed', language)}</AppText>
+        <AppText variant="small" color="primary" weight="semibold" accessibilityRole="button" onPress={retry}>{str('retry', language)}</AppText>
+      </View>
+    );
+  }
+  return <PlaceDetail key={id} detail={detail} groups={groups} onOpenPlace={onOpenPlace} onShowOnMap={onShowOnMap} />;
+}

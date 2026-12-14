@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T09:38:22Z",
+ "generated_at": "2026-12-11T12:46:11Z",
  "entries": 3358,
  "mapped": 2023,
  "searchable_without_coordinates": 1335,
@@ -50,5 +50,5 @@
   "settlement_reference_records_with_nothing_documented": 2059,
   "unresolved_documented_records (kept in database only)": 60
  },
- "bytes": 5675048
+ "bytes": 5711242
 }

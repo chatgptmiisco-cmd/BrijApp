@@ -69,7 +69,7 @@ test('precision notes never overstate an unconfirmed or village-level location',
 });
 
 // ---- contract tests on the generated, DB-derived bundle (skipped when the git-ignored file is absent) ----
-const file = new URL('./atlas-internal.generated.json', import.meta.url);
+const file = new URL('./atlas-public.generated.json', import.meta.url);
 const bundle: AtlasBundle | null = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as AtlasBundle) : null;
 const ifBundle = bundle ? test : test.skip;
 
@@ -84,9 +84,8 @@ ifBundle('bundle: geographic contract (no marker without a trustworthy point)', 
   const b = bundle!;
   const byId = new Map(b.places.map((p) => [p.id, p]));
   for (const id of ['BRJ-01804', 'BRJ-01799']) { const p = byId.get(id); assert.ok(p, id); assert.equal(p.lat, null, `${id} must stay unmapped`); assert.equal(p.lon, null); }
-  const unconf = byId.get('DOC-0383');
-  assert.equal(unconf?.gp, 'name_matched_unconfirmed');
-  assert.equal(unconf?.lat, null);
+  assert.equal(byId.get('DOC-0383'), undefined, 'the unconfirmed name match is restricted tier: not in the public bundle');
+  assert.ok(b.places.every((p) => p.tier === 'public_candidate'));
   for (const p of b.places) {
     if (p.lat !== null) assert.ok(p.k === 'L' || p.k === 'S', `${p.id} has a marker but is neither a located place nor a settlement point`);
     if (p.k === 'D' || p.k === 'F') assert.equal(p.lat, null, `${p.id}: documented entries and forest points carry no point of their own`);
@@ -110,7 +109,7 @@ ifBundle('bundle: real counts add up and region counts cover Uttar Pradesh, Raja
   assert.equal([...counts.values()].reduce((a, c) => a + c.total, 0), b.places.length);
   assert.equal([...counts.values()].reduce((a, c) => a + c.mapped, 0), b.places.filter(isMapped).length);
   const states = regionCounts(b.places, b.groups).map((r) => r.state);
-  for (const s of ['Uttar Pradesh', 'Rajasthan', 'Haryana']) assert.ok(states.includes(s), s);
+  for (const s of ['Uttar Pradesh', 'Rajasthan']) assert.ok(states.includes(s), s);
   const idx = buildIndex(b.places);
   assert.ok(search(idx, 'Banke Bihari').some((p) => p.id === 'BRJ-01629'));
   assert.ok(search(idx, 'बांके बिहारी').some((p) => p.id === 'BRJ-01629'));

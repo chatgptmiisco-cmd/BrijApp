@@ -42,6 +42,14 @@ const S = {
   photoLoading: { en: 'Loading photograph…', hi: 'चित्र लोड हो रहा है…', gu: 'ચિત્ર લોડ થાય છે…' },
   photoFailed: { en: 'The photograph could not be loaded (offline or slow connection). The rest of this page is not affected.', hi: 'चित्र लोड नहीं हो सका (ऑफ़लाइन या धीमा नेटवर्क)। पृष्ठ की बाकी जानकारी सही है।', gu: 'ચિત્ર લોડ થઈ શક્યું નહીં (ઑફલાઇન અથવા ધીમું નેટવર્ક). પાનાની બાકી માહિતી યોગ્ય છે.' },
   retry: { en: 'Try again', hi: 'फिर प्रयास करें', gu: 'ફરી પ્રયાસ કરો' },
+  loading: { en: 'Loading…', hi: 'लोड हो रहा है…', gu: 'લોડ થઈ રહ્યું છે…' },
+  loadFailed: { en: 'Could not load. Check your internet connection and try again.', hi: 'लोड नहीं हो सका। इंटरनेट कनेक्शन जाँचकर फिर प्रयास करें।', gu: 'લોડ થઈ શક્યું નહીં. ઇન્ટરનેટ કનેક્શન તપાસી ફરી પ્રયાસ કરો.' },
+  notConfigured: { en: 'The atlas is not configured in this build (Supabase address or key missing).', hi: 'इस बिल्ड में एटलस कॉन्फ़िगर नहीं है (Supabase पता या कुंजी नहीं)।', gu: 'આ બિલ્ડમાં એટલાસ ગોઠવેલો નથી (Supabase સરનામું અથવા કી નથી).' },
+  loadingMore: { en: 'Loading more…', hi: 'और लोड हो रहा है…', gu: 'વધુ લોડ થાય છે…' },
+  endOfList: { en: 'End of list', hi: 'सूची समाप्त', gu: 'યાદી પૂરી' },
+  seeAll: { en: 'See all in Braj Atlas', hi: 'ब्रज एटलस में सब देखें', gu: 'વ્રજ એટલાસમાં બધું જુઓ' },
+  morePlaces: { en: 'Show more places', hi: 'और स्थान दिखाएँ', gu: 'વધુ સ્થળો બતાવો' },
+  sacredPlaces: { en: 'Sacred places of Braj', hi: 'ब्रज के पावन स्थल', gu: 'વ્રજનાં પવિત્ર સ્થળો' },
   where: { en: 'Location', hi: 'स्थान', gu: 'સ્થાન' },
   area: { en: 'Area', hi: 'क्षेत्र', gu: 'વિસ્તાર' },
   names: { en: 'Also known as', hi: 'अन्य नाम', gu: 'અન્ય નામ' },
@@ -65,7 +73,7 @@ export function str(key: StringKey, language: string): string {
 }
 
 const VER: Record<string, { en: string; hi: string; gu: string }> = {
-  imported: { en: 'Imported, unreviewed', hi: 'आयातित, असमीक्षित', gu: 'આયાતિત, અસમીક્ષિત' },
+  imported: { en: 'From published sources', hi: 'प्रकाशित स्रोतों से', gu: 'પ્રકાશિત સ્રોતોમાંથી' },
   source_documented: { en: 'Documented in a source', hi: 'स्रोत में दर्ज', gu: 'સ્રોતમાં નોંધાયેલ' },
   cross_source_corroborated: { en: 'Corroborated by 2+ sources', hi: '2+ स्रोतों से पुष्ट', gu: '2+ સ્રોતોથી પુષ્ટ' },
   field_verified: { en: 'Field-verified', hi: 'मौके पर सत्यापित', gu: 'સ્થળ પર ચકાસેલ' },

@@ -1,5 +1,5 @@
 """Reconciles the generated application bundle with the database and the data contracts. Local only. Exit code 1 on any failure."""
-import os, json, collections
+import os, re, json, collections
 from .common import ROOT, OUT
 from . import db_import as I, db_app_bundle as B
 
@@ -31,6 +31,13 @@ def run(db="braj_atlas_local"):
     T("categories all map to a display group", all(any(p["cat"] in g[5] for g in B.GROUPS) for p in P), [p["cat"] for p in P if not any(p["cat"] in g[5] for g in B.GROUPS)][:3])
     T("map points are inside the provisional Braj bounding area", all(24 < p["lat"] < 30.5 and 74 < p["lon"] < 80 for p in P if p["lat"] is not None), "")
     T("temple identities: Rangji/ISKCON/Radha Vallabh/Radha Raman resolve to single entries", all(any(p["id"] == c for p in P) for c in ("BRJ-00917", "BRJ-00582", "BRJ-01790", "BRJ-00371")) and not any(p["id"] == "BRJ-00580" for p in P), "BRJ-00580 folded into BRJ-00582")
+    pub = json.load(open(B.PUBLIC, encoding="utf-8")); full_ids = {p["id"] for p in P}; tier = {p["id"]: p["tier"] for p in P}
+    T("public bundle holds public_candidate entries only (1,305)", all(p["tier"] == "public_candidate" for p in pub["places"]) and len(pub["places"]) == sum(1 for t in tier.values() if t == "public_candidate") == 1305, len(pub["places"]))
+    T("no restricted id is in the public bundle (and every public id is in the complete bundle)", not ({p["id"] for p in pub["places"]} & {i for i, t in tier.items() if t != "public_candidate"}) and {p["id"] for p in pub["places"]} <= full_ids, "")
+    T("public bundle carries only kinds the Supabase table accepts (L, S, F) and no point without source_published_point", all(p["k"] in "LSF" for p in pub["places"]) and all(p["lat"] is None or p["gp"] == "source_published_point" for p in pub["places"]), "")
+    srcs = {r[0]: r[1] for r in (cur.execute("select code, redistribution_allowed from atlas.data_sources"), cur.fetchall())[1]}
+    T("claim text of sources that do not allow redistribution is withheld in the public bundle", all(bool(c.get("w") and not c.get("t")) == (srcs.get(re.sub(r"_p\d+$", "", c["s"])) != "yes") for c in pub["claims"].values()), sum(1 for c in pub["claims"].values() if c.get("w")))
+    T("BRJ-01804 and BRJ-01799 are public entries without a point; DOC-0383 is not public", {p["id"]: p for p in pub["places"]}["BRJ-01804"]["lat"] is None and {p["id"]: p for p in pub["places"]}["BRJ-01799"]["lat"] is None and "DOC-0383" not in {p["id"] for p in pub["places"]}, "")
     f = [r for r in res if r["result"] == "FAIL"]; print(f"{len(res)-len(f)} passed, {len(f)} failed")
     json.dump(res, open(OUT / "internal/exports/app_bundle_check.json", "w", encoding="utf-8"), indent=1)
     return 1 if f else 0

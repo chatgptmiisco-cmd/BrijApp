@@ -1,0 +1,50 @@
+[
+ {
+  "dropped": "osm:way/1396501095",
+  "kept": "osm:node/12904053651"
+ },
+ {
+  "dropped": "osm:way/782383624",
+  "kept": "osm:way/352537264"
+ },
+ {
+  "dropped": "wikidata:Q130297246",
+  "kept": "osm:node/11468881519"
+ },
+ {
+  "dropped": "osm:way/821306783",
+  "kept": "osm:way/821306782"
+ },
+ {
+  "dropped": "osm:node/6295710682",
+  "kept": "wikidata:Q111469635"
+ },
+ {
+  "dropped": "osm:node/6698608890",
+  "kept": "osm:node/6698608889"
+ },
+ {
+  "dropped": "osm:node/6698618385",
+  "kept": "osm:node/6698608889"
+ },
+ {
+  "dropped": "wikidata:Q111470269",
+  "kept": "wikidata:Q111470268"
+ },
+ {
+  "dropped": "wikidata:Q4728944",
+  "kept": "osm:way/998790364"
+ },
+ {
+  "dropped": "wikidata:Q58623403",
+  "kept": "wikidata:Q111469648"
+ },
+ {
+  "dropped": "wikidata:Q7957220",
+  "kept": "osm:way/340392933"
+ },
+ {
+  "dropped": "wikidata:Q111469899",
+  "kept": "wikidata:Q111469900"
+ }
+]

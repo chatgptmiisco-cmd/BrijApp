@@ -5,7 +5,6 @@
  * (an allowlist while the studio is being validated). Every answer fails closed.
  */
 import { useEffect, useState } from 'react';
-import { previewFeaturesEnabled } from '@/core/config/feature-flags';
 import { useIdentityStore } from '@/stores/identity-store';
 import { useServerFlagsStore } from '@/stores/server-flags-store';
 import { bhajanCloud, localEngine } from './bhajan-runtime';
@@ -39,7 +38,7 @@ export function useStudioAvailability(): StudioAvailability {
     };
   }, [askServer]);
 
-  const buildAllows = previewFeaturesEnabled();
+  const buildAllows = true; // server flag, sign-in, allowlist and quota still decide availability
   const of = (mode: GenMode) => modeAvailability({ mode, flags, signedIn, allowed, buildAllows });
   // "My own voice" is made on the phone: no server flag, account, allowlist, quota or network is involved. It is offered
   // whenever the engine is in this build; an older build says it needs an update (never a cloud fallback).

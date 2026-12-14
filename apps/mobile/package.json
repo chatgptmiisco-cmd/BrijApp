@@ -4,6 +4,8 @@
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
+    "atlas:api": "node scripts/atlas-api.mjs",
+    "atlas:upload": "node scripts/atlas-upload.mjs",
     "artwork:sync": "node scripts/sync-artwork.mjs",
     "start": "expo start --dev-client",
     "android": "expo run:android",

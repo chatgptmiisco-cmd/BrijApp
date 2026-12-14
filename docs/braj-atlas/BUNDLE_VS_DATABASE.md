@@ -28,3 +28,7 @@ The stale `export_app_bundle.py` bundle (schema 1) was **replaced** by `db_app_b
 
 ### Final reconciliation (closure)
 5,771 database rows = 3,358 bundle entries + 24 folded duplicates + 270 `NOCOORD:` leads + 60 unresolved + 2,059 undocumented settlements. 3,258 canonical+documented = 1,877 + 1,381; app: 1,877 + 1,321 + 148 settlements + 12 forest points. 2,536 destinations + 822 searchable-only; 2,023 mapped + 1,335 without pin. Verified by `db_app_reconcile` (11 tests); details in `FINAL_CLOSURE_REPORT.md`.
+
+
+### Supabase vs complete bundle
+Complete bundle (archive, 3,358 entries) = Supabase (1,305 public-candidate entries, 1,303 mapped) + archive (2,053 restricted entries). Claims in Supabase: 1,074 (411 with text withheld). All 1,321 documented-without-coordinates places are restricted tier today and therefore not in Supabase.

@@ -1,3 +1,5 @@
+import { str } from '@/features/atlas/strings';
+import { TownAtlasPlaces } from '@/features/atlas/TownAtlasPlaces';
 import { randomUUID } from 'expo-crypto';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
@@ -250,6 +252,7 @@ export function TownScreen() {
           {items.length > 0 ? <Chip label={t('presence.placesCount', { count: items.length })} /> : null}
           {here ? <Chip tone="here" label={t('presence.youAreHere')} /> : null}
         </View>
+        <TownAtlasPlaces townId={town.id} title={str('sacredPlaces', language)} />
         {items.length > 0 ? (
           <>
             <AppText variant="subtitle" display accessibilityRole="header">

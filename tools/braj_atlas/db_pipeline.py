@@ -4,7 +4,7 @@ corrections -> claim matching -> discovery -> gazetteers -> basic profiles -> me
 Run:  cd tools && PYTHONPATH=. BRAJ_TEST_DB_PASSWORD=... python -P -m braj_atlas.db_pipeline [--skip-data] [--skip-tests]"""
 import sys, json
 from . import (p3_corrections, p3_batch_match, p3_discovery_apply, p3_gazetteer_apply, p3_profiles_basic, p3_profiles_merge, p3_geolocate,
-               p3_progress, p3_reconcile, db_import, db_integrity, db_export, db_app_bundle, db_app_check, db_app_reconcile)
+               p3_progress, p3_reconcile, db_import, db_integrity, db_export, db_app_bundle, db_app_check, db_app_reconcile, db_restricted_archive)
 
 def main(argv):
     out = {}
@@ -18,6 +18,7 @@ def main(argv):
     out["exports"] = db_export.run()
     out["app_bundle"] = {k: v for k, v in db_app_bundle.run().items() if k in ("entries", "bytes")}
     out["app_bundle_check"] = "all passed" if db_app_check.run() == 0 else "FAILED (see exports/app_bundle_check.json)"
+    out["restricted_archive"] = db_restricted_archive.run()
     out["app_reconciliation"] = "all passed" if db_app_reconcile.run() == 0 else "FAILED (see exports/app_reconciliation.json)"
     print(json.dumps(out, indent=1, default=str)); return out
 

@@ -11,7 +11,8 @@ import { MODULES, type ModuleId } from '@mera-braj/domain';
  */
 
 /**
- * Development and preview (staging) builds only. Production is never included, and anything that is not
+ * Developer-only tools (the local content editor, sample content, draft library rows). Development and staging builds only; production
+ * is never included, and anything that is not
  * clearly dev, staging or unset is treated as production (fail closed). The environment is a literal
  * `process.env.EXPO_PUBLIC_APP_ENV` access so Expo inlines it at build time.
  */
@@ -20,26 +21,15 @@ export function previewFeaturesEnabled(): boolean {
   return env === '' || env === 'dev' || env === 'staging';
 }
 
-/**
- * Modules that have only a labelled developer PREVIEW (a test tone for Shravan; self-recorded visits and
- * a QR reader for Passport). They are switched on in development and preview (staging) builds so they can be tried, shown as
- * "Preview", and stay off in production until real content and verification exist.
- */
-const PREVIEW_MODULES: readonly ModuleId[] = ['shravan', 'passport', 'parivar', 'seva'];
-
+/** Every module is available in development, staging and production. The server kill switch can still turn one off. */
 const LOCAL_DEFAULTS: Readonly<Record<ModuleId, boolean>> = {
   yatra: true,
-  shravan: previewFeaturesEnabled(),
-  passport: previewFeaturesEnabled(),
+  shravan: true,
+  passport: true,
   sankalp: true,
-  parivar: previewFeaturesEnabled(),
-  seva: previewFeaturesEnabled(),
+  parivar: true,
+  seva: true,
 };
-
-/** True when the module is reachable only as a developer preview (so the UI says "Preview"). */
-export function isPreviewModule(module: ModuleId): boolean {
-  return PREVIEW_MODULES.includes(module) && LOCAL_DEFAULTS[module] === true;
-}
 
 export function isModuleEnabled(module: ModuleId): boolean {
   return LOCAL_DEFAULTS[module] === true;

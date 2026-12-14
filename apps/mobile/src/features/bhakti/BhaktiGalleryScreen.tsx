@@ -1,5 +1,5 @@
 import { useRouter, type Href } from 'expo-router';
-import { Library, Play } from 'lucide-react-native';
+import { Library, Pause, Play } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { Image, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -8,14 +8,13 @@ import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { FormInput } from '@/components/FormInput';
 import { PressableScale } from '@/components/PressableScale';
-import { StatusPill } from '@/components/StatusPill';
 import { EmptyState, ErrorState } from '@/components/States';
 import { BrijLoader } from '@/components/BrijLoader';
 import { RoundBack } from '@/features/presence/town-ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { artworkUrl, fetchCatalogue, type Catalogue } from './bhakti-api';
 import { MiniPlayer, MINI_PLAYER_SPACE, tracksOf, useVariantLabel } from './BhaktiPlayerUI';
-import { useBhaktiPlayer } from './bhakti-player';
+import { useBhaktiPlayer, type Track } from './bhakti-player';
 import { countBy, filterCompositions, formatDuration, localized, type Composition, type LabelledOption } from './bhakti-logic';
 
 type State = { status: 'loading' } | { status: 'error'; reason: 'unavailable' | 'network' } | { status: 'ready'; data: Catalogue };
@@ -48,14 +47,10 @@ function FilterChips({ options, counts, value, onChange, allLabel, lang, accessi
   );
 }
 
-function Row({ c, cat, deity, lang, deities }: { c: Composition; cat: string; deity: string; lang: string; deities: LabelledOption[] }) {
-  const { t } = useTranslation();
-  const variantLabel = useVariantLabel();
-  const player = useBhaktiPlayer();
+function Row({ c, cat, deity, lang }: { c: Composition; cat: string; deity: string; lang: string }) {
   const { colors } = useTheme();
   const router = useRouter();
   const art = artworkUrl(c.artworkPath);
-  const first = c.audio[0];
   const title = localized(c.title, lang) ?? c.id;
   return (
     <PressableScale onPress={() => router.push(open(c.id))} accessibilityRole="button" accessibilityLabel={title} style={[styles.row, { backgroundColor: colors.card }]}>
@@ -69,20 +64,40 @@ function Row({ c, cat, deity, lang, deities }: { c: Composition; cat: string; de
       <View style={styles.body}>
         <AppText weight="semibold" numberOfLines={2}>{title}</AppText>
         <AppText variant="small" color="textSecondary" numberOfLines={1}>{[cat, deity].filter(Boolean).join(' · ')}</AppText>
-        {first ? (
-          <View style={styles.meta}>
-            <StatusPill label={`${formatDuration(first.durationMs)}${c.audio.length > 1 ? ` · ${c.audio.length}` : ''}`} tone={first.status === 'published' ? 'success' : 'neutral'} />
-            {first.status !== 'published' ? <StatusPill label={t('bhakti.draft')} tone="warning" /> : null}
-          </View>
-        ) : (
-          <AppText variant="caption" color="textSecondary">{t('bhakti.noAudio')}</AppText>
-        )}
       </View>
-      {first ? (
-        <PressableScale onPress={() => player.playQueue(tracksOf(c, lang, deities, variantLabel), 0)} feedback accessibilityRole="button" accessibilityLabel={`${title}: ${t('bhajan.play')}`} style={[styles.rowPlay, { backgroundColor: colors.primary }]}>
-          <Play size={20} color={colors.onPrimary} fill={colors.onPrimary} />
-        </PressableScale>
-      ) : null}
+    </PressableScale>
+  );
+}
+
+/** One playable recording in the Recordings section. */
+function TrackRow({ track, queue, index }: { track: Track; queue: Track[]; index: number }) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const player = useBhaktiPlayer();
+  const on = player.queue[player.index]?.id === track.id;
+  return (
+    <PressableScale
+      onPress={() => (on ? player.toggle() : player.playQueue(queue, index))}
+      accessibilityRole="button"
+      accessibilityState={{ selected: on }}
+      accessibilityLabel={`${track.title}, ${track.subtitle}: ${on && player.playing ? t('bhajan.playing') : t('bhajan.play')}`}
+      style={[styles.row, { backgroundColor: on ? colors.primarySoft : colors.card }]}
+    >
+      {track.artworkUri ? (
+        <Image source={{ uri: track.artworkUri }} style={styles.tile} accessibilityIgnoresInvertColors />
+      ) : (
+        <View style={[styles.tile, styles.mono, { backgroundColor: colors.primarySoft }]}>
+          <AppText variant="title" display style={{ color: colors.primary }}>{track.title.trim().charAt(0)}</AppText>
+        </View>
+      )}
+      <View style={styles.body}>
+        <AppText weight="semibold" numberOfLines={2}>{track.title}</AppText>
+        <AppText variant="small" color="textSecondary" numberOfLines={1}>{track.subtitle}</AppText>
+        <AppText variant="caption" color="textSecondary">{formatDuration(track.variant.durationMs)}</AppText>
+      </View>
+      <View style={[styles.rowPlay, { backgroundColor: colors.primary }]}>
+        {on && player.playing ? <Pause size={20} color={colors.onPrimary} fill={colors.onPrimary} /> : <Play size={20} color={colors.onPrimary} fill={colors.onPrimary} />}
+      </View>
     </PressableScale>
   );
 }
@@ -95,6 +110,7 @@ export function BhaktiGalleryScreen() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const [deity, setDeity] = useState('all');
+  const [mode, setMode] = useState<'recordings' | 'prayers'>('recordings');
 
   const { colors } = useTheme();
   const variantLabel = useVariantLabel();
@@ -115,14 +131,15 @@ export function BhaktiGalleryScreen() {
   };
 
   const data = state.status === 'ready' ? state.data : null;
-  const shown = useMemo(() => (data ? filterCompositions(data.compositions, { query, category, deity }) : []), [data, query, category, deity]);
+  // Recordings lists only what can be played; Prayers lists every prayer text, with no audio information.
+  const pool = useMemo(() => (data ? (mode === 'recordings' ? data.compositions.filter((c) => c.audio.length > 0) : data.compositions) : []), [data, mode]);
+  const shown = useMemo(() => filterCompositions(pool, { query, category, deity }), [pool, query, category, deity]);
   // each filter's counts ignore its own dimension so a chip never shows 0 because of itself
-  const catCounts = useMemo(() => (data ? countBy(filterCompositions(data.compositions, { query, category: 'all', deity }), 'category') : {}), [data, query, deity]);
-  const deityCounts = useMemo(() => (data ? countBy(filterCompositions(data.compositions, { query, category, deity: 'all' }), 'deity') : {}), [data, query, category]);
-  const playAll = useMemo(
-    () => (data ? shown.flatMap((c) => tracksOf(c, language, data.deities, variantLabel)).filter((x) => x.real) : []),
-    [data, shown, language, variantLabel],
-  );
+  const catCounts = useMemo(() => countBy(filterCompositions(pool, { query, category: 'all', deity }), 'category'), [pool, query, deity]);
+  const deityCounts = useMemo(() => countBy(filterCompositions(pool, { query, category, deity: 'all' }), 'deity'), [pool, query, category]);
+  const tracks = useMemo(() => (data ? shown.flatMap((c) => tracksOf(c, language, data.deities, variantLabel)) : []), [data, shown, language, variantLabel]);
+  const real = useMemo(() => tracks.filter((x) => x.real), [tracks]);
+  const synthetic = useMemo(() => tracks.filter((x) => !x.real), [tracks]);
   const label = (opts: LabelledOption[] | undefined, id: string) => localized(opts?.find((o) => o.id === id)?.label, language) ?? '';
 
   return (
@@ -147,22 +164,48 @@ export function BhaktiGalleryScreen() {
       {data && data.compositions.length === 0 ? <EmptyState icon={Library} title={t('bhakti.noneTitle')} body={t('bhakti.noneBody')} /> : null}
       {data && data.compositions.length > 0 ? (
         <>
+          <View style={[styles.switch, { backgroundColor: colors.primarySoft }]}>
+            {(['recordings', 'prayers'] as const).map((m) => (
+              <PressableScale key={m} onPress={() => setMode(m)} accessibilityRole="button" accessibilityState={{ selected: mode === m }} style={[styles.seg, mode === m && { backgroundColor: colors.primary }]}>
+                <AppText weight="semibold" style={{ color: mode === m ? colors.onPrimary : colors.primary }}>{t(`bhakti.${m}`)}</AppText>
+              </PressableScale>
+            ))}
+          </View>
           <FormInput label={t('bhakti.searchLabel')} placeholder={t('bhakti.search')} value={query} onChangeText={setQuery} />
           <FilterChips options={data.categories} counts={catCounts} value={category} onChange={setCategory} allLabel={`${t('bhakti.category')}: ${t('bhakti.all')}`} lang={language} accessibilityLabel={t('bhakti.category')} />
           <FilterChips options={data.deities} counts={deityCounts} value={deity} onChange={setDeity} allLabel={`${t('bhakti.deity')}: ${t('bhakti.all')}`} lang={language} accessibilityLabel={t('bhakti.deity')} />
-          <View style={styles.countRow}>
-            <AppText variant="caption" color="textSecondary" style={styles.grow}>{t('bhakti.count', { n: shown.length })}</AppText>
-            {playAll.length > 0 ? (
-              <PressableScale onPress={() => player.playQueue(playAll, 0)} accessibilityRole="button" style={[styles.playAll, { backgroundColor: colors.primary }]}>
-                <Play size={16} color={colors.onPrimary} fill={colors.onPrimary} />
-                <AppText variant="small" weight="semibold" style={{ color: colors.onPrimary }}>{t('bhakti.playRealAll')}</AppText>
-              </PressableScale>
-            ) : null}
-          </View>
-          {shown.length === 0 ? (
+          {mode === 'prayers' ? (
+            <>
+              <AppText variant="caption" color="textSecondary">{t('bhakti.count', { n: shown.length })}</AppText>
+              {shown.length === 0 ? (
+                <EmptyState icon={Library} title={t('bhakti.emptyTitle')} body={t('bhakti.emptyBody')} />
+              ) : (
+                shown.map((c) => <Row key={c.id} c={c} cat={label(data.categories, c.category)} deity={label(data.deities, c.deity)} lang={language} />)
+              )}
+            </>
+          ) : tracks.length === 0 ? (
             <EmptyState icon={Library} title={t('bhakti.emptyTitle')} body={t('bhakti.emptyBody')} />
           ) : (
-            shown.map((c) => <Row key={c.id} c={c} cat={label(data.categories, c.category)} deity={label(data.deities, c.deity)} lang={language} deities={data.deities} />)
+            <>
+              {[{ title: t('bhakti.realRecordings'), list: real }, { title: t('bhakti.computerVoices'), list: synthetic }].map((g) =>
+                g.list.length === 0 ? null : (
+                  <View key={g.title} style={styles.group}>
+                    <View style={styles.countRow}>
+                      <View style={styles.grow}>
+                        <AppText weight="semibold" accessibilityRole="header">{g.title}</AppText>
+                        <AppText variant="caption" color="textSecondary">{t('bhakti.trackCount', { n: g.list.length })}</AppText>
+                      </View>
+                      <PressableScale onPress={() => player.playQueue(g.list, 0)} accessibilityRole="button" accessibilityLabel={`${g.title}: ${t('bhakti.playAll')}`} style={[styles.playAll, { backgroundColor: colors.primary }]}>
+                        <Play size={16} color={colors.onPrimary} fill={colors.onPrimary} />
+                        <AppText variant="small" weight="semibold" style={{ color: colors.onPrimary }}>{t('bhakti.playAll')}</AppText>
+                      </PressableScale>
+                    </View>
+                    {g.list.map((tr, i) => <TrackRow key={tr.id} track={tr} queue={g.list} index={i} />)}
+                  </View>
+                ),
+              )}
+              {synthetic.length > 0 ? <AppText variant="caption" color="textSecondary">{t('bhakti.synthetic')}</AppText> : null}
+            </>
           )}
         </>
       ) : null}
@@ -176,6 +219,9 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   grow: { flex: 1 },
   fill: { flex: 1 },
+  group: { gap: spacing.sm },
+  switch: { flexDirection: 'row', borderRadius: radius.pill, padding: 4 },
+  seg: { flex: 1, minHeight: 44, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   rowPlay: { width: 44, height: 44, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   countRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   playAll: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, paddingHorizontal: spacing.md, minHeight: 40, borderRadius: radius.pill },

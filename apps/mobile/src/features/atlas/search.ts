@@ -56,17 +56,18 @@ export function searchKey(input: string): string {
   return skeleton(parts.join(' ') || input);
 }
 
-const plain = (x: string): string => x.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+export const plain = (x: string): string => x.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 /** Name to show for a language: falls back English → source name → other languages, never blank. */
-export function displayName(p: AtlasPlace, language: string): string {
+type NameLike = Pick<AtlasPlace, 'id' | 'n' | 'nm'>;
+export function displayName(p: NameLike, language: string): string {
   const order: (string | null)[] =
     language === 'hi' ? [p.n.hi, p.n.en, p.n.raw, p.n.gu] : language === 'gu' ? [p.n.gu, p.n.en, p.n.raw, p.n.hi] : [p.n.en, p.n.raw, p.n.hi, p.n.gu];
   return order.find((x) => !!x) ?? p.id;
 }
 
 /** True when the language-specific name shown is machine output awaiting human review. */
-export function nameIsMachine(p: AtlasPlace, language: string): boolean {
+export function nameIsMachine(p: NameLike, language: string): boolean {
   return (language === 'hi' && !!p.n.hi && p.nm.hi === 'machine') || (language === 'gu' && !!p.n.gu && p.nm.gu === 'machine');
 }
 

@@ -2,8 +2,8 @@ import * as Location from 'expo-location';
 import { useLocalSearchParams } from 'expo-router';
 import { LocateFixed, Route, Search, X } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
-import type { CameraRef, GeoJSONSourceRef, MapRef } from '@maplibre/maplibre-react-native';
+import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import type { CameraRef, MapRef } from '@maplibre/maplibre-react-native';
 import { fontSizes, radius, spacing } from '@mera-braj/design-tokens';
 import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
@@ -14,17 +14,19 @@ import { BRAJ_FALLBACK_CENTER, BRAJ_FALLBACK_ZOOM, MAP_PROVIDER } from '@/core/m
 import { getMapLibre, identifyAppToTileProvider } from '@/core/maps/maplibre';
 import { fontFamilyFor } from '@/theme/fonts';
 import { useTheme } from '@/theme/ThemeProvider';
-import { loadAtlas, placeById } from './atlas-data';
+import { atlasApi } from './atlas-client';
+import { atlasBaseUrl } from './atlas-data';
+import { useAtlasMeta, useDebounced, useMapFeatures, usePagedPlaces } from './atlas-hooks';
 import { GROUP_COLORS, GROUP_ICONS } from './map-icons';
-import { PlaceDetail } from './PlaceDetail';
-import { buildIndex, categoryLabel, displayName, groupCounts, groupLabel, isMapped, matchGroups, nearby, regionCounts, search, type Filter } from './search';
+import { PlaceDetailLoader } from './PlaceDetail';
+import { categoryLabel, displayName, groupLabel, matchGroups } from './search';
 import { str } from './strings';
-import { latinLabel } from './text';
-import type { AtlasPlace } from './types';
+import type { AtlasItem, AtlasPlace, AtlasRoute } from './types';
 
 const NEARBY_RADIUS_M = 5000;
 const MAP_HEIGHT = 340;
-const PAGE = 60;
+const PAGE = 20;
+const START_BOX = { bbox: [BRAJ_FALLBACK_CENTER[0] - 0.9, BRAJ_FALLBACK_CENTER[1] - 0.6, BRAJ_FALLBACK_CENTER[0] + 0.9, BRAJ_FALLBACK_CENTER[1] + 0.6] as const, zoom: BRAJ_FALLBACK_ZOOM };
 
 function fmtDistance(m: number): string {
   return m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`;
@@ -46,84 +48,85 @@ function Chip({ on, label, onPress }: { on: boolean; label: string; onPress: () 
 }
 
 /**
- * Braj Atlas (development and staging builds only; production never loads the bundle). Everything here
- * comes from the database-generated bundle: a directory with real counts per kind and region,
- * English/Hindi/Gujarati search, a MapLibre map with category icons and clustering, nearby places and a
- * detail sheet. Places without a trustworthy coordinate are listed and searchable but never drawn.
+ * Braj Atlas. Nothing is held in the app up front: the directory counts come from one small
+ * request, lists load one page at a time as you scroll, a place is fetched when opened, and the map asks for the clustered
+ * markers of the visible area only. Places without a trustworthy coordinate are listed and searchable but never drawn.
  */
 export function AtlasScreen() {
   const { colors, isDark, language } = useTheme();
   const params = useLocalSearchParams<{ id?: string; group?: string; q?: string }>();
-  const bundle = useMemo(() => loadAtlas(), []);
   useEffect(() => {
     identifyAppToTileProvider(MAP_PROVIDER.userAgent, 'openfreemap\.org');
   }, []);
   const ML = getMapLibre();
-  const places = useMemo(() => bundle?.places ?? [], [bundle]);
-  const index = useMemo(() => buildIndex(places), [places]);
-  const counts = useMemo(() => groupCounts(places), [places]);
-  const regions = useMemo(() => (bundle ? regionCounts(places, bundle.groups) : []), [bundle, places]);
+  const { meta, status: metaStatus, failure: metaFailure, retry: retryMeta } = useAtlasMeta();
 
   const [query, setQuery] = useState(typeof params.q === 'string' ? params.q : '');
   const [group, setGroup] = useState<string | null>(typeof params.group === 'string' ? params.group : null);
   const [state, setState] = useState<string | null>(null);
   const [district, setDistrict] = useState<string | null>(null);
+  const [browseAll, setBrowseAll] = useState(false);
   const [mode, setMode] = useState<'list' | 'map'>('list');
-  const [paging, setPaging] = useState({ key: '', n: PAGE });
-  const [selected, setSelected] = useState<AtlasPlace | null>(() => (typeof params.id === 'string' ? (placeById(params.id) ?? null) : null));
-  const [centre, setCentre] = useState<{ lat: number; lon: number; label: string } | null>(null);
+  const [selected, setSelected] = useState<{ id: string; name: string } | null>(() => (typeof params.id === 'string' ? { id: params.id, name: '' } : null));
+  const [centre, setCentre] = useState<{ lat: number; lon: number } | null>(null);
   const [locMsg, setLocMsg] = useState<string | null>(null);
   const [mapFailed, setMapFailed] = useState(false);
   const [showRoutes, setShowRoutes] = useState(false);
+  const [routes, setRoutes] = useState<readonly AtlasRoute[] | null>(null);
+  const [box, setBox] = useState<{ bbox: readonly [number, number, number, number]; zoom: number }>(START_BOX);
   const mapRef = useRef<MapRef>(null);
   const camera = useRef<CameraRef>(null);
-  const source = useRef<GeoJSONSourceRef>(null);
+  const zoomRef = useRef(BRAJ_FALLBACK_ZOOM);
 
-  const filter: Filter = useMemo(() => ({ group, state, district }), [group, state, district]);
-  const q = query.trim();
-  const active = q.length >= 2 || group !== null || state !== null;
-  const results = useMemo(() => (active ? search(index, q, filter, 5000) : []), [index, q, filter, active]);
-  const jumpGroups = useMemo(() => (bundle && q.length >= 3 ? matchGroups(bundle.groups, q) : []), [bundle, q]);
-  const mapPlaces = useMemo(() => (active ? results.filter(isMapped) : places.filter(isMapped)), [active, results, places]);
-  const near = useMemo(() => (centre ? nearby(mapPlaces, centre.lat, centre.lon, NEARBY_RADIUS_M) : []), [mapPlaces, centre]);
-  const pageKey = `${q}|${group}|${state}|${district}`;
-  const limit = paging.key === pageKey ? paging.n : PAGE;
+  const q = useDebounced(query.trim(), 350);
+  const active = q.length >= 2 || group !== null || state !== null || browseAll;
+  const filter = useMemo(() => ({ q: q.length >= 2 ? q : '', group, state, district }), [q, group, state, district]);
+  const list = usePagedPlaces(filter, PAGE, mode === 'list' && active);
+  const nearQuery = useMemo(() => ({ near: centre ? { ...centre, radius: NEARBY_RADIUS_M } : null }), [centre]);
+  const nearList = usePagedPlaces(nearQuery, PAGE, mode === 'map' && centre !== null);
+  const debouncedBox = useDebounced(box, 350);
+  const mapQuery = useMemo(() => ({ q: filter.q, group, state, district }), [filter.q, group, state, district]);
+  const map = useMapFeatures(mode === 'map' ? debouncedBox : null, mapQuery);
+  const jumpGroups = useMemo(() => (meta && q.length >= 3 ? matchGroups(meta.groups, q) : []), [meta, q]);
 
   const geojson = useMemo<GeoJSON.FeatureCollection>(
     () => ({
       type: 'FeatureCollection',
-      features: mapPlaces.map((p) => ({
-        type: 'Feature',
-        id: p.id,
-        properties: { id: p.id, grp: p.g, restricted: p.tier === 'restricted', lab: latinLabel(p.n.en, p.n.raw) },
-        geometry: { type: 'Point', coordinates: [p.lon as number, p.lat as number] },
-      })),
+      features: (map.result?.features ?? []).map((f, i) =>
+        f.t === 'p'
+          ? { type: 'Feature', id: f.id, properties: { id: f.id, grp: f.g, restricted: f.r, lab: f.lab }, geometry: { type: 'Point', coordinates: [f.lon, f.lat] } }
+          : { type: 'Feature', id: `c${i}`, properties: { cluster: true, point_count: f.c, point_count_abbreviated: f.c >= 1000 ? `${Math.round(f.c / 100) / 10}k` : String(f.c) }, geometry: { type: 'Point', coordinates: [f.lon, f.lat] } },
+      ),
     }),
-    [mapPlaces],
+    [map.result],
   );
   const routesGeo = useMemo<GeoJSON.FeatureCollection>(
-    () => ({ type: 'FeatureCollection', features: (bundle?.routes ?? []).map((r) => ({ type: 'Feature', properties: { code: r.code }, geometry: r.geometry as GeoJSON.Geometry })) }),
-    [bundle],
+    () => ({ type: 'FeatureCollection', features: (routes ?? []).map((r) => ({ type: 'Feature', properties: { code: r.code }, geometry: r.geometry as GeoJSON.Geometry })) }),
+    [routes],
   );
 
-  const fly = useCallback((p: AtlasPlace) => {
-    if (p.lat !== null && p.lon !== null) camera.current?.flyTo({ center: [p.lon, p.lat], zoom: 15, duration: 600 });
-  }, []);
-  const open = useCallback((p: AtlasPlace) => setSelected(p), []);
+  const toggleRoutes = useCallback(() => {
+    setShowRoutes((v) => !v);
+    if (!routes) atlasApi.routes().then(setRoutes, () => setLocMsg(str('loadFailed', language)));
+  }, [routes, language]);
+
+  const open = useCallback((p: AtlasItem) => setSelected({ id: p.id, name: displayName(p, language) }), [language]);
   const showOnMap = useCallback((p: AtlasPlace) => {
     setSelected(null);
     setMode('map');
-    setTimeout(() => fly(p), 350);
-  }, [fly]);
+    setTimeout(() => {
+      if (p.lat !== null && p.lon !== null) camera.current?.flyTo({ center: [p.lon, p.lat], zoom: 15, duration: 600 });
+    }, 350);
+  }, []);
 
   const searchHere = useCallback(async () => {
     try {
       const c = await mapRef.current?.getCenter();
-      if (c) setCentre({ lon: c[0], lat: c[1], label: str('map', language).toLowerCase() });
+      if (c) setCentre({ lon: c[0], lat: c[1] });
     } catch {
       setLocMsg('Could not read the map centre.');
     }
-  }, [language]);
+  }, []);
 
   const useMyLocation = useCallback(async () => {
     setLocMsg(null);
@@ -132,42 +135,40 @@ export function AtlasScreen() {
       if (perm.status !== 'granted') return setLocMsg('Location permission not granted. Use "Search this area" instead.');
       if (!(await Location.hasServicesEnabledAsync())) return setLocMsg('Device location is off. Use "Search this area" instead.');
       const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
-      setCentre({ lat: pos.coords.latitude, lon: pos.coords.longitude, label: str('myLocation', language).toLowerCase() });
+      setCentre({ lat: pos.coords.latitude, lon: pos.coords.longitude });
       camera.current?.flyTo({ center: [pos.coords.longitude, pos.coords.latitude], zoom: 13, duration: 600 });
     } catch {
       setLocMsg('Could not get a location fix. Use "Search this area" instead.');
     }
-  }, [language]);
+  }, []);
 
-  const onMapPress = useCallback(
-    async (e: { nativeEvent: { features?: GeoJSON.Feature[] } }) => {
-      const f = e.nativeEvent.features?.[0];
-      if (!f) return;
-      const props = (f.properties ?? {}) as Record<string, unknown>;
-      if (props.cluster === true) {
-        const zoom = await source.current?.getClusterExpansionZoom(Number(props.cluster_id)).catch(() => undefined);
-        const g = f.geometry as GeoJSON.Point;
-        camera.current?.flyTo({ center: [g.coordinates[0]!, g.coordinates[1]!], zoom: (zoom ?? 11) + 0.5, duration: 450 });
-      } else {
-        const p = placeById(String(props.id));
-        if (p) setSelected(p);
-      }
-    },
-    [],
-  );
+  const onMapPress = useCallback((e: { nativeEvent: { features?: GeoJSON.Feature[] } }) => {
+    const f = e.nativeEvent.features?.[0];
+    if (!f) return;
+    const props = (f.properties ?? {}) as Record<string, unknown>;
+    const g = f.geometry as GeoJSON.Point;
+    if (props.cluster === true) camera.current?.flyTo({ center: [g.coordinates[0]!, g.coordinates[1]!], zoom: Math.min(zoomRef.current + 2, 17), duration: 450 });
+    else if (typeof props.id === 'string') setSelected({ id: props.id, name: '' });
+  }, []);
 
-  if (!bundle) {
+  const onRegion = useCallback((e: { nativeEvent: { bounds: [number, number, number, number]; zoom: number } }) => {
+    zoomRef.current = e.nativeEvent.zoom;
+    setBox({ bbox: e.nativeEvent.bounds, zoom: e.nativeEvent.zoom });
+  }, []);
+
+  if (!atlasBaseUrl()) {
     return (
       <AppScreen edges={['top', 'bottom']}>
         <AppHeader title={str('title', language)} />
-        <AppText color="textSecondary">{str('noBundle', language)} (tools/braj_atlas/db_app_bundle.py)</AppText>
+        <AppText color="textSecondary">{str('notConfigured', language)}</AppText>
       </AppScreen>
     );
   }
 
   const grpColor = ['match', ['get', 'grp'], ...Object.entries(GROUP_COLORS).flat(), colors.textSecondary] as never;
-  const stateRow = regions.find((r) => r.state === state);
-  const listData = active ? results.slice(0, limit) : [];
+  const stateRow = meta?.regions.find((r) => r.state === state);
+  const clear = () => { setGroup(null); setState(null); setDistrict(null); setBrowseAll(false); setQuery(''); };
+
   const header = (
     <View style={styles.pad}>
       <AppHeader title={str('title', language)} />
@@ -190,30 +191,41 @@ export function AtlasScreen() {
         ) : null}
       </View>
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-        <Chip on={group === null} label={`${str('all', language)} · ${places.length}`} onPress={() => setGroup(null)} />
-        {bundle.groups.map((g) => (
-          <Chip key={g.id} on={group === g.id} label={`${groupLabel(g, language)} · ${counts.get(g.id)?.total ?? 0}`} onPress={() => setGroup(group === g.id ? null : g.id)} />
-        ))}
-      </ScrollView>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-        {regions.map((r) => (
-          <Chip key={r.state} on={state === r.state} label={`${r.state} · ${r.total}`} onPress={() => { setState(state === r.state ? null : r.state); setDistrict(null); }} />
-        ))}
-      </ScrollView>
-      {stateRow ? (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-          {stateRow.districts.map((d) => (
-            <Chip key={d.name} on={district === d.name} label={`${d.name} · ${d.total}`} onPress={() => setDistrict(district === d.name ? null : d.name)} />
-          ))}
-        </ScrollView>
-      ) : null}
+      {meta ? (
+        <>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+            <Chip on={group === null && !browseAll} label={`${str('all', language)} · ${meta.total}`} onPress={() => { setGroup(null); setBrowseAll(true); }} />
+            {meta.groups.map((g) => (
+              <Chip key={g.id} on={group === g.id} label={`${groupLabel(g, language)} · ${g.total}`} onPress={() => setGroup(group === g.id ? null : g.id)} />
+            ))}
+          </ScrollView>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+            {meta.regions.map((r) => (
+              <Chip key={r.state} on={state === r.state} label={`${r.state} · ${r.total}`} onPress={() => { setState(state === r.state ? null : r.state); setDistrict(null); }} />
+            ))}
+          </ScrollView>
+          {stateRow ? (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+              {stateRow.districts.map((d) => (
+                <Chip key={d.name} on={district === d.name} label={`${d.name} · ${d.total}`} onPress={() => setDistrict(district === d.name ? null : d.name)} />
+              ))}
+            </ScrollView>
+          ) : null}
+        </>
+      ) : metaStatus === 'error' ? (
+        <View style={styles.pad}>
+          <AppText variant="small" color="error">{str('loadFailed', language)} ({metaFailure?.message})</AppText>
+          <AppText variant="small" color="primary" weight="semibold" accessibilityRole="button" onPress={retryMeta}>{str('retry', language)}</AppText>
+        </View>
+      ) : (
+        <ActivityIndicator color={colors.primary} />
+      )}
 
       <View style={styles.modeRow}>
         <Chip on={mode === 'list'} label={str('list', language)} onPress={() => setMode('list')} />
-        <Chip on={mode === 'map'} label={`${str('map', language)} · ${mapPlaces.length}`} onPress={() => setMode('map')} />
+        <Chip on={mode === 'map'} label={str('map', language)} onPress={() => setMode('map')} />
         <AppText variant="caption" color="textSecondary" style={styles.modeNote}>
-          {(active ? results.length : places.length)} {str('places', language)} · {mapPlaces.length} {str('onMap', language)}
+          {mode === 'list' && active ? `${list.total} ${str('places', language)}` : meta ? `${meta.total} ${str('places', language)} · ${meta.mapped} ${str('onMap', language)}` : ''}
         </AppText>
       </View>
     </View>
@@ -233,6 +245,7 @@ export function AtlasScreen() {
             touchPitch={false}
             touchRotate={false}
             onDidFailLoadingMap={() => setMapFailed(true)}
+            onRegionDidChange={onRegion as never}
           >
             <ML.Camera
               ref={camera}
@@ -241,12 +254,13 @@ export function AtlasScreen() {
               initialViewState={{ center: [BRAJ_FALLBACK_CENTER[0], BRAJ_FALLBACK_CENTER[1]], zoom: BRAJ_FALLBACK_ZOOM }}
             />
             <ML.Images images={GROUP_ICONS as never} />
-            {showRoutes ? (
+            {showRoutes && routes ? (
               <ML.GeoJSONSource id="atlas-routes" data={routesGeo}>
                 <ML.Layer id="atlas-route-line" type="line" paint={{ 'line-color': colors.primary, 'line-width': 3, 'line-opacity': 0.8 }} layout={{ 'line-cap': 'round', 'line-join': 'round' }} />
               </ML.GeoJSONSource>
             ) : null}
-            <ML.GeoJSONSource ref={source} id="atlas-places" data={geojson} cluster clusterRadius={46} clusterMaxZoom={12} onPress={onMapPress}>
+            {/* clustering is done by the server per viewport: cluster features arrive with point_count */}
+            <ML.GeoJSONSource id="atlas-places" data={geojson} onPress={onMapPress as never}>
               <ML.Layer
                 id="atlas-clusters"
                 type="circle"
@@ -295,6 +309,7 @@ export function AtlasScreen() {
             <AppText color="textSecondary" align="center">{mapFailed ? str('mapFailed', language) : str('noMapModule', language)}</AppText>
           </View>
         )}
+        {map.loading ? <ActivityIndicator style={styles.mapSpinner} color={colors.primary} /> : null}
         <View style={[styles.attribution, { backgroundColor: colors.card }]} pointerEvents="none">
           <AppText variant="caption" color="textSecondary">{MAP_PROVIDER.attribution}</AppText>
         </View>
@@ -305,8 +320,8 @@ export function AtlasScreen() {
           <PressableScale onPress={useMyLocation} style={[styles.mapBtnIcon, { backgroundColor: colors.card }]} accessibilityRole="button" accessibilityLabel={str('myLocation', language)}>
             <LocateFixed size={18} color={colors.primary} />
           </PressableScale>
-          {bundle.routes.length > 0 ? (
-            <PressableScale onPress={() => setShowRoutes((v) => !v)} style={[styles.mapBtnIcon, { backgroundColor: showRoutes ? colors.primary : colors.card }]} accessibilityRole="button" accessibilityState={{ selected: showRoutes }} accessibilityLabel={str('parikrama', language)}>
+          {meta?.hasRoutes ? (
+            <PressableScale onPress={toggleRoutes} style={[styles.mapBtnIcon, { backgroundColor: showRoutes ? colors.primary : colors.card }]} accessibilityRole="button" accessibilityState={{ selected: showRoutes }} accessibilityLabel={str('parikrama', language)}>
               <Route size={18} color={showRoutes ? colors.onPrimary : colors.primary} />
             </PressableScale>
           ) : null}
@@ -314,29 +329,29 @@ export function AtlasScreen() {
       </View>
       <View style={styles.pad}>
         <AppText variant="subtitle" weight="semibold" style={styles.listTitle}>
-          {centre ? `${str('nearby', language)} · ${NEARBY_RADIUS_M / 1000} km (${near.length})` : str('nearby', language)}
+          {centre ? `${str('nearby', language)} · ${NEARBY_RADIUS_M / 1000} km (${nearList.total})` : str('nearby', language)}
         </AppText>
+        {map.failure ? <AppText variant="small" color="error">{str('loadFailed', language)}</AppText> : null}
         {locMsg ? <AppText variant="small" color="error">{locMsg}</AppText> : null}
         {!centre ? <AppText variant="small" color="textSecondary">{str('searchArea', language)} / {str('myLocation', language)}</AppText> : null}
       </View>
     </View>
   );
 
-  const row = (item: { place: AtlasPlace; meters?: number }) => {
-    const p = item.place;
-    const g = bundle.groups.find((x) => x.id === p.g);
+  const row = (p: AtlasItem) => {
+    const g = meta?.groups.find((x) => x.id === p.g);
     return (
       <PressableScale onPress={() => open(p)} style={[styles.row, { backgroundColor: colors.card, borderColor: colors.separator }]} accessibilityRole="button" accessibilityLabel={displayName(p, language)}>
         <View style={[styles.badge, { backgroundColor: GROUP_COLORS[p.g] ?? colors.primary }]} />
         <View style={styles.rowText}>
           <AppText weight="semibold" numberOfLines={1}>{displayName(p, language)}</AppText>
           <AppText variant="small" color="textSecondary" numberOfLines={1}>
-            {groupLabel(g, language) || categoryLabel(p.cat)}
+            {groupLabel(g, language) || categoryLabel(p.g)}
             {p.set ? ` · ${p.set}` : p.di ? ` · ${p.di}` : ''}
             {p.st ? `, ${p.st}` : ''}
           </AppText>
         </View>
-        {item.meters !== undefined ? <AppText variant="small" color="primary" weight="semibold">{fmtDistance(item.meters)}</AppText> : !isMapped(p) ? <AppText variant="caption" color="textSecondary">{str('notMapped', language)}</AppText> : null}
+        {p.d !== undefined ? <AppText variant="small" color="primary" weight="semibold">{fmtDistance(p.d)}</AppText> : p.lat === null ? <AppText variant="caption" color="textSecondary">{str('notMapped', language)}</AppText> : null}
       </PressableScale>
     );
   };
@@ -345,15 +360,24 @@ export function AtlasScreen() {
     <View style={styles.pad}>
       <AppText variant="subtitle" weight="semibold" style={styles.listTitle}>{str('browse', language)}</AppText>
       <View style={styles.tiles}>
-        {bundle.groups.filter((g) => g.dest).map((g) => (
-          <PressableScale key={g.id} onPress={() => setGroup(g.id)} style={[styles.tile, { backgroundColor: colors.card, borderColor: colors.separator }]} accessibilityRole="button" accessibilityLabel={`${groupLabel(g, language)}, ${counts.get(g.id)?.total ?? 0}`}>
+        {(meta?.groups ?? []).filter((g) => g.dest).map((g) => (
+          <PressableScale key={g.id} onPress={() => setGroup(g.id)} style={[styles.tile, { backgroundColor: colors.card, borderColor: colors.separator }]} accessibilityRole="button" accessibilityLabel={`${groupLabel(g, language)}, ${g.total}`}>
             <View style={[styles.tileDot, { backgroundColor: GROUP_COLORS[g.id] ?? colors.primary }]} />
             <AppText weight="semibold" numberOfLines={2}>{groupLabel(g, language)}</AppText>
-            <AppText variant="small" color="textSecondary">{counts.get(g.id)?.total ?? 0} · {counts.get(g.id)?.mapped ?? 0} {str('onMap', language)}</AppText>
+            <AppText variant="small" color="textSecondary">{g.total} · {g.mapped} {str('onMap', language)}</AppText>
           </PressableScale>
         ))}
       </View>
-      <AppText variant="caption" color="textSecondary" style={styles.listTitle}>{bundle.note}</AppText>
+      {meta ? <AppText variant="caption" color="textSecondary" style={styles.listTitle}>{meta.note}</AppText> : null}
+    </View>
+  );
+
+  const footer = (l: { loadingMore: boolean; hasMore: boolean; failure: unknown; retry: () => void }) => (
+    <View style={styles.footer}>
+      {l.loadingMore ? <ActivityIndicator color={colors.primary} /> : null}
+      {l.failure ? (
+        <AppText variant="small" color="primary" weight="semibold" accessibilityRole="button" onPress={l.retry}>{str('loadFailed', language)} {str('retry', language)}</AppText>
+      ) : null}
     </View>
   );
 
@@ -362,10 +386,16 @@ export function AtlasScreen() {
       {mode === 'map' ? (
         <FlatList
           ListHeaderComponent={<>{header}{mapView}</>}
-          data={near}
-          keyExtractor={(x) => x.place.id}
+          data={nearList.items}
+          keyExtractor={(x) => x.id}
           contentContainerStyle={styles.listContent}
           keyboardShouldPersistTaps="handled"
+          initialNumToRender={10}
+          windowSize={7}
+          removeClippedSubviews
+          onEndReachedThreshold={0.6}
+          onEndReached={nearList.loadMore}
+          ListFooterComponent={footer(nearList)}
           renderItem={({ item }) => row(item)}
         />
       ) : (
@@ -378,25 +408,39 @@ export function AtlasScreen() {
                   {jumpGroups.map((g) => <Chip key={g.id} on={false} label={`${groupLabel(g, language)} →`} onPress={() => { setGroup(g.id); setQuery(''); }} />)}
                 </ScrollView>
               ) : null}
-              {active ? <AppText variant="subtitle" weight="semibold" style={[styles.listTitle, styles.pad]}>{str('results', language)} ({results.length})</AppText> : directory}
+              {active ? (
+                <View style={[styles.pad, styles.titleRow]}>
+                  <AppText variant="subtitle" weight="semibold" style={styles.listTitle}>{str('results', language)} ({list.total})</AppText>
+                  <AppText variant="small" color="primary" weight="semibold" accessibilityRole="button" onPress={clear}>{str('all', language)} ✕</AppText>
+                </View>
+              ) : directory}
+              {active && list.status === 'loading' ? <ActivityIndicator color={colors.primary} style={styles.spinner} /> : null}
+              {active && list.status === 'error' ? (
+                <View style={styles.pad}>
+                  <AppText variant="small" color="error">{str('loadFailed', language)}</AppText>
+                  <AppText variant="small" color="primary" weight="semibold" accessibilityRole="button" onPress={list.retry}>{str('retry', language)}</AppText>
+                </View>
+              ) : null}
             </>
           }
-          data={listData.map((place) => ({ place }))}
-          keyExtractor={(x) => x.place.id}
+          data={active ? list.items : []}
+          keyExtractor={(x) => x.id}
           contentContainerStyle={styles.listContent}
           keyboardShouldPersistTaps="handled"
-          initialNumToRender={14}
-          maxToRenderPerBatch={14}
+          initialNumToRender={10}
+          maxToRenderPerBatch={10}
           windowSize={7}
-          onEndReachedThreshold={0.5}
-          onEndReached={() => setPaging({ key: pageKey, n: limit < results.length ? limit + PAGE : limit })}
-          ListEmptyComponent={active ? <AppText color="textSecondary" variant="small" style={styles.pad}>{str('noMatch', language)}</AppText> : undefined}
+          removeClippedSubviews
+          onEndReachedThreshold={0.6}
+          onEndReached={list.loadMore}
+          ListFooterComponent={active ? footer(list) : undefined}
+          ListEmptyComponent={active && list.status === 'ok' ? <AppText color="textSecondary" variant="small" style={styles.pad}>{str('noMatch', language)}</AppText> : undefined}
           renderItem={({ item }) => row(item)}
         />
       )}
 
-      <BottomSheet visible={selected !== null} onClose={() => setSelected(null)} title={selected ? displayName(selected, language) : undefined}>
-        {selected ? <PlaceDetail key={selected.id} place={selected} onOpenPlace={open} onShowOnMap={showOnMap} /> : null}
+      <BottomSheet visible={selected !== null} onClose={() => setSelected(null)} title={selected?.name || undefined}>
+        {selected && meta ? <PlaceDetailLoader key={selected.id} id={selected.id} groups={meta.groups} onOpenPlace={open} onShowOnMap={showOnMap} /> : selected ? <ActivityIndicator color={colors.primary} /> : null}
       </BottomSheet>
     </AppScreen>
   );
@@ -410,15 +454,19 @@ const styles = StyleSheet.create({
   chip: { borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, minHeight: 40, justifyContent: 'center' },
   modeRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   modeNote: { flex: 1, textAlign: 'right' },
+  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   mapFrame: { marginTop: spacing.sm, overflow: 'hidden' },
   fill: { flex: 1 },
   mapFallback: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xl },
+  mapSpinner: { position: 'absolute', left: spacing.md, top: spacing.md },
   attribution: { position: 'absolute', left: spacing.sm, bottom: spacing.sm, borderRadius: radius.sm, paddingHorizontal: spacing.sm, paddingVertical: spacing.xxs },
   mapButtons: { position: 'absolute', right: spacing.sm, top: spacing.sm, flexDirection: 'row', gap: spacing.sm },
   mapBtn: { borderRadius: radius.pill, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, minHeight: 40, justifyContent: 'center' },
   mapBtnIcon: { borderRadius: radius.pill, padding: spacing.sm, minWidth: 40, minHeight: 40, alignItems: 'center', justifyContent: 'center' },
   listTitle: { marginTop: spacing.md },
   listContent: { paddingBottom: spacing.xxl, gap: spacing.sm },
+  spinner: { marginVertical: spacing.lg },
+  footer: { paddingVertical: spacing.lg, alignItems: 'center', minHeight: 24 },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, borderWidth: 1, borderRadius: radius.lg, padding: spacing.md, marginHorizontal: spacing.lg, minHeight: 56 },
   badge: { width: 12, height: 40, borderRadius: 6 },
   rowText: { flex: 1, gap: 2 },

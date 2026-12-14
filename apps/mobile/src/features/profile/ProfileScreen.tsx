@@ -164,11 +164,11 @@ export function ProfileScreen() {
 
         {atlasEnabled() ? (
           <Animated.View entering={enter(3)}>
-            <ListGroup title="Internal tools (development and preview builds only)">
+            <ListGroup title="Explore">
               <ListRow
                 icon={Landmark}
                 title="Braj Atlas"
-                subtitle="Source-documented places - not reviewed, not published"
+                subtitle="Famous places and the map of Braj"
                 onPress={() => router.push('/settings/atlas' as never)}
               />
             </ListGroup>

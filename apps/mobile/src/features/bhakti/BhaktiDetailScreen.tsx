@@ -1,69 +1,23 @@
 import { useLocalSearchParams } from 'expo-router';
-import { Pause, Play } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { radius, spacing } from '@mera-braj/design-tokens';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
-import { PressableScale } from '@/components/PressableScale';
 import { StatusPill } from '@/components/StatusPill';
 import { EmptyState } from '@/components/States';
 import { RoundBack } from '@/features/presence/town-ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { cachedCatalogue, fetchCatalogue, fetchDetail } from './bhakti-api';
-import { MiniPlayer, MINI_PLAYER_SPACE, tracksOf, useVariantLabel } from './BhaktiPlayerUI';
-import { useBhaktiPlayer, type Track } from './bhakti-player';
-import { formatDuration, localized, type Composition, type CompositionDetail } from './bhakti-logic';
+import { MiniPlayer, MINI_PLAYER_SPACE } from './BhaktiPlayerUI';
+import { localized, type Composition, type CompositionDetail } from './bhakti-logic';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <View style={styles.section}>
       <AppText variant="small" weight="semibold" color="textSecondary" accessibilityRole="header">{title.toUpperCase()}</AppText>
       {children}
-    </View>
-  );
-}
-
-function AudioBlock({ comp }: { comp: Composition }) {
-  const { t } = useTranslation();
-  const { colors, language } = useTheme();
-  const label = useVariantLabel();
-  const player = useBhaktiPlayer();
-  const tracks = tracksOf(comp, language, cachedCatalogue()?.deities, label);
-  if (tracks.length === 0) return <AppText color="textSecondary">{t('bhakti.noAudio')}</AppText>;
-  const group = (title: string, list: Track[]) =>
-    list.length === 0 ? null : (
-      <View style={styles.gap}>
-        <AppText variant="small" weight="semibold" color="textSecondary" accessibilityRole="header">{title}</AppText>
-        {list.map((tr) => {
-          const i = tracks.indexOf(tr);
-          const on = player.queue[player.index]?.id === tr.id;
-          return (
-            <PressableScale key={tr.id} onPress={() => (on ? player.toggle() : player.playQueue(tracks, i))} accessibilityRole="button" accessibilityState={{ selected: on }}
-              accessibilityLabel={`${tr.subtitle}: ${on && player.playing ? t('bhajan.playing') : t('bhajan.play')}`}
-              style={[styles.variant, { backgroundColor: on ? colors.primarySoft : colors.card, borderColor: on ? colors.primary : colors.separator }]}>
-              <View style={[styles.disc, { backgroundColor: colors.primary }]}>
-                {on && player.playing ? <Pause size={18} color={colors.onPrimary} fill={colors.onPrimary} /> : <Play size={18} color={colors.onPrimary} fill={colors.onPrimary} />}
-              </View>
-              <View style={styles.grow}>
-                <AppText weight="semibold" numberOfLines={1}>{label(tr.variant)}</AppText>
-                <AppText variant="caption" color="textSecondary">{formatDuration(tr.variant.durationMs)}</AppText>
-              </View>
-              {tr.variant.status !== 'published' ? <StatusPill label={t('bhakti.draft')} tone="warning" /> : null}
-            </PressableScale>
-          );
-        })}
-      </View>
-    );
-  const real = tracks.filter((x) => x.real);
-  const synth = tracks.filter((x) => !x.real);
-  return (
-    <View style={styles.gap}>
-      {group(t('bhakti.realRecordings'), real)}
-      {group(t('bhakti.computerVoices'), synth)}
-      {synth.length > 0 ? <AppText variant="caption" color="textSecondary">{t('bhakti.synthetic')}</AppText> : null}
-      {real.map((x) => x.variant.attribution).filter((v, i, a) => v && a.indexOf(v) === i).map((v) => <AppText key={v} variant="caption" color="textSecondary">{v}</AppText>)}
     </View>
   );
 }
@@ -111,7 +65,6 @@ export function BhaktiDetailScreen() {
         </View>
       </View>
       {description ? <AppText color="textSecondary">{description}</AppText> : null}
-      <Section title={t('bhakti.recordings')}><AudioBlock key={comp.id} comp={comp} /></Section>
       <Section title={t('bhakti.prayerText')}>
         {detail?.textOriginal ? <AppText serif selectable style={styles.prayer}>{detail.textOriginal}</AppText> : <AppText color="textSecondary">{detail?.entryKind === 'generic_collection' ? t('bhakti.noTextGeneric') : detail?.entryKind === 'instrumental_or_silent' ? t('bhakti.noTextSilent') : t('bhakti.noText')}</AppText>}
         {detail?.textOriginal && detail.entryKind === 'naam_unit' ? <AppText variant="caption" color="textSecondary">{t('bhakti.naamUnit')}</AppText> : null}

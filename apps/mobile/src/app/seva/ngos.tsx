@@ -1,3 +1,3 @@
-import { NgoDirectoryScreen } from '@/features/seva/SevaScreens';
+import { OrgListScreen } from '@/features/seva/SevaScreens';
 
-export default NgoDirectoryScreen;
+export default OrgListScreen;

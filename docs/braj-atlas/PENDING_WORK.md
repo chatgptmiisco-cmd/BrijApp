@@ -123,3 +123,7 @@ Needs a device or the owner (nothing below has been seen on a screen):
 
 ## 12. Closure (2026-12-11)
 Implementation phase closed at code level (`FINAL_CLOSURE_REPORT.md`). Owner device testing: `DEVICE_TEST_HANDOVER.md`. Pending, unchanged: native **Hindi and Gujarati map labels** (needs a self-hosted glyph set for Gujarati and a device check of Devanagari shaping; labels stay Latin-only until then), device verification of all screens, language and expert reviews, pixel review of the 100 metadata-only photos, production migration/release (owner approval), audio and narration.
+
+
+## 13. Supabase storage (2026-12-11)
+Done: public tier (1,305 entries) stored in the shared Supabase project and read page by page by the app; restricted tier (2,053) archived in `C:\Users\HP\Downloads\BrijApp\braj-atlas-restricted-archive`. Pending: owner decision on releasing the atlas to production builds (still dev/staging only); per-source decisions that would move restricted records into the public tier (UPBTVP permission, traditional documents, Braj Foundation); confirmation on publishing paraphrased profile text derived from copyright-reserved facts-only sources; device verification of everything (nothing rendered or tapped yet); native Hindi and Gujarati map labels (self-hosted glyphs).

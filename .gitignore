@@ -56,6 +56,10 @@ data/braj-atlas/*.log
 
 # Internal Braj Atlas bundle: dev/staging only, never committed or shipped (contains restricted-tier records)
 apps/mobile/src/features/atlas/atlas-internal.generated.json
+# Public-tier atlas bundle (input of scripts/atlas-upload.mjs; regenerated from the database, not committed)
+apps/mobile/src/features/atlas/atlas-public.generated.json
+# generated upload SQL
+data/braj-atlas/out/public_upload/
 
 # Bhakti Sangrah: bulky re-fetchable scan downloads and raw TTS output (source URLs/pages are recorded in texts-batch/result-*.json)
 data/bhakti-sangrah/texts-batch/work-*/

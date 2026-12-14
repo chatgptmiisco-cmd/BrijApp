@@ -1,7 +1,6 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter, type Href } from 'expo-router';
-import { previewFeaturesEnabled } from '@/core/config/feature-flags';
 import {
   ChevronRight,
   Clock,
@@ -607,17 +606,15 @@ function Modules() {
         />
       </Animated.View>
 
-      {previewFeaturesEnabled() ? (
-        <Animated.View entering={enter(4)}>
-          <SevaRow
-            title={t('bhakti.title')}
-            subtitle={t('bhakti.sub')}
-            icon={Library}
-            plain
-            onPress={() => router.push('/bhakti' as Href)}
-          />
-        </Animated.View>
-      ) : null}
+      <Animated.View entering={enter(4)}>
+        <SevaRow
+          title={t('bhakti.title')}
+          subtitle={t('bhakti.sub')}
+          icon={Library}
+          plain
+          onPress={() => router.push('/bhakti' as Href)}
+        />
+      </Animated.View>
     </View>
   );
 }
