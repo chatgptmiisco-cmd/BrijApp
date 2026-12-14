@@ -1,10 +1,11 @@
 import { Image } from 'expo-image';
 import {
-  Building2, Check, HeartHandshake, Home, Leaf, MapPin, PawPrint, Stethoscope, Utensils, GraduationCap, Baby, Accessibility,
-  Users, Flower2, Wheat, LifeBuoy, Droplets, Landmark, Sprout, type LucideIcon,
+  Building2, Check, ChevronLeft, ChevronRight, HeartHandshake, Home, Leaf, MapPin, PawPrint, Stethoscope, Utensils, GraduationCap, Baby, Accessibility,
+  Users, Flower2, Wheat, LifeBuoy, Droplets, Landmark, Sprout, ShieldCheck, type LucideIcon,
 } from 'lucide-react-native';
-import { createElement, useCallback, useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { createElement, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { radius, spacing } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
@@ -26,22 +27,51 @@ export const iconForCategories = (cats: readonly string[]): LucideIcon => CATEGO
 /** Publicly Listed / Verification Pending / Verified. "Listed" never reads as verified. */
 export function StatusBadge({ status }: { status: OrgStatus }) {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  if (status !== 'listed') return <StatusPill label={t(`seva.status.${status}`)} tone={status === 'verified' ? 'success' : 'warning'} />;
   return (
-    <StatusPill
-      label={t(`seva.status.${status}`)}
-      tone={status === 'verified' ? 'success' : status === 'pending' ? 'warning' : 'neutral'}
-    />
+    <View style={[styles.listed, { backgroundColor: colors.accentSoft }]}>
+      <ShieldCheck size={14} color={colors.text} />
+      <AppText variant="caption" weight="medium" numberOfLines={1} maxScale={1.3}>
+        {t('seva.status.listed')}
+      </AppText>
+    </View>
   );
 }
 
-export function CategoryTag({ id }: { id: string }) {
+export function CategoryTag({ id, strong = false }: { id: string; strong?: boolean }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   return (
-    <View style={[styles.tag, { backgroundColor: colors.primarySoft }]}>
-      <AppText variant="caption" weight="medium" color="primary" numberOfLines={1} maxScale={1.3}>
+    <View style={[styles.tag, { backgroundColor: strong ? colors.primarySoft : colors.accentSoft }]}>
+      <AppText variant="caption" weight="medium" color={strong ? 'primary' : 'text'} numberOfLines={1} maxScale={1.3}>
         {t(`seva.cat.${id}`, { defaultValue: t('seva.cat.other') })}
       </AppText>
+    </View>
+  );
+}
+
+/** Round back button with the page title (and an optional one-line subtitle), as in the My Seva designs. */
+export function SevaHeader({ title, subtitle }: { title: string; subtitle?: string }) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const router = useRouter();
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/' as never));
+  return (
+    <View style={styles.header}>
+      <PressableScale onPress={back} accessibilityRole="button" accessibilityLabel={t('common.back')} hitSlop={4} style={[styles.back, { backgroundColor: colors.accentSoft }]}>
+        <ChevronLeft size={22} color={colors.text} strokeWidth={2.2} />
+      </PressableScale>
+      <View style={styles.flex}>
+        <AppText variant="title" display color="heading" accessibilityRole="header" numberOfLines={2}>
+          {title}
+        </AppText>
+        {subtitle ? (
+          <AppText variant="small" color="textSecondary" numberOfLines={1}>
+            {subtitle}
+          </AppText>
+        ) : null}
+      </View>
     </View>
   );
 }
@@ -49,7 +79,7 @@ export function CategoryTag({ id }: { id: string }) {
 export function Logo({ org, size = 56 }: { org: Pick<OrgCard, 'logoUrl' | 'categories' | 'name'>; size?: number }) {
   const { colors } = useTheme();
   return (
-    <View style={[styles.logo, { width: size, height: size, borderRadius: size / 4, backgroundColor: colors.primarySoft }]}>
+    <View style={[styles.logo, { width: size, height: size, borderRadius: Math.round(size * 0.28), backgroundColor: colors.primarySoft }]}>
       {org.logoUrl ? (
         <Image source={{ uri: org.logoUrl }} style={StyleSheet.absoluteFill} contentFit="contain" accessible={false} />
       ) : (
@@ -59,7 +89,7 @@ export function Logo({ org, size = 56 }: { org: Pick<OrgCard, 'logoUrl' | 'categ
   );
 }
 
-/** One directory card: logo or category icon, name, short description, location, categories, verification, View details. */
+/** One compact directory row: logo or category icon, name, location, category tags and a chevron. */
 export function OrgCardView({ org, onOpen }: { org: OrgCard; onOpen: () => void }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -72,38 +102,52 @@ export function OrgCardView({ org, onOpen }: { org: OrgCard; onOpen: () => void 
       accessibilityHint={t('seva.viewDetails')}
       style={[styles.card, { backgroundColor: colors.card, borderColor: colors.separator }]}
     >
-      <View style={styles.cardTop}>
-        <Logo org={org} />
-        <View style={styles.cardText}>
-          <AppText variant="body" display weight="semibold" color="heading" numberOfLines={2}>
-            {org.name}
-          </AppText>
-          {place !== '' ? (
-            <View style={styles.placeRow}>
-              <MapPin size={14} color={colors.textSecondary} />
-              <AppText variant="small" color="textSecondary" numberOfLines={1} style={styles.flex}>
-                {place}
-              </AppText>
-            </View>
-          ) : null}
-        </View>
-      </View>
-      {org.description ? (
-        <AppText variant="small" color="textSecondary" numberOfLines={2}>
-          {org.description}
+      <Logo org={org} size={52} />
+      <View style={styles.cardText}>
+        <AppText variant="body" display={false} weight="medium" color="heading" numberOfLines={2}>
+          {org.name}
         </AppText>
-      ) : null}
-      <View style={styles.tags}>
-        <StatusBadge status={org.status} />
-        {org.categories.slice(0, 3).map((c) => (
-          <CategoryTag key={c} id={c} />
-        ))}
+        {place !== '' ? (
+          <View style={styles.placeRow}>
+            <MapPin size={13} color={colors.textSecondary} />
+            <AppText variant="small" color="textSecondary" numberOfLines={1} style={styles.flex}>
+              {place}
+            </AppText>
+          </View>
+        ) : null}
+        {org.status !== 'listed' || org.categories.length > 0 ? (
+          <View style={styles.tags}>
+            {org.status !== 'listed' ? <StatusBadge status={org.status} /> : null}
+            {org.categories.slice(0, 3).map((c) => (
+              <CategoryTag key={c} id={c} />
+            ))}
+          </View>
+        ) : null}
       </View>
-      <View style={styles.cardFoot}>
-        <AppText variant="small" weight="semibold" color="primary">
-          {t('seva.viewDetails')}
-        </AppText>
-      </View>
+      <ChevronRight size={18} color={colors.text} />
+    </PressableScale>
+  );
+}
+
+/** Outlined pill button used on the My Seva pages (contact actions, "See all in ...", claim, report). */
+export function OutlineButton({
+  label, onPress, icon, tone = 'primary', ring = 'soft', height = 48, style,
+}: {
+  label: string; onPress: () => void; icon?: ReactNode; tone?: 'primary' | 'muted'; ring?: 'soft' | 'primary'; height?: number; style?: StyleProp<ViewStyle>;
+}) {
+  const { colors } = useTheme();
+  return (
+    <PressableScale
+      onPress={onPress}
+      feedback
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      style={[styles.outline, { minHeight: height, borderColor: ring === 'primary' ? colors.primary : colors.border, backgroundColor: ring === 'primary' ? 'transparent' : colors.card }, style]}
+    >
+      {icon}
+      <AppText variant="small" weight="medium" color={tone === 'primary' ? 'primary' : 'textSecondary'} align="center" numberOfLines={2} maxScale={1.2}>
+        {label}
+      </AppText>
     </PressableScale>
   );
 }
@@ -173,10 +217,12 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   tag: { paddingHorizontal: 10, minHeight: 26, borderRadius: radius.pill, justifyContent: 'center' },
   logo: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  card: { borderRadius: radius.xl, padding: spacing.md, gap: spacing.sm, borderWidth: StyleSheet.hairlineWidth },
-  cardTop: { flexDirection: 'row', gap: spacing.md, alignItems: 'center' },
-  cardText: { flex: 1, gap: 2 },
-  placeRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, alignItems: 'center' },
-  cardFoot: { alignItems: 'flex-end', minHeight: 24, justifyContent: 'center' },
+  card: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingLeft: 12, paddingRight: 10, borderRadius: 17, borderWidth: StyleSheet.hairlineWidth },
+  cardText: { flex: 1, gap: 5 },
+  placeRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center' },
+  listed: { flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 28, paddingHorizontal: 11, borderRadius: radius.pill },
+  outline: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 10, borderRadius: radius.pill, borderWidth: 1.5 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: spacing.sm },
+  back: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
 });

@@ -4,11 +4,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { radius, spacing } from '@mera-braj/design-tokens';
-import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { GhostButton, PrimaryButton, SecondaryButton, DestructiveButton } from '@/components/Buttons';
 import { FormInput } from '@/components/FormInput';
+import { PlaceField } from './PlaceSearch';
+import { SevaHeader } from './seva-ui';
 import { ListRow } from '@/components/ListGroup';
 import { PressableScale } from '@/components/PressableScale';
 import { SkeletonLoader } from '@/components/Progress';
@@ -22,7 +23,7 @@ import {
   type MyApplication, type PickedFile, type Result,
 } from './seva-api';
 import {
-  CATEGORY_IDS, diffForUpdate, draftPayload, EMPTY_DRAFT, HELP_OPTIONS, ORG_TYPES, toManageDraft, validateDraft,
+  CATEGORY_IDS, diffForUpdate, draftPayload, EMPTY_DRAFT, HELP_OPTIONS, ORG_TYPES, phoneInput, toManageDraft, validateDraft,
   type HelpOption, type ManageDraft, type OrgDetail, type OrgType, type RegistrationDraft,
 } from './seva-logic';
 
@@ -136,7 +137,7 @@ export function RegisterScreen() {
   if (sent) {
     return (
       <AppScreen edges={['top', 'bottom']} gap={14}>
-        <AppHeader title={t('seva.registerTitle')} />
+        <SevaHeader title={t('seva.registerTitle')} />
         <EmptyState icon={ShieldCheck} title={t('seva.sentTitle')} body={t('seva.sentBody')} action={{ label: t('seva.done'), onPress: () => router.back(), primary: true }} />
       </AppScreen>
     );
@@ -145,7 +146,7 @@ export function RegisterScreen() {
   const err = (k: keyof typeof errors, key: string) => (showErrors && errors[k] ? t(key) : undefined);
   return (
     <AppScreen edges={['top', 'bottom']} gap={14}>
-      <AppHeader title={claim ? t('seva.claim') : t('seva.registerTitle')} />
+      <SevaHeader title={claim ? t('seva.claim') : t('seva.registerTitle')} />
 
       {!claim && (mine.length > 0 || apps.length > 0 || admin) ? (
         <View style={styles.stack}>
@@ -164,13 +165,40 @@ export function RegisterScreen() {
       {!claim ? (
         <>
           <FormInput label={t('seva.f.name')} value={d.name} onChangeText={(v) => set('name', v)} maxLength={200} error={err('name', 'seva.e.name')} />
+          <FormInput label={t('seva.f.description')} value={d.description} onChangeText={(v) => set('description', v)} multiline maxLength={2000} error={err('description', 'seva.e.description')} />
+          <PlaceField
+            mode="state" label={t('seva.f.state')} value={d.state} onChangeText={(v) => set('state', v)}
+            onPlace={() => undefined}
+          />
+          <PlaceField
+            mode="district" label={t('seva.f.district')} value={d.district} onChangeText={(v) => set('district', v)} context={d.state}
+            onPlace={(p) => setD((x) => ({ ...x, state: x.state || p.state }))}
+          />
+          <PlaceField
+            mode="city" label={t('seva.f.city')} value={d.city} onChangeText={(v) => set('city', v)} context={[d.district, d.state].filter(Boolean).join(' ')} error={err('city', 'seva.e.city')}
+            onPlace={(p) => setD((x) => ({ ...x, state: p.state || x.state, district: p.district || x.district, pincode: p.pincode || x.pincode }))}
+          />
+          <PlaceField
+            mode="address" label={t('seva.f.address')} value={d.address} onChangeText={(v) => set('address', v)} multiline context={d.city}
+            onPlace={(p) => setD((x) => ({ ...x, state: p.state || x.state, district: p.district || x.district, city: p.city || x.city, pincode: p.pincode || x.pincode }))}
+          />
+          <FormInput label={t('seva.f.pincode')} value={d.pincode} onChangeText={(v) => set('pincode', v)} keyboardType="number-pad" maxLength={10} />
+          <FormInput label={t('seva.f.phone')} value={d.phone} onChangeText={(v) => set('phone', phoneInput(v))} keyboardType="number-pad" maxLength={10} error={err('phone', 'seva.e.phone')} />
+          <FormInput label={t('seva.f.whatsapp')} value={d.whatsapp} onChangeText={(v) => set('whatsapp', phoneInput(v))} keyboardType="number-pad" maxLength={10} error={err('whatsapp', 'seva.e.phone')} />
+          <FormInput label={t('seva.f.email')} value={d.email} onChangeText={(v) => set('email', v)} keyboardType="email-address" error={err('email', 'seva.e.email')} />
+          <FormInput label={t('seva.f.website')} value={d.website} onChangeText={(v) => set('website', v)} keyboardType="url" error={err('website', 'seva.e.website')} />
+          {showErrors && errors.contact ? <AppText variant="small" color="error">{t('seva.e.contact')}</AppText> : null}
+          <FormInput label={t('seva.f.regNumber')} value={d.regNumber} onChangeText={(v) => set('regNumber', v)} error={err('regNumber', 'seva.e.regNumber')} />
+
+          <AppText variant="body" display weight="bold" color="heading" accessibilityRole="header">
+            {t('seva.moreAbout')}
+          </AppText>
           <Label>{t('seva.f.type')}</Label>
           <View style={styles.wrap}>
             {ORG_TYPES.map((o) => (
               <Pill key={o} label={t(`seva.type.${o}`)} on={d.orgType === o} onPress={() => set('orgType', o as OrgType)} />
             ))}
           </View>
-          <FormInput label={t('seva.f.description')} value={d.description} onChangeText={(v) => set('description', v)} multiline maxLength={2000} error={err('description', 'seva.e.description')} />
           <Label>{t('seva.f.categories')}</Label>
           <View style={styles.wrap}>
             {CATEGORY_IDS.map((c) => (
@@ -184,20 +212,9 @@ export function RegisterScreen() {
           <Label>{t('seva.f.helpOptions')}</Label>
           <View style={styles.wrap}>
             {HELP_OPTIONS.map((h) => (
-              <Pill key={h} label={t(`seva.help.${h}`)} on={d.helpOptions.includes(h)} onPress={() => set('helpOptions', toggle<HelpOption>(d.helpOptions, h))} />
+              <Pill key={h} label={t(`seva.helpChip.${h}`)} on={d.helpOptions.includes(h)} onPress={() => set('helpOptions', toggle<HelpOption>(d.helpOptions, h))} />
             ))}
           </View>
-          <FormInput label={t('seva.f.state')} value={d.state} onChangeText={(v) => set('state', v)} />
-          <FormInput label={t('seva.f.district')} value={d.district} onChangeText={(v) => set('district', v)} />
-          <FormInput label={t('seva.f.city')} value={d.city} onChangeText={(v) => set('city', v)} error={err('city', 'seva.e.city')} />
-          <FormInput label={t('seva.f.address')} value={d.address} onChangeText={(v) => set('address', v)} multiline />
-          <FormInput label={t('seva.f.pincode')} value={d.pincode} onChangeText={(v) => set('pincode', v)} keyboardType="number-pad" maxLength={10} />
-          <FormInput label={t('seva.f.phone')} value={d.phone} onChangeText={(v) => set('phone', v)} keyboardType="phone-pad" />
-          <FormInput label={t('seva.f.whatsapp')} value={d.whatsapp} onChangeText={(v) => set('whatsapp', v)} keyboardType="phone-pad" />
-          <FormInput label={t('seva.f.email')} value={d.email} onChangeText={(v) => set('email', v)} keyboardType="email-address" error={err('email', 'seva.e.email')} />
-          <FormInput label={t('seva.f.website')} value={d.website} onChangeText={(v) => set('website', v)} keyboardType="url" error={err('website', 'seva.e.website')} />
-          {showErrors && errors.contact ? <AppText variant="small" color="error">{t('seva.e.contact')}</AppText> : null}
-          <FormInput label={t('seva.f.regNumber')} value={d.regNumber} onChangeText={(v) => set('regNumber', v)} error={err('regNumber', 'seva.e.regNumber')} />
           <FormInput label={t('seva.f.regAuthority')} value={d.regAuthority} onChangeText={(v) => set('regAuthority', v)} />
           <Label>{t('seva.f.logoPhotos')}</Label>
           <View style={styles.wrap}>
@@ -281,7 +298,7 @@ export function ManageScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']} gap={14}>
-      <AppHeader title={t('seva.manage')} />
+      <SevaHeader title={t('seva.manage')} />
       {failed ? (
         <ErrorState title={t('seva.error')} body={t('seva.errorHint')} onRetry={retry} />
       ) : org === null || !id ? (
@@ -314,13 +331,13 @@ export function ManageScreen() {
             ))}
           </View>
           <FormInput label={t('seva.f.helpNote')} value={d.helpNote} onChangeText={(v) => set('helpNote', v)} multiline maxLength={1000} />
-          <FormInput label={t('seva.f.address')} value={d.address} onChangeText={(v) => set('address', v)} multiline />
+          <PlaceField mode="address" label={t('seva.f.address')} value={d.address} onChangeText={(v) => set('address', v)} multiline onPlace={() => undefined} />
           <FormInput label={t('seva.f.hours')} value={d.hours} onChangeText={(v) => set('hours', v)} />
           <AppText variant="caption" color="textSecondary">
             {t('seva.contactReview')}
           </AppText>
-          <FormInput label={t('seva.f.phone')} value={d.phone} onChangeText={(v) => set('phone', v)} keyboardType="phone-pad" />
-          <FormInput label={t('seva.f.whatsapp')} value={d.whatsapp} onChangeText={(v) => set('whatsapp', v)} keyboardType="phone-pad" />
+          <FormInput label={t('seva.f.phone')} value={d.phone} onChangeText={(v) => set('phone', phoneInput(v))} keyboardType="number-pad" maxLength={10} />
+          <FormInput label={t('seva.f.whatsapp')} value={d.whatsapp} onChangeText={(v) => set('whatsapp', phoneInput(v))} keyboardType="number-pad" maxLength={10} />
           <FormInput label={t('seva.f.email')} value={d.email} onChangeText={(v) => set('email', v)} keyboardType="email-address" />
           <FormInput label={t('seva.f.website')} value={d.website} onChangeText={(v) => set('website', v)} keyboardType="url" />
           <Label>{t('seva.f.logoPhotos')}</Label>
@@ -391,14 +408,14 @@ export function AdminScreen() {
   if (denied) {
     return (
       <AppScreen edges={['top', 'bottom']}>
-        <AppHeader title={t('seva.adminTitle')} />
+        <SevaHeader title={t('seva.adminTitle')} />
         <EmptyState icon={ShieldCheck} title={t('seva.notAllowed')} body="" />
       </AppScreen>
     );
   }
   return (
     <AppScreen edges={['top', 'bottom']} gap={14} onRefresh={load}>
-      <AppHeader title={t('seva.adminTitle')} />
+      <SevaHeader title={t('seva.adminTitle')} />
       {failed ? <ErrorState title={t('seva.error')} body={t('seva.errorHint')} onRetry={retry} /> : null}
       {!q && !failed ? <SkeletonLoader height={160} borderRadius={radius.xl} /> : null}
       {msg ? <AppText color="error">{msg}</AppText> : null}

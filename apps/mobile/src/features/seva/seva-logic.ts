@@ -145,6 +145,18 @@ export function locationLine(o: Pick<OrgCard, 'city' | 'district' | 'state'>): s
 
 const digits = (s: string) => s.replace(/\D/g, '');
 
+/** Phone numbers are typed as digits only, at most 10. */
+export const phoneInput = (s: string): string => digits(s).slice(0, 10);
+/** A stored number shown for editing: "+91 98765 43210" or "098765 43210" becomes the 10 digits; anything else is left as stored. */
+export function phoneForEdit(stored: string | null): string {
+  const raw = stored ?? '';
+  const d = digits(raw);
+  if (d.length === 12 && d.startsWith('91')) return d.slice(2);
+  if (d.length === 11 && /^0[6-9]/.test(d)) return d.slice(1); // a mobile number written with a leading 0
+  return d.length === 10 ? d : raw;
+}
+export const isPhone10 = (s: string): boolean => /^\d{10}$/.test(s.trim());
+
 export function telUrl(phone: string | null): string | null {
   if (!phone) return null;
   const d = phone.trim().replace(/[^\d+]/g, '');
@@ -249,7 +261,7 @@ export const EMPTY_DRAFT: RegistrationDraft = {
   state: '', district: '', city: '', address: '', pincode: '', phone: '', whatsapp: '', email: '', website: '', regNumber: '', regAuthority: '', note: '', logoUrl: '', photos: [],
 };
 
-export type DraftErrors = Partial<Record<'name' | 'description' | 'categories' | 'city' | 'contact' | 'email' | 'website' | 'regNumber', true>>;
+export type DraftErrors = Partial<Record<'name' | 'description' | 'categories' | 'city' | 'contact' | 'phone' | 'whatsapp' | 'email' | 'website' | 'regNumber', true>>;
 
 const lines = (s: string): string[] => s.split(/[\n,;]+/).map((x) => x.trim()).filter(Boolean).slice(0, 20);
 
@@ -260,7 +272,9 @@ export function validateDraft(d: RegistrationDraft): DraftErrors {
   if (d.description.trim().length < 20) e.description = true;
   if (d.categories.length === 0) e.categories = true;
   if (d.city.trim().length < 2) e.city = true;
-  if (!telUrl(d.phone.trim() || null) && !mailUrl(d.email.trim() || null) && !webUrl(d.website.trim() || null)) e.contact = true;
+  if (d.phone.trim() !== '' && !isPhone10(d.phone)) e.phone = true;
+  if (d.whatsapp.trim() !== '' && !isPhone10(d.whatsapp)) e.whatsapp = true;
+  if (!isPhone10(d.phone) && !mailUrl(d.email.trim() || null) && !webUrl(d.website.trim() || null)) e.contact = true;
   if (d.email.trim() !== '' && !mailUrl(d.email.trim())) e.email = true;
   if (d.website.trim() !== '' && !webUrl(d.website.trim())) e.website = true;
   if (d.regNumber.trim().length < 3) e.regNumber = true;
@@ -316,7 +330,7 @@ export interface ManageDraft {
 export function toManageDraft(o: OrgDetail): ManageDraft {
   return {
     description: o.description ?? '', mission: o.mission ?? '', requirements: o.requirements ?? '', helpNote: o.helpNote ?? '',
-    address: o.address ?? '', hours: o.hours ?? '', phone: o.phone ?? '', whatsapp: o.whatsapp ?? '', email: o.email ?? '', website: o.website ?? '',
+    address: o.address ?? '', hours: o.hours ?? '', phone: phoneForEdit(o.phone), whatsapp: phoneForEdit(o.whatsapp), email: o.email ?? '', website: o.website ?? '',
     categories: [...o.categories], helpOptions: [...o.helpOptions], services: o.services.join('\n'), activities: o.activities.join('\n'),
     logoUrl: o.logoUrl ?? '', photos: [...o.photos],
   };

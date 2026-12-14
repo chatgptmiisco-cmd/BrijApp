@@ -115,3 +115,9 @@ My Seva has no map, GPS or distance features. The "near me" button, distance chi
 
 ### Cleanup (2026-12-11, owner request)
 1,502 records were removed from the database and the app: Wikidata records never confirmed as service organisations on their own pages, records whose location was only inferred from place names, and records with no phone, WhatsApp, email or website. 180 records remain, all Publicly Listed, none Verified. The removed records are archived in `C:\Users\HP\Downloads\BrijApp\seva_removed_ngo_data\` (full records, CSV, a pre-removal database snapshot, and 37 newer OpenStreetMap records held back). `data/seva-ngo/excluded_source_keys.json` and the publication gate in `build_dataset.mjs` stop them being re-imported.
+
+## Screens match the approved designs (17, 17b-17e)
+
+The app screens follow the approved My Seva design boards: home (17), organisations list (17b), organisation profile (17c), list your organisation (17d) and photos (17e, `/seva/media`).
+Differences that follow the data rather than the board: pictures appear only when the record carries licensed photos with a credit (nothing is invented); there is no Videos tab or play button because the directory stores no videos; the count line shows the number of rows loaded ("13+" until the last page is reached); the register form keeps the type, categories, services and help fields below the board's fields because the review needs them.
+This pass was checked with the type checker, lint and unit tests only; it has not been looked at on a device or emulator.

@@ -2,36 +2,35 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
-  Building2, Gift, Globe, HandHeart, HeartHandshake, Mail, MapPin, MessageCircle, Phone, PlusCircle, Briefcase, Package,
-  Search, ShieldCheck, Flag, Settings2, type LucideIcon,
+  Building2, ChevronRight, Flag, Gift, Globe, HandHeart, Mail, MapPin, MessageCircle, Package, Phone, Plus, Briefcase,
+  Search, Settings2, SlidersHorizontal, type LucideIcon,
 } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Linking, ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { mix, radius, spacing, withAlpha } from '@mera-braj/design-tokens';
-import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { BottomSheet } from '@/components/BottomSheet';
-import { PrimaryButton, SecondaryButton, GhostButton } from '@/components/Buttons';
+import { GhostButton, PrimaryButton } from '@/components/Buttons';
 import { FilterChips, SearchField } from '@/components/discovery';
 import { ListRow } from '@/components/ListGroup';
 import { PressableScale } from '@/components/PressableScale';
 import { SkeletonLoader } from '@/components/Progress';
-import { StatusPill } from '@/components/StatusPill';
 import { EmptyState, ErrorState } from '@/components/States';
-import { TitleBadge } from '@/components/TitleBadge';
 import { artwork } from '@/theme/artwork';
-import { tileWash } from '@/theme/devotional';
+import { GOLD_LINE, tileWash } from '@/theme/devotional';
 import { useTheme } from '@/theme/ThemeProvider';
+import { PhotoViewer, creditFor } from './SevaMedia';
 import { fetchFacets, fetchOrg, myOrgIds, reportOrg, type Facet } from './seva-api';
 import {
   BRIJ_PLACE, CATEGORY_IDS, contactActions, EMPTY_FILTERS, HELP_OPTIONS, locationLine, requirementsAreCurrent,
   activeFilterCount, type ContactAction, type HelpOption, type OrgDetail, type SearchFilters,
 } from './seva-logic';
-import { CATEGORY_ICON, CategoryTag, Check16, Logo, OrgCardView, StatusBadge, useOrgList } from './seva-ui';
+import { CATEGORY_ICON, CategoryTag, Logo, OrgCardView, OutlineButton, SevaHeader, StatusBadge, useOrgList } from './seva-ui';
 
 const path = (p: string, params?: Record<string, string>) => ({ pathname: p, params } as never);
+const cardShadow = { shadowColor: '#30241F', shadowOpacity: 0.06, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 1 } as const;
 
 /* ------------------------------------------------------------------ home */
 
@@ -48,18 +47,18 @@ function Tile({ icon: Icon, title, sub, tone, onPress }: { icon: LucideIcon; tit
     <PressableScale onPress={onPress} accessibilityRole="button" accessibilityLabel={`${title}. ${sub}`} style={styles.tile}>
       <LinearGradient colors={tileWash(tone, colors, isDark, mix)} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
       <Icon size={30} color={colors.primary} strokeWidth={2} />
-      <AppText variant="small" display weight="semibold" color="heading" align="center" numberOfLines={2} maxScale={1.25}>
+      <AppText variant="small" display weight="bold" color="heading" align="center" numberOfLines={2} maxScale={1.2} style={styles.tileTitle}>
         {title}
       </AppText>
-      <AppText variant="caption" color="textSecondary" align="center" numberOfLines={3} maxScale={1.15}>
+      <AppText variant="caption" color="textSecondary" align="center" numberOfLines={3} maxScale={1.1}>
         {sub}
       </AppText>
     </PressableScale>
   );
 }
 
-function Section({ title, onAll, children }: { title: string; onAll?: () => void; children: React.ReactNode }) {
-  const { t } = useTranslation();
+function Section({ title, allLabel, onAll, children }: { title: string; allLabel?: string; onAll?: () => void; children?: React.ReactNode }) {
+  const { colors } = useTheme();
   return (
     <View style={styles.section}>
       <View style={styles.sectionHead}>
@@ -67,10 +66,11 @@ function Section({ title, onAll, children }: { title: string; onAll?: () => void
           {title}
         </AppText>
         {onAll ? (
-          <PressableScale onPress={onAll} accessibilityRole="button" accessibilityLabel={`${t('seva.seeAll')}: ${title}`} style={styles.seeAll}>
-            <AppText variant="small" weight="semibold" color="primary">
-              {t('seva.seeAll')}
+          <PressableScale onPress={onAll} accessibilityRole="button" accessibilityLabel={`${allLabel}: ${title}`} style={styles.seeAll}>
+            <AppText variant="small" weight="medium" color="primary">
+              {allLabel}
             </AppText>
+            <ChevronRight size={16} color={colors.primary} />
           </PressableScale>
         ) : null}
       </View>
@@ -79,20 +79,54 @@ function Section({ title, onAll, children }: { title: string; onAll?: () => void
   );
 }
 
-/** A section of organisations that renders nothing at all unless there is something real to show. */
-function OrgStrip({ title, filters, onAll, limit = 3 }: { title: string; filters: SearchFilters; onAll: () => void; limit?: number }) {
+/** Brij organisations (three rows) and a button to see them all. Nothing renders unless there are real rows; with none in Brij it falls back to organisations across India. */
+function HubOrgs({ go }: { go: (params?: Record<string, string>) => void }) {
+  const { t } = useTranslation();
   const router = useRouter();
-  const list = useOrgList(filters, limit);
-  if (list.loading) return <SkeletonLoader height={110} borderRadius={radius.xl} />;
-  if (list.items.length === 0) return null;
+  const brijFilters = useMemo<SearchFilters>(() => ({ ...EMPTY_FILTERS, ...BRIJ_PLACE }), []);
+  const brij = useOrgList(brijFilters, 3);
+  const useAll = !brij.loading && brij.items.length === 0;
+  const all = useOrgList(EMPTY_FILTERS, 3, useAll);
+  const shown = useAll ? all : brij;
+  if (shown.loading) return <SkeletonLoader height={110} borderRadius={radius.xl} />;
+  if (shown.items.length === 0) return null;
   return (
-    <Section title={title} onAll={onAll}>
-      <View style={styles.stack}>
-        {list.items.map((o) => (
-          <OrgCardView key={o.id} org={o} onOpen={() => router.push(path('/seva/ngo', { id: o.id }))} />
-        ))}
+    <>
+      <Section title={t(useAll ? 'seva.acrossIndia' : 'seva.brijOrgs')} allLabel={t('seva.viewAll')} onAll={() => go(useAll ? {} : { region: 'brij' })}>
+        <View style={styles.stack}>
+          {shown.items.map((o) => (
+            <OrgCardView key={o.id} org={o} onOpen={() => router.push(path('/seva/ngo', { id: o.id }))} />
+          ))}
+        </View>
+      </Section>
+      {!useAll ? <OutlineButton label={t('seva.seeAllIn', { place: BRIJ_PLACE.district })} ring="primary" onPress={() => go({ region: 'brij' })} /> : null}
+    </>
+  );
+}
+
+function CardRow({ icon: Icon, tone, title, sub, onPress, circle = true }: { icon: LucideIcon; tone: 'soft' | 'wash'; title: string; sub: string; onPress: () => void; circle?: boolean }) {
+  const { colors, isDark } = useTheme();
+  return (
+    <PressableScale
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${title}. ${sub}`}
+      style={[styles.cardRow, tone === 'soft' ? { backgroundColor: colors.card, ...cardShadow } : null]}
+    >
+      {tone === 'wash' ? <LinearGradient colors={tileWash('blush', colors, isDark, mix)} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[StyleSheet.absoluteFill, { borderRadius: 18 }]} /> : null}
+      <View style={[circle ? styles.rowCircle : styles.rowCircle, { backgroundColor: tone === 'soft' ? colors.primarySoft : colors.card }]}>
+        <Icon size={tone === 'soft' ? 20 : 22} color={colors.primary} strokeWidth={2} />
       </View>
-    </Section>
+      <View style={styles.flex}>
+        <AppText variant="body" weight={tone === 'soft' ? 'medium' : 'bold'} display={tone === 'wash'} color="heading" numberOfLines={2}>
+          {title}
+        </AppText>
+        <AppText variant="small" color="textSecondary">
+          {sub}
+        </AppText>
+      </View>
+      <ChevronRight size={18} color={colors.text} />
+    </PressableScale>
   );
 }
 
@@ -104,22 +138,10 @@ export function SevaHub() {
   const image = artwork('homeHero');
 
   const go = (params: Record<string, string> = {}) => router.push(path('/seva/ngos', params));
-  const brijFilters = useMemo<SearchFilters>(() => ({ ...EMPTY_FILTERS, ...BRIJ_PLACE }), []);
-  const recentFilters = useMemo<SearchFilters>(() => ({ ...EMPTY_FILTERS, sort: 'recent' }), []);
 
   return (
-    <AppScreen edges={['top', 'bottom']} gap={16} stickyFirst>
-      <View style={styles.titleRow}>
-        <TitleBadge icon={HeartHandshake} />
-        <View style={styles.flex}>
-          <AppText variant="headline" display color="heading" accessibilityRole="header">
-            {t('modules.seva.name')}
-          </AppText>
-          <AppText variant="small" color="textSecondary">
-            {t('seva.subtitle')}
-          </AppText>
-        </View>
-      </View>
+    <AppScreen edges={['top', 'bottom']} gap={14}>
+      <SevaHeader title={t('modules.seva.name')} subtitle={t('seva.subtitle')} />
 
       <View style={styles.banner}>
         <LinearGradient colors={theme.gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
@@ -132,6 +154,14 @@ export function SevaHub() {
         <View style={styles.bannerText}>
           <AppText variant="subtitle" display italic color="onHero" accessibilityRole="header">
             {t('seva.quote')}
+          </AppText>
+          <View style={styles.rule}>
+            <View style={[styles.ruleLine, { backgroundColor: GOLD_LINE }]} />
+            <View style={[styles.ruleDiamond, { backgroundColor: GOLD_LINE }]} />
+            <View style={[styles.ruleLine, { backgroundColor: GOLD_LINE }]} />
+          </View>
+          <AppText variant="small" display color="onHero">
+            {t('seva.quoteSub')}
           </AppText>
         </View>
       </View>
@@ -147,24 +177,25 @@ export function SevaHub() {
           {t('seva.searchPlaceholder')}
         </AppText>
       </PressableScale>
-      <ListRow icon={MapPin} title={t('seva.chooseLocation')} subtitle={t('seva.chooseLocationHint')} onPress={() => go({ filters: '1' })} />
 
-      <View style={styles.grid}>
-        <Tile icon={Building2} title={t('seva.explore')} sub={t('seva.exploreSub')} tone="blush" onPress={() => go()} />
+      <CardRow icon={MapPin} tone="soft" title={t('seva.chooseLocation')} sub={t('seva.chooseLocationHint')} onPress={() => go({ filters: '1' })} />
+
+      <View style={styles.tiles}>
         {HELP_OPTIONS.map((h) => (
           <Tile key={h} icon={HELP_TILE[h].icon} title={t(`seva.help.${h}`)} sub={t(`seva.helpSub.${h}`)} tone={HELP_TILE[h].tone} onPress={() => go({ help: h })} />
         ))}
-        <Tile icon={PlusCircle} title={t('seva.registerTitle')} sub={t('seva.registerSub')} tone="blush" onPress={() => router.push(path('/seva/register'))} />
       </View>
 
-      <Section title={t('seva.categories')}>
+      <Section title={t('seva.categories')} allLabel={t('seva.seeAll')} onAll={() => go()}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.catRow}>
           {CATEGORY_IDS.map((c) => {
             const Icon = CATEGORY_ICON[c] ?? Building2;
             return (
-              <PressableScale key={c} onPress={() => go({ cat: c })} accessibilityRole="button" accessibilityLabel={t(`seva.cat.${c}`)} style={[styles.cat, { backgroundColor: theme.colors.primarySoft }]}>
-                <Icon size={24} color={theme.colors.primary} strokeWidth={1.9} />
-                <AppText variant="caption" weight="medium" align="center" numberOfLines={2} maxScale={1.2}>
+              <PressableScale key={c} onPress={() => go({ cat: c })} accessibilityRole="button" accessibilityLabel={t(`seva.cat.${c}`)} style={styles.cat}>
+                <View style={[styles.catCircle, { backgroundColor: theme.colors.primarySoft }]}>
+                  <Icon size={26} color={theme.colors.primary} strokeWidth={2} />
+                </View>
+                <AppText variant="caption" align="center" numberOfLines={2} maxScale={1.2}>
                   {t(`seva.cat.${c}`)}
                 </AppText>
               </PressableScale>
@@ -173,9 +204,9 @@ export function SevaHub() {
         </ScrollView>
       </Section>
 
-      <OrgStrip title={t('seva.brijOrgs')} filters={brijFilters} onAll={() => go({ region: 'brij' })} />
-      <OrgStrip title={t('seva.recent')} filters={recentFilters} onAll={() => go({ sort: 'recent' })} />
-      <OrgStrip title={t('seva.acrossIndia')} filters={EMPTY_FILTERS} onAll={() => go()} />
+      <HubOrgs go={go} />
+
+      <CardRow icon={Plus} tone="wash" title={t('seva.registerTitle')} sub={t('seva.registerSub')} onPress={() => router.push(path('/seva/register'))} />
 
       <AppText variant="caption" color="textSecondary" align="center">
         {t('seva.directNote')}
@@ -269,11 +300,13 @@ function FilterSheet({ visible, onClose, filters, onChange }: { visible: boolean
   );
 }
 
-function FilterPill({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) {
+
+function FilterPill({ label, on, onPress, icon: Icon }: { label: string; on: boolean; onPress: () => void; icon?: LucideIcon }) {
   const { colors } = useTheme();
   return (
-    <PressableScale onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: on }} style={[styles.pill, { backgroundColor: on ? colors.primary : colors.primarySoft }]}>
-      <AppText variant="small" weight="semibold" color={on ? 'onPrimary' : 'textSecondary'} maxScale={1.3}>
+    <PressableScale onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: on }} style={[styles.pill, { backgroundColor: on ? colors.primary : colors.accentSoft }]}>
+      {Icon ? <Icon size={16} color={on ? colors.onPrimary : colors.text} strokeWidth={2} /> : null}
+      <AppText variant="small" weight="medium" color={on ? 'onPrimary' : 'text'} maxScale={1.3}>
         {label}
       </AppText>
     </PressableScale>
@@ -283,6 +316,7 @@ function FilterPill({ label, on, onPress }: { label: string; on: boolean; onPres
 export function OrgListScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const { colors } = useTheme();
   const params = useLocalSearchParams<{ help?: string; cat?: string; q?: string; region?: string; sort?: string; filters?: string }>();
   const initial = useMemo<SearchFilters>(() => {
     const help = HELP_OPTIONS.find((h) => h === params.help) ?? null;
@@ -294,13 +328,14 @@ export function OrgListScreen() {
   const [sheet, setSheet] = useState(params.filters === '1');
   const list = useOrgList(filters);
 
-  const title = filters.help ? t(`seva.help.${filters.help}`) : t('seva.explore');
   const inBrij = filters.state === BRIJ_PLACE.state && filters.district === BRIJ_PLACE.district;
   const n = activeFilterCount(filters);
+  const place = [filters.state, filters.district, filters.city].filter(Boolean).join(', ');
+  const count = list.done ? t('seva.orgCount', { count: list.items.length }) : t('seva.orgCountMore', { count: list.items.length });
 
   return (
     <AppScreen edges={['top', 'bottom']} gap={12} onRefresh={list.reload} refreshing={list.loading}>
-      <AppHeader title={title} />
+      <SevaHeader title={t('seva.explore')} />
       {filters.help ? (
         <AppText variant="small" color="textSecondary">
           {t(`seva.helpIntro.${filters.help}`)}
@@ -314,18 +349,27 @@ export function OrgListScreen() {
         options={[{ value: 'all', label: t('seva.all') }, ...CATEGORY_IDS.map((c) => ({ value: c as string, label: t(`seva.cat.${c}`) }))]}
       />
       <View style={styles.wrapRow}>
-        <FilterPill label={n > 0 ? `${t('seva.filters')} (${n})` : t('seva.filters')} on={n > 0} onPress={() => setSheet(true)} />
+        <FilterPill icon={SlidersHorizontal} label={n > 0 ? `${t('seva.filters')} (${n})` : t('seva.filters')} on={n > 0} onPress={() => setSheet(true)} />
         <FilterPill
           label={t('seva.brijOnly')}
           on={inBrij}
           onPress={() => setFilters(inBrij ? { ...filters, state: null, district: null, city: null } : { ...filters, ...BRIJ_PLACE, city: null })}
         />
+        {filters.help ? <FilterPill label={t(`seva.help.${filters.help}`)} on onPress={() => setFilters({ ...filters, help: null })} /> : null}
       </View>
+      {!list.loading && !list.error && list.items.length > 0 ? (
+        <View style={styles.countRow}>
+          <MapPin size={14} color={colors.textSecondary} />
+          <AppText variant="small" color="textSecondary" style={styles.flex}>
+            {place ? `${place} · ${count}` : count}
+          </AppText>
+        </View>
+      ) : null}
 
       {list.loading ? (
         <View style={styles.stack}>
-          <SkeletonLoader height={130} borderRadius={radius.xl} />
-          <SkeletonLoader height={130} borderRadius={radius.xl} />
+          <SkeletonLoader height={96} borderRadius={17} />
+          <SkeletonLoader height={96} borderRadius={17} />
         </View>
       ) : list.error ? (
         <ErrorState title={t(list.error === 'unavailable' ? 'seva.unavailable' : 'seva.error')} body={t('seva.errorHint')} onRetry={list.reload} />
@@ -336,7 +380,7 @@ export function OrgListScreen() {
           {list.items.map((o) => (
             <OrgCardView key={o.id} org={o} onOpen={() => router.push(path('/seva/ngo', { id: o.id }))} />
           ))}
-          {!list.done ? <SecondaryButton label={t('seva.showMore')} loading={list.loadingMore} onPress={list.loadMore} /> : null}
+          {!list.done ? <OutlineButton label={t('seva.showMore')} ring="primary" onPress={list.loadMore} /> : null}
         </View>
       )}
       <FilterSheet visible={sheet} onClose={() => setSheet(false)} filters={filters} onChange={setFilters} />
@@ -348,40 +392,53 @@ export function OrgListScreen() {
 
 const ACTION_ICON: Record<ContactAction['kind'], LucideIcon> = { call: Phone, whatsapp: MessageCircle, email: Mail, website: Globe };
 
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
-  const { colors } = useTheme();
+function Heading({ title }: { title: string }) {
   return (
-    <View style={[styles.block, { backgroundColor: colors.card, borderColor: colors.separator }]}>
-      <AppText variant="body" display weight="semibold" color="heading" accessibilityRole="header">
-        {title}
-      </AppText>
-      {children}
-    </View>
-  );
-}
-
-function Fact({ label, value }: { label: string; value: string | null | undefined }) {
-  if (!value) return null;
-  return (
-    <View style={styles.fact}>
-      <AppText variant="caption" color="textSecondary">
-        {label}
-      </AppText>
-      <AppText variant="small" selectable>{value}</AppText>
-    </View>
+    <AppText variant="body" display weight="bold" color="heading" accessibilityRole="header" style={styles.heading}>
+      {title}
+    </AppText>
   );
 }
 
 function Bullets({ items }: { items: readonly string[] }) {
+  const { colors } = useTheme();
   return (
     <View style={styles.bullets}>
       {items.map((x) => (
-        <AppText key={x} variant="small">
-          {`•  ${x}`}
-        </AppText>
+        <View key={x} style={styles.bullet}>
+          <View style={[styles.dot, { backgroundColor: colors.primary }]} />
+          <AppText variant="small" style={styles.flex}>
+            {x}
+          </AppText>
+        </View>
       ))}
     </View>
   );
+}
+
+function InfoRow({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string | null | undefined }) {
+  const { colors } = useTheme();
+  if (!value) return null;
+  return (
+    <View style={[styles.infoRow, { borderTopColor: colors.separator }]}>
+      <View style={[styles.infoIcon, { backgroundColor: colors.primarySoft }]}>
+        <Icon size={17} color={colors.primary} strokeWidth={2} />
+      </View>
+      <View style={styles.flex}>
+        <AppText variant="caption" color="textSecondary">
+          {label}
+        </AppText>
+        <AppText variant="small" selectable style={styles.infoValue}>
+          {value}
+        </AppText>
+      </View>
+    </View>
+  );
+}
+
+function InfoCard({ children, style }: { children: React.ReactNode; style?: StyleProp<ViewStyle> }) {
+  const { colors } = useTheme();
+  return <View style={[styles.infoCard, { backgroundColor: colors.card }, cardShadow, style]}>{children}</View>;
 }
 
 export function OrgProfileScreen() {
@@ -394,6 +451,7 @@ export function OrgProfileScreen() {
   const [mine, setMine] = useState(false);
   const [reporting, setReporting] = useState(false);
   const [reportDone, setReportDone] = useState<'ok' | 'fail' | null>(null);
+  const [viewing, setViewing] = useState<string | null>(null);
 
   const load = useCallback(() => {
     if (!id) return;
@@ -415,10 +473,12 @@ export function OrgProfileScreen() {
     setReportDone(r.ok ? 'ok' : 'fail');
     setReporting(false);
   };
+  const does = org ? [...org.services, ...org.activities.filter((a) => !org.services.includes(a))] : [];
+  const address = org ? [org.address, org.pincode && !org.address?.includes(org.pincode) ? org.pincode : null].filter(Boolean).join(' - ') || null : null;
 
   return (
     <AppScreen edges={['top', 'bottom']} gap={14}>
-      <AppHeader title={t('seva.profile')} />
+      <SevaHeader title={t('seva.profile')} />
       {failed ? (
         <ErrorState title={t('seva.error')} body={t('seva.errorHint')} onRetry={retry} />
       ) : org === undefined && id ? (
@@ -428,30 +488,37 @@ export function OrgProfileScreen() {
       ) : (
         <>
           <View style={styles.identity}>
-            <Logo org={org} size={84} />
-            <AppText variant="title" display color="heading" align="center" accessibilityRole="header">
-              {org.name}
-            </AppText>
-            <View style={styles.tagsCentre}>
-              <StatusBadge status={org.status} />
-              <StatusPill label={t(`seva.type.${org.orgType}`, { defaultValue: t('seva.type.other') })} tone="primary" dot={false} />
-            </View>
-            {locationLine(org) !== '' ? (
-              <AppText variant="small" color="textSecondary" align="center">
-                {locationLine(org)}
+            <Logo org={org} size={72} />
+            <View style={styles.flex}>
+              <AppText variant="title" display color="heading" accessibilityRole="header">
+                {org.name}
               </AppText>
-            ) : null}
+              {locationLine(org) !== '' ? (
+                <View style={styles.identityPlace}>
+                  <MapPin size={14} color={colors.textSecondary} />
+                  <AppText variant="small" color="textSecondary" style={styles.flex}>
+                    {locationLine(org)}
+                  </AppText>
+                </View>
+              ) : null}
+            </View>
+          </View>
+          <View style={styles.tags}>
+            <StatusBadge status={org.status} />
+            {org.categories.map((c, i) => (
+              <CategoryTag key={c} id={c} strong={i === 0} />
+            ))}
           </View>
 
           {actions.length > 0 ? (
-            <View style={styles.stack}>
+            <View style={styles.actionRow}>
               {actions.map((a, i) => {
                 const Icon = ACTION_ICON[a.kind];
-                const label = t(`seva.action.${a.kind}`);
+                const label = t(`seva.actionShort.${a.kind}`);
                 return i === 0 ? (
-                  <PrimaryButton key={a.kind} label={label} icon={<Icon size={20} color={colors.onPrimary} />} onPress={() => open(a)} />
+                  <PrimaryButton key={a.kind} size="sm" label={label} icon={<Icon size={18} color={colors.onPrimary} />} onPress={() => open(a)} style={styles.actionBtn} />
                 ) : (
-                  <SecondaryButton key={a.kind} label={label} icon={<Icon size={20} color={colors.primary} />} onPress={() => open(a)} />
+                  <OutlineButton key={a.kind} label={label} icon={<Icon size={18} color={colors.primary} />} onPress={() => open(a)} style={styles.actionBtn} />
                 );
               })}
             </View>
@@ -461,114 +528,97 @@ export function OrgProfileScreen() {
             </AppText>
           )}
 
-          {org.description ? (
-            <Block title={t('seva.about')}>
-              <AppText>{org.description}</AppText>
-            </Block>
-          ) : null}
-          {org.mission ? (
-            <Block title={t('seva.mission')}>
-              <AppText>{org.mission}</AppText>
-            </Block>
-          ) : null}
-          {org.categories.length > 0 ? (
-            <Block title={t('seva.areasOfWork')}>
-              <View style={styles.tags}>
-                {org.categories.map((c) => (
-                  <CategoryTag key={c} id={c} />
-                ))}
-              </View>
-            </Block>
-          ) : null}
-          {org.services.length > 0 ? (
-            <Block title={t('seva.services')}>
-              <Bullets items={org.services} />
-            </Block>
-          ) : null}
-          {org.activities.length > 0 ? (
-            <Block title={t('seva.activities')}>
-              <Bullets items={org.activities} />
-            </Block>
-          ) : null}
           {org.photos.length > 0 ? (
-            <Block title={t('seva.photos')}>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.photoRow}>
-                {org.photos.map((u) => (
-                  <Image key={u} source={{ uri: u }} contentFit="cover" style={styles.photo} accessibilityLabel={org.name} />
-                ))}
-              </ScrollView>
-              {org.photoCredits.map((c) => (
-                <AppText key={c.url} variant="caption" color="textSecondary" selectable>
-                  {t('seva.photoCredit', { credit: c.credit })}
-                </AppText>
-              ))}
-            </Block>
-          ) : null}
-          {requirementsAreCurrent(org) ? (
-            <Block title={t('seva.requirements')}>
-              <AppText>{org.requirements}</AppText>
+            <View style={styles.gallery}>
+              <Section title={t('seva.media')} allLabel={t('seva.seeAll')} onAll={() => router.push(path('/seva/media', { id: org.id }))}>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.photoRow}>
+                  {org.photos.map((u, i) => (
+                    <PressableScale key={u} onPress={() => setViewing(u)} accessibilityRole="button" accessibilityLabel={t('seva.mediaPhoto', { n: i + 1 })}>
+                      <Image source={{ uri: u }} contentFit="cover" style={[styles.photo, { backgroundColor: colors.accentSoft }]} accessible={false} />
+                    </PressableScale>
+                  ))}
+                </ScrollView>
+              </Section>
               <AppText variant="caption" color="textSecondary">
-                {t('seva.confirmedOn', { date: org.requirementsConfirmedOn })}
+                {t('seva.mediaNote')}
               </AppText>
-            </Block>
+              <PhotoViewer url={viewing} credit={viewing ? creditFor(org, viewing) : null} name={org.name} onClose={() => setViewing(null)} />
+            </View>
+          ) : null}
+
+          {org.description || org.mission ? (
+            <>
+              <Heading title={t('seva.about')} />
+              {org.description ? <AppText>{org.description}</AppText> : null}
+              {org.mission ? <AppText>{org.mission}</AppText> : null}
+            </>
+          ) : null}
+          {does.length > 0 ? (
+            <>
+              <Heading title={t('seva.whatTheyDo')} />
+              <Bullets items={does} />
+            </>
           ) : null}
           {org.helpOptions.length > 0 || org.helpNote ? (
-            <Block title={t('seva.howToHelp')}>
+            <>
+              <Heading title={t('seva.waysToHelp')} />
               {org.helpOptions.length > 0 ? (
                 <View style={styles.tags}>
                   {org.helpOptions.map((h) => (
                     <View key={h} style={[styles.helpTag, { backgroundColor: colors.primarySoft }]}>
-                      <Check16 on />
-                      <AppText variant="small" weight="semibold" color="primary">
-                        {t(`seva.help.${h}`)}
+                      <AppText variant="caption" weight="medium" color="primary" maxScale={1.3}>
+                        {t(`seva.helpChip.${h}`)}
                       </AppText>
                     </View>
                   ))}
                 </View>
               ) : null}
-              {org.helpNote ? <AppText>{org.helpNote}</AppText> : null}
+              {org.helpNote ? <AppText variant="small">{org.helpNote}</AppText> : null}
+              <AppText variant="small">{t('seva.contactDirectly')}</AppText>
+            </>
+          ) : null}
+          {requirementsAreCurrent(org) ? (
+            <>
+              <Heading title={t('seva.requirements')} />
+              <AppText>{org.requirements}</AppText>
               <AppText variant="caption" color="textSecondary">
-                {t('seva.contactDirectly')}
+                {t('seva.confirmedOn', { date: org.requirementsConfirmedOn })}
               </AppText>
-            </Block>
+            </>
           ) : null}
 
-          {org.address || org.hours || org.pincode ? (
-            <Block title={t('seva.addressAndHours')}>
-              <Fact label={t('seva.address')} value={[org.address, org.pincode && !org.address?.includes(org.pincode) ? org.pincode : null].filter(Boolean).join(' - ') || null} />
-              <Fact label={t('seva.hours')} value={org.hours} />
-            </Block>
-          ) : null}
-          {org.phone || org.whatsapp || org.email || org.website || Object.keys(org.social).length > 0 ? (
-            <Block title={t('seva.contact')}>
-              <Fact label={t('seva.phone')} value={org.phone} />
-              <Fact label={t('seva.whatsapp')} value={org.whatsapp} />
-              <Fact label={t('seva.email')} value={org.email} />
-              <Fact label={t('seva.website')} value={org.website} />
-              {Object.entries(org.social).map(([k, v]) => (
-                <Fact key={k} label={k} value={v} />
-              ))}
-            </Block>
+          {address || org.hours || org.phone || org.whatsapp || org.email || org.website || Object.keys(org.social).length > 0 ? (
+            <>
+              <Heading title={t('seva.contactAndAddress')} />
+              <InfoCard>
+                <InfoRow icon={MapPin} label={t('seva.address')} value={address} />
+                <InfoRow icon={Phone} label={t('seva.phone')} value={org.phone} />
+                <InfoRow icon={MessageCircle} label={t('seva.whatsapp')} value={org.whatsapp} />
+                <InfoRow icon={Mail} label={t('seva.email')} value={org.email} />
+                <InfoRow icon={Globe} label={t('seva.website')} value={org.website} />
+                <InfoRow icon={Search} label={t('seva.hours')} value={org.hours} />
+                {Object.entries(org.social).map(([k, v]) => (
+                  <InfoRow key={k} icon={Globe} label={k} value={v} />
+                ))}
+              </InfoCard>
+            </>
           ) : null}
           {org.regNumber || org.regAuthority || org.darpanId || org.certifications.length > 0 || org.foundedYear ? (
-            <Block title={t('seva.registration')}>
-              <Fact label={t('seva.regNumber')} value={org.regNumber} />
-              <Fact label={t('seva.regAuthority')} value={org.regAuthority} />
-              <Fact label={t('seva.darpan')} value={org.darpanId} />
-              <Fact label={t('seva.founded')} value={org.foundedYear ? String(org.foundedYear) : null} />
+            <>
+              <Heading title={t('seva.registration')} />
+              <InfoCard>
+                <InfoRow icon={Building2} label={t('seva.regNumber')} value={org.regNumber} />
+                <InfoRow icon={Building2} label={t('seva.regAuthority')} value={org.regAuthority} />
+                <InfoRow icon={Building2} label={t('seva.darpan')} value={org.darpanId} />
+                <InfoRow icon={Building2} label={t('seva.founded')} value={org.foundedYear ? String(org.foundedYear) : null} />
+              </InfoCard>
               {org.certifications.length > 0 ? <Bullets items={org.certifications} /> : null}
-            </Block>
+            </>
           ) : null}
 
-          <View style={[styles.block, { backgroundColor: colors.primarySoft, borderColor: 'transparent' }]}>
-            <View style={styles.rowCentre}>
-              <ShieldCheck size={18} color={colors.primary} />
-              <AppText variant="small" weight="semibold" color="primary">
-                {t(`seva.statusTitle.${org.status}`)}
-              </AppText>
-            </View>
+          <View style={[styles.note, { backgroundColor: colors.accentSoft }]}>
             <AppText variant="small" color="textSecondary">
-              {t(`seva.statusBody.${org.status}`)}
+              {org.webChecked ? t('seva.webChecked', { date: org.webChecked }) : t(`seva.statusBody.${org.status}`)}
             </AppText>
             {org.sources.length > 0 ? (
               <AppText variant="caption" color="textSecondary">
@@ -581,33 +631,26 @@ export function OrgProfileScreen() {
                 {t('seva.logoCredit', { credit: org.logoCredit })}
               </AppText>
             ) : null}
-            {org.webChecked ? (
-              <AppText variant="caption" color="textSecondary">
-                {t('seva.webChecked', { date: org.webChecked })}
-              </AppText>
-            ) : null}
             {org.lastChecked ? (
               <AppText variant="caption" color="textSecondary">
                 {t('seva.lastChecked', { date: org.lastChecked })}
               </AppText>
             ) : null}
-            <AppText variant="caption" color="textSecondary">
-              {t('seva.directNote')}
-            </AppText>
           </View>
 
-          {mine ? (
-            <PrimaryButton label={t('seva.manage')} icon={<Settings2 size={18} color={colors.onPrimary} />} onPress={() => router.push(path('/seva/manage', { id: org.id }))} />
-          ) : (
-            <SecondaryButton label={t('seva.claim')} onPress={() => router.push(path('/seva/register', { claim: org.id }))} />
-          )}
+          <View style={styles.actionRow}>
+            {mine ? (
+              <PrimaryButton size="sm" label={t('seva.manage')} icon={<Settings2 size={16} color={colors.onPrimary} />} onPress={() => router.push(path('/seva/manage', { id: org.id }))} style={styles.actionBtn} />
+            ) : (
+              <OutlineButton label={t('seva.claim')} height={44} onPress={() => router.push(path('/seva/register', { claim: org.id }))} style={styles.actionBtn} />
+            )}
+            <OutlineButton label={t('seva.reportShort')} tone="muted" height={44} icon={<Flag size={16} color={colors.textSecondary} />} onPress={() => setReporting(true)} style={styles.actionBtn} />
+          </View>
           {reportDone ? (
             <AppText variant="small" color={reportDone === 'ok' ? 'success' : 'error'}>
               {t(reportDone === 'ok' ? 'seva.reportThanks' : 'seva.reportFailed')}
             </AppText>
-          ) : (
-            <GhostButton label={t('seva.report')} icon={<Flag size={16} color={colors.textSecondary} />} onPress={() => setReporting(true)} />
-          )}
+          ) : null}
           <BottomSheet visible={reporting} onClose={() => setReporting(false)} title={t('seva.report')}>
             <View style={styles.stack}>
               {(['wrong_contact', 'wrong_location', 'not_genuine', 'closed', 'duplicate', 'other'] as const).map((r) => (
@@ -623,30 +666,45 @@ export function OrgProfileScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  banner: { minHeight: 130, borderRadius: 20, overflow: 'hidden', justifyContent: 'center' },
-  bannerText: { paddingHorizontal: 20, paddingVertical: 16, maxWidth: '70%' },
-  fakeSearch: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 52, paddingHorizontal: spacing.lg, borderRadius: radius.pill, borderWidth: 1 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  tile: { overflow: 'hidden', width: '48.5%', minHeight: 132, alignItems: 'center', justifyContent: 'center', gap: 4, padding: spacing.sm, borderRadius: 18 },
-  section: { gap: spacing.sm },
+  banner: { height: 150, borderRadius: 20, overflow: 'hidden', justifyContent: 'center' },
+  bannerText: { paddingHorizontal: 20, maxWidth: '64%' },
+  rule: { flexDirection: 'row', alignItems: 'center', gap: 4, width: 130, marginVertical: 7 },
+  ruleLine: { flex: 1, height: 1 },
+  ruleDiamond: { width: 6, height: 6, transform: [{ rotate: '45deg' }] },
+  fakeSearch: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 50, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1 },
+  cardRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60, paddingVertical: 8, paddingHorizontal: 14, borderRadius: 17 },
+  rowCircle: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  tiles: { flexDirection: 'row', gap: 8 },
+  tile: { overflow: 'hidden', flex: 1, alignItems: 'center', gap: 4, paddingTop: 14, paddingBottom: 12, paddingHorizontal: 4, borderRadius: 18 },
+  tileTitle: { marginTop: 2 },
+  section: { gap: 10 },
   sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  seeAll: { minHeight: 40, justifyContent: 'center', paddingHorizontal: 4 },
+  seeAll: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 40, paddingHorizontal: 4 },
   stack: { gap: spacing.sm },
-  catRow: { gap: spacing.sm, paddingRight: spacing.lg },
-  cat: { width: 92, minHeight: 88, borderRadius: 16, alignItems: 'center', justifyContent: 'center', gap: 6, padding: 6 },
+  catRow: { gap: 10, paddingRight: spacing.lg },
+  cat: { width: 76, alignItems: 'center', gap: 6 },
+  catCircle: { width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center' },
   wrapRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  pill: { minHeight: 44, paddingHorizontal: spacing.lg, borderRadius: radius.pill, justifyContent: 'center' },
+  countRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, paddingHorizontal: 14, borderRadius: radius.pill },
   sheetActions: { flexDirection: 'row', gap: spacing.sm, justifyContent: 'flex-end', marginTop: spacing.sm },
   facetScroll: { maxHeight: 360 },
-  identity: { alignItems: 'center', gap: spacing.sm },
-  tagsCentre: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, justifyContent: 'center' },
-  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
-  helpTag: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 32, paddingHorizontal: 12, borderRadius: radius.pill },
-  block: { borderRadius: radius.xl, padding: spacing.lg, gap: spacing.sm, borderWidth: StyleSheet.hairlineWidth },
-  fact: { gap: 1 },
-  bullets: { gap: 4 },
-  photoRow: { gap: spacing.sm },
-  photo: { width: 220, height: 150, borderRadius: radius.lg },
-  rowCentre: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  identity: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  identityPlace: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 5 },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center' },
+  actionRow: { flexDirection: 'row', gap: 8 },
+  actionBtn: { flex: 1 },
+  gallery: { gap: 10 },
+  photoRow: { gap: 10, paddingBottom: 2 },
+  photo: { width: 236, height: 160, borderRadius: 16 },
+  heading: { marginTop: 6, fontSize: 18 },
+  bullets: { gap: 9 },
+  bullet: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  dot: { width: 7, height: 7, borderRadius: 4 },
+  helpTag: { minHeight: 26, paddingHorizontal: 10, borderRadius: radius.pill, justifyContent: 'center' },
+  infoCard: { borderRadius: 17, paddingHorizontal: 14, paddingVertical: 2 },
+  infoRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 12, borderTopWidth: StyleSheet.hairlineWidth },
+  infoIcon: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
+  infoValue: { marginTop: 1 },
+  note: { borderRadius: 14, paddingVertical: 12, paddingHorizontal: 14, gap: 4 },
 });
