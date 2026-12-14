@@ -1,4 +1,5 @@
 import { useLocalSearchParams } from 'expo-router';
+import { Pause, Play } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -8,20 +9,12 @@ import { AppText } from '@/components/AppText';
 import { PressableScale } from '@/components/PressableScale';
 import { StatusPill } from '@/components/StatusPill';
 import { EmptyState } from '@/components/States';
-import { BhajanPlayer } from '@/features/bhajan/bhajan-ui';
 import { RoundBack } from '@/features/presence/town-ui';
 import { useTheme } from '@/theme/ThemeProvider';
-import { audioUrl, cachedCatalogue, fetchCatalogue, fetchDetail } from './bhakti-api';
-import { audioKind, formatDuration, localized, type AudioVariant, type Composition, type CompositionDetail } from './bhakti-logic';
-
-function useVariantLabel() {
-  const { t } = useTranslation();
-  return (a: AudioVariant) => {
-    const kind = { voice: t('bhakti.voiceOnly'), music: t('bhakti.withMusic'), single: t('bhakti.single'), continuous: t('bhakti.continuous'), original: t('bhakti.original') }[audioKind(a.variant)];
-    const voice = { male: t('bhakti.male'), female: t('bhakti.female'), human: t('bhakti.human'), mixed: t('bhakti.mixed') }[a.voiceType];
-    return a.voiceType === 'human' && audioKind(a.variant) === 'original' ? kind : `${voice} · ${kind}`;
-  };
-}
+import { cachedCatalogue, fetchCatalogue, fetchDetail } from './bhakti-api';
+import { MiniPlayer, MINI_PLAYER_SPACE, tracksOf, useVariantLabel } from './BhaktiPlayerUI';
+import { useBhaktiPlayer, type Track } from './bhakti-player';
+import { formatDuration, localized, type Composition, type CompositionDetail } from './bhakti-logic';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -34,40 +27,43 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 function AudioBlock({ comp }: { comp: Composition }) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, language } = useTheme();
   const label = useVariantLabel();
-  const [sel, setSel] = useState<AudioVariant | undefined>(comp.audio[0]);
-  const [res, setRes] = useState<{ id: string; url: string | null } | null>(null);
-  useEffect(() => {
-    let live = true;
-    if (sel) void audioUrl(sel).then((u) => live && setRes({ id: sel.id, url: u }));
-    return () => {
-      live = false;
-    };
-  }, [sel]);
-  const url: string | null | 'loading' = sel && res?.id === sel.id ? res.url : 'loading';
-
-  if (comp.audio.length === 0) return <AppText color="textSecondary">{t('bhakti.noAudio')}</AppText>;
+  const player = useBhaktiPlayer();
+  const tracks = tracksOf(comp, language, cachedCatalogue()?.deities, label);
+  if (tracks.length === 0) return <AppText color="textSecondary">{t('bhakti.noAudio')}</AppText>;
+  const group = (title: string, list: Track[]) =>
+    list.length === 0 ? null : (
+      <View style={styles.gap}>
+        <AppText variant="small" weight="semibold" color="textSecondary" accessibilityRole="header">{title}</AppText>
+        {list.map((tr) => {
+          const i = tracks.indexOf(tr);
+          const on = player.queue[player.index]?.id === tr.id;
+          return (
+            <PressableScale key={tr.id} onPress={() => (on ? player.toggle() : player.playQueue(tracks, i))} accessibilityRole="button" accessibilityState={{ selected: on }}
+              accessibilityLabel={`${tr.subtitle}: ${on && player.playing ? t('bhajan.playing') : t('bhajan.play')}`}
+              style={[styles.variant, { backgroundColor: on ? colors.primarySoft : colors.card, borderColor: on ? colors.primary : colors.separator }]}>
+              <View style={[styles.disc, { backgroundColor: colors.primary }]}>
+                {on && player.playing ? <Pause size={18} color={colors.onPrimary} fill={colors.onPrimary} /> : <Play size={18} color={colors.onPrimary} fill={colors.onPrimary} />}
+              </View>
+              <View style={styles.grow}>
+                <AppText weight="semibold" numberOfLines={1}>{label(tr.variant)}</AppText>
+                <AppText variant="caption" color="textSecondary">{formatDuration(tr.variant.durationMs)}</AppText>
+              </View>
+              {tr.variant.status !== 'published' ? <StatusPill label={t('bhakti.draft')} tone="warning" /> : null}
+            </PressableScale>
+          );
+        })}
+      </View>
+    );
+  const real = tracks.filter((x) => x.real);
+  const synth = tracks.filter((x) => !x.real);
   return (
     <View style={styles.gap}>
-      {comp.audio.map((a) => {
-        const on = sel?.id === a.id;
-        return (
-          <PressableScale key={a.id} onPress={() => setSel(a)} accessibilityRole="button" accessibilityState={{ selected: on }}
-            style={[styles.variant, { backgroundColor: on ? colors.primarySoft : colors.card, borderColor: on ? colors.primary : colors.separator }]}>
-            <View style={styles.grow}>
-              <AppText weight="semibold">{label(a)}</AppText>
-              <AppText variant="caption" color="textSecondary">{formatDuration(a.durationMs)}</AppText>
-            </View>
-            {a.status !== 'published' ? <StatusPill label={t('bhakti.draft')} tone="warning" /> : null}
-          </PressableScale>
-        );
-      })}
-      {sel && url === 'loading' ? <AppText variant="small" color="textSecondary">{t('bhakti.audioLoading')}</AppText> : null}
-      {sel && url === null ? <AppText variant="small" color="error">{t('bhakti.audioLoadFailed')}</AppText> : null}
-      {sel && typeof url === 'string' ? <BhajanPlayer key={sel.id} uri={url} label={label(sel)} /> : null}
-      {sel?.sourceKind === 'ai_generated' ? <AppText variant="caption" color="textSecondary">{t('bhakti.synthetic')}</AppText> : null}
-      {sel?.attribution ? <AppText variant="caption" color="textSecondary">{sel.attribution}</AppText> : null}
+      {group(t('bhakti.realRecordings'), real)}
+      {group(t('bhakti.computerVoices'), synth)}
+      {synth.length > 0 ? <AppText variant="caption" color="textSecondary">{t('bhakti.synthetic')}</AppText> : null}
+      {real.map((x) => x.variant.attribution).filter((v, i, a) => v && a.indexOf(v) === i).map((v) => <AppText key={v} variant="caption" color="textSecondary">{v}</AppText>)}
     </View>
   );
 }
@@ -102,7 +98,8 @@ export function BhaktiDetailScreen() {
   const description = localized(detail?.description, language);
   const meaning = localized(detail?.meaning, language);
   return (
-    <AppScreen gap={spacing.lg}>
+    <View style={styles.fill}>
+    <AppScreen gap={spacing.lg} contentStyle={{ paddingBottom: MINI_PLAYER_SPACE + spacing.lg }}>
       <View style={styles.head}>
         <RoundBack />
         <View style={styles.grow}>
@@ -128,12 +125,16 @@ export function BhaktiDetailScreen() {
       {comp.artworkPath && detail?.artworkCredit ? <AppText variant="caption" color="textSecondary">{detail.artworkCredit}</AppText> : null}
       {detail?.traditionalSource ? <Section title={t('bhakti.source')}><AppText variant="small" color="textSecondary">{detail.traditionalSource}</AppText></Section> : null}
     </AppScreen>
+    <MiniPlayer />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   grow: { flex: 1 },
+  fill: { flex: 1 },
+  disc: { width: 36, height: 36, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   meta: { flexDirection: 'row', gap: spacing.xs, flexWrap: 'wrap', marginTop: spacing.xs },
   section: { gap: spacing.sm },
   gap: { gap: spacing.sm },

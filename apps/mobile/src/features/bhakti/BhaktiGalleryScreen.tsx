@@ -1,5 +1,5 @@
 import { useRouter, type Href } from 'expo-router';
-import { Library } from 'lucide-react-native';
+import { Library, Play } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { Image, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +14,8 @@ import { BrijLoader } from '@/components/BrijLoader';
 import { RoundBack } from '@/features/presence/town-ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { artworkUrl, fetchCatalogue, type Catalogue } from './bhakti-api';
+import { MiniPlayer, MINI_PLAYER_SPACE, tracksOf, useVariantLabel } from './BhaktiPlayerUI';
+import { useBhaktiPlayer } from './bhakti-player';
 import { countBy, filterCompositions, formatDuration, localized, type Composition, type LabelledOption } from './bhakti-logic';
 
 type State = { status: 'loading' } | { status: 'error'; reason: 'unavailable' | 'network' } | { status: 'ready'; data: Catalogue };
@@ -46,8 +48,10 @@ function FilterChips({ options, counts, value, onChange, allLabel, lang, accessi
   );
 }
 
-function Row({ c, cat, deity, lang }: { c: Composition; cat: string; deity: string; lang: string }) {
+function Row({ c, cat, deity, lang, deities }: { c: Composition; cat: string; deity: string; lang: string; deities: LabelledOption[] }) {
   const { t } = useTranslation();
+  const variantLabel = useVariantLabel();
+  const player = useBhaktiPlayer();
   const { colors } = useTheme();
   const router = useRouter();
   const art = artworkUrl(c.artworkPath);
@@ -74,6 +78,11 @@ function Row({ c, cat, deity, lang }: { c: Composition; cat: string; deity: stri
           <AppText variant="caption" color="textSecondary">{t('bhakti.noAudio')}</AppText>
         )}
       </View>
+      {first ? (
+        <PressableScale onPress={() => player.playQueue(tracksOf(c, lang, deities, variantLabel), 0)} feedback accessibilityRole="button" accessibilityLabel={`${title}: ${t('bhajan.play')}`} style={[styles.rowPlay, { backgroundColor: colors.primary }]}>
+          <Play size={20} color={colors.onPrimary} fill={colors.onPrimary} />
+        </PressableScale>
+      ) : null}
     </PressableScale>
   );
 }
@@ -87,6 +96,9 @@ export function BhaktiGalleryScreen() {
   const [category, setCategory] = useState('all');
   const [deity, setDeity] = useState('all');
 
+  const { colors } = useTheme();
+  const variantLabel = useVariantLabel();
+  const player = useBhaktiPlayer();
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let live = true;
@@ -107,10 +119,15 @@ export function BhaktiGalleryScreen() {
   // each filter's counts ignore its own dimension so a chip never shows 0 because of itself
   const catCounts = useMemo(() => (data ? countBy(filterCompositions(data.compositions, { query, category: 'all', deity }), 'category') : {}), [data, query, deity]);
   const deityCounts = useMemo(() => (data ? countBy(filterCompositions(data.compositions, { query, category, deity: 'all' }), 'deity') : {}), [data, query, category]);
+  const playAll = useMemo(
+    () => (data ? shown.flatMap((c) => tracksOf(c, language, data.deities, variantLabel)).filter((x) => x.real) : []),
+    [data, shown, language, variantLabel],
+  );
   const label = (opts: LabelledOption[] | undefined, id: string) => localized(opts?.find((o) => o.id === id)?.label, language) ?? '';
 
   return (
-    <AppScreen gap={spacing.md}>
+    <View style={styles.fill}>
+    <AppScreen gap={spacing.md} contentStyle={{ paddingBottom: MINI_PLAYER_SPACE + spacing.lg }}>
       <View style={styles.head}>
         <RoundBack />
         <View style={styles.grow}>
@@ -133,21 +150,35 @@ export function BhaktiGalleryScreen() {
           <FormInput label={t('bhakti.searchLabel')} placeholder={t('bhakti.search')} value={query} onChangeText={setQuery} />
           <FilterChips options={data.categories} counts={catCounts} value={category} onChange={setCategory} allLabel={`${t('bhakti.category')}: ${t('bhakti.all')}`} lang={language} accessibilityLabel={t('bhakti.category')} />
           <FilterChips options={data.deities} counts={deityCounts} value={deity} onChange={setDeity} allLabel={`${t('bhakti.deity')}: ${t('bhakti.all')}`} lang={language} accessibilityLabel={t('bhakti.deity')} />
-          <AppText variant="caption" color="textSecondary">{t('bhakti.count', { n: shown.length })}</AppText>
+          <View style={styles.countRow}>
+            <AppText variant="caption" color="textSecondary" style={styles.grow}>{t('bhakti.count', { n: shown.length })}</AppText>
+            {playAll.length > 0 ? (
+              <PressableScale onPress={() => player.playQueue(playAll, 0)} accessibilityRole="button" style={[styles.playAll, { backgroundColor: colors.primary }]}>
+                <Play size={16} color={colors.onPrimary} fill={colors.onPrimary} />
+                <AppText variant="small" weight="semibold" style={{ color: colors.onPrimary }}>{t('bhakti.playRealAll')}</AppText>
+              </PressableScale>
+            ) : null}
+          </View>
           {shown.length === 0 ? (
             <EmptyState icon={Library} title={t('bhakti.emptyTitle')} body={t('bhakti.emptyBody')} />
           ) : (
-            shown.map((c) => <Row key={c.id} c={c} cat={label(data.categories, c.category)} deity={label(data.deities, c.deity)} lang={language} />)
+            shown.map((c) => <Row key={c.id} c={c} cat={label(data.categories, c.category)} deity={label(data.deities, c.deity)} lang={language} deities={data.deities} />)
           )}
         </>
       ) : null}
     </AppScreen>
+    <MiniPlayer />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   grow: { flex: 1 },
+  fill: { flex: 1 },
+  rowPlay: { width: 44, height: 44, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
+  countRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  playAll: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, paddingHorizontal: spacing.md, minHeight: 40, borderRadius: radius.pill },
   chips: { gap: spacing.xs, paddingVertical: spacing.xs },
   chip: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radius.pill, minHeight: 40, justifyContent: 'center' },
   row: { flexDirection: 'row', gap: spacing.md, padding: spacing.md, borderRadius: radius.lg, alignItems: 'center' },
