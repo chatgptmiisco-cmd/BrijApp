@@ -35,7 +35,15 @@ export function tracksOf(c: Composition, lang: string, deities: LabelledOption[]
   const title = localized(c.title, lang) ?? c.id;
   const art = artworkUrl(c.artworkPath);
   const list = [...c.audio.filter(isReal), ...c.audio.filter((a) => !isReal(a))];
-  return list.map((v) => ({ id: v.id, compositionId: c.id, title, subtitle: [deity, variantLabel(v)].filter(Boolean).join(' · '), artworkUri: art, variant: v, real: isReal(v) }));
+  // Two voice engines can give the same "Male · Voice only"; name the engine only when the label would otherwise repeat.
+  const engineName = (v: AudioVariant) => (/kokoro/i.test(v.engine ?? '') ? 'Voice B' : /indic/i.test(v.engine ?? '') ? 'Voice A' : '');
+  const count = new Map<string, number>();
+  for (const v of list) count.set(variantLabel(v), (count.get(variantLabel(v)) ?? 0) + 1);
+  return list.map((v) => {
+    const base = variantLabel(v);
+    const name = (count.get(base) ?? 0) > 1 ? engineName(v) : '';
+    return { id: v.id, compositionId: c.id, title, subtitle: [deity, base, name].filter(Boolean).join(' · '), artworkUri: art, variant: v, real: isReal(v) };
+  });
 }
 
 function Art({ uri, size, letter }: { uri: string | null; size: number; letter: string }) {
