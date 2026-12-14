@@ -23,7 +23,11 @@ export interface TrackRow {
   audio: AudioVariant;
   comp: { id: string; title: Record<string, string>; deity: string; artworkPath: string | null };
 }
-export interface PageFilters { query: string; category: string; deity: string }
+/**
+ * What a page of the library asks for. `voice` limits recordings to computer voices or human recordings, `sort: 'title'` orders prayers
+ * A to Z by their title in `lang`, and `composition` limits recordings to one prayer.
+ */
+export interface PageFilters { query: string; voice?: 'ai' | 'human'; sort?: 'priority' | 'title'; lang?: string; composition?: string }
 export type Result<T> = { ok: true; data: T } | { ok: false; reason: 'unavailable' | 'network' };
 
 let draftClient: SupabaseClient | undefined;
@@ -96,11 +100,11 @@ export async function fetchPrayersPage(f: PageFilters, offset: number): Promise<
   if (!db) return { ok: false, reason: 'unavailable' };
   try {
     let q = db.from('bhakti_compositions').select(compFields, { count: 'exact' });
-    if (f.category !== 'all') q = q.eq('category', f.category);
-    if (f.deity !== 'all') q = q.eq('deity', f.deity);
     const or = searchClause(f.query);
     if (or) q = q.or(or);
-    const { data, error, count } = await q.order('sort_priority').order('id').range(offset, offset + PAGE_SIZE - 1);
+    const lang = ['en', 'hi', 'gu', 'hinglish'].includes(f.lang ?? '') ? f.lang : 'en';
+    const ordered = f.sort === 'title' ? q.order(`title->>${lang}`) : q.order('sort_priority');
+    const { data, error, count } = await ordered.order('id').range(offset, offset + PAGE_SIZE - 1);
     if (error) return { ok: false, reason: 'network' };
     return { ok: true, data: { items: (data ?? []).map((r) => mapComposition(r, [])), total: count ?? offset + (data?.length ?? 0) } };
   } catch {
@@ -108,7 +112,7 @@ export async function fetchPrayersPage(f: PageFilters, offset: number): Promise<
   }
 }
 
-/** One page of recordings, computer-generated voices first and then human recordings, each with the facts of its prayer. */
+/** One page of recordings (computer voices before human ones when both are asked for), each with the facts of its prayer. */
 export async function fetchTracksPage(f: PageFilters, offset: number): Promise<Result<Page<TrackRow>>> {
   const db = bhaktiClient();
   if (!db) return { ok: false, reason: 'unavailable' };
@@ -117,8 +121,9 @@ export async function fetchTracksPage(f: PageFilters, offset: number): Promise<R
     let q = db
       .from('bhakti_audio_variants')
       .select(`${cols},bhakti_compositions!inner(id,title,deity,category,artwork_path,sort_priority)`, { count: 'exact' });
-    if (f.category !== 'all') q = q.eq('bhakti_compositions.category', f.category);
-    if (f.deity !== 'all') q = q.eq('bhakti_compositions.deity', f.deity);
+    if (f.voice === 'ai') q = q.eq('source_kind', 'ai_generated');
+    if (f.voice === 'human') q = q.neq('source_kind', 'ai_generated');
+    if (f.composition) q = q.eq('composition_id', f.composition);
     const or = searchClause(f.query);
     if (or) q = q.or(or, { referencedTable: 'bhakti_compositions' });
     const { data, error, count } = await q

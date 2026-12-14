@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  audioKind, countBy, filterCompositions, formatDuration, localized, mapAudio, mapComposition, mapDetail, sortAudio, sortCompositions,
+  audioKind, countBy, filterCompositions, formatDuration, letterOf, localized, mapAudio, mapComposition, mapDetail, sortAudio, sortCompositions,
   type AudioVariant, type Composition,
 } from './bhakti-logic.ts';
 
@@ -69,4 +69,12 @@ test('search finds a composition by a merged-duplicate alias title', () => {
   const c = { ...comp('lingashtakam', { en: 'Lingashtakam' }), aliases: ['Brahma Murari Surarchita Lingam'] };
   assert.equal(filterCompositions([c], { query: 'brahma murari', category: 'all', deity: 'all' }).length, 1);
   assert.equal(filterCompositions([c], { query: 'hanuman', category: 'all', deity: 'all' }).length, 0);
+});
+
+test('letterOf files a prayer under the first letter of its title in the reader language', () => {
+  const c = { title: { en: 'ganesh aarti', hi: 'गणेश आरती' } };
+  assert.equal(letterOf(c, 'en'), 'G');
+  assert.equal(letterOf(c, 'hi'), 'ग');
+  assert.equal(letterOf(c, 'gu'), '#');
+  assert.equal(letterOf({ title: { en: '  hanuman chalisa' } }, 'en'), 'H');
 });

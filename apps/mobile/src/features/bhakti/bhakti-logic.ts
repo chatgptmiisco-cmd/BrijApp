@@ -155,3 +155,9 @@ export function mapDetail(r: Record<string, unknown> | null): CompositionDetail 
     artworkCredit: ((r?.bhakti_deities as { artwork_credit?: { attribution?: string } | null } | null)?.artwork_credit?.attribution) ?? null,
   };
 }
+
+/** The letter a prayer is filed under in the A to Z list: the first letter of its title in the reader's language ('#' if it has none). */
+export function letterOf(c: Pick<Composition, 'title'>, lang: string): string {
+  const title = c.title[lang]?.trim();
+  return title ? title.charAt(0).toUpperCase() : '#';
+}

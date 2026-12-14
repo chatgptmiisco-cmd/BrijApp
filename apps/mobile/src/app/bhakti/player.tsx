@@ -1,3 +1,3 @@
-import { NowPlayingScreen } from '@/features/bhakti/BhaktiPlayerUI';
+import { NowPlayingScreen } from '@/features/bhakti/BhaktiNowPlaying';
 
 export default NowPlayingScreen;
