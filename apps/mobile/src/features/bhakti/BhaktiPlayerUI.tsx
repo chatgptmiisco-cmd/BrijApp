@@ -1,16 +1,16 @@
 import { useRouter, type Href } from 'expo-router';
 import { ChevronDown, Pause, Play, Repeat, Repeat1, Shuffle, SkipBack, SkipForward, X } from 'lucide-react-native';
 import { useState } from 'react';
-import { Image, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { FlatList, Image, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { radius, spacing } from '@mera-braj/design-tokens';
+import { radius, screenPadding, spacing } from '@mera-braj/design-tokens';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { PressableScale } from '@/components/PressableScale';
 import { useTheme } from '@/theme/ThemeProvider';
-import { artworkUrl } from './bhakti-api';
-import { audioKind, formatDuration, localized, type AudioVariant, type Composition, type LabelledOption } from './bhakti-logic';
+import { artworkUrl, PAGE_SIZE, type TrackRow } from './bhakti-api';
+import { audioKind, formatDuration, localized, type AudioVariant, type LabelledOption } from './bhakti-logic';
 import { useBhaktiPlayer, type Track } from './bhakti-player';
 
 const playerRoute = { pathname: '/bhakti/player' } as unknown as Href;
@@ -29,21 +29,18 @@ export function useVariantLabel() {
   };
 }
 
-/** Tracks of one composition, real recordings first. */
-export function tracksOf(c: Composition, lang: string, deities: LabelledOption[] | undefined, variantLabel: (a: AudioVariant) => string): Track[] {
-  const deity = localized(deities?.find((d) => d.id === c.deity)?.label, lang) ?? '';
-  const title = localized(c.title, lang) ?? c.id;
-  const art = artworkUrl(c.artworkPath);
-  const list = [...c.audio.filter(isReal), ...c.audio.filter((a) => !isReal(a))];
-  // Two voice engines can give the same "Male · Voice only"; name the engine only when the label would otherwise repeat.
-  const engineName = (v: AudioVariant) => (/kokoro/i.test(v.engine ?? '') ? 'Voice B' : /indic/i.test(v.engine ?? '') ? 'Voice A' : '');
-  const count = new Map<string, number>();
-  for (const v of list) count.set(variantLabel(v), (count.get(variantLabel(v)) ?? 0) + 1);
-  return list.map((v) => {
-    const base = variantLabel(v);
-    const name = (count.get(base) ?? 0) > 1 ? engineName(v) : '';
-    return { id: v.id, compositionId: c.id, title, subtitle: [deity, base, name].filter(Boolean).join(' · '), artworkUri: art, variant: v, real: isReal(v) };
-  });
+/** The player's track for one recording row (the row carries the few facts of its prayer that are needed). */
+export function trackFrom(row: TrackRow, lang: string, deities: LabelledOption[] | undefined, variantLabel: (a: AudioVariant) => string): Track {
+  const deity = localized(deities?.find((d) => d.id === row.comp.deity)?.label, lang) ?? '';
+  return {
+    id: row.audio.id,
+    compositionId: row.comp.id,
+    title: localized(row.comp.title, lang) ?? row.comp.id,
+    subtitle: [deity, variantLabel(row.audio)].filter(Boolean).join(' · '),
+    artworkUri: artworkUrl(row.comp.artworkPath),
+    variant: row.audio,
+    real: isReal(row.audio),
+  };
 }
 
 function Art({ uri, size, letter }: { uri: string | null; size: number; letter: string }) {
@@ -103,8 +100,11 @@ export function NowPlayingScreen() {
   const track = s.queue[s.index];
   const open = (id: string) => router.push({ pathname: '/bhakti/[id]', params: { id } } as unknown as Href);
   const RepeatIcon = s.repeat === 'one' ? Repeat1 : Repeat;
-  return (
-    <AppScreen gap={spacing.lg}>
+  // The queue shows 10 tracks at a time and reveals 10 more as the list is scrolled.
+  const [limit, setLimit] = useState(PAGE_SIZE);
+  const visible = s.queue.slice(0, Math.max(limit, s.index + 1));
+  const header = (
+    <View style={styles.headerWrap}>
       <View style={styles.top}>
         <PressableScale onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t('common.back')} style={styles.miniBtn}>
           <ChevronDown size={28} color={colors.text} />
@@ -165,26 +165,42 @@ export function NowPlayingScreen() {
           <PressableScale onPress={() => open(track.compositionId)} accessibilityRole="button" style={[styles.textBtn, { backgroundColor: colors.primarySoft }]}>
             <AppText weight="semibold" style={{ color: colors.primary }}>{t('bhakti.prayerText')}</AppText>
           </PressableScale>
-          <View style={styles.queue}>
-            <AppText variant="small" weight="semibold" color="textSecondary">{t('bhakti.upNext').toUpperCase()}</AppText>
-            {s.queue.map((q, i) => (
-              <PressableScale key={q.id} onPress={() => s.playQueue(s.queue, i)} accessibilityRole="button" accessibilityState={{ selected: i === s.index }}
-                style={[styles.qRow, { backgroundColor: i === s.index ? colors.primarySoft : colors.card }]}>
-                <View style={styles.grow}>
-                  <AppText weight={i === s.index ? 'semibold' : 'regular'} numberOfLines={1}>{q.title}</AppText>
-                  <AppText variant="caption" color="textSecondary" numberOfLines={1}>{q.subtitle}</AppText>
-                </View>
-                <AppText variant="caption" color="textSecondary">{formatDuration(q.variant.durationMs)}</AppText>
-              </PressableScale>
-            ))}
-          </View>
+          {s.queue.length > 0 ? <AppText variant="small" weight="semibold" color="textSecondary">{t('bhakti.upNext').toUpperCase()}</AppText> : null}
         </>
       )}
+    </View>
+  );
+  return (
+    <AppScreen scroll={false} padded={false}>
+      <FlatList
+        data={track ? visible : []}
+        keyExtractor={(q) => q.id}
+        ListHeaderComponent={header}
+        renderItem={({ item: q, index: i }) => (
+          <PressableScale onPress={() => s.playQueue(s.queue, i)} accessibilityRole="button" accessibilityState={{ selected: i === s.index }}
+            style={[styles.qRow, { backgroundColor: i === s.index ? colors.primarySoft : colors.card }]}>
+            <View style={styles.grow}>
+              <AppText weight={i === s.index ? 'semibold' : 'regular'} numberOfLines={1}>{q.title}</AppText>
+              <AppText variant="caption" color="textSecondary" numberOfLines={1}>{q.subtitle}</AppText>
+            </View>
+            <AppText variant="caption" color="textSecondary">{formatDuration(q.variant.durationMs)}</AppText>
+          </PressableScale>
+        )}
+        ItemSeparatorComponent={Gap}
+        onEndReached={() => visible.length < s.queue.length && setLimit((n) => n + PAGE_SIZE)}
+        onEndReachedThreshold={0.5}
+        contentContainerStyle={styles.listPad}
+        showsVerticalScrollIndicator={false}
+      />
     </AppScreen>
   );
 }
 
+const Gap = () => <View style={{ height: spacing.xs }} />;
+
 const styles = StyleSheet.create({
+  headerWrap: { gap: spacing.lg, paddingBottom: spacing.md },
+  listPad: { paddingHorizontal: screenPadding, paddingTop: spacing.sm, paddingBottom: spacing.xxl },
   grow: { flex: 1 },
   center: { textAlign: 'center' },
   mono: { alignItems: 'center', justifyContent: 'center' },

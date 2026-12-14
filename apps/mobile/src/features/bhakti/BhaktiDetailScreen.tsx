@@ -9,7 +9,7 @@ import { StatusPill } from '@/components/StatusPill';
 import { EmptyState } from '@/components/States';
 import { RoundBack } from '@/features/presence/town-ui';
 import { useTheme } from '@/theme/ThemeProvider';
-import { cachedCatalogue, fetchCatalogue, fetchDetail } from './bhakti-api';
+import { cachedLookups, fetchComposition, fetchDetail, fetchLookups } from './bhakti-api';
 import { MiniPlayer, MINI_PLAYER_SPACE } from './BhaktiPlayerUI';
 import { localized, type Composition, type CompositionDetail } from './bhakti-logic';
 
@@ -26,22 +26,21 @@ export function BhaktiDetailScreen() {
   const { t } = useTranslation();
   const { language } = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const [comp, setComp] = useState<Composition | null | undefined>(() => cachedCatalogue()?.compositions.find((c) => c.id === id));
+  const [comp, setComp] = useState<Composition | null | undefined>(undefined);
+  const [lookups, setLookups] = useState(cachedLookups());
   const [detail, setDetail] = useState<CompositionDetail | null>(null);
-  const cats = cachedCatalogue();
   useEffect(() => {
     let live = true;
-    if (comp === undefined) {
-      void fetchCatalogue().then((r) => live && setComp(r.ok ? (r.data.compositions.find((c) => c.id === id) ?? null) : null));
-    }
+    void fetchComposition(String(id)).then((r) => live && setComp(r.ok ? r.data : null));
     void fetchDetail(String(id)).then((r) => live && r.ok && setDetail(r.data));
+    if (!cachedLookups()) void fetchLookups().then((r) => live && r.ok && setLookups(r.data));
     return () => {
       live = false;
     };
-  }, [id, comp]);
+  }, [id]);
 
-  const catLabel = useMemo(() => localized(cats?.categories.find((o) => o.id === comp?.category)?.label, language), [cats, comp, language]);
-  const deityLabel = useMemo(() => localized(cats?.deities.find((o) => o.id === comp?.deity)?.label, language), [cats, comp, language]);
+  const catLabel = useMemo(() => localized(lookups?.categories.find((o) => o.id === comp?.category)?.label, language), [lookups, comp, language]);
+  const deityLabel = useMemo(() => localized(lookups?.deities.find((o) => o.id === comp?.deity)?.label, language), [lookups, comp, language]);
 
   if (comp === null) {
     return (
