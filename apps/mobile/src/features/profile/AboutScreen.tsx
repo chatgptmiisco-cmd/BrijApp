@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
-import { Flower2, Footprints, Headphones, HeartHandshake, Info, ShieldCheck, Stamp, Users } from 'lucide-react-native';
+import { Flower2, Footprints, Headphones, HeartHandshake, Info, RefreshCw, ShieldCheck, Stamp, Users } from 'lucide-react-native';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -11,6 +12,8 @@ import { AppHeader } from '@/components/AppHeader';
 import { AppText } from '@/components/AppText';
 import { BrijMark } from '@/components/BrijMark';
 import { ListGroup, ListRow } from '@/components/ListGroup';
+import { shortUpdateId, type UpdateOutcome } from '@/core/updates/update-logic';
+import { checkAndFetchUpdate, currentUpdate, restartToApplyUpdate } from '@/core/updates/update-service';
 import { useMotion } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -29,6 +32,8 @@ export function AboutScreen() {
   const { theme, colors } = useTheme();
   const { reduced } = useMotion();
   const router = useRouter();
+  const [checked, setChecked] = useState<UpdateOutcome | 'checking' | null>(null);
+  const running = currentUpdate();
   const enter = (i: number) => (reduced ? undefined : FadeInDown.delay(80 + i * 70).duration(380));
 
   return (
@@ -75,6 +80,35 @@ export function AboutScreen() {
       </Animated.View>
 
       <Animated.View entering={enter(3)}>
+        <ListGroup title={t('updates.title')}>
+          <ListRow
+            icon={RefreshCw}
+            title={t('updates.running')}
+            subtitle={
+              running.enabled
+                ? [running.channel, running.runtimeVersion, running.embedded ? t('updates.builtIn') : `${t('updates.update')} ${shortUpdateId(running.updateId) ?? ''}`].filter(Boolean).join(' · ')
+                : t('updates.unavailable')
+            }
+          />
+          {running.enabled ? (
+            checked === 'ready' ? (
+              <ListRow icon={RefreshCw} title={t('updates.ready')} subtitle={t('updates.restart')} onPress={() => void restartToApplyUpdate()} />
+            ) : (
+              <ListRow
+                icon={RefreshCw}
+                title={t('updates.checkNow')}
+                subtitle={checked === 'checking' ? t('updates.checking') : checked === 'none' ? t('updates.latest') : checked === 'error' ? t('updates.failed') : undefined}
+                onPress={() => {
+                  setChecked('checking');
+                  void checkAndFetchUpdate().then(setChecked);
+                }}
+              />
+            )
+          ) : null}
+        </ListGroup>
+      </Animated.View>
+
+      <Animated.View entering={enter(4)}>
         <ListGroup title={t('about.privacyTitle')}>
           <ListRow
             icon={ShieldCheck}

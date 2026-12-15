@@ -52,6 +52,11 @@ export const optionalModules = {
     () => require('expo-document-picker') as typeof import('expo-document-picker'),
   ),
   camera: guarded(() => require('expo-camera') as typeof import('expo-camera')),
+  updates: guarded(() => {
+    // Probe first: a build without the updates native half cannot check for updates and just carries on.
+    if (!requireOptionalNativeModule('ExpoUpdates')) throw new Error('expo-updates is not in this build');
+    return require('expo-updates') as typeof import('expo-updates');
+  }),
   clipboard: guarded(() => {
     // Probe first: a build made before expo-clipboard was added has no native half, and the Bhakti prayer page then falls back to Share.
     if (!requireOptionalNativeModule('ExpoClipboard')) throw new Error('expo-clipboard is not in this build');

@@ -11,6 +11,8 @@ export const TILE_WASH = {
   blush: ['#F9E1DC', '#FBE8E3'],
   sand: ['#FCE8CC', '#F8E2C3'],
   parchment: ['#F5E8DB', '#EFDDCC'],
+  cream: ['#FBF0D9', '#F5E2B8'],
+  rose: ['#F8E4E6', '#F0D3D8'],
   maroon: ['#9C2538', '#801F31'],
   row: '#FDF5E9',
 } as const;

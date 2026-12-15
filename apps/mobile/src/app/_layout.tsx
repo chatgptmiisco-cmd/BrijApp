@@ -8,6 +8,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ConfigErrorScreen } from '@/components/ConfigErrorScreen';
 import { ToastProvider } from '@/components/Toast';
 import { envResult } from '@/core/config/env';
+import { UpdateBanner } from '@/core/updates/UpdateBanner';
 import '@/core/location/location-task'; // registers the background task at module scope
 import { presenceService } from '@/core/presence/presence-service';
 import { createLogger } from '@/core/telemetry/logger';
@@ -118,6 +119,7 @@ function AppRoot() {
           <ToastProvider>
             <ThemedStatusBar />
             <RootStack />
+            <UpdateBanner />
           </ToastProvider>
         </ThemeProvider>
       </SafeAreaProvider>

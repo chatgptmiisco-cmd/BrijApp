@@ -30,7 +30,6 @@ import { AppText } from '@/components/AppText';
 import { Art } from '@/components/art/Art';
 import { SpiritualCard } from '@/components/Cards';
 import { IconButton } from '@/components/IconButton';
-import { FadedArt } from '@/components/FadedArt';
 import { FeatureTile } from '@/components/FeatureTile';
 import { PressableScale } from '@/components/PressableScale';
 import { ProgressBar, ProgressRing } from '@/components/Progress';
@@ -46,7 +45,7 @@ import { useYatraStore } from '@/stores/yatra-store';
 import { useEntering } from '@/theme/motion';
 import { APPROVED_HERO_ARTWORK } from '@/theme/images';
 import { artwork } from '@/theme/artwork';
-import { GOLD_GRADIENT, GOLD_LABEL, GOLD_LINE, TILE_WASH } from '@/theme/devotional';
+import { GOLD_GRADIENT, GOLD_LABEL, GOLD_LINE } from '@/theme/devotional';
 import { tileArtworkKey } from '@/theme/artwork-keys';
 import { useTheme } from '@/theme/ThemeProvider';
 import { decideHeroAction, greetingPeriod, planDashboard } from './home-state';
@@ -487,48 +486,6 @@ function Dashboard() {
 /* centre tab, so it is not repeated as a tile.                                                */
 /* ------------------------------------------------------------------------------------------ */
 
-function SevaRow({
-  title,
-  subtitle,
-  onPress,
-  icon: Icon = HeartHandshake,
-  plain,
-}: {
-  title: string;
-  subtitle: string;
-  onPress: () => void;
-  icon?: LucideIcon;
-  /** No painting (rows that have none). */
-  plain?: boolean;
-}) {
-  const { colors, isDark } = useTheme();
-  const image = plain ? null : artwork(tileArtworkKey('seva'));
-  return (
-    <PressableScale
-      onPress={onPress}
-      feedback
-      scaleTo={0.985}
-      accessibilityRole="button"
-      accessibilityLabel={title}
-      accessibilityHint={subtitle}
-      style={[styles.sevaRow, { backgroundColor: isDark ? colors.card : TILE_WASH.row, borderColor: colors.separator }]}
-    >
-      {image ? <FadedArt source={image} surface={colors.card} anchor="fill" object width="36%" /> : null}
-      <View style={[styles.sevaDisc, { backgroundColor: colors.primarySoft }]}>
-        <Icon size={26} color={colors.primary} strokeWidth={2} />
-      </View>
-      <View style={styles.sevaText}>
-        <AppText variant="bodyLarge" display color="heading" numberOfLines={2}>
-          {title}
-        </AppText>
-        <AppText variant="small" serif color="textSecondary" numberOfLines={2}>
-          {subtitle}
-        </AppText>
-      </View>
-    </PressableScale>
-  );
-}
-
 function Modules() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -587,24 +544,25 @@ function Modules() {
         />
       </Animated.View>
 
-      <Animated.View entering={enter(2)}>
-        <SevaRow
+      <Animated.View entering={enter(2)} style={styles.pair}>
+        <FeatureTile
           title={t('modules.seva.name')}
           subtitle={t('ui.shortSeva')}
+          icon={HeartHandshake}
+          tone="cream"
+          cutout
+          imageWidth="48%"
+          image={artwork(tileArtworkKey('seva'))}
           onPress={go('seva')}
         />
-      </Animated.View>
-
-      <Animated.View entering={enter(3)}>
-        <SevaRow
+        <FeatureTile
           title={t('bhajan.title')}
           subtitle={t('bhajan.sub')}
           icon={Mic}
-          plain
+          tone="rose"
           onPress={() => router.push('/bhajan' as Href)}
         />
       </Animated.View>
-
     </View>
   );
 }
@@ -691,16 +649,4 @@ const styles = StyleSheet.create({
   fact: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   modules: { gap: spacing.md },
   pair: { flexDirection: 'row', gap: spacing.md },
-  sevaRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    minHeight: 88,
-    padding: spacing.md,
-    borderRadius: radius.xl,
-    borderWidth: StyleSheet.hairlineWidth,
-    overflow: 'hidden',
-  },
-  sevaDisc: { width: 52, height: 52, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
-  sevaText: { flex: 1, gap: 2, maxWidth: '56%' },
 });

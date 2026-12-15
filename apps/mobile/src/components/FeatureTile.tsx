@@ -12,7 +12,7 @@ import { StatusPill } from '@/components/StatusPill';
 import { TILE_WASH } from '@/theme/devotional';
 import { useTheme } from '@/theme/ThemeProvider';
 
-export type TileTone = 'blush' | 'sand' | 'parchment' | 'maroon';
+export type TileTone = 'blush' | 'sand' | 'parchment' | 'cream' | 'rose' | 'maroon';
 
 interface FeatureTileProps {
   title: string;
