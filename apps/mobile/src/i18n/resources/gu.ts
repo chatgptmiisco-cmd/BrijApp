@@ -586,6 +586,12 @@ const gu: Resources = {
     remove: 'કતારમાંથી કાઢો',
     sectionLetters: 'અક્ષરો',
     readPrayer: 'પ્રાર્થના વાંચો',
+    tabWordByWord: 'શબ્દે શબ્દ',
+    copy: 'કૉપિ કરો',
+    copied: 'કૉપિ થઈ ગયું',
+    wordsNone: 'આ પ્રાર્થના માટે શબ્દે શબ્દ ઉપલબ્ધ નથી.',
+    wordMeaningsMissing: 'એક-એક શબ્દના અર્થ હજી ઉમેર્યા નથી.',
+    showMore: 'વધુ બતાવો',
   },
   bhajan: {
     title: 'મારું ભજન',

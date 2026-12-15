@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  audioKind, countBy, filterCompositions, formatDuration, letterOf, localized, mapAudio, mapComposition, mapDetail, sortAudio, sortCompositions,
+  audioKind, countBy, filterCompositions, formatDuration, letterOf, localized, mapAudio, wordPairs, mapComposition, mapDetail, sortAudio, sortCompositions,
   type AudioVariant, type Composition,
 } from './bhakti-logic.ts';
 
@@ -77,4 +77,12 @@ test('letterOf files a prayer under the first letter of its title in the reader 
   assert.equal(letterOf(c, 'hi'), 'ग');
   assert.equal(letterOf(c, 'gu'), '#');
   assert.equal(letterOf({ title: { en: '  hanuman chalisa' } }, 'en'), 'H');
+});
+
+test('wordPairs pairs each word with its transliteration only when the counts agree', () => {
+  const p = wordPairs('असतो मा सद्गमय ।\r\nतमसो मा ॥', 'asato mā sadgamaya |\r\ntamaso mā ||');
+  assert.deepEqual(p.map((x) => x.word), ['असतो', 'मा', 'सद्गमय', 'तमसो', 'मा']);
+  assert.deepEqual(p.map((x) => x.transliteration), ['asato', 'mā', 'sadgamaya', 'tamaso', 'mā']);
+  assert.ok(wordPairs('असतो मा', 'asato').every((x) => x.transliteration === null));
+  assert.deepEqual(wordPairs(null, null), []);
 });

@@ -594,6 +594,12 @@ const hinglish: Resources = {
     remove: 'Queue se hatayein',
     sectionLetters: 'Akshar',
     readPrayer: 'Prarthna padhein',
+    tabWordByWord: 'Shabd-shabd',
+    copy: 'Copy karein',
+    copied: 'Copy ho gaya',
+    wordsNone: 'Is prarthna ke liye shabd-shabd uplabdh nahi hai.',
+    wordMeaningsMissing: 'Alag-alag shabdon ke arth abhi jode nahi gaye hain.',
+    showMore: 'Aur dikhayein',
   },
   bhajan: {
     title: 'Mera Bhajan',

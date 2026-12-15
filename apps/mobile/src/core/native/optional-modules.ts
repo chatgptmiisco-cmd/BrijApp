@@ -52,6 +52,11 @@ export const optionalModules = {
     () => require('expo-document-picker') as typeof import('expo-document-picker'),
   ),
   camera: guarded(() => require('expo-camera') as typeof import('expo-camera')),
+  clipboard: guarded(() => {
+    // Probe first: a build made before expo-clipboard was added has no native half, and the Bhakti prayer page then falls back to Share.
+    if (!requireOptionalNativeModule('ExpoClipboard')) throw new Error('expo-clipboard is not in this build');
+    return require('expo-clipboard') as typeof import('expo-clipboard');
+  }),
   speech: guarded(() => {
     // Probe first: requiring the JS of a module whose native half is missing logs a red error in dev builds.
     if (!requireOptionalNativeModule('ExpoSpeech')) throw new Error('expo-speech is not in this build');

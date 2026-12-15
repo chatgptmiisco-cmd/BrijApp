@@ -578,6 +578,12 @@ const hi: Resources = {
     remove: 'कतार से हटाएँ',
     sectionLetters: 'अक्षर',
     readPrayer: 'प्रार्थना पढ़ें',
+    tabWordByWord: 'शब्द-शब्द',
+    copy: 'कॉपी करें',
+    copied: 'कॉपी हो गया',
+    wordsNone: 'इस प्रार्थना के लिए शब्द-शब्द उपलब्ध नहीं है।',
+    wordMeaningsMissing: 'अलग-अलग शब्दों के अर्थ अभी जोड़े नहीं गए हैं।',
+    showMore: 'और दिखाएँ',
   },
   bhajan: {
     title: 'मेरा भजन',

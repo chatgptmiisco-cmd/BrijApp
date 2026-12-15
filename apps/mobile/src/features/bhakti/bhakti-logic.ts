@@ -161,3 +161,16 @@ export function letterOf(c: Pick<Composition, 'title'>, lang: string): string {
   const title = c.title[lang]?.trim();
   return title ? title.charAt(0).toUpperCase() : '#';
 }
+
+export interface WordPair { word: string; transliteration: string | null }
+
+/**
+ * The prayer split into its words, each with its transliteration when the transliteration has exactly as many words
+ * (punctuation marks such as । ॥ | || do not count). When the two do not line up, no word is paired, so nothing is shown wrongly.
+ */
+export function wordPairs(text: string | null, transliteration: string | null): WordPair[] {
+  const words = (text ?? '').split(/\s+/).filter((w) => /[\p{L}\p{M}]/u.test(w));
+  const latin = (transliteration ?? '').split(/\s+/).filter((w) => /\p{L}/u.test(w));
+  const paired = latin.length === words.length;
+  return words.map((word, i) => ({ word, transliteration: paired ? (latin[i] ?? null) : null }));
+}

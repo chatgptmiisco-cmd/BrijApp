@@ -590,6 +590,12 @@ const en = {
     remove: 'Remove from queue',
     sectionLetters: 'Letters',
     readPrayer: 'Read prayer',
+    tabWordByWord: 'Word by word',
+    copy: 'Copy',
+    copied: 'Copied',
+    wordsNone: 'Word by word is not available for this prayer.',
+    wordMeaningsMissing: 'The meanings of the single words have not been added yet.',
+    showMore: 'Show more',
   },
   bhajan: {
     title: 'Mera Bhajan',

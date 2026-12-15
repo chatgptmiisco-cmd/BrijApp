@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
-import { Play, Share2 } from 'lucide-react-native';
+import { Check, Copy, Play, Share2 } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { Image, Share, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -11,12 +11,14 @@ import { PressableScale } from '@/components/PressableScale';
 import { EmptyState } from '@/components/States';
 import { RoundBack } from '@/features/presence/town-ui';
 import { useTheme } from '@/theme/ThemeProvider';
+import { optionalModules } from '@/core/native/optional-modules';
 import { artworkUrl, fetchComposition, fetchDetail, fetchLookups, fetchTracksPage, type Lookups } from './bhakti-api';
 import { MiniPlayer, MINI_PLAYER_SPACE, trackFrom, useVariantLabel } from './BhaktiPlayerUI';
-import { localized, type Composition, type CompositionDetail } from './bhakti-logic';
+import { localized, wordPairs, type Composition, type CompositionDetail } from './bhakti-logic';
 import { useBhaktiPlayer, type Track } from './bhakti-player';
 
-type Tab = 'read' | 'meaning';
+type Tab = 'read' | 'meaning' | 'words';
+const WORDS_PER_PAGE = 10;
 const SIZES = [18, 22, 26] as const;
 const TOOLBAR = 76;
 const playerRoute = { pathname: '/bhakti/player' } as unknown as Href;
@@ -50,6 +52,8 @@ export function BhaktiDetailScreen() {
   const [tab, setTab] = useState<Tab>('read');
   const [size, setSize] = useState(1);
   const [meaningLang, setMeaningLang] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [wordLimit, setWordLimit] = useState(WORDS_PER_PAGE);
 
   useEffect(() => {
     let live = true;
@@ -98,7 +102,21 @@ export function BhaktiDetailScreen() {
     player.playQueue(tracks, 0);
     router.push(playerRoute);
   };
-  const share = () => void Share.share({ message: text ? `${title}\n\n${text}` : title }).catch(() => undefined);
+  const message = text ? `${title}\n\n${text}` : title;
+  const share = () => void Share.share({ message }).catch(() => undefined);
+  // Copy puts the prayer on the clipboard; a build without the clipboard module opens the share sheet instead.
+  const copy = () => {
+    const clip = optionalModules.clipboard();
+    if (!clip) return share();
+    void clip.setStringAsync(message).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
+  const words = wordPairs(text, detail?.transliteration ?? null);
+  const catLabel = localized(lookups?.categories.find((o) => o.id === comp.category)?.label, language);
+  const deityLabel = localized(lookups?.deities.find((o) => o.id === comp.deity)?.label, language);
+  const tabLabel = { read: t('bhakti.tabRead'), meaning: t('bhakti.meaning'), words: t('bhakti.tabWordByWord') };
   const lift = TOOLBAR + spacing.md;
   const fontSize = SIZES[size] ?? 22;
 
@@ -114,9 +132,9 @@ export function BhaktiDetailScreen() {
           </View>
         </View>
         <View style={[styles.tabs, { backgroundColor: colors.primarySoft }]}>
-          {(['read', 'meaning'] as const).map((x) => (
+          {(['read', 'meaning', 'words'] as const).map((x) => (
             <PressableScale key={x} onPress={() => setTab(x)} accessibilityRole="button" accessibilityState={{ selected: tab === x }} style={[styles.tab, tab === x && { backgroundColor: colors.primary }]}>
-              <AppText weight="semibold" style={{ color: tab === x ? colors.onPrimary : colors.primary }}>{t(x === 'read' ? 'bhakti.tabRead' : 'bhakti.meaning')}</AppText>
+              <AppText weight="semibold" style={{ color: tab === x ? colors.onPrimary : colors.primary }}>{tabLabel[x]}</AppText>
             </PressableScale>
           ))}
         </View>
@@ -139,7 +157,7 @@ export function BhaktiDetailScreen() {
               {detail?.traditionalSource ? <AppText variant="caption" weight="semibold" color="textSecondary" style={styles.center}>{detail.traditionalSource.toUpperCase()}</AppText> : null}
             </View>
           </View>
-        ) : (
+        ) : tab === 'meaning' ? (
           <View style={styles.gap}>
             {detail?.transliteration ? <Card title={t('bhakti.transliteration')}><AppText selectable style={{ fontStyle: 'italic', lineHeight: 26 }}>{detail.transliteration}</AppText></Card> : null}
             <Card title={t('bhakti.meaning')}>
@@ -155,8 +173,35 @@ export function BhaktiDetailScreen() {
               <AppText color={meaning ? undefined : 'textSecondary'}>{meaning ?? t('bhakti.noMeaning')}</AppText>
               {meaning && detail?.meaningUnreviewed ? <AppText variant="caption" color="textSecondary">{t('bhakti.meaningUnreviewed')}</AppText> : null}
             </Card>
-            {description ? <Card title={t('bhakti.about')}><AppText>{description}</AppText></Card> : null}
+            <Card title={t('bhakti.about')}>
+              {description ? <AppText>{description}</AppText> : null}
+              {[catLabel, deityLabel].filter(Boolean).length > 0 ? <AppText color="textSecondary">{[catLabel, deityLabel].filter(Boolean).join(' · ')}</AppText> : null}
+              {detail?.traditionalSource ? <AppText variant="small" color="textSecondary">{t('bhakti.source')}: {detail.traditionalSource}</AppText> : null}
+            </Card>
             {comp.artworkPath && detail?.artworkCredit ? <AppText variant="caption" color="textSecondary">{detail.artworkCredit}</AppText> : null}
+          </View>
+        ) : (
+          <View style={styles.gap}>
+            {words.length === 0 ? (
+              <AppText color="textSecondary" style={styles.center}>{detail ? t('bhakti.wordsNone') : ''}</AppText>
+            ) : (
+              <>
+                <View style={styles.wordGrid}>
+                  {words.slice(0, wordLimit).map((w, i) => (
+                    <View key={`${i}-${w.word}`} style={[styles.word, { backgroundColor: colors.card, borderColor: colors.separator }]}>
+                      <AppText serif weight="semibold" style={{ color: colors.primary, fontSize: 19, lineHeight: 30 }}>{w.word}</AppText>
+                      {w.transliteration ? <AppText variant="small" color="textSecondary" style={{ fontStyle: 'italic' }}>{w.transliteration}</AppText> : null}
+                    </View>
+                  ))}
+                </View>
+                {wordLimit < words.length ? (
+                  <PressableScale onPress={() => setWordLimit((n) => n + WORDS_PER_PAGE)} accessibilityRole="button" style={[styles.more, { backgroundColor: colors.primarySoft }]}>
+                    <AppText weight="semibold" style={{ color: colors.primary }}>{t('bhakti.showMore')}</AppText>
+                  </PressableScale>
+                ) : null}
+                <AppText variant="caption" color="textSecondary" style={styles.center}>{t('bhakti.wordMeaningsMissing')}</AppText>
+              </>
+            )}
           </View>
         )}
       </AppScreen>
@@ -165,6 +210,9 @@ export function BhaktiDetailScreen() {
       <View style={[styles.toolbar, { backgroundColor: colors.card, borderColor: colors.separator, bottom: insets.bottom + spacing.md }]}>
         <PressableScale onPress={() => setSize((n) => (n + 1) % SIZES.length)} accessibilityRole="button" accessibilityLabel={t('bhakti.textSize')} style={styles.tool}>
           <AppText serif weight="bold" style={{ color: colors.primary, fontSize: 18 }}>Aa</AppText>
+        </PressableScale>
+        <PressableScale onPress={copy} accessibilityRole="button" accessibilityLabel={copied ? t('bhakti.copied') : t('bhakti.copy')} style={styles.tool}>
+          {copied ? <Check size={22} color={colors.primary} /> : <Copy size={22} color={colors.primary} />}
         </PressableScale>
         <PressableScale onPress={share} accessibilityRole="button" accessibilityLabel={t('bhakti.share')} style={styles.tool}>
           <Share2 size={22} color={colors.primary} />
@@ -201,6 +249,9 @@ const styles = StyleSheet.create({
   stanza: { gap: spacing.md, alignItems: 'stretch' },
   orn: { alignSelf: 'center', width: 56, height: 2, borderRadius: 1 },
   gap: { gap: spacing.md },
+  wordGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  word: { width: '48%', flexGrow: 1, borderRadius: radius.lg, borderWidth: 1, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
+  more: { minHeight: 44, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   card: { borderRadius: radius.lg, borderWidth: 1, padding: spacing.lg, gap: spacing.sm },
   pills: { flexDirection: 'row', gap: spacing.xs, flexWrap: 'wrap' },
   pill: { minHeight: 36, paddingHorizontal: spacing.md, borderRadius: radius.pill, justifyContent: 'center' },
