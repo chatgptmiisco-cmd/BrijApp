@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { spacing } from '@mera-braj/design-tokens';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
+import { PageHeader } from '@/components/PageHeader';
 import { GhostButton, PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { SpiritualCard } from '@/components/Cards';
 import { FormInput } from '@/components/FormInput';
@@ -13,7 +14,6 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { EmptyState } from '@/components/States';
 import { useToast } from '@/components/Toast';
-import { RoundBack } from '@/features/presence/town-ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { formatDuration } from './bhajan-format';
 import { pickAndAddRecording } from './bhajan-upload';
@@ -51,13 +51,7 @@ export function BhajanHomeScreen() {
 
   return (
     <AppScreen gap={spacing.lg}>
-      <View style={styles.head}>
-        <RoundBack />
-        <View style={styles.grow}>
-          <AppText variant="title" display accessibilityRole="header">{t('bhajan.title')}</AppText>
-          <AppText variant="small" serif color="textSecondary">{t('bhajan.sub')}</AppText>
-        </View>
-      </View>
+      <PageHeader title={t('bhajan.title')} path={t('nav.home')} />
 
       <SpiritualCard tone="tinted">
         <AppText variant="bodyLarge" display color="heading">{t('bhajan.tagline')}</AppText>
@@ -127,12 +121,7 @@ export function BhajanLibraryScreen() {
 
   return (
     <AppScreen gap={spacing.md}>
-      <View style={styles.head}>
-        <RoundBack />
-        <AppText variant="title" display accessibilityRole="header" style={styles.grow}>
-          {t('bhajan.myBhajans')}
-        </AppText>
-      </View>
+      <PageHeader title={t('bhajan.myBhajans')} path={t('bhajan.title')} />
       <FormInput label={t('bhajan.searchPh')} value={q} onChangeText={setQ} placeholder={t('bhajan.searchPh')} />
       <SegmentedControl
         accessibilityLabel={t('bhajan.myBhajans')}

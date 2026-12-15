@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { radius, spacing } from '@mera-braj/design-tokens';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
+import { PageHeader } from '@/components/PageHeader';
 import { GhostButton, PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { SpiritualCard } from '@/components/Cards';
 import { BottomSheet } from '@/components/BottomSheet';
@@ -165,20 +166,20 @@ export function BhajanDetailScreen() {
 
   return (
     <AppScreen gap={spacing.lg}>
-      <View style={styles.head}>
-        <RoundBack />
-        <AppText variant="title" display accessibilityRole="header" style={styles.grow} numberOfLines={2}>
-          {bhajan.title}
-        </AppText>
-        <PressableScale
-          onPress={() => void patch({ favourite: !bhajan.favourite })}
-          accessibilityRole="button"
-          accessibilityLabel={bhajan.favourite ? t('bhajan.unfav') : t('bhajan.fav')}
-          style={styles.icon}
-        >
-          <Heart size={24} color={colors.primary} fill={bhajan.favourite ? colors.primary : 'transparent'} />
-        </PressableScale>
-      </View>
+      <PageHeader
+        title={bhajan.title}
+        path={t('bhajan.title')}
+        trailing={
+          <PressableScale
+            onPress={() => void patch({ favourite: !bhajan.favourite })}
+            accessibilityRole="button"
+            accessibilityLabel={bhajan.favourite ? t('bhajan.unfav') : t('bhajan.fav')}
+            style={styles.icon}
+          >
+            <Heart size={24} color={colors.primary} fill={bhajan.favourite ? colors.primary : 'transparent'} />
+          </PressableScale>
+        }
+      />
 
       {uri ? <BhajanPlayer uri={uri} label={t('bhajan.original')} onDuration={healDuration} /> : null}
 

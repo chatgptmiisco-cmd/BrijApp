@@ -1,12 +1,13 @@
 import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { Check, Copy, Play, Share2 } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
-import { Image, Share, StyleSheet, View } from 'react-native';
+import { Share, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, spacing } from '@mera-braj/design-tokens';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
+import { PageHeader } from '@/components/PageHeader';
 import { PressableScale } from '@/components/PressableScale';
 import { EmptyState } from '@/components/States';
 import { RoundBack } from '@/features/presence/town-ui';
@@ -123,14 +124,7 @@ export function BhaktiDetailScreen() {
   return (
     <View style={styles.fill}>
       <AppScreen gap={spacing.md} contentStyle={{ paddingBottom: TOOLBAR + MINI_PLAYER_SPACE + spacing.xl }}>
-        <View style={styles.head}>
-          <RoundBack />
-          {art ? <Image source={{ uri: art }} style={[styles.avatar, { borderColor: colors.accent }]} accessibilityIgnoresInvertColors /> : null}
-          <View style={styles.grow}>
-            <AppText variant="title" display numberOfLines={2} accessibilityRole="header">{title}</AppText>
-            {other && other !== title ? <AppText serif style={{ color: colors.primary }}>{other}</AppText> : null}
-          </View>
-        </View>
+        <PageHeader title={title} subtitle={other && other !== title ? other : undefined} path={[t('bhakti.title'), catLabel].filter(Boolean).join(' · ')} art={art} />
         <View style={[styles.tabs, { backgroundColor: colors.primarySoft }]}>
           {(['read', 'meaning', 'words'] as const).map((x) => (
             <PressableScale key={x} onPress={() => setTab(x)} accessibilityRole="button" accessibilityState={{ selected: tab === x }} style={[styles.tab, tab === x && { backgroundColor: colors.primary }]}>
@@ -178,7 +172,6 @@ export function BhaktiDetailScreen() {
               {[catLabel, deityLabel].filter(Boolean).length > 0 ? <AppText color="textSecondary">{[catLabel, deityLabel].filter(Boolean).join(' · ')}</AppText> : null}
               {detail?.traditionalSource ? <AppText variant="small" color="textSecondary">{t('bhakti.source')}: {detail.traditionalSource}</AppText> : null}
             </Card>
-            {comp.artworkPath && detail?.artworkCredit ? <AppText variant="caption" color="textSecondary">{detail.artworkCredit}</AppText> : null}
           </View>
         ) : (
           <View style={styles.gap}>
@@ -240,7 +233,6 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   head: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   grow: { flex: 1 },
-  avatar: { width: 52, height: 52, borderRadius: radius.pill, borderWidth: 1.5 },
   tabs: { flexDirection: 'row', borderRadius: radius.pill, padding: 4 },
   tab: { flex: 1, minHeight: 44, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   center: { textAlign: 'center' },

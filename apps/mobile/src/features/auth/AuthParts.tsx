@@ -17,6 +17,7 @@ import Svg, { Path } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { mix, spacing } from '@mera-braj/design-tokens';
+import { isStandardPassword, passwordStrength } from './auth-logic';
 import { BrijSpinner } from '@/components/BrijLoader';
 import { AppText, useTextScale } from '@/components/AppText';
 import { PressableScale } from '@/components/PressableScale';
@@ -611,3 +612,24 @@ const styles = StyleSheet.create({
   otpBox: { flex: 1, height: 58, borderRadius: 16, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   otpHidden: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, opacity: 0.02, fontSize: 1 },
 });
+
+/** Four-segment strength bar with a plain label and the rule, shown under a NEW password field (sign-up, reset). */
+export function PasswordMeter({ password }: { password: string }) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const score = passwordStrength(password);
+  const meets = isStandardPassword(password);
+  const tone = score <= 1 || !meets ? colors.error : score === 3 ? colors.warning : colors.success;
+  const label = score === 0 ? t('auth.passwordRules') : !meets || score <= 1 ? t('auth.strengthWeak') : score === 4 ? t('auth.strengthStrong') : t('auth.strengthOk');
+  return (
+    <View style={{ gap: 6 }} accessibilityLiveRegion="polite">
+      <View style={{ flexDirection: 'row', gap: 4 }}>
+        {[1, 2, 3, 4].map((i) => (
+          <View key={i} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: i <= score ? tone : colors.border }} />
+        ))}
+      </View>
+      <AppText variant="small" color="textSecondary">{label}</AppText>
+      {score > 0 && !meets ? <AppText variant="small" color="textSecondary">{t('auth.passwordRules')}</AppText> : null}
+    </View>
+  );
+}

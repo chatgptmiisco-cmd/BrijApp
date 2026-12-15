@@ -1,16 +1,16 @@
-import { useRouter, type Href } from 'expo-router';
+import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { LayoutGrid, Library, List } from 'lucide-react-native';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { radius, screenPadding, spacing } from '@mera-braj/design-tokens';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { FormInput } from '@/components/FormInput';
+import { PageHeader } from '@/components/PageHeader';
 import { PressableScale } from '@/components/PressableScale';
 import { EmptyState, ErrorState } from '@/components/States';
 import { BrijLoader } from '@/components/BrijLoader';
-import { RoundBack } from '@/features/presence/town-ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fetchLookups, fetchPrayersPage, fetchTracksPage, type Lookups, type PageFilters } from './bhakti-api';
 import { PrayerCard, PrayerRow, TrackCard, TrackRow } from './BhaktiCards';
@@ -61,7 +61,7 @@ function ViewToggle({ grid, onChange }: { grid: boolean; onChange: (grid: boolea
  * near its end. Only the open tab fetches; changing the search or the voice starts that tab again from the first ten.
  * Recordings show as a grid of artwork cards or a list; prayers as artwork cards or an A to Z list with a letter rail.
  */
-export function BhaktiGalleryScreen() {
+export function BhaktiLibrary({ top }: { top: (count: string | undefined) => ReactNode }) {
   const { t } = useTranslation();
   const { language, colors } = useTheme();
   const router = useRouter();
@@ -70,7 +70,8 @@ export function BhaktiGalleryScreen() {
   const listRef = useRef<FlatList<Entry>>(null);
   const [lookups, setLookups] = useState<Lookups | null>(null);
   const [lookupError, setLookupError] = useState<'unavailable' | 'network' | null>(null);
-  const [mode, setMode] = useState<Mode>('recordings');
+  const params = useLocalSearchParams<{ mode?: string }>();
+  const [mode, setMode] = useState<Mode>(params.mode === 'prayers' ? 'prayers' : 'recordings');
   const [voice, setVoice] = useState<Voice>('ai');
   const [recGrid, setRecGrid] = useState(true);
   const [prayCards, setPrayCards] = useState(true);
@@ -128,17 +129,7 @@ export function BhaktiGalleryScreen() {
 
   const header = (
     <View style={styles.listHead}>
-      <View style={styles.head}>
-        <RoundBack />
-        <View style={styles.grow}>
-          <AppText variant="title" display accessibilityRole="header">{t('bhakti.title')}</AppText>
-          {!active.loading && !active.error && active.total > 0 ? (
-            <AppText variant="small" color="textSecondary">{t(mode === 'prayers' ? 'bhakti.count' : 'bhakti.trackCount', { n: active.total })}</AppText>
-          ) : (
-            <AppText variant="small" serif color="textSecondary">{t('bhakti.sub')}</AppText>
-          )}
-        </View>
-      </View>
+      {top(!active.loading && !active.error && active.total > 0 ? t(mode === 'prayers' ? 'bhakti.count' : 'bhakti.trackCount', { n: active.total }) : undefined)}
       {lookups ? (
         <>
           <View style={[styles.switch, { backgroundColor: colors.primarySoft }]}>
@@ -159,7 +150,7 @@ export function BhaktiGalleryScreen() {
                 ))}
               </View>
             ) : (
-              <View />
+              <AppText variant="small" color="textSecondary">{!prayers.loading && !prayers.error && prayers.total > 0 ? t('bhakti.count', { n: prayers.total }) : ''}</AppText>
             )}
             <ViewToggle grid={mode === 'recordings' ? recGrid : prayCards} onChange={mode === 'recordings' ? setRecGrid : setPrayCards} />
           </View>
@@ -234,11 +225,15 @@ export function BhaktiGalleryScreen() {
   );
 }
 
+/** The stand-alone library page (opened from a link): its own header, with the number of items under it. */
+export function BhaktiGalleryScreen() {
+  const { t } = useTranslation();
+  return <BhaktiLibrary top={(count) => <PageHeader title={t('bhakti.title')} path={t('modules.shravan.name')} subtitle={count} />} />;
+}
+
 const Gap = () => <View style={{ height: spacing.md }} />;
 
 const styles = StyleSheet.create({
-  head: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  grow: { flex: 1 },
   fill: { flex: 1 },
   listHead: { gap: spacing.md, paddingBottom: spacing.md },
   listPad: { paddingHorizontal: screenPadding, paddingTop: spacing.sm, paddingBottom: MINI_PLAYER_SPACE + spacing.xl },

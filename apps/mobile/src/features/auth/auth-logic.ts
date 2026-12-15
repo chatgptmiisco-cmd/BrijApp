@@ -36,6 +36,11 @@ export function isValidEmail(input: string): boolean {
 
 export const MIN_PASSWORD_LENGTH = 8;
 
+/** The standard rule for a new password: 8+ characters with an upper-case letter, a lower-case letter and a number. */
+export function isStandardPassword(password: string): boolean {
+  return password.length >= MIN_PASSWORD_LENGTH && /[a-z]/.test(password) && /[A-Z]/.test(password) && /\d/.test(password);
+}
+
 /** 0 (empty) to 4: length, mixed case, a digit, a symbol. Guidance only, never a gate beyond the minimum. */
 export function passwordStrength(password: string): 0 | 1 | 2 | 3 | 4 {
   if (password.length === 0) return 0;

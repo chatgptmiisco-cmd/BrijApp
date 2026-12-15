@@ -744,3 +744,11 @@ Texts 63→88 of 146 (all with IAST transliteration and original unreviewed hi/e
 
 ## 2026-12-11 — Bhakti Sangrah closure
 147 unique compositions: 88 complete texts + 13 naam units (101 with IAST transliteration and original unreviewed hi/en/gu meanings), 9 with audio (97 private draft files), 125 with artwork (22 shared deity images). Duplicates merged (aliases in tags, archive in `data/bhakti-sangrah/_archive/`). Nothing published. Handover: `docs/BHAKTI_SANGRAH_IMPORT_REPORT.md`; status per composition: `data/bhakti-sangrah/content-status.json`; audio list for owner: `data/bhakti-sangrah/audio-pending-for-owner.md`.
+
+## Google sign-in (Firebase client IDs + Supabase Auth) — 2026-12-15
+
+Implemented, unit-tested (7 tests), typechecked; NOT tested on a device. Native Google Sign-In -> ID token -> Supabase `signInWithIdToken`. Needs owner setup (Firebase SHA-1s, Supabase Google provider with nonce check skipped, `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`/`..._IOS_CLIENT_ID`) and a new native build; app version bumped to 1.1.0. See docs/GOOGLE_SIGN_IN_SETUP.md.
+
+## Email + password sign-in — 2026-12-15
+
+Implemented, unit-tested (6 tests; suite 383 pass), typechecked; NOT tested against live Supabase or a device. Login, sign-up (Email tab) and forgot password (6-digit emailed code, new screen). JS only: no new native build. Needs Supabase Reset Password template with {{ .Token }}. See docs/EMAIL_PASSWORD_SETUP.md.

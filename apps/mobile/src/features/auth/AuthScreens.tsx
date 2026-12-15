@@ -17,6 +17,7 @@ import {
   PrimaryCta,
   Notice,
   OrDivider,
+  PasswordMeter,
   OtpBoxes,
   Segmented,
 } from './AuthParts';
@@ -25,6 +26,7 @@ import {
   formatIndianMobile,
   indianMobileDigits,
   isValidEmail,
+  isStandardPassword,
   isValidIndianMobile,
   OTP_LENGTH,
   RESEND_SECONDS,
@@ -92,11 +94,14 @@ function useSubmitNotice() {
     setNotice(null);
     try {
       const result = await call();
-      if (!result.ok) {
+      // Closing Google's account chooser is the person's own choice, not an error: say nothing.
+      if (!result.ok && result.reason !== 'cancelled') {
         const key: Record<string, string> = {
           'not-registered': 'auth.errNotRegistered',   'rate-limited': 'auth.errRateLimited', network: 'auth.errNetwork',
           'wrong-code': 'auth.errWrongCode', 'journey-open': 'auth.errJourneyOpen',
           invalid: 'auth.errPhone',
+          'wrong-password': 'auth.errWrongPassword', 'email-unconfirmed': 'auth.errEmailUnconfirmed',
+          'already-registered': 'auth.errEmailTaken', 'weak-password': 'auth.errPassword', 'confirm-email': 'auth.confirmEmail',
         };
         const minutes = 10;
         setNotice(t(key[result.reason] ?? 'auth.unavailable', { minutes }));
@@ -207,7 +212,7 @@ function PhoneForm() {
       {notice ? <Notice text={notice} /> : null}
       <PrimaryCta label={t('auth.sendOtp')} onPress={() => void submit()} loading={busy} />
       <OrDivider label={t('auth.or')} />
-      <GoogleButton label={t('auth.google')} onPress={() => void run(() => authService.signInWithGoogle())} />
+      <GoogleButton label={t('auth.google')} onPress={() => void run(() => authService.signInWithGoogle()).then((r) => { if (r.ok) router.replace('/home' as never); })} />
       <View style={styles.footRow}>
         <AppText variant="body" color="textSecondary">
           {t('auth.newHere')}{' '}
@@ -237,9 +242,11 @@ function EmailForm() {
   const submit = async () => {
     const next: { email?: string; password?: string } = {};
     if (!isValidEmail(email)) next.email = t('auth.errEmail');
+    if (password.length === 0) next.password = t('auth.errPassword');
     setErrors(next);
     if (next.email || next.password) return;
-    await run(() => authService.signInWithEmail(email.trim(), password));
+    const result = await run(() => authService.signInWithEmail(email.trim(), password, remember));
+    if (result.ok) router.replace('/home' as never);
   };
 
   const forgot = () => {
@@ -248,7 +255,9 @@ function EmailForm() {
       return;
     }
     setErrors({});
-    void run(() => authService.requestPasswordReset(email.trim()));
+    void run(() => authService.requestPasswordReset(email.trim())).then((r) => {
+      if (r.ok) router.push({ pathname: '/reset-password', params: { email: email.trim() } } as never);
+    });
   };
 
   return (
@@ -299,7 +308,7 @@ function EmailForm() {
       {notice ? <Notice text={notice} /> : null}
       <PrimaryCta label={t('auth.logIn')} onPress={() => void submit()} loading={busy} />
       <OrDivider label={t('auth.or')} />
-      <GoogleButton label={t('auth.google')} onPress={() => void run(() => authService.signInWithGoogle())} />
+      <GoogleButton label={t('auth.google')} onPress={() => void run(() => authService.signInWithGoogle()).then((r) => { if (r.ok) router.replace('/home' as never); })} />
       <View style={styles.footRow}>
         <AppText variant="body" color="textSecondary">
           {t('auth.newHere')}{' '}
@@ -377,19 +386,31 @@ export function VerifyCodeScreen() {
 export function SignupScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const [mode, setMode] = useState<LoginMode>('phone');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [shown, setShown] = useState(false);
   const [agree, setAgree] = useState(false);
   const [focus, setFocus] = useState<FieldKey>(null);
-  const [errors, setErrors] = useState<Partial<Record<'name' | 'phone' | 'terms', string>>>({});
+  const [errors, setErrors] = useState<Partial<Record<'name' | 'phone' | 'email' | 'password' | 'terms', string>>>({});
   const { notice, busy, run } = useSubmitNotice();
 
   const submit = async () => {
     const next: typeof errors = {};
     if (name.trim().length === 0) next.name = t('auth.errName');
-    if (!isValidIndianMobile(phone)) next.phone = t('auth.errPhone');
+    if (mode === 'phone' && !isValidIndianMobile(phone)) next.phone = t('auth.errPhone');
+    if (mode === 'email' && !isValidEmail(email)) next.email = t('auth.errEmail');
+    if (mode === 'email' && !isStandardPassword(password)) next.password = t('auth.passwordRules');
     if (!agree) next.terms = t('auth.errTerms');
     setErrors(next);
+    if (mode === 'email') {
+      if (Object.keys(next).length > 0) return;
+      const created = await run(() => authService.signUpWithEmail(email.trim(), password, name));
+      if (created.ok) router.replace('/home' as never);
+      return;
+    }
     const e164 = toE164India(phone);
     if (Object.keys(next).length > 0 || !e164) return;
     const result = await run(() => authService.sendOtp(e164, 'signup'));
@@ -407,6 +428,7 @@ export function SignupScreen() {
     <AuthFrame>
       <LoadingOverlay visible={busy} label={t('auth.sendingCode')} />
       <AuthHeading title={t('auth.signupTitle')} lead={t('auth.signupLead')} />
+      <SwitchTabs active={mode} onChange={(m) => { setMode(m); setErrors({}); }} />
       <Field
         label={t('auth.fullName')}
         value={name}
@@ -422,6 +444,43 @@ export function SignupScreen() {
         onFocus={() => setFocus('name')}
         onBlur={() => setFocus(null)}
       />
+      {mode === 'email' ? (
+        <>
+          <Field
+            label={t('auth.email')}
+            value={email}
+            onChangeText={setEmail}
+            icon={Mail}
+            placeholder="name@example.com"
+            keyboardType="email-address"
+            autoComplete="email"
+            textContentType="emailAddress"
+            error={errors.email}
+            returnKeyType="next"
+            focused={focus === 'email'}
+            onFocus={() => setFocus('email')}
+            onBlur={() => setFocus(null)}
+          />
+          <Field
+            label={t('auth.password')}
+            value={password}
+            onChangeText={setPassword}
+            icon={Lock}
+            placeholder={t('auth.passwordNewPh')}
+            secureTextEntry={!shown}
+            autoComplete="new-password"
+            textContentType="newPassword"
+            trailing={<PasswordEye shown={shown} onToggle={() => setShown((v) => !v)} />}
+            error={errors.password}
+            returnKeyType="done"
+            onSubmitEditing={() => void submit()}
+            focused={focus === 'password'}
+            onFocus={() => setFocus('password')}
+            onBlur={() => setFocus(null)}
+          />
+          <PasswordMeter password={password} />
+        </>
+      ) : (
       <Field
         label={t('auth.mobile')}
         value={formatIndianMobile(phone)}
@@ -437,6 +496,7 @@ export function SignupScreen() {
         onFocus={() => setFocus('phone')}
         onBlur={() => setFocus(null)}
       />
+      )}
       <View style={styles.termsBox}>
         <CheckRow checked={agree} onToggle={() => setAgree((v) => !v)} size={22} accessibilityLabel={`${t('auth.agreeStart')} ${t('auth.terms')} ${t('auth.agreeAnd')} ${t('auth.privacyPolicy')}`}>
           <AppText variant="small" color="textSecondary">
@@ -460,7 +520,7 @@ export function SignupScreen() {
       {notice ? <Notice text={notice} /> : null}
       <PrimaryCta label={t('auth.createAccount')} onPress={() => void submit()} loading={busy} />
       <OrDivider label={t('auth.or')} />
-      <GoogleButton label={t('auth.google')} onPress={() => void run(() => authService.signInWithGoogle())} />
+      <GoogleButton label={t('auth.google')} onPress={() => void run(() => authService.signInWithGoogle()).then((r) => { if (r.ok) router.replace('/home' as never); })} />
       <View style={styles.footRow}>
         <AppText variant="body" color="textSecondary">
           {t('auth.haveAccount')}{' '}
@@ -487,3 +547,61 @@ const styles = StyleSheet.create({
   meterHint: {},
   termsBox: { gap: 6 },
 });
+
+/* ------------------------------------------------------------------------------------------ */
+/* Forgot password: the code from the recovery email, then a new password                      */
+/* ------------------------------------------------------------------------------------------ */
+
+export function ResetPasswordScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const params = useLocalSearchParams<{ email?: string }>();
+  const email = typeof params.email === 'string' ? params.email : '';
+  const [code, setCode] = useState('');
+  const [password, setPassword] = useState('');
+  const [shown, setShown] = useState(false);
+  const [focus, setFocus] = useState<FieldKey>(null);
+  const [errors, setErrors] = useState<{ code?: string; password?: string }>({});
+  const { notice, busy, run } = useSubmitNotice();
+
+  const submit = async () => {
+    const next: typeof errors = {};
+    if (code.length !== OTP_LENGTH) next.code = t('auth.errCode');
+    if (!isStandardPassword(password)) next.password = t('auth.passwordRules');
+    setErrors(next);
+    if (next.code || next.password) return;
+    const result = await run(() => authService.resetPassword(email, code, password));
+    if (result.ok) router.replace('/home' as never);
+  };
+
+  return (
+    <AuthFrame>
+      <LoadingOverlay visible={busy} label={t('auth.pleaseWait')} />
+      <AuthHeading title={t('auth.resetTitle')} lead={t('auth.resetLead', { email })} />
+      <OtpBoxes value={code} onChange={setCode} label={t('auth.codeLabel')} error={errors.code} />
+      <Field
+        label={t('auth.newPassword')}
+        value={password}
+        onChangeText={setPassword}
+        icon={Lock}
+        placeholder={t('auth.passwordNewPh')}
+        secureTextEntry={!shown}
+        autoComplete="new-password"
+        textContentType="newPassword"
+        trailing={<PasswordEye shown={shown} onToggle={() => setShown((v) => !v)} />}
+        error={errors.password}
+        returnKeyType="done"
+        onSubmitEditing={() => void submit()}
+        focused={focus === 'password'}
+        onFocus={() => setFocus('password')}
+        onBlur={() => setFocus(null)}
+      />
+      <PasswordMeter password={password} />
+      {notice ? <Notice text={notice} /> : null}
+      <PrimaryCta label={t('auth.resetCta')} onPress={() => void submit()} loading={busy} />
+      <View style={styles.center}>
+        <LinkText onPress={() => void run(() => authService.requestPasswordReset(email))}>{t('auth.resend')}</LinkText>
+      </View>
+    </AuthFrame>
+  );
+}

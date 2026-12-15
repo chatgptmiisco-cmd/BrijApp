@@ -13,6 +13,7 @@ import { TitleBadge } from '@/components/TitleBadge';
 import { Art } from '@/components/art/Art';
 import { ArtThumb, FilterChips, MediaRow, SearchField } from '@/components/discovery';
 import { IconButton } from '@/components/IconButton';
+import { PageHeader } from '@/components/PageHeader';
 import { PressableScale } from '@/components/PressableScale';
 import { SkeletonLoader } from '@/components/Progress';
 import { SegmentedControl } from '@/components/SegmentedControl';
@@ -27,6 +28,7 @@ import { artwork } from '@/theme/artwork';
 import { storyArtworkKey } from '@/theme/artwork-keys';
 import { usePreferencesStore } from '@/stores/preferences-store';
 import { useTheme } from '@/theme/ThemeProvider';
+import { BhaktiLibrary } from '../bhakti/BhaktiGalleryScreen';
 import { listRecentListens, type ListenRecord } from './listening-sql';
 import { usePlaybackStore } from './playback-store';
 import { filterStories, regionsOf, toStoryView, type StoryView } from './story-view';
@@ -230,6 +232,30 @@ function FeaturedStoryCard({ story, lang, onOpen }: { story: StoryView; lang: Lo
   );
 }
 
+/** Header (the approved F design) and the Stories | Bhakti Sangrah switch, shared by both tabs of Brij Shravan. */
+function ShravanTop({ tab, onTab }: { tab: 'stories' | 'bhakti'; onTab: (t: 'stories' | 'bhakti') => void }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { colors } = useTheme();
+  return (
+    <>
+      <PageHeader
+        title={t('modules.shravan.name')}
+        path={t('nav.home')}
+        trailing={<IconButton icon={History} size={22} accessibilityLabel={t('ui.shravanHistory')} onPress={() => router.push('/shravan/history' as never)} style={styles.headerButton} />}
+      />
+      <View style={[styles.tabs, { backgroundColor: colors.primarySoft }]}>
+        {(['stories', 'bhakti'] as const).map((k) => (
+          <PressableScale key={k} onPress={() => onTab(k)} accessibilityRole="button" accessibilityState={{ selected: tab === k }} style={[styles.tab, tab === k && { backgroundColor: colors.primary }]}>
+            <AppText weight="semibold" style={{ color: tab === k ? colors.onPrimary : colors.primary }}>{t(k === 'stories' ? 'bhakti.tabStories' : 'bhakti.title')}</AppText>
+          </PressableScale>
+        ))}
+      </View>
+
+    </>
+  );
+}
+
 export function ShravanCatalogue() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -238,6 +264,7 @@ export function ShravanCatalogue() {
   const last = useLastListen();
   const [query, setQuery] = useState('');
   const [region, setRegion] = useState('');
+  const [tab, setTab] = useState<'stories' | 'bhakti'>('stories');
 
   const shown = filterStories(stories, query, region);
   const featured = query === '' && region === '' ? shown[0] : undefined;
@@ -246,15 +273,12 @@ export function ShravanCatalogue() {
   const recentStory = last ? stories.find((s) => s.id === last.itemId) : undefined;
   const open = (id: string) => router.push({ pathname: '/shravan/[id]', params: { id } } as never);
 
+  if (tab === 'bhakti') return <BhaktiLibrary top={() => <ShravanTop tab={tab} onTab={setTab} />} />;
+
   return (
     <AppScreen edges={['top']} gap={14} stickyFirst>
-      <ShravanHeader
-        icon={Headphones}
-        title={t('modules.shravan.name')}
-        subtitle={t('ui.shrSubtitle')}
-        trailing={<IconButton icon={History} size={22} accessibilityLabel={t('ui.shravanHistory')} onPress={() => router.push('/shravan/history' as never)} style={styles.headerButton} />}
-      />
-
+      <ShravanTop tab={tab} onTab={setTab} />
+        <>
       {!loaded ? <SkeletonLoader height={240} borderRadius={radius.xxl} /> : null}
       {stories.length > 6 ? (
         <SearchField pill value={query} onChangeText={setQuery} placeholder={t('ui.shrSearch')} clearLabel={t('ui.clearSearch')} />
@@ -329,6 +353,7 @@ export function ShravanCatalogue() {
           {t('ui.shrSampleShort')}
         </AppText>
       ) : null}
+        </>
     </AppScreen>
   );
 }
@@ -682,6 +707,9 @@ export function MiniPlayerBar() {
 }
 
 const styles = StyleSheet.create({
+  fill: { flex: 1 },
+  tabs: { flexDirection: 'row', borderRadius: radius.pill, padding: 4 },
+  tab: { flex: 1, minHeight: 44, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   grow: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   headerButton: { width: 46, height: 46, borderRadius: 23 },

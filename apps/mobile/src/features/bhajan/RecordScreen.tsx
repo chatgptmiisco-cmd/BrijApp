@@ -7,12 +7,12 @@ import { useTranslation } from 'react-i18next';
 import { radius, spacing } from '@mera-braj/design-tokens';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
+import { PageHeader } from '@/components/PageHeader';
 import { GhostButton, PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { SpiritualCard } from '@/components/Cards';
 import { useToast } from '@/components/Toast';
 import { optionalModules } from '@/core/native/optional-modules';
 import { createLogger } from '@/core/telemetry/logger';
-import { RoundBack } from '@/features/presence/town-ui';
 import { useIdentityStore } from '@/stores/identity-store';
 import { useTheme } from '@/theme/ThemeProvider';
 import { defaultSettings } from './bhajan-catalogue';
@@ -34,12 +34,7 @@ export function RecordScreen() {
   const fs = optionalModules.fileSystem();
   return (
     <AppScreen gap={spacing.lg}>
-      <View style={styles.head}>
-        <RoundBack />
-        <AppText variant="title" display accessibilityRole="header" style={styles.grow}>
-          {t('bhajan.recordNew')}
-        </AppText>
-      </View>
+      <PageHeader title={t('bhajan.recordNew')} path={t('bhajan.title')} />
       {audio && fs ? (
         <Recorder audio={audio} />
       ) : (

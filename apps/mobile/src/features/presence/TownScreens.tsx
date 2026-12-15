@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { radius, spacing, withAlpha } from '@mera-braj/design-tokens';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
+import { PageHeader } from '@/components/PageHeader';
 import { PrimaryButton } from '@/components/Buttons';
 import { SearchField } from '@/components/discovery';
 import { PressableScale } from '@/components/PressableScale';
@@ -159,12 +160,7 @@ export function BrijTownsScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']} gap={14}>
-      <View style={styles.titleRow}>
-        <RoundBack />
-        <AppText variant="title" display accessibilityRole="header" style={styles.grow} numberOfLines={2}>
-          {t('presence.townsTitle')}
-        </AppText>
-      </View>
+      <PageHeader title={t('presence.townsTitle')} path={t('nav.explore')} />
       <TownsHero title={t('presence.heroTitle')} line={t('presence.heroLine')} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters}>
         {filters.map((f) => {

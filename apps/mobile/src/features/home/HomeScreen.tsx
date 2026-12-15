@@ -17,7 +17,6 @@ import {
   Sun,
   Sunrise,
   type LucideIcon,
-  Library,
 } from 'lucide-react-native';
 import { useCallback, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -606,15 +605,6 @@ function Modules() {
         />
       </Animated.View>
 
-      <Animated.View entering={enter(4)}>
-        <SevaRow
-          title={t('bhakti.title')}
-          subtitle={t('bhakti.sub')}
-          icon={Library}
-          plain
-          onPress={() => router.push('/bhakti' as Href)}
-        />
-      </Animated.View>
     </View>
   );
 }

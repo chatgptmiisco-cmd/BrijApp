@@ -1,12 +1,13 @@
 import { useRouter, type Href } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { BookOpen, ChevronDown, Moon, Pause, Play, Repeat, Repeat1, Shuffle, SkipBack, SkipForward, X } from 'lucide-react-native';
+import { BookOpen, Moon, Pause, Play, Repeat, Repeat1, Shuffle, SkipBack, SkipForward, X } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { FlatList, Image, ScrollView, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, screenPadding, spacing } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
+import { PageHeader } from '@/components/PageHeader';
 import { PressableScale } from '@/components/PressableScale';
 import { fetchDetail, PAGE_SIZE } from './bhakti-api';
 import { formatDuration, type CompositionDetail } from './bhakti-logic';
@@ -140,13 +141,7 @@ export function NowPlayingScreen() {
       <LinearGradient colors={['rgba(36,27,23,0.6)', 'rgba(36,27,23,0)', 'rgba(36,27,23,0.8)', NP.bg]} locations={[0, 0.28, 0.8, 1]} style={[styles.backdrop, { height: height * 0.72 }]} pointerEvents="none" />
       {!art ? <View style={[StyleSheet.absoluteFill, { backgroundColor: NP.bg, opacity: 0.72 }]} pointerEvents="none" /> : null}
       <View style={[styles.fill, { paddingTop: insets.top + spacing.sm, paddingBottom: insets.bottom + spacing.lg, paddingHorizontal: screenPadding }]}>
-        <View style={styles.top}>
-          <PressableScale onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t('common.back')} style={styles.ctl}>
-            <ChevronDown size={28} color="#FFFFFF" />
-          </PressableScale>
-          <AppText variant="small" weight="semibold" style={{ color: '#E8DCCD', letterSpacing: 1.4 }}>{t('bhakti.nowPlaying').toUpperCase()}</AppText>
-          <View style={styles.ctl} />
-        </View>
+        <PageHeader onDark title={t('bhakti.nowPlaying')} subtitle={track?.title} path={t('bhakti.title')} art={track?.artworkUri} />
         <View style={[styles.tabs, { backgroundColor: NP.glass }]}>
           {tabs.map((x) => (
             <PressableScale key={x.id} onPress={() => setTab(x.id)} accessibilityRole="button" accessibilityState={{ selected: tab === x.id }} style={[styles.tab, tab === x.id && { backgroundColor: NP.gold }]}>
@@ -231,7 +226,6 @@ const styles = StyleSheet.create({
   grow: { flex: 1 },
   backdrop: { position: 'absolute', left: 0, right: 0, top: 0 },
   center: { textAlign: 'center' },
-  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   tabs: { flexDirection: 'row', borderRadius: radius.pill, padding: 3, marginTop: spacing.xs },
   tab: { flex: 1, minHeight: 40, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   middle: { flex: 1, marginTop: spacing.md },

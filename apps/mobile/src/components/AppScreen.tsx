@@ -21,6 +21,7 @@ import {
 import { SafeAreaView, useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
 import { screenPadding, spacing } from '@mera-braj/design-tokens';
 import { AppHeader, LargeTitle } from '@/components/AppHeader';
+import { PageHeader } from '@/components/PageHeader';
 import { OfflineBanner } from '@/components/OfflineBanner';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -88,7 +89,7 @@ export function AppScreen({
   const stickyHeader =
     scroll &&
     isValidElement(first) &&
-    (stickyFirst || first.type === AppHeader || first.type === LargeTitle);
+    (stickyFirst || first.type === AppHeader || first.type === LargeTitle || first.type === PageHeader);
   const side = padded ? screenPadding : 0;
   const scrollY = useSharedValue(0);
   const onScroll = useAnimatedScrollHandler((e) => {

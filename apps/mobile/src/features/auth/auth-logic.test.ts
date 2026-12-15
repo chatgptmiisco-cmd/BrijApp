@@ -6,6 +6,7 @@ import {
   indianMobileDigits,
   isValidEmail,
   isValidIndianMobile,
+  isStandardPassword,
   passwordStrength,
   toE164India,
 } from './auth-logic.ts';
@@ -43,4 +44,13 @@ test('countdown formatting', () => {
   assert.equal(formatCountdown(24), '0:24');
   assert.equal(formatCountdown(60), '1:00');
   assert.equal(formatCountdown(-3), '0:00');
+});
+
+test('standard password: 8+ characters with upper case, lower case and a number', () => {
+  assert.equal(isStandardPassword('Abcdefg1'), true);
+  assert.equal(isStandardPassword('abcdefg1'), false, 'no upper case');
+  assert.equal(isStandardPassword('ABCDEFG1'), false, 'no lower case');
+  assert.equal(isStandardPassword('Abcdefgh'), false, 'no number');
+  assert.equal(isStandardPassword('Abcde1'), false, 'too short');
+  assert.equal(isStandardPassword(''), false);
 });

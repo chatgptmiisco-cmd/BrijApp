@@ -34,6 +34,7 @@
     "@mera-braj/i18n": "*",
     "@mera-braj/validation": "*",
     "@react-native-community/netinfo": "12.0.1",
+    "@react-native-google-signin/google-signin": "17.0.0",
     "@supabase/supabase-js": "^2.119.2",
     "expo": "~58.0.26",
     "expo-audio": "~58.0.12",
