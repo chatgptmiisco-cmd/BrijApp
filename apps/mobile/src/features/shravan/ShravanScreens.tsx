@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Redirect, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { BookOpen, Headphones, ChevronRight, Clock3, History, Languages, Play, RotateCcw, Square, type LucideIcon } from 'lucide-react-native';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { LOCALES, resolveAudioLanguage, type Locale } from '@mera-braj/i18n';
@@ -32,35 +32,75 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { BhaktiLibrary } from '../bhakti/BhaktiGalleryScreen';
 import { listRecentListens, type ListenRecord } from './listening-sql';
 import { usePlaybackStore } from './playback-store';
-import { fetchRemoteStories } from './stories-remote';
+import { fetchRemoteStoriesByIds, fetchRemoteStoriesPage } from './stories-remote';
 import { filterStories, regionsOf, toStoryView, type StoryView } from './story-view';
 
 const log = createLogger('shravan-screens');
 
-function useStoryViews(langOverride?: Locale) {
+function useStoryViews(langOverride?: Locale, wantIds?: readonly string[]) {
   const { language } = useTheme();
   const pref = usePreferencesStore((s) => s.audioLanguage);
   const lang = langOverride ?? resolveAudioLanguage(pref, language);
   const { items: local, loaded: localLoaded } = useContentList('story');
-  // The stories on the server (published; drafts too in development and preview builds). `null` = still asking or unreachable.
-  const [answer, setAnswer] = useState<{ lang: Locale; list: ContentItem[] | null } | null>(null);
+  // The stories on the server (published; drafts too in development and preview builds), one page at a time.
+  // `null` = still asking or unreachable. `next` is where the following page starts (null = that was the last page).
+  const [answer, setAnswer] = useState<{ lang: Locale; list: ContentItem[] | null; next: number | null } | null>(null);
+  const [extra, setExtra] = useState<{ lang: Locale; list: ContentItem[] } | null>(null);
+  const busy = useRef(false);
   useEffect(() => {
     let cancelled = false;
-    void fetchRemoteStories(lang).then((list) => {
+    busy.current = false;
+    void fetchRemoteStoriesPage(lang, 0).then((page) => {
       if (cancelled) return;
-      setAnswer({ lang, list });
+      setAnswer({ lang, list: page ? page.items : null, next: page ? page.next : null });
     });
     return () => {
       cancelled = true;
     };
   }, [lang]);
-  // Server stories lead; if the server has none (or cannot be reached) the phone's own stories are shown as before.
   // An answer for another language is ignored, so a story is never read in the wrong language while the new one loads.
   const remote = answer?.lang === lang ? answer.list : null;
-  const items = remote && remote.length > 0 ? remote : local;
+  const next = answer?.lang === lang ? answer.next : null;
+
+  /** Brings the next ten stories; the list calls it when the reader scrolls near the end. */
+  const loadMore = useCallback(() => {
+    if (busy.current || next === null) return;
+    busy.current = true;
+    void fetchRemoteStoriesPage(lang, next).then((page) => {
+      busy.current = false;
+      setAnswer((cur) => {
+        if (!cur || cur.lang !== lang || cur.next !== next || !page) return cur;
+        const have = new Set((cur.list ?? []).map((i) => i.id));
+        return { lang, list: [...(cur.list ?? []), ...page.items.filter((i) => !have.has(i.id))], next: page.next };
+      });
+    });
+  }, [lang, next]);
+
+  // Stories that were asked for by id (history, a direct link) but are not on a page the reader has reached.
+  const wanted = (wantIds ?? []).join('|');
+  useEffect(() => {
+    if (!remote || remote.length === 0 || wanted === '') return;
+    const have = new Set(remote.map((i) => i.id));
+    const missing = wanted.split('|').filter((id) => !have.has(id));
+    if (missing.length === 0) return;
+    let cancelled = false;
+    void fetchRemoteStoriesByIds(lang, missing).then((list) => {
+      if (!cancelled && list.length > 0) setExtra({ lang, list });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [lang, remote, wanted]);
+
+  // Server stories lead; if the server has none (or cannot be reached) the phone's own stories are shown as before.
+  const items = useMemo(() => {
+    if (!remote || remote.length === 0) return local;
+    const more = extra?.lang === lang ? extra.list.filter((e) => !remote.some((r) => r.id === e.id)) : [];
+    return [...remote, ...more];
+  }, [remote, local, extra, lang]);
   const loaded = localLoaded && answer?.lang === lang;
   const stories = useMemo(() => items.map((i) => toStoryView(i, lang)), [items, lang]);
-  return { stories, loaded, lang };
+  return { stories, loaded, lang, hasMore: next !== null, loadMore };
 }
 
 const clock = (ms: number) => {
@@ -279,11 +319,16 @@ export function ShravanCatalogue() {
   const { t } = useTranslation();
   const router = useRouter();
   const { colors } = useTheme();
-  const { stories, loaded, lang } = useStoryViews();
   const last = useLastListen();
+  const { stories, loaded, lang, hasMore, loadMore } = useStoryViews(undefined, last ? [last.itemId] : undefined);
   const [query, setQuery] = useState('');
   const [region, setRegion] = useState('');
   const [tab, setTab] = useState<'stories' | 'bhakti'>('stories');
+  // A search or region filter has to see every story, so while one is set the remaining pages are brought in, one after another.
+  const filtering = query.trim() !== '' || region !== '';
+  useEffect(() => {
+    if (filtering && hasMore) loadMore();
+  }, [filtering, hasMore, loadMore]);
 
   const shown = filterStories(stories, query, region);
   const featured = query === '' && region === '' ? shown[0] : undefined;
@@ -295,7 +340,7 @@ export function ShravanCatalogue() {
   if (tab === 'bhakti') return <BhaktiLibrary top={() => <ShravanTop tab={tab} onTab={setTab} />} />;
 
   return (
-    <AppScreen edges={['top']} gap={14} stickyFirst>
+    <AppScreen edges={['top']} gap={14} stickyFirst onEndReached={hasMore ? loadMore : undefined}>
       <ShravanTop tab={tab} onTab={setTab} />
         <>
       {!loaded ? <SkeletonLoader height={240} borderRadius={radius.xxl} /> : null}
@@ -340,8 +385,9 @@ export function ShravanCatalogue() {
           </AppText>
           <View style={[styles.card, { backgroundColor: colors.card }]}>
             {rows.map((s, i) => (
-              <StoryRow key={s.id} story={s} last={i === rows.length - 1} onPress={() => open(s.id)} />
+              <StoryRow key={s.id} story={s} last={i === rows.length - 1 && !hasMore} onPress={() => open(s.id)} />
             ))}
+            {hasMore ? <SkeletonLoader height={64} borderRadius={radius.xl} /> : null}
           </View>
         </>
       ) : loaded ? (
@@ -411,11 +457,19 @@ export function StoryDetailsScreen() {
   const [langOpen, setLangOpen] = useState(false);
   const [tab, setTab] = useState<DetailTab>('about');
   const lang = pickedLang ?? base.lang;
-  const { stories, loaded } = useStoryViews(lang);
+  const { stories, loaded } = useStoryViews(lang, id ? [id] : undefined);
   const story = stories.find((s) => s.id === id);
   const current = usePlaybackStore((s) => s.current);
   const elapsed = useElapsed(current?.startedMs ?? null);
   const available = usePlaybackStore((s) => s.available)();
+
+  // The reader picks another language while this story is playing: start it again from the beginning in that language.
+  // Waits until the story text of the new language has arrived (`loaded`), so the old text is never read with the new voice.
+  const playingLang = current && current.storyId === id ? current.lang : null;
+  useEffect(() => {
+    if (pickedLang === null || !story || !loaded || playingLang === null || playingLang === pickedLang) return;
+    void startStory(story, pickedLang);
+  }, [pickedLang, story, loaded, playingLang]);
 
   if (!story) {
     return (
@@ -619,8 +673,8 @@ export function FullPlayerScreen() {
 
 export function ListeningHistoryScreen() {
   const { t } = useTranslation();
-  const { stories } = useStoryViews();
   const [rows, setRows] = useState<ListenRecord[] | null>(null);
+  const { stories } = useStoryViews(undefined, rows ? rows.map((r) => r.itemId) : undefined);
 
   useEffect(() => {
     let cancelled = false;

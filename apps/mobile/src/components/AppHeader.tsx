@@ -3,24 +3,27 @@ import { type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { spacing } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
+import { PageHeader } from '@/components/PageHeader';
 import { TitleBadge } from '@/components/TitleBadge';
 
 interface AppHeaderProps {
   title: string;
   trailing?: ReactNode;
-  /** Optional round icon badge between the back button and the title. */
+  /** Kept so existing screens compile; the header no longer shows a badge. */
   icon?: LucideIcon;
+  /** Small line above the title: where this page sits. */
+  path?: string;
+  subtitle?: string;
 }
 
-/** Stack-screen header: a small round back button and a 24-unit title. */
-export function AppHeader({ title, trailing, icon }: AppHeaderProps) {
+/**
+ * Stack-screen header: the same approved header as every other page (round back button, optional path line, serif title).
+ * Every screen that can go back uses it, so the back button looks and sits the same everywhere.
+ */
+export function AppHeader({ title, trailing, path, subtitle }: AppHeaderProps) {
   return (
-    <View style={styles.row}>
-      {icon ? <TitleBadge icon={icon} /> : null}
-      <AppText variant="title" display accessibilityRole="header" style={styles.title} numberOfLines={2}>
-        {title}
-      </AppText>
-      {trailing}
+    <View style={styles.wrap}>
+      <PageHeader title={title} path={path} subtitle={subtitle} trailing={trailing} />
     </View>
   );
 }
@@ -60,8 +63,7 @@ export function LargeTitle({
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.lg },
-  title: { flex: 1 },
+  wrap: { paddingBottom: spacing.sm },
   large: {
     flexDirection: 'row',
     alignItems: 'flex-end',

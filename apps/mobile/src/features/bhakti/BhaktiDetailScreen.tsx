@@ -10,7 +10,6 @@ import { AppText } from '@/components/AppText';
 import { PageHeader } from '@/components/PageHeader';
 import { PressableScale } from '@/components/PressableScale';
 import { EmptyState } from '@/components/States';
-import { RoundBack } from '@/features/presence/town-ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { optionalModules } from '@/core/native/optional-modules';
 import { artworkUrl, fetchComposition, fetchDetail, fetchLookups, fetchTracksPage, type Lookups } from './bhakti-api';
@@ -87,10 +86,10 @@ export function BhaktiDetailScreen() {
 
   if (comp === null) {
     return (
-      <AppScreen><View style={styles.head}><RoundBack /></View><EmptyState title={t('bhakti.notFound')} body="" /></AppScreen>
+      <AppScreen><PageHeader title={t('bhakti.title')} /><EmptyState title={t('bhakti.notFound')} body="" /></AppScreen>
     );
   }
-  if (!comp) return <AppScreen><View style={styles.head}><RoundBack /></View></AppScreen>;
+  if (!comp) return <AppScreen><PageHeader title={t('bhakti.title')} /></AppScreen>;
 
   const title = localized(comp.title, language) ?? comp.id;
   const other = language === 'hi' ? comp.title.en : comp.title.hi;

@@ -24,7 +24,7 @@ test('valid stored values are restored', () => {
   assert.deepEqual(p, {
     themeChoice: 'shyam',
     language: 'hinglish',
-    audioLanguage: 'app',
+    audioLanguage: 'hi',
     onboardingCompleted: true,
     hapticsEnabled: false,
     textScale: 'large',
@@ -77,5 +77,5 @@ test('Gujarati is a valid interface language and the audio language is a separat
   assert.equal(p.language, 'gu');
   assert.equal(p.audioLanguage, 'hi', 'audio language is stored independently of the app language');
   const bad = parsePreferences([{ key: 'audioLanguage', value: 'klingon' }], 'en');
-  assert.equal(bad.audioLanguage, 'app', 'an unknown audio language falls back to following the app');
+  assert.equal(bad.audioLanguage, 'hi', 'an unknown audio language falls back to the default, Hindi');
 });

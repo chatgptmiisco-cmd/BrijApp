@@ -12,6 +12,8 @@ import Animated, {
 import {
   KeyboardAvoidingView,
   Platform,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
   RefreshControl,
   StyleSheet,
   View,
@@ -52,6 +54,8 @@ interface AppScreenProps {
   stickyFirst?: boolean;
   /** Overlay header that collapses on scroll (the content gets matching top padding). */
   collapsing?: CollapsingHeader;
+  /** Called when the reader scrolls near the end of the content (for lists that load in pages). Give it only while more is available. */
+  onEndReached?: () => void;
 }
 
 /** Themed, safe-area-aware screen scaffold with optional pull-to-refresh and offline banner. */
@@ -67,6 +71,7 @@ export function AppScreen({
   gap,
   stickyFirst = false,
   collapsing,
+  onEndReached,
 }: AppScreenProps) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -95,6 +100,12 @@ export function AppScreen({
   const onScroll = useAnimatedScrollHandler((e) => {
     scrollY.value = e.contentOffset.y;
   });
+  const nearEnd = onEndReached
+    ? (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+        const { layoutMeasurement, contentOffset, contentSize } = e.nativeEvent;
+        if (layoutMeasurement.height + contentOffset.y >= contentSize.height - 320) onEndReached();
+      }
+    : undefined;
   const range = collapsing ? Math.max(1, collapsing.expanded - collapsing.collapsed) : 1;
   const progressValue = useDerivedValue(() =>
     interpolate(scrollY.value, [0, range], [0, 1], Extrapolation.CLAMP),
@@ -123,7 +134,7 @@ export function AppScreen({
         <View style={styles.fill}>
         <Animated.ScrollView
           style={styles.fill}
-          onScroll={collapsing ? onScroll : undefined}
+          onScroll={collapsing ? onScroll : nearEnd}
           scrollEventThrottle={16}
           contentContainerStyle={[
             padding,

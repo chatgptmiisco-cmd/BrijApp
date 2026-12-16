@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ArrowRight, Check, type LucideIcon } from 'lucide-react-native';
+import { useRouter } from 'expo-router';
+import { ArrowRight, Check, ChevronLeft, type LucideIcon } from 'lucide-react-native';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Keyboard,
@@ -47,6 +48,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const hero = artwork('homeHero');
+  const router = useRouter();
   const keyboardOpen = useKeyboardOpen();
   const [cta, setCta] = useState<ReactNode>(null);
   return (
@@ -87,6 +89,17 @@ export function AuthFrame({ children }: { children: ReactNode }) {
               end={{ x: 1, y: 0.5 }}
               style={StyleSheet.absoluteFill}
             />
+            {router.canGoBack() ? (
+              <PressableScale
+                onPress={() => router.back()}
+                accessibilityRole="button"
+                accessibilityLabel={t('common.back')}
+                hitSlop={4}
+                style={[styles.back, { top: insets.top + 8 }]}
+              >
+                <ChevronLeft size={22} color="#FFFFFF" strokeWidth={2} />
+              </PressableScale>
+            ) : null}
             <View style={[styles.brandName, { top: insets.top + 18 }]} accessible accessibilityRole="header">
               <AppText variant="small" serif italic weight="medium" style={styles.radhe}>
                 {t('home.greeting')}
@@ -538,6 +551,7 @@ const styles = StyleSheet.create({
   radhe: { color: GOLD_LIGHT, letterSpacing: 0.6, textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 8 },
   mera: { color: '#F6DC9A', letterSpacing: 0.8, fontSize: 36, lineHeight: 42, textShadowColor: 'rgba(0,0,0,0.45)', textShadowRadius: 10, textShadowOffset: { width: 0, height: 2 } },
   ornament: { flexDirection: 'row', alignItems: 'center', gap: 7, width: 176, marginTop: 2 },
+  back: { position: 'absolute', left: 16, zIndex: 3, width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.18)' },
   diamond: { width: 7, height: 7, backgroundColor: GOLD, transform: [{ rotate: '45deg' }] },
   dot: { width: 4, height: 4, borderRadius: 2, backgroundColor: GOLD, opacity: 0.8 },
   ornamentLine: { flex: 1, height: 1 },

@@ -210,6 +210,7 @@ function PhoneForm() {
         <AppText variant="small">{t('auth.remember')}</AppText>
       </CheckRow>
       {notice ? <Notice text={notice} /> : null}
+      <AppText variant="small" color="textSecondary">{t('auth.otpWhatsapp')}</AppText>
       <PrimaryCta label={t('auth.sendOtp')} onPress={() => void submit()} loading={busy} />
       <OrDivider label={t('auth.or')} />
       <GoogleButton label={t('auth.google')} onPress={() => void run(() => authService.signInWithGoogle()).then((r) => { if (r.ok) router.replace('/home' as never); })} />

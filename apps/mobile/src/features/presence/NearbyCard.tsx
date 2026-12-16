@@ -1,6 +1,8 @@
 import { useRouter } from 'expo-router';
 import { MapPin } from 'lucide-react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { spacing } from '@mera-braj/design-tokens';
 import { ListGroup, ListRow } from '@/components/ListGroup';
 import { regionLabel } from '@/core/presence/presence-service';
 import { useIdentityStore } from '@/stores/identity-store';
@@ -19,13 +21,25 @@ export function NearbyCard() {
 
   const town = summary.enabled ? summary.region : null;
   return (
-    <ListGroup>
-      <ListRow
-        icon={MapPin}
-        title={town ? t('presence.cardTitle', { town: regionLabel(town) }) : t('presence.cardOffTitle')}
-        subtitle={town ? t('presence.cardSub') : summary.enabled ? t('presence.outsideTown') : t('presence.cardOffSub')}
-        onPress={() => router.push((summary.enabled ? '/nearby' : '/settings/location-tracking') as never)}
-      />
-    </ListGroup>
+    <View style={{ marginTop: spacing.md }}>
+      <ListGroup>
+        <ListRow
+          icon={MapPin}
+          title={
+            town ? t('presence.cardTitle', { town: regionLabel(town) }) : t('presence.cardOffTitle')
+          }
+          subtitle={
+            town
+              ? t('presence.cardSub')
+              : summary.enabled
+                ? t('presence.outsideTown')
+                : t('presence.cardOffSub')
+          }
+          onPress={() =>
+            router.push((summary.enabled ? '/nearby' : '/settings/location-tracking') as never)
+          }
+        />
+      </ListGroup>
+    </View>
   );
 }

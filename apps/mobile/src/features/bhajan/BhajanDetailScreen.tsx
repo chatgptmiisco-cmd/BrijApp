@@ -19,7 +19,6 @@ import { Toggle } from '@/components/Toggle';
 import { useToast } from '@/components/Toast';
 import { optionalModules } from '@/core/native/optional-modules';
 import { createLogger } from '@/core/telemetry/logger';
-import { RoundBack } from '@/features/presence/town-ui';
 import { useIdentityStore } from '@/stores/identity-store';
 import { useTheme } from '@/theme/ThemeProvider';
 import {
@@ -120,7 +119,7 @@ export function BhajanDetailScreen() {
   if (bhajan === null || !ownerId) {
     return (
       <AppScreen>
-        <RoundBack />
+        <PageHeader title={t('bhajan.title')} />
         <AppText>{t('bhajan.noMatch')}</AppText>
       </AppScreen>
     );
