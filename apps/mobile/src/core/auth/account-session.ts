@@ -3,6 +3,7 @@ import { ownerLifecycle } from '@/core/identity/owner-lifecycle';
 import { getOpenSession } from '@/features/yatra/yatra-persistence';
 import { getDatabase } from '@/core/storage/database';
 import { getSupabase } from '@/core/sync/supabase-client';
+import { pushService } from '@/core/push/push-runtime';
 import { credentialStore } from './secure-credentials';
 import { planSignIn, planSignOut } from './owner-switch';
 import { type OtpSession } from './otp-api';
@@ -57,6 +58,8 @@ export const accountSession = {
     if (current.kind === 'guest') return { ok: true };
     if (await journeyIsOpen(current.id)) return { ok: false, reason: 'journey-open' };
     try {
+      // This phone must stop receiving the account's notifications (needs the session, so before it is cleared).
+      await pushService.revokeForSignOut(current.id);
       const guestId = await identityRepository.ensureDeviceGuestOwnerId();
       const plan = planSignOut({ current, deviceGuestOwnerId: guestId });
       if (plan.reason === 'already-guest') return { ok: true };

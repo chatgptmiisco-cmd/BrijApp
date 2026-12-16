@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Languages, Palette, ShieldCheck, Vibrate, Volume2 } from 'lucide-react-native';
+import { Bell, Languages, Palette, ShieldCheck, Vibrate, Volume2 } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { TEXT_SCALES, spacing, type TextScale } from '@mera-braj/design-tokens';
@@ -67,6 +67,15 @@ export function SettingsScreen() {
             />
           </ListGroup>
         ) : null}
+
+        <ListGroup title={t('notifications.title')}>
+          <ListRow
+            icon={Bell}
+            title={t('notifications.title')}
+            subtitle={t('notifications.rowHint')}
+            onPress={() => router.push('/settings/notifications' as never)}
+          />
+        </ListGroup>
 
         <ListGroup title={t('privacy.title')}>
           <ListRow

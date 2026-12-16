@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 /**
@@ -50,6 +50,25 @@ const GOOGLE_IOS_URL_SCHEME = GOOGLE_IOS_CLIENT_ID
   : undefined;
 const GOOGLE_SERVICES_JSON = process.env.GOOGLE_SERVICES_JSON ?? './google-services.json';
 
+/**
+ * Firebase's Android file, used for push notifications (Firebase Cloud Messaging) and optionally for Google sign-in. It is
+ * used only when it exists AND contains this build's package name: a file without it would fail the Android build, so it is
+ * skipped with a warning instead (push then reports "unavailable" in that build).
+ */
+function googleServicesFileFor(packageName: string): string | undefined {
+  if (!existsSync(GOOGLE_SERVICES_JSON)) return undefined;
+  try {
+    const parsed = JSON.parse(readFileSync(GOOGLE_SERVICES_JSON, 'utf8')) as {
+      client?: { client_info?: { android_client_info?: { package_name?: string } } }[];
+    };
+    if (parsed.client?.some((c) => c.client_info?.android_client_info?.package_name === packageName)) return GOOGLE_SERVICES_JSON;
+    console.warn(`[app.config] ${GOOGLE_SERVICES_JSON} has no Android app for ${packageName}; push notifications will not work in this build.`);
+  } catch {
+    console.warn(`[app.config] ${GOOGLE_SERVICES_JSON} could not be read; push notifications will not work in this build.`);
+  }
+  return undefined;
+}
+
 const CAMERA_PURPOSE =
   'Mera Brij uses the camera only to scan an official check-in QR code at a place you visit.';
 
@@ -61,6 +80,8 @@ const displayName: Record<AppEnv, string> = {
   staging: 'Mera Brij Preview',
   production: 'Mera Brij',
 };
+
+const GOOGLE_SERVICES_FILE = googleServicesFileFor(`${ID_BASE}${idSuffix[APP_ENV]}`);
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
@@ -80,7 +101,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   android: {
     package: `${ID_BASE}${idSuffix[APP_ENV]}`,
-    ...(existsSync(GOOGLE_SERVICES_JSON) ? { googleServicesFile: GOOGLE_SERVICES_JSON } : {}),
+    ...(GOOGLE_SERVICES_FILE ? { googleServicesFile: GOOGLE_SERVICES_FILE } : {}),
     adaptiveIcon: {
       backgroundColor: '#FBF7EE',
       foregroundImage: './assets/images/android-icon-foreground.png',

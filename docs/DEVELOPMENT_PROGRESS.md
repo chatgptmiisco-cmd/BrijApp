@@ -752,3 +752,7 @@ Implemented, unit-tested (7 tests), typechecked; NOT tested on a device. Native 
 ## Email + password sign-in — 2026-12-15
 
 Implemented, unit-tested (6 tests; suite 383 pass), typechecked; NOT tested against live Supabase or a device. Login, sign-up (Email tab) and forgot password (6-digit emailed code, new screen). JS only: no new native build. Needs Supabase Reset Password template with {{ .Token }}. See docs/EMAIL_PASSWORD_SETUP.md.
+
+## Push notifications (Android first) — 2026-12-17
+
+Implemented and unit-tested (app 14 + send function 8 tests; suite 400 pass), typechecked; NOT deployed, NOT tested on a phone. Opt-in in Settings > Notifications, tokens in public.push_tokens (migration 20261217000000), send-push Edge Function, in-app tap routing. Needs: migration applied, GOOGLE_SERVICES_JSON EAS file variable, FCM V1 key per package in EAS, function deployed + PUSH_SEND_SECRET, new native build. iPhone push and categories/quiet hours not built. See docs/PUSH_NOTIFICATIONS_SETUP.md.
