@@ -20,6 +20,7 @@ import { SegmentedControl } from '@/components/SegmentedControl';
 import { SolidPin } from '@/components/SolidPin';
 import { EmptyState } from '@/components/States';
 import { useContentList } from '@/core/content/content-service';
+import type { ContentItem } from '@/core/content/content-sql';
 import { identityRepository } from '@/core/identity/identity-repository';
 import { getDatabase } from '@/core/storage/database';
 import { createLogger } from '@/core/telemetry/logger';
@@ -31,6 +32,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { BhaktiLibrary } from '../bhakti/BhaktiGalleryScreen';
 import { listRecentListens, type ListenRecord } from './listening-sql';
 import { usePlaybackStore } from './playback-store';
+import { fetchRemoteStories } from './stories-remote';
 import { filterStories, regionsOf, toStoryView, type StoryView } from './story-view';
 
 const log = createLogger('shravan-screens');
@@ -39,7 +41,24 @@ function useStoryViews(langOverride?: Locale) {
   const { language } = useTheme();
   const pref = usePreferencesStore((s) => s.audioLanguage);
   const lang = langOverride ?? resolveAudioLanguage(pref, language);
-  const { items, loaded } = useContentList('story');
+  const { items: local, loaded: localLoaded } = useContentList('story');
+  // The stories on the server (published; drafts too in development and preview builds). `null` = still asking or unreachable.
+  const [answer, setAnswer] = useState<{ lang: Locale; list: ContentItem[] | null } | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    void fetchRemoteStories(lang).then((list) => {
+      if (cancelled) return;
+      setAnswer({ lang, list });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [lang]);
+  // Server stories lead; if the server has none (or cannot be reached) the phone's own stories are shown as before.
+  // An answer for another language is ignored, so a story is never read in the wrong language while the new one loads.
+  const remote = answer?.lang === lang ? answer.list : null;
+  const items = remote && remote.length > 0 ? remote : local;
+  const loaded = localLoaded && answer?.lang === lang;
   const stories = useMemo(() => items.map((i) => toStoryView(i, lang)), [items, lang]);
   return { stories, loaded, lang };
 }
