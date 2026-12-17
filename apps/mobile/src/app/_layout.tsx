@@ -6,6 +6,7 @@ import { AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ConfigErrorScreen } from '@/components/ConfigErrorScreen';
+import { AnalyticsBridge } from '@/core/analytics/AnalyticsBridge';
 import { HeartbeatBridge } from '@/core/heartbeat/HeartbeatBridge';
 import { PushBridge } from '@/core/push/PushBridge';
 import { ToastProvider } from '@/components/Toast';
@@ -123,6 +124,7 @@ function AppRoot() {
             <RootStack />
             <PushBridge />
             <HeartbeatBridge />
+            <AnalyticsBridge />
             <UpdateBanner />
           </ToastProvider>
         </ThemeProvider>

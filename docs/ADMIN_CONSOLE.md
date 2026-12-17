@@ -1,35 +1,59 @@
-# Mera Braj admin console
+# Brij Command Centre (admin)
 
-`apps/admin`: React 19 + TypeScript + Vite 8 + Tailwind 4, motion (animations), Recharts, TanStack Query, React Router, Supabase JS.
+`apps/admin`: React 19 + TypeScript + Vite 8 + Tailwind 4, motion, Recharts, TanStack Query, React Router, Supabase JS. Light and dark themes, reduced-motion aware, keyboard command palette (Ctrl/Cmd+K).
 
-## What it tracks
-| Page | Shows |
+## Pages
+Command Centre · Users & Community · Feedback & Moderation · Analytics (Engagement, Retention, Funnels, Tracking coverage) · Yatra & Places · Brij Shravan · Bhakti Sangrah · Naam Jaap · Mera Bhajan · My Seva · Mera Braj Parivar · Yatra Passport · Mera Sankalp · Content Operations · Notifications · System Health · Team & Roles · Feature flags · Audit trail · Settings.
+
+## Roles (enforced by the database, not by the screen)
+| Role | Can |
 | --- | --- |
-| Overview | live-now, installs, 7-day use, accounts, yatra sessions and km, studio jobs and spend, push devices, atlas places; 30-day trends; platform / version / consent / language / job-status charts. Refreshes every minute. |
-| Installs | every heartbeat install (random id, platform, build, version, status, last/first seen), filters, load-more paging |
-| Bhajan Studio | generation jobs: status, mode, provider, cost, retries, problem category |
-| Content | Brij stories review queue, famous places by town, bhakti count |
-| Feature flags | all flags; owners can switch one with a required reason (written to the audit trail) |
-| Audit trail | append-only privileged actions (actor shown as a short fingerprint) |
+| Super Admin (`owner`) | everything, incl. user export, team, retention purge, slow-query view |
+| Content Manager | content status changes, notifications, flags, read dashboards |
+| Support | users (masked) incl. suspend/reactivate, moderation, read dashboards |
+| Analyst | analytics and module dashboards, no personal detail |
+| Read-only (`viewer`) | dashboards only |
 
-No names, emails, phone numbers, locations, recordings, push tokens or user ids are returned by any function.
+Every screen reads through `security definer` functions (`set search_path = ''`) that call `admin_role()` / `_ag(roles)`. Writes call `_audit(...)`. The browser has only the publishable key; there is no service-role key in `apps/admin`. Names and emails are masked; sankalp titles, exact yatra points, push tokens, recordings and user ids are never returned. Opening a person and exporting users are audited.
 
-## Security model
-The browser holds only the publishable key. All data comes from `security definer` functions (`admin_overview`, `admin_installs`, `admin_bhajan_jobs`, `admin_stories`, `admin_flags`, `admin_set_flag`, `admin_audit`) that refuse unless the signed-in user has a row in `public.admin_users` (`owner` or `viewer`). Only owners can change a flag. Sections whose table is missing answer `null` and the page says "not set up".
+## Tracking (new)
+`supabase/proposed/20261221000000_admin_command_centre.sql` adds `app_event_catalog` (21 events), `app_events`, `track_events(...)` (validated, batched, deduplicated by client event id, no PII, 7-day backdating limit), `forget_app_events`, retention purge (>= 30 days), funnels and all reporting functions. The mobile app sends events only when **Anonymous usage statistics** is on (`apps/mobile/src/core/analytics`); the device heartbeat stays separate.
 
-## Set-up (once)
-1. Apply `supabase/proposed/20261220000000_admin_console.sql` (it was dry-run against the project inside a rolled-back transaction: it compiles and returns real aggregates). It is additive.
-2. Create your account (Supabase dashboard -> Authentication -> Users -> Add user, email + password, Auto Confirm). Sign-in is email and password only (no MFA, by owner decision): use a long, unique password.
-3. In the SQL editor: `insert into public.admin_users (user_id, role) select id, 'owner' from auth.users where email = '<your email>';`
-4. `apps/admin/.env.local` needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (see `.env.example`; already filled for this machine).
+**History is not back-filled.** Every analytics page shows “Tracked since <date>” and says “not measurable yet” instead of drawing zero.
+
+### Coverage matrix
+| Area | Source | Measurable | Notes |
+| --- | --- | --- | --- |
+| Accounts, locales, consent | `profiles`, `consent_events` | yes, with history | |
+| Installs, platform, version | `app_installs` (heartbeat) | yes, from first heartbeat | |
+| Yatras | `yatra_sessions` | yes, with history | exact points never shown |
+| Sankalp, Naam Jaap totals | `sankalp_*` | yes, with history | titles never shown |
+| Mera Bhajan | `bhajan_jobs`, `bhajans` | yes, with history | monitoring only |
+| Stories, Bhakti, Places, Seva | content tables | yes (state), plays via events | |
+| Push | `push_tokens`, `admin_notifications` | tokens yes; opens via `notification_open` (not yet instrumented) | |
+| DAU/WAU/MAU, sessions, screens, journeys, retention, funnels | `app_events` | from first event | needs a new app build |
+| Yatra Passport, Parivar, Naam Jaap listening | on phones only | events only (`passport_stamp`, `parivar_view`, `jaap_session`) | not uploaded by design |
+| Feedback/support, crashes | none | **no** | the app collects neither |
+
+Instrumented in the app so far: app_open, screen_view, signup, yatra_start, yatra_complete, place_view, story_play, story_complete, sankalp_create, seva_org_view, seva_contact. In the catalog but not yet sent: onboarding_step, bhakti_play/complete, jaap_session, bhajan_create, sankalp_complete, seva_report, passport_stamp, parivar_view, notification_open.
+
+## Set-up
+1. (Done earlier) `20261220000000_admin_console.sql`. 2. Apply `20261221000000_admin_command_centre.sql` (dry-run in a rolled-back transaction: role refusals, ingestion accept/reject/duplicate, funnels, retention, users, content, health, last-owner protection all passed). Additive; one check constraint on `admin_users.role` is widened.
+3. Add more admins from Team & Roles (the person needs a Supabase account first).
+4. My Seva review buttons call existing `seva_admin_*` functions, which check `seva_admins`: `insert into public.seva_admins (user_id) values ('<your user id>');` (check the column name in your schema).
+5. Sending push: deploy `supabase/functions/admin-send-push` (JWT verification on). It needs service-role insert on `audit_logs` and update on `app_installs`; if a grant is missing the send still completes and the audit insert is skipped. Until deployed, Notifications can draft but not send.
+6. `apps/admin/.env.local`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`.
 
 ## Run
 ```
-npm run dev:admin        # http://127.0.0.1:5174
-npm run build:admin      # type-check + production build into apps/admin/dist
+npm run dev:admin        # http://127.0.0.1:5174   (add ?fixtures=1 for built-in TEST data, dev server only)
+npm run build:admin
 npm test --workspace @mera-braj/admin
 ```
-Deploy `dist/` to any static host; do not expose it without Supabase auth (it already requires sign-in and an admin row).
+`?fixtures=1` only works under `vite dev` and shows a “Test fixtures, not real data” banner; production builds do not contain the fixtures.
 
-## Not verified
-Not opened in a browser, no real admin account exercised, charts and layout unreviewed visually; the dry run confirmed the SQL and the aggregates only. No hosting chosen.
+## Verification status
+tsc clean; 8 admin tests and 8 mobile analytics tests pass; production build succeeds (fixtures absent from the bundle); pages screenshotted in headless Edge with fixtures (light, desktop). NOT RUN: dark/mobile sweep of every page, real-session login, applying the migration to the live project, deploying the edge function, on-device event delivery, admin lint (no lint script).
+
+## Known limitations
+Places are read-only here (managed by the atlas pipeline). Notifications cannot be scheduled (`pg_cron` is not available); there are no in-app announcements (the app does not read them). No recovery codes or MFA (owner decision). Funnels, retention and activity numbers are empty until a build with tracking ships and users leave statistics on.

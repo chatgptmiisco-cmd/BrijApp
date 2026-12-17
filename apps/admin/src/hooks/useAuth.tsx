@@ -1,5 +1,6 @@
 import type { Session } from '@supabase/supabase-js';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { fixturesOn } from '../lib/api.ts';
 import { configured, supabase } from '../lib/supabase.ts';
 
 interface AuthState {
@@ -11,11 +12,12 @@ interface AuthState {
 const Ctx = createContext<AuthState | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<Session | null>(null);
-  const [loading, setLoading] = useState(configured);
+  const fixtures = fixturesOn();
+  const [session, setSession] = useState<Session | null>(fixtures ? ({ user: { email: 'test.admin@example.test' } } as Session) : null);
+  const [loading, setLoading] = useState(configured && !fixtures);
 
   useEffect(() => {
-    if (!configured) return;
+    if (!configured || fixtures) return;
     let live = true;
     void supabase.auth.getSession().then(({ data }) => {
       if (!live) return;
@@ -27,7 +29,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       live = false;
       data.subscription.unsubscribe();
     };
-  }, []);
+  }, [fixtures]);
 
   const value = useMemo<AuthState>(
     () => ({

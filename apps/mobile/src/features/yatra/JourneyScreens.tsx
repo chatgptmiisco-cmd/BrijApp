@@ -1,3 +1,4 @@
+import { track } from '@/core/analytics/analytics-runtime';
 import { JourneyMap } from '@/core/maps/JourneyMap';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { filterJourneys, totalDistanceM, type PeriodFilter, type SourceFilter } from './history-filter';
@@ -125,6 +126,7 @@ export function JourneyReviewScreen() {
     setSaving(true);
     try {
       await yatraRecorder.finish(open, completion);
+      if (completion === 'completed') track('yatra_complete');
       const owner = await identityRepository.ensureActiveOwner();
       const { db } = await getDatabase();
       await updateMeta(

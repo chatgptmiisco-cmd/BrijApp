@@ -1,6 +1,7 @@
+import { track } from '@/core/analytics/analytics-runtime';
 import { Image } from 'expo-image';
 import { MapPin } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 import { radius, spacing } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
@@ -269,5 +270,12 @@ export function PlaceDetailLoader({ id, groups, onOpenPlace, onShowOnMap }: { id
       </View>
     );
   }
+  return <TrackedPlace id={id} town={detail.place.set ?? undefined} detail={detail} groups={groups} onOpenPlace={onOpenPlace} onShowOnMap={onShowOnMap} />;
+}
+
+function TrackedPlace({ id, town, detail, groups, onOpenPlace, onShowOnMap }: { id: string; town?: string; detail: AtlasDetail; groups: readonly AtlasGroup[]; onOpenPlace?: (p: AtlasItem) => void; onShowOnMap?: (p: AtlasPlace) => void }) {
+  useEffect(() => {
+    track('place_view', { place_id: id, ...(town ? { town } : {}) });
+  }, [id, town]);
   return <PlaceDetail key={id} detail={detail} groups={groups} onOpenPlace={onOpenPlace} onShowOnMap={onShowOnMap} />;
 }

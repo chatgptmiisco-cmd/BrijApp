@@ -6,6 +6,7 @@
  * "unavailable" when Supabase is not configured. Google sign-in is connected (core/auth/google-api.ts; the Google
  * client IDs come from the Firebase project). Email + password is connected too (core/auth/email-api.ts): log in, sign up and forgot password (6-digit emailed code).
  */
+import { track } from '@/core/analytics/analytics-runtime';
 import { accountSession } from '@/core/auth/account-session';
 import { accountProfile } from '@/core/identity/account-profile';
 import { createOtpApi, type AuthClientLike, type OtpSession } from '@/core/auth/otp-api';
@@ -106,7 +107,9 @@ export const authService = {
 
   /** Creates an email account. With "Confirm email" on in Supabase this returns `confirm-email` and the person logs in after opening the link. */
   async signUpWithEmail(email: string, password: string, name: string): Promise<AuthResult> {
-    return finishEmailSession(await emailApi().signUp(email, password, name.trim()), true, name.trim() || null);
+    const result = await finishEmailSession(await emailApi().signUp(email, password, name.trim()), true, name.trim() || null);
+    if (result.ok) track('signup', { method: 'email' });
+    return result;
   },
 
   /** Google account chooser, then a Supabase session from Google's ID token (core/auth/google-api.ts). Creates the account on first use. */

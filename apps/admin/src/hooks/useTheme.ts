@@ -7,7 +7,6 @@ const initial = (): Mode => {
   if (saved === 'light' || saved === 'dark') return saved;
   return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 };
-
 export function useTheme() {
   const [mode, setMode] = useState<Mode>(initial);
   useEffect(() => {
@@ -15,5 +14,5 @@ export function useTheme() {
     localStorage.setItem(KEY, mode);
   }, [mode]);
   const toggle = useCallback(() => setMode((m) => (m === 'dark' ? 'light' : 'dark')), []);
-  return { mode, toggle };
+  return { mode, toggle, setMode };
 }

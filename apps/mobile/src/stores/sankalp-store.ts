@@ -1,3 +1,4 @@
+import { track } from '@/core/analytics/analytics-runtime';
 import { requestSync } from '@/core/sync/cloud-sync';
 import { i18n } from '@/i18n';
 import { isValidReminderTime } from '@/features/sankalp/reminders';
@@ -190,6 +191,7 @@ export const useSankalpStore = create<SankalpState>()((set, get) => {
         await sankalpRepository.createGoal(owner, goal); // durable before it appears
         await get().load(owner);
         requestSync();
+        track('sankalp_create', { kind: goal.isJap ? 'jaap' : goal.kind });
         return { ok: true, id: goal.id };
       } catch (error) {
         log.error('could not create sankalp', error);

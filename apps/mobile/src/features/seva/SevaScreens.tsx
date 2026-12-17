@@ -1,3 +1,4 @@
+import { track } from '@/core/analytics/analytics-runtime';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -459,6 +460,9 @@ export function OrgProfileScreen() {
     void myOrgIds().then((r) => r.ok && setMine(r.data.includes(id)));
   }, [id]);
   useEffect(load, [load]);
+  useEffect(() => {
+    if (id) track('seva_org_view', { org_id: id });
+  }, [id]);
   const retry = () => {
     setFailed(false);
     setOrg(undefined);
@@ -466,7 +470,10 @@ export function OrgProfileScreen() {
   };
 
   const actions = org ? contactActions(org) : [];
-  const open = (a: ContactAction) => void Linking.openURL(a.url).catch(() => undefined);
+  const open = (a: ContactAction) => {
+    track('seva_contact', { channel: a.kind });
+    void Linking.openURL(a.url).catch(() => undefined);
+  };
   const sendReport = async (reason: string) => {
     if (!org) return;
     const r = await reportOrg(org.id, reason, '');

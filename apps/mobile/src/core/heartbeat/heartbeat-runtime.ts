@@ -8,13 +8,13 @@ import { useIdentityStore } from '@/stores/identity-store';
 import { isInstallId } from './heartbeat-logic';
 import { createHeartbeat } from './heartbeat-service';
 
-const KEY = 'mb.device.install-id';
-const OPTIONS: SecureStore.SecureStoreOptions = { keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY };
+export const INSTALL_ID_KEY = 'mb.device.install-id';
+export const INSTALL_ID_OPTIONS: SecureStore.SecureStoreOptions = { keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY };
 const appEnv = (Constants.expoConfig?.extra as { appEnv?: string } | undefined)?.appEnv;
 
-async function existing(): Promise<string | null> {
+export async function existingInstallId(): Promise<string | null> {
   try {
-    const id = await SecureStore.getItemAsync(KEY, OPTIONS);
+    const id = await SecureStore.getItemAsync(INSTALL_ID_KEY, INSTALL_ID_OPTIONS);
     return isInstallId(id) ? id : null;
   } catch {
     return null;
@@ -24,17 +24,17 @@ async function existing(): Promise<string | null> {
 /** The real heartbeat: random id in the phone's secure store, sent to Supabase (anonymous call, no account involved). */
 export const heartbeat = createHeartbeat({
   now: () => Date.now(),
-  existingInstallId: existing,
+  existingInstallId,
   installId: async () => {
-    const found = await existing();
+    const found = await existingInstallId();
     if (found) return found;
     const fresh = randomUUID();
-    await SecureStore.setItemAsync(KEY, fresh, OPTIONS);
+    await SecureStore.setItemAsync(INSTALL_ID_KEY, fresh, INSTALL_ID_OPTIONS);
     return fresh;
   },
   clearInstallId: async () => {
     try {
-      await SecureStore.deleteItemAsync(KEY, OPTIONS);
+      await SecureStore.deleteItemAsync(INSTALL_ID_KEY, INSTALL_ID_OPTIONS);
     } catch {
       /* a stale id is harmless: it is forgotten on the server */
     }

@@ -1,3 +1,4 @@
+import { track } from '@/core/analytics/analytics-runtime';
 import { useRouter } from 'expo-router';
 import * as Location from 'expo-location';
 import { Footprints, LocateFixed, MapPinOff, ShieldAlert } from 'lucide-react-native';
@@ -40,6 +41,7 @@ export function useStartJourney(journeyName: string, onForegroundOnly: (v: boole
         routeRef: null,
         background: mode === 'background',
       });
+      if (result.ok) track('yatra_start');
       if (!result.ok) {
         toast.show(
           t(result.reason === 'ALREADY_ACTIVE' ? 'yatra.alreadyActive' : 'yatra.startFailed'),
