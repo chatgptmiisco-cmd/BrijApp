@@ -6,6 +6,10 @@ import {
   radius,
   spacing,
   THEME_CHOICES,
+  FESTIVAL_THEME_IDS,
+  activeFestival,
+  localDayKey,
+  nextFestival,
   themes,
   type Theme,
   type ThemeChoice,
@@ -74,6 +78,13 @@ function SystemPreview({ language }: { language: Locale }) {
   );
 }
 
+/** "Festival themes": previews the festival theme in force today, else the next one coming up. */
+function festivalPreviewTheme(): Theme {
+  const today = localDayKey(new Date());
+  const id = activeFestival(today) ?? nextFestival(today)?.theme ?? 'holi';
+  return themes[id];
+}
+
 interface ThemeSelectorProps {
   value: ThemeChoice;
   onChange: (value: ThemeChoice) => void;
@@ -114,6 +125,8 @@ export function ThemeSelector({ value, onChange }: ThemeSelectorProps) {
         >
           {choice === 'system' ? (
             <SystemPreview language={language} />
+          ) : choice === 'festival' ? (
+            <ThemePreview theme={festivalPreviewTheme()} language={language} />
           ) : (
             <ThemePreview theme={themes[choice]} language={language} />
           )}
@@ -135,11 +148,17 @@ export function ThemeSelector({ value, onChange }: ThemeSelectorProps) {
     );
   };
 
-  const concrete = THEME_CHOICES.filter((c) => c !== 'system');
+  const festivalIds: readonly ThemeChoice[] = FESTIVAL_THEME_IDS;
+  const base = THEME_CHOICES.filter((c) => c !== 'system' && c !== 'festival' && !festivalIds.includes(c));
   return (
     <View style={styles.themeList} accessibilityRole="radiogroup">
       {card('system', true)}
-      <View style={styles.grid}>{concrete.map((c) => card(c, false))}</View>
+      {card('festival', true)}
+      <View style={styles.grid}>{base.map((c) => card(c, false))}</View>
+      <AppText variant="subtitle" accessibilityRole="header">
+        {t('settings.theme.festivalSection')}
+      </AppText>
+      <View style={styles.grid}>{FESTIVAL_THEME_IDS.map((c) => card(c, false))}</View>
     </View>
   );
 }

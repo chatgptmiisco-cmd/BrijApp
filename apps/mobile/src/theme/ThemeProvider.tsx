@@ -1,8 +1,8 @@
-import { createContext, useContext, useEffect, useMemo, useRef, type ReactNode } from 'react';
-import { StyleSheet, useColorScheme } from 'react-native';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { AppState, StyleSheet, useColorScheme } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import * as SystemUI from 'expo-system-ui';
-import { resolveTheme, textScaleFactor, type Theme } from '@mera-braj/design-tokens';
+import { localDayKey, resolveTheme, textScaleFactor, type Theme } from '@mera-braj/design-tokens';
 import { type Locale } from '@mera-braj/i18n';
 import { usePreferencesStore } from '@/stores/preferences-store';
 import { useMotion } from './motion';
@@ -27,9 +27,17 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const language = usePreferencesStore((s) => s.language);
   const textScalePreference = usePreferencesStore((s) => s.textScale);
   const scheme = useColorScheme();
+  // Today's date, refreshed whenever the app comes back to the foreground, so a festival theme starts and ends on time.
+  const [day, setDay] = useState(() => localDayKey(new Date()));
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') setDay(localDayKey(new Date()));
+    });
+    return () => sub.remove();
+  }, []);
 
   const value = useMemo<ThemeContextValue>(() => {
-    const theme = resolveTheme(choice, scheme === 'dark' || scheme === 'light' ? scheme : null);
+    const theme = resolveTheme(choice, scheme === 'dark' || scheme === 'light' ? scheme : null, day);
     return {
       theme,
       colors: theme.colors,
@@ -37,7 +45,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       language,
       textScale: textScaleFactor[textScalePreference],
     };
-  }, [choice, scheme, language, textScalePreference]);
+  }, [choice, scheme, day, language, textScalePreference]);
 
   // Keep the native root view (overscroll, keyboard resize flashes) in the theme background.
   useEffect(() => {

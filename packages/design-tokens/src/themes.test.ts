@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { contrastRatio, mix } from './color.ts';
 import { effectiveTextScale } from './scale.ts';
+import { activeFestival, nextFestival, sanitiseWindows } from './festivals.ts';
+import { FESTIVAL_THEME_IDS } from './palettes.ts';
 import { resolveTheme, themes, THEME_CHOICES, type Theme } from './themes.ts';
 
 const all = Object.values(themes);
@@ -73,11 +75,44 @@ test('system choice follows the OS appearance, default is Vrindavan', () => {
   assert.equal(resolveTheme('system', 'dark').id, 'shyam');
   assert.equal(resolveTheme('system', null).id, 'vrindavan');
   assert.equal(resolveTheme('govardhan', 'dark').id, 'govardhan');
-  assert.equal(THEME_CHOICES.length, 5);
+  assert.equal(THEME_CHOICES.length, 6 + FESTIVAL_THEME_IDS.length);
 });
 
 test('mix interpolates endpoints exactly', () => {
   assert.equal(mix('#000000', '#FFFFFF', 0), '#000000');
   assert.equal(mix('#000000', '#FFFFFF', 1), '#FFFFFF');
   assert.equal(mix('#000000', '#FFFFFF', 0.5), '#808080');
+});
+
+test('festival choice uses the festival theme inside its window and the phone appearance outside', () => {
+  assert.equal(resolveTheme('festival', 'light', '2027-03-22').id, 'holi');
+  assert.equal(resolveTheme('festival', 'dark', '2027-10-29').id, 'diwali');
+  assert.equal(resolveTheme('festival', 'light', '2027-06-01').id, 'vrindavan');
+  assert.equal(resolveTheme('festival', 'dark', '2027-06-01').id, 'shyam');
+  assert.equal(resolveTheme('festival', 'light').id, 'vrindavan');
+  assert.equal(resolveTheme('diwali', 'light', '2027-03-22').id, 'diwali', 'a concrete pick always wins');
+});
+
+test('festival windows: inclusive edges, overlap, next, and bad admin data is dropped', () => {
+  const w = [
+    { theme: 'holi', start: '2027-03-10', end: '2027-03-20' },
+    { theme: 'diwali', start: '2027-03-15', end: '2027-03-16' },
+  ] as const;
+  assert.equal(activeFestival('2027-03-10', w), 'holi');
+  assert.equal(activeFestival('2027-03-20', w), 'holi');
+  assert.equal(activeFestival('2027-03-21', w), null);
+  assert.equal(activeFestival('2027-03-15', w), 'diwali', 'later start wins');
+  assert.equal(nextFestival('2027-03-01', w)?.theme, 'holi');
+  assert.equal(nextFestival('2027-03-20', w), null);
+  const clean = sanitiseWindows([
+    null, 'x', { theme: 'nope', start: '2027-01-01', end: '2027-01-02' },
+    { theme: 'holi', start: '2027-02-01', end: '2027-01-01' },
+    { theme: 'holi', start: '1 Jan', end: '2027-01-02' },
+    { theme: 'holi', start: '2027-01-01', end: '2027-01-02' },
+  ]);
+  assert.deepEqual(clean, [{ theme: 'holi', start: '2027-01-01', end: '2027-01-02' }]);
+});
+
+test('every festival id has a palette and a theme', () => {
+  for (const id of FESTIVAL_THEME_IDS) assert.equal(themes[id].id, id);
 });

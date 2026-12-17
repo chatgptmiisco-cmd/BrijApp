@@ -756,3 +756,11 @@ Implemented, unit-tested (6 tests; suite 383 pass), typechecked; NOT tested agai
 ## Push notifications (Android first) — 2026-12-17
 
 Implemented and unit-tested (app 14 + send function 8 tests; suite 400 pass), typechecked; NOT deployed, NOT tested on a phone. Opt-in in Settings > Notifications, tokens in public.push_tokens (migration 20261217000000), send-push Edge Function, in-app tap routing. Needs: migration applied, GOOGLE_SERVICES_JSON EAS file variable, FCM V1 key per package in EAS, function deployed + PUSH_SEND_SECRET, new native build. iPhone push and categories/quiet hours not built. See docs/PUSH_NOTIFICATIONS_SETUP.md.
+
+## App heartbeat — 2026-12-17
+
+Implemented and unit-tested (12 tests), typechecked; NOT applied (migration 20261219000000), send-push NOT redeployed, NOT tested on a phone. Runs automatically for every install (owner decision, no consent toggle); Privacy screen text updated in 4 languages. See docs/APP_HEARTBEAT.md.
+
+## Festival themes — 2026-12-17
+
+Implemented, unit-tested (design-tokens 10 tests incl. WCAG contrast for all 14 themes; app suite 417 pass), typechecked; NOT seen on a phone. 10 festival themes, an automatic "Festival themes" choice driven by a date-window list, manual pick anytime, i18n in 4 languages. Built-in windows cover 2027 only; admin-supplied windows and new palettes not built. See docs/FESTIVAL_THEMES.md.

@@ -341,3 +341,6 @@ run; no real recording was accessed.
 
 ### Mera Bhajan Mode A on device: limits (2026-12-11)
 Memory and time figures are desktop (g++ in WSL) not phone figures; no real phone or iPhone run; lifecycle recovery verified only with simulated fakes; the tonic preview is Android only; background survival without a foreground service is unproven; musical quality is unevaluated. See docs/MERA_BHAJAN_MODE_A_ON_DEVICE.md section 9.
+
+### App heartbeat is automatic (2026-12-17)
+By owner decision the heartbeat runs for every install without a consent toggle, which departs from spec AUTH-04 (optional analytics as a separate affirmative choice). Payload is anonymous (random app ID, version, phone type, state). Privacy policy and Play Data Safety must disclose it. Also: anonymous RPC has no rate limit, no retention policy for `app_installs`, uninstall is inferred. See docs/APP_HEARTBEAT.md.

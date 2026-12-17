@@ -74,6 +74,9 @@ Deno.serve(async (req: Request) => {
 
   let removed = 0;
   for (const group of chunk(dead, 200)) {
+    // A dead token means the app was uninstalled (or its data cleared): note it on the install record, if that phone sends heartbeats.
+    // The next heartbeat from a returning phone clears the mark. Best effort: never fails the send.
+    await db.from('app_installs').update({ uninstalled_at: new Date().toISOString() }).in('push_token', group);
     const { error } = await db.from('push_tokens').delete().in('token', group);
     if (!error) removed += group.length;
   }
