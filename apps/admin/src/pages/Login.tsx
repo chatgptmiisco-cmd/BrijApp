@@ -21,7 +21,7 @@ export function Login() {
     setBusy(false);
   }
   return (
-    <div className="grid min-h-full lg:grid-cols-[1.15fr_1fr]">
+    <div className="grid h-full overflow-y-auto lg:grid-cols-[1.15fr_1fr]">
       <div className="hidden p-4 lg:block">
         <Hero img={themeById(theme).hero} tall className="h-full min-h-[560px]">
           <div className="flex h-full min-h-[560px] flex-col justify-end p-10">

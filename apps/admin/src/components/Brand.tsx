@@ -48,7 +48,7 @@ export function ModuleBanner({ module, title, sub, actions }: { module: keyof ty
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-[28px]">{title}</h1>
           {sub ? <p className="mt-1.5 text-[13px] leading-relaxed text-white/85">{sub}</p> : null}
         </div>
-        {actions ? <div className="flex items-center gap-2 [&_button]:border-white/30 [&_button]:bg-white/90 [&_button]:text-ink-900">{actions}</div> : null}
+        {actions ? <div className="flex items-center gap-2 [&_button]:border-white/30 [&_button]:bg-white/90 [&_button]:text-ink-900 [&>span]:!bg-white/90 [&>span]:!text-ink-900">{actions}</div> : null}
       </div>
     </Hero>
   );

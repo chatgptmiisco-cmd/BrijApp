@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronsLeft, ChevronsRight, LogOut, Menu, Palette, Search } from 'lucide-react';
+import { ChevronLeft, LogOut, Menu, Palette, PanelLeftClose, PanelLeftOpen, Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { Badge, Button, Kbd, cx, spring } from '../ds/ui.tsx';
@@ -45,12 +45,14 @@ function RangePicker() {
 
 function SideLink({ item, collapsed, onNav }: { item: NavItem; collapsed: boolean; onNav: () => void }) {
   return (
-    <NavLink to={item.to} end={item.to === '/' || item.to === '/analytics'} onClick={onNav} title={collapsed ? item.label : undefined} className={({ isActive }) => cx('group relative flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[13px] font-medium transition-colors', isActive ? 'bg-saffron-400/15 text-saffron-700 dark:text-saffron-300' : 'text-[var(--muted)] hover:bg-black/[.04] hover:text-[var(--text)] dark:hover:bg-white/[.06]')}>
+    <NavLink to={item.to} end={item.to === '/' || item.to === '/analytics'} onClick={onNav} title={collapsed ? item.label : undefined} className={({ isActive }) => cx('group relative flex items-center rounded-[11px] text-[13px] tracking-[-0.005em] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-saffron-400/60', collapsed ? 'size-10 justify-center' : 'h-9 gap-3 px-3', isActive ? 'font-semibold text-[var(--text)]' : 'font-medium text-[var(--muted)] hover:text-[var(--text)]')}>
       {({ isActive }) => (
         <>
-          {isActive ? <motion.span layoutId="nav-active" transition={spring} className="absolute inset-y-1.5 left-0 w-[3px] rounded-full bg-saffron-500" /> : null}
-          <item.icon className="size-4 shrink-0" aria-hidden />
-          {collapsed ? <span className="sr-only">{item.label}</span> : <span className="truncate">{item.label}</span>}
+          {isActive
+            ? <motion.span layoutId="nav-pill" transition={spring} className="absolute inset-0 rounded-[11px] bg-[var(--panel)] shadow-[0_1px_2px_rgb(24_22_19/0.06),0_6px_16px_-8px_rgb(24_22_19/0.18)] ring-1 ring-[var(--line-strong)]/70">{collapsed ? null : <span className="absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-r-full bg-gradient-to-b from-saffron-400 to-saffron-600" />}</motion.span>
+            : <span className="absolute inset-0 rounded-[11px] bg-[var(--text)]/[.045] opacity-0 transition-opacity duration-150 group-hover:opacity-100" />}
+          <item.icon className={cx('relative size-[17px] shrink-0 transition-colors', isActive ? 'text-saffron-600' : 'text-[var(--muted)] group-hover:text-[var(--text)]')} strokeWidth={isActive ? 2 : 1.7} aria-hidden />
+          {collapsed ? <span className="sr-only">{item.label}</span> : <span className="relative truncate">{item.label}</span>}
         </>
       )}
     </NavLink>
@@ -71,31 +73,35 @@ export function Shell() {
   useEffect(() => { localStorage.setItem('mb-nav', collapsed ? '1' : '0'); }, [collapsed]);
   useEffect(() => { setOpen(false); }, [loc.pathname]);
   useEffect(() => {
-    const h = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPalette((v) => !v); } };
+    const h = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPalette((v) => !v); } if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); setCollapsed((v) => !v); } };
     window.addEventListener('keydown', h);
     return () => window.removeEventListener('keydown', h);
   }, []);
   const can = me.data?.can;
   const groups = NAV.map((g) => ({ ...g, items: g.items.filter((i) => { const k = NEEDS[i.to]; return !k || !can || can[k]; }) })).filter((g) => g.items.length);
 
+  const initial = (session?.user.email ?? '?').slice(0, 1).toUpperCase();
   const side = (
     <nav aria-label="Main" className="flex h-full flex-col">
-      <div className={cx('flex h-14 items-center gap-2.5 px-4', collapsed && 'justify-center px-0')}>
-        <img src="/favicon.svg" alt="" className="size-7 rounded-lg" />
-        {collapsed ? null : <div className="leading-tight"><p className="text-[13px] font-semibold">Brij Command Centre</p><p className="text-[10px] text-[var(--muted)]">Mera Braj</p></div>}
+      <div className={cx('flex items-center gap-3 px-4 pb-3 pt-4', collapsed && 'justify-center px-0')}>
+        <span className="relative grid size-9 shrink-0 place-items-center rounded-[11px] bg-gradient-to-br from-saffron-400 to-saffron-600 shadow-[0_8px_18px_-8px_var(--color-saffron-600)] ring-1 ring-white/25">
+          <img src="/favicon.svg" alt="" className="size-6 rounded-md" />
+        </span>
+        {collapsed ? null : <div className="min-w-0 leading-tight"><p className="truncate text-[14px] font-semibold tracking-[-0.01em]">Brij Command Centre</p><p className="mt-0.5 text-[11px] font-medium text-[var(--muted)]">Mera Braj</p></div>}
       </div>
-      <div className="flex-1 space-y-4 overflow-y-auto px-2.5 pb-3 pt-1">
+      <div className="side-scroll flex-1 space-y-6 overflow-y-auto px-3 pb-4 pt-2">
         {groups.map((g) => (
           <div key={g.label}>
-            {collapsed ? <div className="mx-2 mb-1 h-px bg-[var(--line)]" /> : <p className="mb-1 px-2.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">{g.label}</p>}
-            <div className="space-y-0.5">{g.items.map((i) => <SideLink key={i.to} item={i} collapsed={collapsed} onNav={() => setOpen(false)} />)}</div>
+            {collapsed ? <div className="mx-auto mb-2 h-px w-6 bg-[var(--line-strong)]" /> : <p className="mb-2 px-3 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]/70">{g.label}</p>}
+            <div className={cx('space-y-0.5', collapsed && 'flex flex-col items-center')}>{g.items.map((i) => <SideLink key={i.to} item={i} collapsed={collapsed} onNav={() => setOpen(false)} />)}</div>
           </div>
         ))}
       </div>
-      <div className="border-t border-[var(--line)] p-2.5">
-        <button onClick={() => setCollapsed((v) => !v)} className="hidden h-8 w-full items-center gap-2 rounded-lg px-2.5 text-xs text-[var(--muted)] hover:bg-black/[.04] lg:flex dark:hover:bg-white/[.06]" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
-          {collapsed ? <ChevronsRight className="size-4" /> : <><ChevronsLeft className="size-4" />Collapse</>}
-        </button>
+      <div className="border-t border-[var(--line)] p-3">
+        <div className={cx('flex items-center gap-2.5', collapsed && 'justify-center')}>
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-saffron-400 to-saffron-600 text-[13px] font-semibold text-[var(--accent-ink)] ring-2 ring-[var(--panel)]">{initial}</span>
+          {collapsed ? null : <div className="min-w-0 flex-1 leading-tight"><p className="truncate text-[12.5px] font-medium">{session?.user.email}</p><p className="mt-0.5 text-[11px] text-[var(--muted)]">{me.data ? ROLE_LABEL[me.data.role] ?? me.data.role : '…'}</p></div>}
+        </div>
       </div>
     </nav>
   );
@@ -104,18 +110,20 @@ export function Shell() {
     <div className="flex h-full flex-col"><div className="ambient" aria-hidden />
       {import.meta.env.DEV && fixturesOn() ? <div className="shrink-0 bg-warn px-3 py-0.5 text-center text-[11px] font-medium text-white">Test fixtures, not real data</div> : null}
       <div className="flex min-h-0 flex-1">
-      <aside className={cx('side-surface hidden shrink-0 border-r border-[var(--line)] transition-[width] duration-200 lg:block', collapsed ? 'w-[60px]' : 'w-[248px]')}>{side}</aside>
+      <aside className={cx('relative z-20 hidden shrink-0 p-3 pr-0 transition-[width] duration-200 lg:block', collapsed ? 'w-[84px]' : 'w-[264px]')}>
+        <button onClick={() => setCollapsed((v) => !v)} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} title={collapsed ? 'Expand sidebar (Ctrl+B)' : 'Collapse sidebar (Ctrl+B)'} className="group/handle absolute right-0 top-1/2 z-30 grid h-14 w-[18px] translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[var(--line-strong)] bg-[var(--panel)]/90 text-[var(--muted)] shadow-[0_6px_18px_-6px_rgb(0_0_0/0.35)] backdrop-blur-md transition-all duration-200 hover:w-6 hover:border-transparent hover:bg-gradient-to-b hover:from-saffron-400 hover:to-saffron-600 hover:text-[var(--accent-ink)] hover:shadow-[0_8px_22px_-6px_var(--color-saffron-500)] focus-visible:w-6"><ChevronLeft className={cx('size-3.5 transition-transform duration-300 group-hover/handle:scale-110', collapsed && 'rotate-180')} strokeWidth={2.4} /></button><div className="side-surface h-full overflow-hidden rounded-[22px] border border-[var(--line-strong)]/70 shadow-[0_1px_0_rgb(255_255_255/0.5)_inset,0_24px_48px_-28px_rgb(24_22_19/0.4)]">{side}</div></aside>
       <AnimatePresence>
         {open ? (
           <>
             <motion.div className="fixed inset-0 z-40 bg-ink-950/50 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
-            <motion.aside className="side-surface fixed inset-y-0 left-0 z-50 w-[260px] border-r border-[var(--line)] lg:hidden" initial={{ x: -280 }} animate={{ x: 0 }} exit={{ x: -280 }} transition={spring}>{side}</motion.aside>
+            <motion.aside className="side-surface fixed inset-y-2 left-2 z-50 w-[264px] overflow-hidden rounded-3xl border border-[var(--line-strong)] shadow-[var(--shadow-pop)] lg:hidden" initial={{ x: -280 }} animate={{ x: 0 }} exit={{ x: -280 }} transition={spring}>{side}</motion.aside>
           </>
         ) : null}
       </AnimatePresence>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 shrink-0 min-w-0 items-center gap-3 border-b border-[var(--line)] bg-[var(--panel)]/75 px-4 backdrop-blur-md">
+        <header className="relative z-30 flex h-14 shrink-0 min-w-0 items-center gap-3 border-b border-[var(--line)] bg-[var(--panel)]/75 px-4 backdrop-blur-md">
           <button className="lg:hidden" aria-label="Open menu" onClick={() => setOpen(true)}><Menu className="size-5" /></button>
+          <button className="hidden size-9 place-items-center rounded-lg text-[var(--muted)] hover:bg-black/[.05] hover:text-[var(--text)] lg:grid dark:hover:bg-white/[.07]" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} title="Toggle sidebar (Ctrl+B)" onClick={() => setCollapsed((v) => !v)}>{collapsed ? <PanelLeftOpen className="size-[18px]" /> : <PanelLeftClose className="size-[18px]" />}</button>
           <div className="hidden min-w-0 shrink-0 whitespace-nowrap text-[13px] xl:block" aria-label="Breadcrumb">
             <span className="text-[var(--muted)]">{crumb?.group ?? 'Brij'}</span><span className="mx-1.5 text-[var(--muted)]">/</span><span className="font-semibold">{crumb?.label ?? 'Not found'}</span>
           </div>
@@ -149,7 +157,7 @@ export function Shell() {
             <Button size="sm" variant="ghost" onClick={() => void signOut()} aria-label="Sign out" icon={<LogOut className="size-4" />} />
           </div>
         </header>
-        <main id="main" className="min-h-0 flex-1 overflow-y-auto">
+        <main id="main" className="relative z-0 min-h-0 flex-1 overflow-y-auto">
           <AnimatePresence mode="wait">
             <motion.div key={loc.pathname} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22 }} className="mx-auto w-full max-w-[1400px] p-4 sm:p-6">
               <Outlet />

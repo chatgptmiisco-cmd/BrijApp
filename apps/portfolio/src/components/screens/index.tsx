@@ -217,7 +217,7 @@ function Sankalp() {
         <svg width="330" height="330" viewBox="0 0 330 330" aria-hidden="true" style={{ position: 'absolute', inset: 0 }}>
           {beads.map((i) => {
             const a = (i / beads.length) * Math.PI * 2 - Math.PI / 2;
-            return <circle key={i} cx={165 + 152 * Math.cos(a)} cy={165 + 152 * Math.sin(a)} r="6" fill={i < (n / 108) * beads.length ? C.primary : '#E9D3CF'} />;
+            return <circle key={i} cx={+(165 + 152 * Math.cos(a)).toFixed(2)} cy={+(165 + 152 * Math.sin(a)).toFixed(2)} r="6" fill={i < (n / 108) * beads.length ? C.primary : '#E9D3CF'} />;
           })}
         </svg>
         <div style={{ position: 'absolute', inset: 34, borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%,#FFF4E4,#F6D9B4 70%)', boxShadow: '0 20px 50px rgba(216,139,57,.35)', display: 'grid', placeItems: 'center', textAlign: 'center' }}>

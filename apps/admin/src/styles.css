@@ -80,6 +80,7 @@
 }
 
 html, body, #root { height: 100%; }
+html, body { overflow: hidden; }
 body { background: var(--bg); color: var(--text); font-family: var(--font-sans); font-feature-settings: 'cv11', 'ss01'; -webkit-font-smoothing: antialiased; font-size: 14px; }
 .tnum { font-variant-numeric: tabular-nums; }
 ::selection { background: var(--color-saffron-300); color: var(--color-ink-900); }
@@ -102,9 +103,12 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-sans);
 /* ---- Brij identity ---- */
 body { background-color: var(--bg); }
 html.theme-fade, html.theme-fade * { transition: background-color .45s ease, color .35s ease, border-color .45s ease, fill .45s ease, stroke .45s ease !important; }
-.side-surface { background: var(--side); position: relative; isolation: isolate; }
-.side-surface::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url('/art/arch-sm.webp') center / cover; opacity: .55; mix-blend-mode: multiply; pointer-events: none; }
-html[data-theme='shyam'] .side-surface::before { background-image: url('/art/midnight-sm.webp'); opacity: .9; mix-blend-mode: normal; }
+.side-surface { position: relative; isolation: isolate; background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 72%, var(--side)) 0%, color-mix(in srgb, var(--panel) 40%, var(--side)) 100%); backdrop-filter: blur(18px) saturate(1.15); }
+/* a faint warm glow at the top gives depth without the old paper texture */
+.side-surface::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 180px; z-index: -1; background: radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--color-saffron-300) 22%, transparent), transparent 70%); pointer-events: none; }
+html[data-theme='shyam'] .side-surface { background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 85%, #000), var(--side)); }
+.side-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.side-scroll:hover { scrollbar-color: var(--line-strong) transparent; }
 .glass { background: color-mix(in srgb, var(--panel) 72%, transparent); backdrop-filter: blur(14px) saturate(1.2); border: 1px solid color-mix(in srgb, #fff 22%, transparent); }
 .hero { position: relative; overflow: hidden; border-radius: 20px; isolation: isolate; color: #fff; }
 .hero > .hero-img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; z-index: -2; will-change: transform; }
