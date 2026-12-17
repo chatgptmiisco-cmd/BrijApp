@@ -344,3 +344,6 @@ Memory and time figures are desktop (g++ in WSL) not phone figures; no real phon
 
 ### App heartbeat is automatic (2026-12-17)
 By owner decision the heartbeat runs for every install without a consent toggle, which departs from spec AUTH-04 (optional analytics as a separate affirmative choice). Payload is anonymous (random app ID, version, phone type, state). Privacy policy and Play Data Safety must disclose it. Also: anonymous RPC has no rate limit, no retention policy for `app_installs`, uninstall is inferred. See docs/APP_HEARTBEAT.md.
+
+### Admin console built ahead of the roadmap (2026-12-20)
+AGENTS.md scopes the repository to the mobile phases; by owner request `apps/admin` (Vite + React) was added anyway, as a read-only operations dashboard plus feature-flag switches. It is not the Next.js admin/partner portal of ADR-009 (no partner scope, no finance or privacy-request screens, no server-side rendering). Sign-in is email and password only (no MFA, by owner decision), although the architecture asks for MFA on privileged roles. Its backend (`supabase/proposed/20261220000000_admin_console.sql`) was applied by the owner through the SQL editor; sign-in to `/` is gated by a row in `admin_users`. See docs/ADMIN_CONSOLE.md.
