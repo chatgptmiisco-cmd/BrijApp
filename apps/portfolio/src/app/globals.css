@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ivory: #faf6ed;
+  --color-paper: #f2e8d6;
+  --color-maroon: #451f28;
+  --color-maroon-deep: #2e1219;
+  --color-brand: #8c1f30;
+  --color-saffron: #d88b39;
+  --color-gold: #c5a46d;
+  --color-gold-soft: #e6cf9f;
+  --color-forest: #344d3d;
+  --color-forest-deep: #22352a;
+  --color-ink: #1c1815;
+  --color-ink-soft: #5b4d45;
+  --font-display: var(--font-cormorant), var(--font-deva-serif), 'Times New Roman', serif;
+  --font-sans: var(--font-manrope), var(--font-deva-sans), system-ui, sans-serif;
+  --font-app: var(--font-lora), var(--font-deva-serif), Georgia, serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  margin: 0;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+:lang(hi) body { line-height: 1.8; }
+:lang(hi) .font-display { line-height: 1.25; letter-spacing: 0; }
+
+::selection { background: var(--color-saffron); color: var(--color-ink); }
+
+@layer base {
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--color-saffron); outline-offset: 3px; border-radius: 6px; }
+}
+
+.skip-link {
+  position: fixed; left: 12px; top: -80px; z-index: 100; padding: 10px 16px; border-radius: 999px;
+  background: var(--color-ivory); color: var(--color-ink); font-weight: 700; transition: top .2s;
+}
+.skip-link:focus { top: 12px; }
+
+/* ---- type ---- */
+.eyebrow {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+}
+:lang(hi) .eyebrow { letter-spacing: .08em; text-transform: none; font-size: 13px; }
+.display-xl { font-size: clamp(2.9rem, 6.6vw, 6.6rem); line-height: .98; letter-spacing: -.02em; }
+.display-lg { font-size: clamp(2.4rem, 5.6vw, 5rem); line-height: 1.02; letter-spacing: -.015em; }
+.display-md { font-size: clamp(1.9rem, 3.6vw, 3.2rem); line-height: 1.08; }
+:lang(hi) .display-xl { font-size: clamp(2.5rem, 5.6vw, 5.4rem); line-height: 1.12; }
+:lang(hi) .display-lg { font-size: clamp(2.1rem, 4.8vw, 4.2rem); line-height: 1.15; }
+:lang(hi) .display-md { line-height: 1.22; }
+
+/* ---- hero entrance (CSS only: runs before any script) ---- */
+@keyframes rise { from { opacity: 0; transform: translateY(110%) rotate(2deg); } to { opacity: 1; transform: none; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)); } 50% { transform: translateY(-12px) rotate(var(--r,0deg)); } }
+@keyframes drift { 0%,100% { transform: translateX(0); } 50% { transform: translateX(24px); } }
+@keyframes bar { 0%,100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+@keyframes glow { 0%,100% { opacity: .55; } 50% { opacity: .95; } }
+
+.word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.word-mask > span { display: inline-block; animation: rise 1.1s var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 85ms + 250ms); }
+.enter { animation: fade-up 1.1s var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+.enter-fade { animation: fade-in 1.6s ease both; animation-delay: var(--d, 0ms); }
+.floaty { animation: float 7s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+
+/* ---- reveal helpers driven by the motion script ---- */
+.js-ready [data-reveal] { will-change: transform, opacity; }
+
+/* ---- scrollbars of the horizontal story track on small screens ---- */
+.snap-track { scrollbar-width: none; }
+.snap-track::-webkit-scrollbar { display: none; }
+
+/* ---- reduced motion: nothing moves ---- */
+@media (prefers-reduced-motion: reduce) {
+  .word-mask > span, .enter, .enter-fade { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .floaty, [data-float], [data-wave] span { animation: none !important; }
+  * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+/* the pinned horizontal story: the track stops being a scroller and is moved by script instead */
+[data-pinned] .snap-track { overflow: visible; scroll-snap-type: none; }
