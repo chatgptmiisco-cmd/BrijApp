@@ -19,7 +19,7 @@ export function Moderation() {
   };
   return (
     <>
-      <PageHeader title="Feedback & Moderation" sub="Reports and submissions from My Seva. The app has no general feedback form or crash reporting yet, so those queues do not exist." />
+      <PageHeader module="moderation" title="Feedback & Moderation" sub="Reports and submissions from My Seva. The app has no general feedback form or crash reporting yet, so those queues do not exist." />
       {q.isError ? <ErrorState error={q.error} onRetry={() => void q.refetch()} /> : q.isPending ? <Skeleton className="h-64 w-full" /> : (
         <Stagger className="space-y-4">
           <Tabs label="Queue" value={tab} onChange={setTab} tabs={[{ value: 'reports', label: 'Reports', count: m!.reports.length }, { value: 'applications', label: 'Applications', count: m!.applications.length }, { value: 'changes', label: 'Change requests', count: m!.changes.length }]} />

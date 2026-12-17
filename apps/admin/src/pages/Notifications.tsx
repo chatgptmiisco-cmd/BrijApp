@@ -41,7 +41,7 @@ export function Notifications() {
   }
   return (
     <>
-      <PageHeader title="Notifications" sub="Push to devices that allowed notifications. Sending is immediate; scheduling is not available." />
+      <PageHeader module="notifications" title="Notifications" sub="Push to devices that allowed notifications. Sending is immediate; scheduling is not available." />
       {stats.isError ? <ErrorState error={stats.error} onRetry={() => void stats.refetch()} /> : (
         <Stagger className="space-y-5">
           <section className="grid grid-cols-2 gap-3 md:grid-cols-4">

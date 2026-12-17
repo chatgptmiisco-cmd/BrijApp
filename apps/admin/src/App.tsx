@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { Shell } from './components/Shell.tsx';
 import { ErrorState, Skeleton, ToastProvider } from './ds/ui.tsx';
 import { useMe } from './hooks/queries.ts';
+import { ThemeProvider } from './hooks/useTheme.tsx';
 import { RangeProvider } from './hooks/range.tsx';
 import { AuthProvider, useAuth } from './hooks/useAuth.tsx';
 import { ApiError } from './lib/api.ts';
@@ -80,6 +81,7 @@ function Gate() {
 
 export function App() {
   return (
+    <ThemeProvider>
     <QueryClientProvider client={client}>
       <AuthProvider>
         <ToastProvider>
@@ -91,5 +93,6 @@ export function App() {
         </ToastProvider>
       </AuthProvider>
     </QueryClientProvider>
+    </ThemeProvider>
   );
 }

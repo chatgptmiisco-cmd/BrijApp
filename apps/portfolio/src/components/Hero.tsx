@@ -6,6 +6,7 @@ import { HOME_SHOT } from '@/lib/screenshots';
 import { Magnetic } from './Magnetic';
 import { Phone, Shot } from './Phone';
 import { AppScreen } from './screens';
+import { Photo } from './Photo';
 
 export function Hero({ c }: { c: Content }) {
   const stage = useRef<HTMLDivElement>(null);
@@ -29,15 +30,12 @@ export function Hero({ c }: { c: Content }) {
       {/* sky */}
       <div aria-hidden className="absolute inset-0 -z-30 bg-[linear-gradient(180deg,#240e14_0%,#451f28_52%,#7b2c32_88%,#a4452f_100%)]" />
       <div aria-hidden className="absolute -z-20 h-[70vw] w-[70vw] max-h-[900px] max-w-[900px] rounded-full bg-[radial-gradient(circle,rgba(216,139,57,.55),rgba(216,139,57,0)_62%)] [animation:glow_7s_ease-in-out_infinite] left-[44%] bottom-[-30%]" />
-      {/* the painting, far layer */}
-      <div aria-hidden data-parallax="-0.25" className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[68%]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/hero.webp" alt="" fetchPriority="high" className="enter-fade h-full w-full object-cover object-[72%_50%] opacity-45 [--d:200ms] [mask-image:linear-gradient(90deg,transparent,#000_38%,#000)] lg:opacity-80" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(36,14,20,.7),rgba(36,14,20,.55)_45%,rgba(36,14,20,.9))] lg:bg-[linear-gradient(180deg,rgba(36,14,20,.35),rgba(36,14,20,0)_40%,rgba(36,14,20,.7))]" />
+      {/* the photograph: Vishram Ghat at dusk. A veil on the text side only, so the place stays visible */}
+      <div aria-hidden data-parallax="-0.12" className="absolute inset-x-0 -top-[8%] -z-10 h-[116%]">
+        <Photo id="hero-mathura-vishram" priority sizes="max(100vw, 175vh)" mobile="hero-mathura-vishram-m" mobileSizes="200vw" locale={c.nav.other === 'हिन्दी' ? 'en' : 'hi'} className="enter-fade absolute inset-0 h-full w-full object-cover [--d:150ms]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(36,14,20,.82)_0%,rgba(36,14,20,.55)_34%,rgba(36,14,20,.12)_68%,rgba(36,14,20,0)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(36,14,20,.78)_0%,rgba(36,14,20,.5)_45%,rgba(36,14,20,.8)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-[34%] bg-[linear-gradient(180deg,transparent,rgba(36,14,20,.9))]" />
       </div>
-      {/* village skyline, near layer */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img aria-hidden src="/img/skyline.webp" alt="" data-parallax="0.12" className="pointer-events-none absolute bottom-0 left-0 -z-10 w-full min-w-[900px] opacity-40 mix-blend-screen" />
 
       <div className="relative mx-auto grid w-full max-w-[1400px] items-center gap-10 px-5 pb-20 pt-28 md:px-10 lg:grid-cols-[1.05fr_1fr] lg:pt-24">
         <div data-hero-fade>

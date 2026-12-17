@@ -34,7 +34,7 @@ export function Places() {
   ];
   return (
     <>
-      <PageHeader title="Yatra & Places" sub={<>The curated Braj atlas, as the app reads it. {z?.lastLoaded ? `Last loaded ${when(z.lastLoaded)}.` : ''} Places are managed through the atlas pipeline, so this page is read-only.</>} />
+      <PageHeader module="yatra" title="Yatra & Places" sub={<>The curated Braj atlas, as the app reads it. {z?.lastLoaded ? `Last loaded ${when(z.lastLoaded)}.` : ''} Places are managed through the atlas pipeline, so this page is read-only.</>} />
       <Stagger className="mb-5 space-y-5">
         <section className="grid grid-cols-2 gap-3 md:grid-cols-5">
           <Kpi loading={qual.isPending} label="Places" value={z?.total ?? null} />

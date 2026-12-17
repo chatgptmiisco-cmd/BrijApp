@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import type { Content } from '@/lib/content';
+import { Photo } from './Photo';
 
 export function Heritage({ c }: { c: Content }) {
   const h = c.heritage;
@@ -31,8 +32,7 @@ export function Heritage({ c }: { c: Content }) {
           <div id="heritage-panel" role="tabpanel" aria-labelledby={`tab-${h.items[i].id}`}>
             <div className="relative mx-auto aspect-[4/3.1] w-full max-w-[600px] overflow-hidden rounded-[28px] bg-maroon/10 shadow-[0_40px_80px_-30px_rgba(69,31,40,.5)]">
               {h.items.map((it, k) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={it.id} src={`/img/${it.art}.webp`} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-[clip-path,transform] duration-[900ms] [transition-timing-function:var(--ease-out-expo)]" style={{ clipPath: k === i ? 'inset(0 0 0 0)' : 'inset(0 0 100% 0)', transform: k === i ? 'scale(1)' : 'scale(1.15)', zIndex: k === i ? 2 : 1 }} />
+                <Photo key={it.id} id={it.art} locale={c.nav.other === 'हिन्दी' ? 'en' : 'hi'} sizes="(min-width: 1024px) 830px, 125vw" className="absolute inset-0 h-full w-full object-cover transition-[clip-path,transform] duration-[900ms] [transition-timing-function:var(--ease-out-expo)]" style={{ clipPath: k === i ? 'inset(0 0 0 0)' : 'inset(0 0 100% 0)', transform: k === i ? 'scale(1)' : 'scale(1.15)', zIndex: k === i ? 2 : 1 }} />
               ))}
             </div>
             <div className="mx-auto mt-6 max-w-[600px]">

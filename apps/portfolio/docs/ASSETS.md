@@ -28,26 +28,31 @@ The site marks each module **Available** or **Rolling out**. "Rolling out" means
 
 To replace a recreation with a real screenshot, follow "Replacing recreated screens" in the README.
 
-## 3. Artwork
+## 3. Photography and artwork
 
-All pictures are the painted artwork already bundled in the app (`apps/mobile/assets/illustrations`), copied by `scripts/prep-assets.mjs`
-into `public/img`. **There are no photographs.** The brief asked for authentic Braj photography; the repository holds none, and no
-licensed photographs were available to this work, so none are used. The "Sacred heritage" section says "Painted artwork, not photographs".
+**Photographs and paintings** (`public/photos`, listed one by one in [ASSET_MANIFEST.md](ASSET_MANIFEST.md), credited on `/credits/`)
+come from Wikimedia Commons under open licences (CC BY, CC BY-SA, CC0, public domain). They are stored locally, never hotlinked.
+Photographs show the real places: Vishram Ghat (hero), Keshi Ghat, Govardhan hill, the Radha Rani temple at Barsana, Nandgaon,
+Raman Reti at Gokul, Radha Kund and others. Paintings (a Mughal Govardhan miniature and two Pahari paintings) are used only in
+Braj Shravan, kept visually apart from the photographs, and captioned as illustration. No AI-generated image is used.
+
+`npm run photos` (`scripts/build-photos.mjs`) turns the approved originals into responsive AVIF and WebP sets with one shared grade.
+`scripts/sourcing/` holds the search, thumbnail-sheet and download tools used to find and verify them.
+
+**Known gaps** (also in the manifest): no suitable openly licensed Gokul ghat photograph (the card shows Raman Reti); the Govardhan
+photographs are modest; the Nandgaon image shows the town and its hilltop temple, not the temple up close; the My Seva cow is a
+general photograph, not from a Braj gaushala. Owner photographs would improve these.
+
+**The app's own artwork** (`public/img`, copied from `apps/mobile/assets/illustrations` by `scripts/prep-assets.mjs`) is now used only
+inside the recreated phone screens and as small accents beside the feature phone.
 
 | File(s) in `public/img` | Origin in the app | Rights status |
 | --- | --- | --- |
-| `hero.webp`, `explore.webp` | Radha-Krishna paintings (hero banner, Explore header) | The registry records the owner-supplied Radha-Krishna painting as **rights unverified; the owner accepted responsibility** (CONTENT_ASSET_REGISTER, 2026-11-27). Confirm before public launch. |
-| `landscape`, `govardhan`, `yatra`, `passport`, `parivar`, `shravan`, `story-*`, `place-*`, `tile-*`, `seva-cow`, `stamp-*`, `skyline`, `silhouette`, `floral`, `lotus-*`, `mala`, `flute`, `temple-arch`, `tulsi`, `feather` | Illustration set added to the app in the December artwork rounds | **Provenance is not recorded in the asset register.** Treat as unverified until the owner confirms the source and licence. |
+| `tile-*`, `story-*`, `place-*`, `stamp-*`, `seva-cow`, `parivar`, `passport`, `yatra`, `shravan`, `floral`, `lotus-*`, `mala`, `flute`, `temple-arch`, `tulsi`, `feather` | Illustration set added to the app in the December artwork rounds | **Provenance is not recorded in the asset register.** Treat as unverified until the owner confirms the source and licence. |
+| `hero.webp`, `explore.webp`, `landscape`, `skyline`, `silhouette`, `govardhan` | Earlier site images, no longer used on the page | Kept only for the recreated screens; delete when not needed. |
 | `app-icon.png` | App icon (Expo template placeholder per the register) | Placeholder: the register says it must be replaced before store submission. |
 | Fonts | Cormorant Garamond, Manrope, Lora, Noto Serif Devanagari, Noto Sans Devanagari via `next/font/google` | SIL Open Font License 1.1 |
-| `og.jpg` | Cropped from `hero.webp` | Same as the hero |
-
-Several illustrations are small (around 400 px). They are shown at modest sizes with soft crops, and the larger paintings carry the
-hero and the vision section. Higher-resolution art would lift the page; the slots are already in place.
-
-Two images are placed against their names: the "Barsana" panel uses `story-radha-kund` (a swing painting), "Radha Kund" uses
-`story-mansi-ganga` (a lake pavilion), "Gokul" uses `story-giriraj` (cowherds) and "Mathura" shows a painted stamp, because the
-app has no artwork made for those towns. They are decorative, and no caption claims they depict the named place.
+| `og.jpg` | Cropped from the Vishram Ghat hero photograph | CC BY-SA 4.0, credited on `/credits/` |
 
 ## 4. Numbers and claims audit
 
@@ -71,11 +76,11 @@ file states "nothing here is reviewed by a person or field-verified", so the cou
 - **Privacy policy and terms pages.** The app's legal text is blocked on legal review (FUNCTIONALITY_TRACKER AUTH-04), so no page is invented.
   The footer carries the app's own one-line privacy statement instead.
 - **Donations and payments.** Not offered by the app, and the Seva section says so.
-- **Photography and Three.js.** Not used (no photographs; a 3D scene would add weight without improving the story).
+- **Three.js.** Not used (a 3D scene would add weight without improving the story).
 
 ## 6. Before launch
 
-1. Owner confirms the rights to the artwork in section 3 (or replaces it).
+1. Owner confirms the rights to the app's own artwork in section 3, and decides whether to replace the weaker photographs (Govardhan, Gokul, Nandgaon) with their own.
 2. Replace the recreated screens with real screenshots once a device is available.
 3. Add the store links, a contact address, social links and the legal pages when they exist (edit `Download.tsx`, `Footer.tsx`, `content.ts`).
 4. Have a native speaker review `content.ts` Hindi, and decide on Gujarati and Hinglish pages.

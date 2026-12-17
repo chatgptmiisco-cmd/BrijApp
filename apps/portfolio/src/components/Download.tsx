@@ -2,6 +2,7 @@ import type { Content } from '@/lib/content';
 import { HOME_SHOT } from '@/lib/screenshots';
 import { Phone, Shot } from './Phone';
 import { AppScreen } from './screens';
+import { Photo } from './Photo';
 
 function Store({ label, soon }: { label: string; soon: string }) {
   return (
@@ -17,8 +18,9 @@ export function Download({ c }: { c: Content }) {
   return (
     <section id="download" data-parallax-root className="relative isolate overflow-hidden bg-maroon-deep pt-24 text-ivory md:pt-40">
       <div aria-hidden className="absolute inset-0 -z-30 bg-[linear-gradient(180deg,#2e1219_0%,#5d2230_55%,#b5532f_86%,#e39a52_100%)]" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img aria-hidden src="/img/landscape.webp" alt="" data-parallax="-0.2" className="absolute inset-x-0 bottom-0 -z-20 h-[70%] w-full object-cover opacity-50 mix-blend-soft-light blur-[2px]" />
+      <div aria-hidden data-parallax="-0.15" className="absolute inset-x-0 -bottom-[6%] -z-20 h-[78%] [mask-image:linear-gradient(180deg,transparent,#000_42%)]">
+        <Photo id="radhakund" alt="" sizes="max(110vw, 190vh)" focal="50% 62%" className="absolute inset-0 h-full w-full object-cover opacity-85" />
+      </div>
       <div aria-hidden className="absolute bottom-[8%] left-1/2 -z-10 h-[46vw] max-h-[520px] w-[46vw] max-w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,226,160,.9),rgba(255,226,160,0)_65%)] [animation:glow_8s_ease-in-out_infinite]" />
 
       <div className="mx-auto max-w-[1400px] px-5 text-center md:px-10">

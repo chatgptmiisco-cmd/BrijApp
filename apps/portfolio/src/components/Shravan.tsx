@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import type { Content } from '@/lib/content';
+import { Photo } from './Photo';
 
 export function Shravan({ c }: { c: Content }) {
   const [i, setI] = useState(0);
@@ -10,8 +11,7 @@ export function Shravan({ c }: { c: Content }) {
     <section id="shravan" data-parallax-root className="relative isolate overflow-hidden bg-ink py-24 text-ivory md:py-40">
       {/* atmosphere: the current story's painting, blurred, drifting */}
       {s.stories.map((st, k) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={st.art} aria-hidden src={`/img/${st.art}.webp`} alt="" data-parallax={k === i ? '-0.15' : undefined} className={`absolute inset-0 -z-10 h-full w-full scale-125 object-cover blur-[60px] transition-opacity duration-1000 ${k === i ? 'opacity-35' : 'opacity-0'}`} />
+        <Photo key={st.art} id={st.art} alt="" sizes="480px" data-parallax={k === i ? '-0.15' : undefined} className={`absolute inset-0 -z-10 h-full w-full scale-125 object-cover blur-[60px] transition-opacity duration-1000 ${k === i ? 'opacity-35' : 'opacity-0'}`} />
       ))}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_30%_20%,rgba(28,24,21,.2),rgba(28,24,21,.92)_70%)]" />
 
@@ -24,6 +24,7 @@ export function Shravan({ c }: { c: Content }) {
             {s.chips.map((x) => <li key={x} className="rounded-full border border-ivory/25 px-4 py-1.5 text-[13px] font-semibold text-ivory/80">{x}</li>)}
           </ul>
           <p className="mt-10 max-w-lg border-l border-gold/60 pl-5 text-[14px] text-ivory/65" data-reveal>{s.truth}</p>
+          <p className="mt-4 max-w-lg pl-5 text-[13px] text-ivory/55" data-reveal>{s.artNote}</p>
         </div>
 
         <div className="relative" data-reveal>
@@ -31,8 +32,7 @@ export function Shravan({ c }: { c: Content }) {
             <div className="grid gap-6 sm:grid-cols-[200px_1fr] sm:items-end">
               <div className="relative aspect-square w-full max-w-[220px] overflow-hidden rounded-[24px] sm:max-w-none">
                 {s.stories.map((st, k) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img key={st.art} src={`/img/${st.art}.webp`} alt={st.name} className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${k === i ? 'scale-100 opacity-100' : 'scale-110 opacity-0'}`} />
+                  <Photo key={st.art} id={st.art} locale={c.nav.other === 'हिन्दी' ? 'en' : 'hi'} sizes="330px" className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${k === i ? 'scale-100 opacity-100' : 'scale-110 opacity-0'}`} />
                 ))}
               </div>
               <div>
@@ -50,8 +50,7 @@ export function Shravan({ c }: { c: Content }) {
               {s.stories.map((st, k) => (
                 <li key={st.name}>
                   <button type="button" onClick={() => setI(k)} aria-pressed={i === k} className={`flex w-full items-center gap-4 rounded-2xl px-4 py-3 text-left transition-colors ${i === k ? 'bg-ivory/12' : 'hover:bg-ivory/8'}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/img/${st.art}.webp`} alt="" className="h-12 w-12 rounded-xl object-cover" />
+                    <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-xl"><Photo id={st.art} alt="" sizes="96px" className="absolute inset-0 h-full w-full object-cover" /></span>
                     <span className="flex-1"><span className="block text-[16px] font-bold">{st.name}</span><span className="block text-[13px] text-ivory/60">{st.where}</span></span>
                     <span aria-hidden className={`h-2 w-2 rounded-full ${i === k ? 'bg-saffron' : 'bg-ivory/25'}`} />
                   </button>

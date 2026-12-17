@@ -6,7 +6,9 @@ import { DataTable, type Column } from '../ds/DataTable.tsx';
 import { Kpi } from '../ds/Kpi.tsx';
 import { Badge, Button, ConfirmDialog, ErrorState, Panel, SearchInput, Segmented, Select, Skeleton, StatusDot, TextField, useDebounced, useToast } from '../ds/ui.tsx';
 import { useMe, usePaged } from '../hooks/queries.ts';
-import { useTheme } from '../hooks/useTheme.ts';
+import { ThemePreview } from '../components/Brand.tsx';
+import { useTheme } from '../hooks/useTheme.tsx';
+import { THEMES } from '../lib/themes.ts';
 import { api } from '../lib/api.ts';
 import { ago, bytes, num, title, when } from '../lib/format.ts';
 import type { AuditRow, Role } from '../lib/types.ts';
@@ -17,7 +19,7 @@ export function Health() {
   const lag = h?.ingest.lagSeconds;
   return (
     <>
-      <PageHeader title="System Health" sub={<>Refreshes every 30 seconds. <Badge tone="ok">Real time</Badge> database, jobs · <Badge tone="warn">Delayed</Badge> storage sizes and slow queries are sampled by the database.</>} />
+      <PageHeader module="health" title="System Health" sub={<>Refreshes every 30 seconds. <Badge tone="ok">Real time</Badge> database, jobs · <Badge tone="warn">Delayed</Badge> storage sizes and slow queries are sampled by the database.</>} />
       {q.isError ? <ErrorState error={q.error} onRetry={() => void q.refetch()} /> : (
         <Stagger className="space-y-5">
           <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -57,7 +59,7 @@ export function Team() {
   const done = () => { void qc.invalidateQueries({ queryKey: ['team'] }); toast('ok', 'Saved'); };
   return (
     <>
-      <PageHeader title="Team & Roles" sub="Only people who already have a Supabase account can be added. Roles are enforced by the database, not the screen." />
+      <PageHeader module="admin" title="Team & Roles" sub="Only people who already have a Supabase account can be added. Roles are enforced by the database, not the screen." />
       <Stagger className="space-y-5">
         <Panel title="Add or change a person">
           <div className="flex flex-wrap items-end gap-3"><div className="w-72"><TextField label="Account email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></div><Select label="Role" value={role} onChange={(v) => setRole(v as Role)} options={ROLES} /><Button variant="primary" disabled={!email.includes('@')} onClick={() => setAsk({ kind: 'set', email: email.trim(), role })}>Save role</Button></div>
@@ -103,7 +105,7 @@ export function Flags() {
   const [ask, setAsk] = useState<{ key: string; enabled: boolean } | null>(null);
   return (
     <>
-      <PageHeader title="Feature flags" sub="Switches the app reads. Changes reach phones the next time they refresh." />
+      <PageHeader module="admin" title="Feature flags" sub="Switches the app reads. Changes reach phones the next time they refresh." />
       <Panel pad={false}>
         {q.isError ? <ErrorState error={q.error} onRetry={() => void q.refetch()} /> : q.isPending ? <Skeleton className="m-5 h-24" /> : <ul className="divide-y divide-[var(--line)]">{q.data.map((f) => (
           <li key={f.key} className="flex items-center justify-between gap-3 p-4 text-[13px]"><div><p className="font-mono text-xs font-medium">{f.key}</p><p className="text-[var(--muted)]">{f.note ?? 'No note'} · changed {ago(f.updated_at)}</p></div>
@@ -116,16 +118,19 @@ export function Flags() {
 
 export function Settings() {
   const me = useMe().data;
-  const { mode, setMode } = useTheme();
+  const { theme, setTheme } = useTheme();
   const toast = useToast();
   const [dense, setDense] = useState(localStorage.getItem('mb-density') === 'compact');
   const [days, setDays] = useState('365');
   const [ask, setAsk] = useState(false);
   return (
     <>
-      <PageHeader title="Settings" sub="Preferences are saved in this browser." />
+      <PageHeader module="admin" title="Settings" sub="Preferences are saved in this browser." />
       <Stagger className="space-y-5">
-        <Panel title="Appearance"><div className="space-y-4 text-[13px]"><div className="flex items-center justify-between"><span>Theme</span><Segmented label="Theme" value={mode} onChange={setMode} options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} /></div><div className="flex items-center justify-between"><span>Table density</span><Segmented label="Density" value={dense ? 'compact' : 'comfortable'} onChange={(v) => { localStorage.setItem('mb-density', v); setDense(v === 'compact'); }} options={[{ value: 'comfortable', label: 'Comfortable' }, { value: 'compact', label: 'Compact' }]} /></div></div></Panel>
+        <Panel title="Theme" aside={<span className="text-[11px] text-[var(--muted)]">Saved in this browser</span>}>
+          <div role="radiogroup" aria-label="Theme" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{THEMES.map((t) => <ThemePreview key={t.id} t={t} active={theme === t.id} onPick={() => setTheme(t.id)} />)}</div>
+        </Panel>
+        <Panel title="Tables"><div className="flex items-center justify-between text-[13px]"><span>Row density</span><Segmented label="Density" value={dense ? 'compact' : 'comfortable'} onChange={(v) => { localStorage.setItem('mb-density', v); setDense(v === 'compact'); }} options={[{ value: 'comfortable', label: 'Comfortable' }, { value: 'compact', label: 'Compact' }]} /></div></Panel>
         <Panel title="Session"><p className="text-[13px] text-[var(--muted)]">Signed in as {me?.email} with the role {me ? ROLES.find((r) => r.value === me.role)?.label : '…'}. Sign-in uses email and password.</p></Panel>
         {me?.can.purge ? <Panel title="Usage-event retention"><div className="flex flex-wrap items-end gap-3"><div className="w-40"><TextField label="Delete events older than (days)" type="number" min={30} value={days} onChange={(e) => setDays(e.target.value)} /></div><Button variant="danger" disabled={Number(days) < 30} onClick={() => setAsk(true)}>Delete old events…</Button></div><p className="mt-2 text-[12px] text-[var(--muted)]">Anonymous usage events only. At least 30 days must be kept. Accounts and content are not touched.</p></Panel> : null}
       </Stagger>

@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { Content } from '@/lib/content';
+import { Photo } from './Photo';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -49,19 +50,18 @@ export function Discover({ c }: { c: Content }) {
         <div className="snap-track mt-10 overflow-x-auto [scroll-snap-type:x_mandatory] md:mt-12">
           <div ref={track} className="flex w-max gap-5 px-5 pb-4 md:gap-8 md:px-10 md:pr-[10vw]">
             {c.discover.places.map((p, i) => (
-              <article key={p.id} data-panel className="relative h-[58svh] min-h-[420px] w-[78vw] max-w-[360px] shrink-0 snap-center overflow-hidden rounded-[28px] md:h-[56svh] md:w-[34vw] md:max-w-[520px]" style={{ background: p.tint }}>
+              <article key={p.id} data-panel className="group/card relative h-[58svh] min-h-[420px] w-[78vw] max-w-[360px] shrink-0 snap-center overflow-hidden rounded-[28px] md:h-[56svh] md:w-[34vw] md:max-w-[520px]" style={{ background: p.tint }}>
                 {p.art ? (
-                  <div className="absolute inset-x-0 top-0 h-[58%] overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img data-drift src={`/img/${p.art}.webp`} alt="" loading="lazy" className={`absolute left-[-9%] h-full w-[118%] max-w-none ${p.art.startsWith('stamp') ? 'object-contain p-10 opacity-90' : 'object-cover'}`} />
-                    <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 40%, ${p.tint})` }} />
+                  <div className="absolute inset-0 overflow-hidden">
+                    <Photo data-drift id={`${p.art}-sq`} locale={c.nav.other === 'हिन्दी' ? 'en' : 'hi'} sizes="(min-width: 900px) 640px, max(92vw, 62svh)" className="absolute left-[-9%] h-full w-[118%] max-w-none object-cover transition-transform duration-[1400ms] [transition-timing-function:var(--ease-out-expo)] group-hover/card:scale-[1.04]" />
+                    <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 46%, ${p.tint}b3 74%, ${p.tint}f0 100%)` }} />
                   </div>
                 ) : null}
-                <span aria-hidden className="font-display pointer-events-none absolute right-5 top-3 text-[110px] font-semibold leading-none text-ivory/10">{String(i + 1).padStart(2, '0')}</span>
+                <span aria-hidden className="font-display pointer-events-none absolute right-5 top-3 text-[110px] font-semibold leading-none text-ivory/30 [text-shadow:0_2px_24px_rgba(0,0,0,.4)]">{String(i + 1).padStart(2, '0')}</span>
                 <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
                   <p className="font-display text-[clamp(2.4rem,4vw,3.8rem)] font-medium leading-[1.05] text-gold-soft">{p.name}</p>
                   <p className="font-display text-xl italic text-ivory/70" lang={c.nav.other === 'हिन्दी' ? 'hi' : 'en'}>{p.native}</p>
-                  <p className="mt-3 max-w-[30rem] text-[15px] leading-relaxed text-ivory/80">{p.line}</p>
+                  <p className="mt-3 max-w-[30rem] text-[15px] leading-relaxed text-ivory/90">{p.line}</p>
                 </div>
               </article>
             ))}

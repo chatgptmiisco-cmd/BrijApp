@@ -72,7 +72,7 @@ export function Users() {
   ];
   return (
     <>
-      <PageHeader title="Users & Community" sub="Names and emails are masked. Opening a person is logged." actions={me?.can.usersExport ? <Button size="sm" icon={<Download className="size-3.5" />} onClick={() => setExporting(true)}>Export…</Button> : null} />
+      <PageHeader module="users" title="Users & Community" sub="Names and emails are masked. Opening a person is logged." actions={me?.can.usersExport ? <Button size="sm" icon={<Download className="size-3.5" />} onClick={() => setExporting(true)}>Export…</Button> : null} />
       <Panel pad={false}>
         <div className="flex flex-wrap items-center gap-2 border-b border-[var(--line)] p-3">
           <SearchInput className="w-56" value={qs} onChange={setQs} placeholder="Search masked name or email" />

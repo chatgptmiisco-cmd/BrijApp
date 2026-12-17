@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "node scripts/serve.mjs 3100",
     "lint": "tsc --noEmit",
+    "photos": "node scripts/build-photos.mjs",
     "shots": "node scripts/shots.mjs"
   },
   "dependencies": {

@@ -1,11 +1,12 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { History } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useState } from 'react';
 import { PageHeader, Stagger } from '../components/Page.tsx';
 import { Bars } from '../ds/charts.tsx';
 import { DataTable, type Column } from '../ds/DataTable.tsx';
 import { Kpi } from '../ds/Kpi.tsx';
-import { Badge, Button, ConfirmDialog, Drawer, ErrorState, Panel, Progress, Select, SearchInput, Skeleton, useDebounced, useToast } from '../ds/ui.tsx';
+import { Badge, Button, ConfirmDialog, Drawer, ErrorState, Panel, Progress, Segmented, Select, SearchInput, Skeleton, useDebounced, useToast } from '../ds/ui.tsx';
 import { useMe, usePaged } from '../hooks/queries.ts';
 import { api } from '../lib/api.ts';
 import { ago, num, pct, title } from '../lib/format.ts';
@@ -28,7 +29,32 @@ function History_({ kind, id, onClose }: { kind: 'story' | 'bhakti'; id: string 
   );
 }
 
+
+const COLS = [{ key: 'draft', label: 'Draft', hint: 'being prepared' }, { key: 'review', label: 'In review', hint: 'waiting for a decision' }, { key: 'published', label: 'Published', hint: 'live in the app' }] as const;
+function BoardColumn({ kind, status, label, hint, onMove, canWrite }: { kind: 'story' | 'bhakti'; status: string; label: string; hint: string; onMove: (item: Item, to: string) => void; canWrite: boolean }) {
+  const p = usePaged<Item>(['content-board', kind, status], (c) => api.contentItems(kind, { status }, c, 12) as Promise<{ items: Item[]; total: number; next: number | null }>);
+  const next = status === 'draft' ? 'review' : status === 'review' ? 'published' : null;
+  return (
+    <section aria-label={label} className="flex min-h-[200px] flex-col rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-2.5">
+      <header className="mb-2 flex items-center justify-between px-1.5"><div><h3 className="text-[13px] font-semibold">{label}</h3><p className="text-[11px] text-[var(--muted)]">{hint}</p></div><Badge tone={sTone(status)}>{num(p.total)}</Badge></header>
+      <div className="flex-1 space-y-2">
+        {p.loading ? <Skeleton className="h-16 w-full" /> : p.rows.map((r) => (
+          <motion.article key={r.id} layout initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="rounded-xl border border-[var(--line)] bg-[var(--panel)] p-3 text-[13px] shadow-[var(--shadow-card)]">
+            <p className="font-medium leading-snug">{r.title ?? r.id}</p>
+            <p className="mt-0.5 text-[11px] text-[var(--muted)]">{title('region' in r ? r.region : r.category)} · {ago(r.updated_at)}</p>
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">{r.issues.length ? <Badge tone="warn">{r.issues.length} issue{r.issues.length > 1 ? 's' : ''}</Badge> : <Badge tone="ok">clean</Badge>}
+              {canWrite && next ? <Button size="sm" variant="ghost" className="ml-auto" onClick={() => onMove(r, next)}>{next === 'review' ? 'Send to review' : 'Publish'}</Button> : null}</div>
+          </motion.article>
+        ))}
+        {!p.loading && p.rows.length === 0 ? <p className="px-1.5 py-4 text-center text-[12px] text-[var(--muted)]">Nothing here.</p> : null}
+      </div>
+      {p.hasMore ? <Button size="sm" variant="ghost" className="mt-2" busy={p.loadingMore} onClick={p.loadMore}>Load more</Button> : null}
+    </section>
+  );
+}
+
 function List({ kind }: { kind: 'story' | 'bhakti' }) {
+  const [view, setView] = useState<'table' | 'board'>(new URLSearchParams(location.search).get('view') === 'board' ? 'board' : 'table');
   const me = useMe().data;
   const qc = useQueryClient();
   const toast = useToast();
@@ -51,27 +77,32 @@ function List({ kind }: { kind: 'story' | 'bhakti' }) {
     { key: 'h', header: '', cell: (r) => <button aria-label="History" onClick={(e) => { e.stopPropagation(); setHist(r.id); }} className="text-[var(--muted)] hover:text-saffron-600"><History className="size-4" /></button> },
   ];
   const write = me?.can.contentWrite;
+  const board = (
+    <div className="grid gap-4 p-4 lg:grid-cols-3">{COLS.map((c) => <BoardColumn key={c.key} kind={kind} status={c.key} label={c.label} hint={c.hint} canWrite={!!write} onMove={(item, to) => setChange({ rows: [item], to })} />)}</div>
+  );
   return (
     <Panel pad={false}>
-      <div className="flex flex-wrap gap-2 border-b border-[var(--line)] p-3">
+      <div className="flex items-center justify-between gap-2 border-b border-[var(--line)] p-3"><Segmented label="View" value={view} onChange={setView} options={[{ value: 'table', label: 'Table' }, { value: 'board', label: 'Approval board' }]} /></div>
+      {view === 'board' ? board : null}
+      <div className={view === 'board' ? 'hidden' : 'flex flex-wrap gap-2 border-b border-[var(--line)] p-3'}>
         <SearchInput className="w-56" value={qs} onChange={setQs} placeholder="Search by English title" />
         <Select label="Status" value={status} onChange={setStatus} options={STATUSES} />
         <Select label="Issue" value={issue} onChange={setIssue} options={issueOpts} />
       </div>
-      <DataTable id={`content-${kind}`} columns={cols} rows={p.rows} total={p.total} loading={p.loading} error={p.error} onRetry={p.refetch} hasMore={!!p.hasMore} loadingMore={p.loadingMore} onLoadMore={p.loadMore} rowKey={(r) => r.id} selectable={!!write} exportName={`${kind}-items`}
+      {view === 'table' ? <DataTable id={`content-${kind}`} columns={cols} rows={p.rows} total={p.total} loading={p.loading} error={p.error} onRetry={p.refetch} hasMore={!!p.hasMore} loadingMore={p.loadingMore} onLoadMore={p.loadMore} rowKey={(r) => r.id} selectable={!!write} exportName={`${kind}-items`}
         bulk={(sel) => (
           <div className="flex gap-2">
             <Button size="sm" onClick={() => setChange({ rows: sel, to: 'review' })}>Send to review</Button>
             <Button size="sm" variant="primary" onClick={() => setChange({ rows: sel, to: 'published' })}>Publish</Button>
             <Button size="sm" variant="ghost" onClick={() => setChange({ rows: sel, to: 'draft' })}>Back to draft</Button>
           </div>
-        )} />
+        )} /> : null}
       <History_ kind={kind} id={hist} onClose={() => setHist(null)} />
       <ConfirmDialog open={!!change} onClose={() => setChange(null)} title={`Move ${change?.rows.length ?? 0} item(s) to ${change?.to}?`} body="Each change keeps the old value so it can be reversed from the history, and is written to the audit trail. Items that fail a rule (for example unverified text) are refused and reported." confirmLabel="Apply"
         onConfirm={async (reason) => {
           const out = { ok: 0, bad: [] as string[] };
           for (const r of change!.rows) { try { await api.setContentStatus(kind, r.id, change!.to, reason); out.ok += 1; } catch (e) { out.bad.push(`${r.title ?? r.id}: ${e instanceof Error ? e.message : 'failed'}`); } }
-          void qc.invalidateQueries({ queryKey: ['content'] }); void qc.invalidateQueries({ queryKey: ['content-stats'] });
+          void qc.invalidateQueries({ queryKey: ['content'] }); void qc.invalidateQueries({ queryKey: ['content-board'] }); void qc.invalidateQueries({ queryKey: ['content-stats'] });
           toast(out.bad.length ? 'bad' : 'ok', out.bad.length ? `${out.ok} changed, ${out.bad.length} refused: ${out.bad[0]}` : `${out.ok} changed`);
         }} />
     </Panel>
@@ -86,7 +117,7 @@ export function Shravan() {
   const s = q.data?.stories;
   return (
     <>
-      <PageHeader title="Brij Shravan" sub="Stories, their translations, review state and listening." />
+      <PageHeader module="shravan" title="Brij Shravan" sub="Stories, their translations, review state and listening." />
       <Stagger className="mb-5 space-y-5">
         <section className="grid grid-cols-2 gap-3 md:grid-cols-5">
           <Kpi loading={q.isPending} label="Stories" value={s?.total ?? null} />
@@ -121,14 +152,14 @@ export function Bhakti() {
   const b = q.data?.bhakti;
   return (
     <>
-      <PageHeader title="Bhakti Sangrah" sub="Compositions, text verification, audio licensing and plays." />
+      <PageHeader module="bhakti" title="Bhakti Sangrah" sub="Compositions, text verification, audio licensing and plays." />
       <Stagger className="mb-5 space-y-5">
         <section className="grid grid-cols-2 gap-3 md:grid-cols-5">
           <Kpi loading={q.isPending} label="Compositions" value={b?.total ?? null} />
           <Kpi loading={q.isPending} label="Published" value={b?.byStatus.published ?? 0} />
           <Kpi loading={q.isPending} label="Text verified" value={b ? pct(b.textVerified, b.total) : null} format={(n) => `${n}%`} />
           <Kpi loading={q.isPending} label="With audio" value={b ? pct(b.withAudio, b.total) : null} format={(n) => `${n}%`} hint={b ? `${b.audioLicensed} of ${b.audioTotal} tracks licensed` : undefined} />
-          <Kpi loading={q.isPending} label="Plays" value={b ? b.plays : null} unavailable="no play events yet" />
+          <Kpi loading={q.isPending} label="Plays" value={b && b.plays > 0 ? b.plays : null} unavailable="no play events yet" />
         </section>
         <div className="grid gap-5 lg:grid-cols-2">
           <Panel title="By category">{b ? <Bars data={b.byCategory.map((c) => ({ name: title(c.category), value: c.n }))} /> : null}</Panel>
@@ -146,7 +177,7 @@ export function ContentOverview() {
   const b = q.data?.bhakti;
   return (
     <>
-      <PageHeader title="Content Operations" sub="One place to see what needs work across stories and bhakti, with every change reversible." />
+      <PageHeader module="content" title="Content Operations" sub="One place to see what needs work across stories and bhakti, with every change reversible." />
       {q.isError ? <ErrorState error={q.error} onRetry={() => void q.refetch()} /> : (
         <Stagger className="space-y-5">
           <section className="grid grid-cols-2 gap-3 md:grid-cols-4">

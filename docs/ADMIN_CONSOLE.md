@@ -5,6 +5,9 @@
 ## Pages
 Command Centre · Users & Community · Feedback & Moderation · Analytics (Engagement, Retention, Funnels, Tracking coverage) · Yatra & Places · Brij Shravan · Bhakti Sangrah · Naam Jaap · Mera Bhajan · My Seva · Mera Braj Parivar · Yatra Passport · Mera Sankalp · Content Operations · Notifications · System Health · Team & Roles · Feature flags · Audit trail · Settings.
 
+## Visual identity
+Four themes, chosen in Settings (live previews) or the palette button in the top bar, remembered per browser: Vrindavan Heritage, Braj Sandhya, Shyam (dark), Kunj. All colours are tokens in `src/styles.css` (`[data-theme=...]`), including chart colours, so a theme changes everything at once. Pictures are local WebP files in `apps/admin/public/art` (14 pictures from the supplied pack, 1600 px and 640 px versions, about 3 MB in all; originals were 2-3 MB PNGs and stay outside the repo). Module-to-picture mapping: `src/lib/themes.ts`. Parallax and reveal animations are off under reduced motion. `?theme=<id>` selects a theme for a session link.
+
 ## Roles (enforced by the database, not by the screen)
 | Role | Can |
 | --- | --- |
@@ -53,7 +56,7 @@ npm test --workspace @mera-braj/admin
 `?fixtures=1` only works under `vite dev` and shows a “Test fixtures, not real data” banner; production builds do not contain the fixtures.
 
 ## Verification status
-tsc clean; 8 admin tests and 8 mobile analytics tests pass; production build succeeds (fixtures absent from the bundle); pages screenshotted in headless Edge with fixtures (light, desktop). NOT RUN: dark/mobile sweep of every page, real-session login, applying the migration to the live project, deploying the edge function, on-device event delivery, admin lint (no lint script).
+tsc clean; screenshots of all four themes, tablet and phone widths are in `C:\Users\HP\Downloads\BrijApp\admin-screenshots` (taken against test fixtures); 8 admin tests and 8 mobile analytics tests pass; production build succeeds (fixtures absent from the bundle); pages screenshotted in headless Edge with fixtures (light, desktop). NOT RUN: dark/mobile sweep of every page, real-session login, applying the migration to the live project, deploying the edge function, on-device event delivery, admin lint (no lint script).
 
 ## Known limitations
 Places are read-only here (managed by the atlas pipeline). Notifications cannot be scheduled (`pg_cron` is not available); there are no in-app announcements (the app does not read them). No recovery codes or MFA (owner decision). Funnels, retention and activity numbers are empty until a build with tracking ships and users leave statistics on.

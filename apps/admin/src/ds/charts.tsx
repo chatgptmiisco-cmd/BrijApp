@@ -1,14 +1,30 @@
 import { motion } from 'motion/react';
-import { useId } from 'react';
+import { useReducedMotion } from 'motion/react';
+import { useId, useMemo } from 'react';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { shortDay } from '../lib/format.ts';
 import { cx } from './ui.tsx';
 
-export const COLORS = ['#e8801a', '#3d77b8', '#2f8f6b', '#9b7bd0', '#c9473f', '#c98a12', '#7a7368'];
+import { useTheme } from '../hooks/useTheme.tsx';
+
+/** Chart colours come from the active theme. They are resolved to real colour values because SVG attributes do not reliably accept var(). */
+export function useColors(): string[] {
+  const { theme } = useTheme();
+  return useMemo(() => {
+    const cs = getComputedStyle(document.documentElement);
+    return [1, 2, 3, 4, 5, 6, 7].map((i) => cs.getPropertyValue(`--c${i}`).trim() || '#999');
+  }, [theme]); // eslint-disable-line react-hooks/exhaustive-deps
+}
+export const useTone = (tone: 'bad' | 'ok' | 'warn' | 'info'): string => {
+  const { theme } = useTheme();
+  return useMemo(() => getComputedStyle(document.documentElement).getPropertyValue(`--color-${tone}`).trim(), [theme, tone]); // eslint-disable-line react-hooks/exhaustive-deps
+};
 const tip = { contentStyle: { borderRadius: 10, border: '1px solid var(--line-strong)', background: 'var(--panel)', color: 'var(--text)', boxShadow: 'var(--shadow-pop)', fontSize: 12, padding: '8px 10px' }, labelStyle: { fontWeight: 600, marginBottom: 2 }, itemStyle: { padding: 0 } } as const;
 const axis = { tick: { fontSize: 11, fill: 'var(--muted)' }, tickLine: false, axisLine: false } as const;
 
 export function AreaTrend({ data, keys, height = 220 }: { data: Record<string, number | string | null>[]; keys: { key: string; label: string; color?: string }[]; height?: number }) {
+  const COLORS = useColors();
+  const reduce = useReducedMotion();
   const id = useId();
   return (
     <div style={{ height }} role="img" aria-label={`Trend of ${keys.map((k) => k.label).join(' and ')}`}>
@@ -19,7 +35,7 @@ export function AreaTrend({ data, keys, height = 220 }: { data: Record<string, n
           <XAxis dataKey="day" tickFormatter={shortDay} {...axis} minTickGap={28} />
           <YAxis allowDecimals={false} {...axis} />
           <Tooltip {...tip} labelFormatter={(d) => shortDay(String(d))} />
-          {keys.map((k, i) => <Area key={k.key} type="monotone" dataKey={k.key} name={k.label} stroke={k.color ?? COLORS[i]} strokeWidth={2} fill={`url(#${id}${k.key})`} connectNulls={false} dot={false} activeDot={{ r: 3.5 }} animationDuration={800} />)}
+          {keys.map((k, i) => <Area key={k.key} type="monotone" dataKey={k.key} name={k.label} stroke={k.color ?? COLORS[i]} strokeWidth={2} fill={`url(#${id}${k.key})`} connectNulls={false} dot={false} activeDot={{ r: 3.5 }} animationDuration={reduce ? 0 : 800} />)}
         </AreaChart>
       </ResponsiveContainer>
     </div>
@@ -27,13 +43,15 @@ export function AreaTrend({ data, keys, height = 220 }: { data: Record<string, n
 }
 
 export function Donut({ data, size = 150 }: { data: { name: string; value: number }[]; size?: number }) {
+  const COLORS = useColors();
+  const reduce = useReducedMotion();
   const total = data.reduce((a, d) => a + d.value, 0);
   return (
     <div className="flex items-center gap-5">
       <div className="relative shrink-0" style={{ height: size, width: size }} role="img" aria-label={data.map((d) => `${d.name} ${d.value}`).join(', ')}>
         <ResponsiveContainer>
           <PieChart>
-            <Pie data={data} dataKey="value" nameKey="name" innerRadius="66%" outerRadius="96%" paddingAngle={2} cornerRadius={4} stroke="none" animationDuration={800}>
+            <Pie data={data} dataKey="value" nameKey="name" innerRadius="66%" outerRadius="96%" paddingAngle={2} cornerRadius={4} stroke="none" animationDuration={reduce ? 0 : 800}>
               {data.map((d, i) => <Cell key={d.name} fill={COLORS[i % COLORS.length]} />)}
             </Pie>
             <Tooltip {...tip} />
@@ -54,6 +72,8 @@ export function Donut({ data, size = 150 }: { data: { name: string; value: numbe
 }
 
 export function Bars({ data, height = 200, unit }: { data: { name: string; value: number }[]; height?: number; unit?: string }) {
+  const COLORS = useColors();
+  const reduce = useReducedMotion();
   return (
     <div style={{ height }} role="img" aria-label={data.map((d) => `${d.name} ${d.value}`).join(', ')}>
       <ResponsiveContainer>
@@ -61,7 +81,7 @@ export function Bars({ data, height = 200, unit }: { data: { name: string; value
           <XAxis type="number" hide allowDecimals={false} />
           <YAxis type="category" dataKey="name" width={110} {...axis} tick={{ fontSize: 12, fill: 'var(--text)' }} />
           <Tooltip {...tip} cursor={{ fill: 'var(--line)' }} formatter={(v) => `${v}${unit ?? ''}`} />
-          <Bar dataKey="value" radius={[0, 5, 5, 0]} barSize={14} animationDuration={800} background={{ fill: 'var(--line)', radius: 5 }}>
+          <Bar dataKey="value" radius={[0, 5, 5, 0]} barSize={14} animationDuration={reduce ? 0 : 800} background={{ fill: 'var(--line)', radius: 5 }}>
             {data.map((d, i) => <Cell key={d.name} fill={COLORS[i % COLORS.length]} />)}
           </Bar>
         </BarChart>
@@ -70,7 +90,10 @@ export function Bars({ data, height = 200, unit }: { data: { name: string; value
   );
 }
 
-export function ColumnTrend({ data, dataKey, label, height = 160, color = COLORS[0] }: { data: Record<string, number | string | null>[]; dataKey: string; label: string; height?: number; color?: string }) {
+export function ColumnTrend({ data, dataKey, label, height = 160, color }: { data: Record<string, number | string | null>[]; dataKey: string; label: string; height?: number; color?: string }) {
+  const COLORS = useColors();
+  const reduce = useReducedMotion();
+  const fill = color ?? COLORS[0];
   return (
     <div style={{ height }} role="img" aria-label={label}>
       <ResponsiveContainer>
@@ -79,7 +102,7 @@ export function ColumnTrend({ data, dataKey, label, height = 160, color = COLORS
           <XAxis dataKey="day" tickFormatter={shortDay} {...axis} minTickGap={28} />
           <YAxis allowDecimals={false} {...axis} />
           <Tooltip {...tip} labelFormatter={(d) => shortDay(String(d))} cursor={{ fill: 'var(--line)' }} />
-          <Bar dataKey={dataKey} name={label} fill={color} radius={[3, 3, 0, 0]} animationDuration={700} />
+          <Bar dataKey={dataKey} name={label} fill={fill} radius={[3, 3, 0, 0]} animationDuration={reduce ? 0 : 700} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -120,7 +143,7 @@ export function CohortGrid({ rows }: { rows: { week: string; size: number; retai
               {Array.from({ length: 8 }, (_, i) => {
                 const v = r.retained[i];
                 const p = v === undefined || r.size === 0 ? null : v / r.size;
-                return <td key={i} className="rounded-md text-center tnum" style={p === null ? {} : { background: `rgb(232 128 26 / ${(0.12 + p * 0.78).toFixed(2)})`, color: p > 0.55 ? '#fff' : 'var(--text)' }} title={p === null ? '' : `${v} of ${r.size}`}>{p === null ? '' : `${Math.round(p * 100)}%`}</td>;
+                return <td key={i} className="rounded-md text-center tnum" style={p === null ? {} : { background: `color-mix(in srgb, var(--color-saffron-500) ${Math.round((0.12 + p * 0.78) * 100)}%, transparent)`, color: p > 0.55 ? '#fff' : 'var(--text)' }} title={p === null ? '' : `${v} of ${r.size}`}>{p === null ? '' : `${Math.round(p * 100)}%`}</td>;
               })}
             </tr>
           ))}

@@ -1,6 +1,7 @@
 import type { Content } from '@/lib/content';
 import { Phone } from './Phone';
 import { AppScreen } from './screens';
+import { Photo } from './Photo';
 
 export function Seva({ c }: { c: Content }) {
   const s = c.seva;
@@ -34,8 +35,7 @@ export function Seva({ c }: { c: Content }) {
         </div>
 
         <div className="relative mx-auto w-full max-w-[380px]" data-reveal>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img aria-hidden src="/img/seva-cow.webp" alt="" data-parallax="-0.2" className="absolute -bottom-8 -left-12 z-10 aspect-square w-[44%] rounded-full border-[6px] border-forest object-cover shadow-2xl" />
+          <span className="absolute -bottom-8 -left-12 z-10 block aspect-square w-[48%] overflow-hidden rounded-full border-[6px] border-forest shadow-2xl" data-parallax="-0.2"><Photo id="seva-cow" alt="" sizes="270px" className="absolute inset-0 h-full w-full object-cover" /></span>
           <Phone className="floaty" label="Meri Seva screen"><AppScreen id="seva" /></Phone>
         </div>
       </div>

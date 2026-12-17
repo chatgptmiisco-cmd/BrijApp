@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { PageHeader, Stagger } from '../components/Page.tsx';
-import { AreaTrend, Bars, ColumnTrend, Donut } from '../ds/charts.tsx';
+import { AreaTrend, Bars, ColumnTrend, Donut, useTone } from '../ds/charts.tsx';
 import { DataTable, type Column } from '../ds/DataTable.tsx';
 import { Kpi } from '../ds/Kpi.tsx';
 import { Badge, ErrorState, Panel, Progress, Select, Skeleton, Unavailable } from '../ds/ui.tsx';
@@ -38,8 +38,8 @@ function eventModule(name: string, what: string, nothing: ReactNode) {
 
 const ParivarBlock = eventModule('parivar', 'Mera Braj Parivar', 'Everything in Parivar is stored on the person’s phone and is never uploaded, so there are no member, circle or post counts. Only anonymous usage events (such as tab views) can be measured, and only after tracking starts.');
 const PassportBlock = eventModule('passport', 'Yatra Passport', 'Stamps are stored on the person’s phone and are not uploaded. Only anonymous “stamp collected” events can be counted, and only from when tracking started. Per-person progress is not available by design.');
-export const Parivar = () => (<><PageHeader title="Mera Braj Parivar" sub="Usage only. Content stays on phones." /><ParivarBlock /></>);
-export const Passport = () => (<><PageHeader title="Yatra Passport" sub="Usage only. Stamps stay on phones." /><PassportBlock /></>);
+export const Parivar = () => (<><PageHeader module="parivar" title="Mera Braj Parivar" sub="Usage only. Content stays on phones." /><ParivarBlock /></>);
+export const Passport = () => (<><PageHeader module="passport" title="Yatra Passport" sub="Usage only. Stamps stay on phones." /><PassportBlock /></>);
 
 export function Sankalp() {
   const { range } = useRange();
@@ -47,7 +47,7 @@ export function Sankalp() {
   const s = q.data;
   return (
     <>
-      <PageHeader title="Mera Sankalp" sub="Counts only. Sankalp titles and notes are private and never shown here." />
+      <PageHeader module="sankalp" title="Mera Sankalp" sub="Counts only. Sankalp titles and notes are private and never shown here." />
       {q.isError ? <ErrorState error={q.error} onRetry={() => void q.refetch()} /> : (
         <Stagger className="space-y-5">
           <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -74,14 +74,14 @@ export function Jaap() {
   const j = q.data?.jaap;
   return (
     <>
-      <PageHeader title="Naam Jaap" sub="Chant counts from synced sankalps, and streak health." />
+      <PageHeader module="jaap" title="Naam Jaap" sub="Chant counts from synced sankalps, and streak health." />
       {q.isError ? <ErrorState error={q.error} onRetry={() => void q.refetch()} /> : (
         <Stagger className="mb-5 space-y-5">
           <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
             <Kpi loading={q.isPending} label="Jaap sankalps" value={j?.definitions ?? null} />
             <Kpi loading={q.isPending} label="People chanting" value={j?.people ?? null} />
             <Kpi loading={q.isPending} label="Total chants" value={j?.total ?? null} short />
-            <Kpi loading={q.isPending} label="Sessions (events)" value={q.data ? q.data.sessions : null} unavailable="no jaap events yet" />
+            <Kpi loading={q.isPending} label="Sessions (events)" value={q.data && q.data.sessions > 0 ? q.data.sessions : null} unavailable="no jaap session events yet" />
           </section>
           <div className="grid gap-5 lg:grid-cols-2">
             <Panel title="Chants per day">{q.data ? <ColumnTrend data={q.data.daily} dataKey="jaap" label="Chants per day" /> : <Skeleton className="h-40 w-full" />}</Panel>
@@ -95,6 +95,7 @@ export function Jaap() {
 }
 
 export function Bhajan() {
+  const bad = useTone('bad');
   const { range } = useRange();
   const [status, setStatus] = useState('');
   const q = useQuery({ queryKey: ['bhajan', range.from, range.to], queryFn: () => api.bhajanStats(range.from, range.to) });
@@ -112,7 +113,7 @@ export function Bhajan() {
   ];
   return (
     <>
-      <PageHeader title="Mera Bhajan" sub="Monitoring only: volume, failures and cost. Recordings and lyrics are never shown." />
+      <PageHeader module="bhajan" title="Mera Bhajan" sub="Monitoring only: volume, failures and cost. Recordings and lyrics are never shown." />
       <Stagger className="mb-5 space-y-5">
         <section className="grid grid-cols-2 gap-3 md:grid-cols-5">
           <Kpi loading={q.isPending} label="Generation jobs" value={s?.jobs ?? null} />
@@ -122,7 +123,7 @@ export function Bhajan() {
           <Kpi loading={q.isPending} label="Estimated cost" value={s ? s.costPaise : null} format={(n) => rupees(n)} />
         </section>
         <div className="grid gap-5 lg:grid-cols-2">
-          <Panel title="Jobs per day">{s ? <AreaTrend data={s.daily} keys={[{ key: 'jobs', label: 'Jobs' }, { key: 'failed', label: 'Failed', color: '#c9473f' }]} /> : <Skeleton className="h-56 w-full" />}</Panel>
+          <Panel title="Jobs per day">{s ? <AreaTrend data={s.daily} keys={[{ key: 'jobs', label: 'Jobs' }, { key: 'failed', label: 'Failed', color: bad }]} /> : <Skeleton className="h-56 w-full" />}</Panel>
           <Panel title="Failure reasons">{s?.errors.length ? <Bars data={s.errors.map((e) => ({ name: title(e.category), value: e.n }))} /> : none('No failures in this range.')}</Panel>
         </div>
       </Stagger>
@@ -139,7 +140,7 @@ export function Seva() {
   const c = s?.completeness;
   return (
     <>
-      <PageHeader title="My Seva" sub="Organisations people contact directly. There is no donation flow, so no money is handled here." />
+      <PageHeader module="seva" title="My Seva" sub="Organisations people contact directly. There is no donation flow, so no money is handled here." />
       {q.isError ? <ErrorState error={q.error} onRetry={() => void q.refetch()} /> : (
         <Stagger className="space-y-5">
           <section className="grid grid-cols-2 gap-3 md:grid-cols-5">

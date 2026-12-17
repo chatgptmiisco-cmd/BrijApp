@@ -1,4 +1,5 @@
 import type { Content, Locale } from '@/lib/content';
+import { SLUGS, hrefFor, legal } from '@/lib/legal';
 
 export function Footer({ c, locale }: { c: Content; locale: Locale }) {
   const f = c.footer;
@@ -27,7 +28,11 @@ export function Footer({ c, locale }: { c: Content; locale: Locale }) {
           <p className="mt-4 max-w-sm text-[15px] text-ivory/75">{f.privacyBody}</p>
         </div>
       </div>
-      <p className="mx-auto mt-14 max-w-[1400px] border-t border-ivory/15 pt-6 text-[13px] text-ivory/55">{f.copyright}</p>
+      <ul className="mx-auto mt-12 flex max-w-[1400px] flex-wrap gap-x-7 gap-y-3 border-t border-ivory/15 pt-6 text-[14px] text-ivory/80">
+        {SLUGS.map((s) => <li key={s}><a href={hrefFor(locale, s)} className="hover:text-gold-soft">{legal[locale][s].nav}</a></li>)}
+        <li><a href={locale === 'hi' ? '/hi/credits/' : '/credits/'} className="hover:text-gold-soft">{locale === 'hi' ? 'फ़ोटो श्रेय' : 'Photo credits'}</a></li>
+      </ul>
+      <p className="mx-auto mt-6 max-w-[1400px] text-[13px] text-ivory/65">{f.copyright}</p>
     </footer>
   );
 }

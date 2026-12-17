@@ -36,7 +36,7 @@ export interface Content {
   hero: { eyebrow: string; lines: string[]; native: string; lead: string; primary: string; secondary: string; scroll: string };
   discover: { eyebrow: string; title: string; lead: string; hint: string; places: Place[] };
   features: { eyebrow: string; title: string; lead: string; legendAvailable: string; legendRolling: string; legend: string; items: Feature[] };
-  shravan: { eyebrow: string; title: string; lead: string; stories: { name: string; where: string; art: string }[]; nowPlaying: string; readAloud: string; truth: string; chips: string[] };
+  shravan: { eyebrow: string; title: string; lead: string; stories: { name: string; where: string; art: string }[]; nowPlaying: string; readAloud: string; truth: string; artNote: string; chips: string[] };
   heritage: { eyebrow: string; title: string; lead: string; items: Heritage[]; source: string };
   seva: { eyebrow: string; title: string; lead: string; ways: { name: string; line: string }[]; categories: string[]; no: string; noBody: string };
   vision: { eyebrow: string; quote: string; body: string; principles: { title: string; body: string }[]; languages: string };
@@ -66,13 +66,13 @@ const en: Content = {
     lead: 'Eighty-four kos of devotion, remembered one place at a time. These are the names pilgrims carry with them.',
     hint: 'Scroll sideways',
     places: [
-      { id: 'vrindavan', name: 'Vrindavan', native: 'वृन्दावन', line: 'Where Krishna’s youth is remembered, in temples, groves and lanes that still ring with his name.', art: 'place-banke-bihari', tint: '#5a2431' },
-      { id: 'mathura', name: 'Mathura', native: 'मथुरा', line: 'The birthplace of Krishna, on the banks of the Yamuna.', art: 'stamp-janmabhoomi', tint: '#3c2a1f' },
-      { id: 'govardhan', name: 'Govardhan', native: 'गोवर्धन', line: 'The sacred hill Krishna lifted for his villagers, circled on foot by pilgrims.', art: 'govardhan', tint: '#27402f' },
-      { id: 'barsana', name: 'Barsana', native: 'बरसाना', line: 'The village of Radha Rani, set on the hills above the plain.', art: 'story-radha-kund', tint: '#6a2233' },
-      { id: 'nandgaon', name: 'Nandgaon', native: 'नंदगाँव', line: 'The village of Nand Baba, where Krishna’s family made their home.', art: 'tile-parivar', tint: '#4a3320' },
-      { id: 'gokul', name: 'Gokul', native: 'गोकुल', line: 'Where the infant Krishna grew up among the cowherds.', art: 'story-giriraj', tint: '#34462f' },
-      { id: 'radhakund', name: 'Radha Kund', native: 'राधा कुंड', line: 'The sacred kund of Radha, near Govardhan, held dear by every bhakt who visits.', art: 'story-mansi-ganga', tint: '#2d4a4a' },
+      { id: 'vrindavan', name: 'Vrindavan', native: 'वृन्दावन', line: 'Where Krishna’s youth is remembered, in temples, groves and lanes that still ring with his name.', art: 'vrindavan-keshi', tint: '#5a2431' },
+      { id: 'mathura', name: 'Mathura', native: 'मथुरा', line: 'The birthplace of Krishna, on the banks of the Yamuna.', art: 'mathura-ghat-boats', tint: '#3c2a1f' },
+      { id: 'govardhan', name: 'Govardhan', native: 'गोवर्धन', line: 'The sacred hill Krishna lifted for his villagers, circled on foot by pilgrims.', art: 'govardhan-hill', tint: '#27402f' },
+      { id: 'barsana', name: 'Barsana', native: 'बरसाना', line: 'The village of Radha Rani, set on the hills above the plain.', art: 'barsana-radharani', tint: '#6a2233' },
+      { id: 'nandgaon', name: 'Nandgaon', native: 'नंदगाँव', line: 'The village of Nand Baba, where Krishna’s family made their home.', art: 'nandgaon-view', tint: '#4a3320' },
+      { id: 'gokul', name: 'Gokul', native: 'गोकुल', line: 'Where the infant Krishna grew up among the cowherds.', art: 'gokul-ramanreti', tint: '#34462f' },
+      { id: 'radhakund', name: 'Radha Kund', native: 'राधा कुंड', line: 'The sacred kund of Radha, near Govardhan, held dear by every bhakt who visits.', art: 'radhakund', tint: '#2d4a4a' },
     ],
   },
   features: {
@@ -146,27 +146,28 @@ const en: Content = {
     title: 'Let the place tell its own story.',
     lead: 'Walking from Mansi Ganga to Radha Kund? Open a story and your phone reads it to you, in your language, while your eyes stay on the road.',
     stories: [
-      { name: 'Giriraj', where: 'Govardhan', art: 'story-giriraj' },
-      { name: 'Mansi Ganga', where: 'Govardhan', art: 'story-mansi-ganga' },
-      { name: 'Radha Kund', where: 'Radha Kund', art: 'story-radha-kund' },
+      { name: 'Giriraj', where: 'Govardhan', art: 'art-govardhan' },
+      { name: 'Mansi Ganga', where: 'Govardhan', art: 'art-night-walk' },
+      { name: 'Radha Kund', where: 'Radha Kund', art: 'art-radha-enters' },
     ],
     nowPlaying: 'Now reading aloud',
     readAloud: 'Read aloud by your phone',
     truth: 'Stories are read aloud by your phone’s own voice. Recorded narration is added only where we hold the rights to it.',
+    artNote: 'Paintings are historic Mughal and Pahari works, shown as illustration. Only the Giriraj painting depicts its story.',
     chips: ['Stories', 'By place', 'Around you'],
   },
   heritage: {
     eyebrow: 'Sacred heritage',
     title: 'One land, many kinds of holy.',
     lead: 'Braj is not one temple but a whole landscape: shrines, kunds, ghats, groves and the long walks that join them. The app’s atlas gathers them from public sources.',
-    source: 'The atlas is built from public sources and is still being reviewed. Painted artwork, not photographs.',
+    source: 'The atlas is built from public sources and is still being reviewed. Photographs show the real places and are credited on the credits page.',
     items: [
-      { id: 'temples', label: 'Temples', title: 'Temples', body: 'From the great mandirs of Vrindavan and Mathura to small shrines at the edge of a village.', art: 'place-banke-bihari' },
-      { id: 'kunds', label: 'Kunds and sarovars', title: 'Kunds and sarovars', body: 'Still water held sacred for a leela remembered beside it.', art: 'story-mansi-ganga' },
-      { id: 'ghats', label: 'Ghats', title: 'Ghats of the Yamuna', body: 'Steps down to the river, busiest at sunrise and at evening aarti.', art: 'landscape' },
-      { id: 'leela', label: 'Leela sthals', title: 'Leela sthals', body: 'The exact spots where Braj says Krishna and Radha played, sang and met.', art: 'story-radha-kund' },
-      { id: 'vans', label: 'Sacred forests', title: 'Vans and upvans', body: 'The twelve vans and their groves, kept alive in name and in walking.', art: 'tile-journey' },
-      { id: 'routes', label: 'Parikrama routes', title: 'Parikrama routes', body: 'Walks of devotion, taken barefoot, with friends, and sometimes in silence.', art: 'yatra', note: 'Govardhan Parikrama: about 21 km (route traced from OpenStreetMap).' },
+      { id: 'temples', label: 'Temples', title: 'Temples', body: 'From the great mandirs of Vrindavan and Mathura to small shrines at the edge of a village.', art: 'temple-shahji' },
+      { id: 'kunds', label: 'Kunds and sarovars', title: 'Kunds and sarovars', body: 'Still water held sacred for a leela remembered beside it.', art: 'radhakund-2' },
+      { id: 'ghats', label: 'Ghats', title: 'Ghats of the Yamuna', body: 'Steps down to the river, busiest at sunrise and at evening aarti.', art: 'vrindavan-keshi-wide' },
+      { id: 'leela', label: 'Leela sthals', title: 'Leela sthals', body: 'The exact spots where Braj says Krishna and Radha played, sang and met.', art: 'govardhan-daan-ghati' },
+      { id: 'vans', label: 'Sacred forests', title: 'Vans and upvans', body: 'The twelve vans and their groves, kept alive in name and in walking.', art: 'nidhivan' },
+      { id: 'routes', label: 'Parikrama routes', title: 'Parikrama routes', body: 'Walks of devotion, taken barefoot, with friends, and sometimes in silence.', art: 'govardhan-parikrama', note: 'Govardhan Parikrama: about 21 km (route traced from OpenStreetMap).' },
     ],
   },
   seva: {
@@ -237,13 +238,13 @@ const hi: Content = {
     lead: 'चौरासी कोस की भक्ति, एक-एक स्थान के स्मरण में। ये वे नाम हैं जो तीर्थयात्री अपने साथ लेकर चलते हैं।',
     hint: 'बगल में सरकाएँ',
     places: [
-      { id: 'vrindavan', name: 'वृन्दावन', native: 'Vrindavan', line: 'जहाँ मंदिरों, कुंजों और गलियों में कृष्ण की किशोर लीलाएँ आज भी गूँजती हैं।', art: 'place-banke-bihari', tint: '#5a2431' },
-      { id: 'mathura', name: 'मथुरा', native: 'Mathura', line: 'यमुना के तट पर बसा श्रीकृष्ण का जन्मस्थान।', art: 'stamp-janmabhoomi', tint: '#3c2a1f' },
-      { id: 'govardhan', name: 'गोवर्धन', native: 'Govardhan', line: 'वह पावन पर्वत जिसे कृष्ण ने ग्रामवासियों के लिए उठाया, जिसकी परिक्रमा श्रद्धालु पैदल करते हैं।', art: 'govardhan', tint: '#27402f' },
-      { id: 'barsana', name: 'बरसाना', native: 'Barsana', line: 'राधा रानी का गाँव, मैदान के ऊपर पहाड़ियों पर बसा।', art: 'story-radha-kund', tint: '#6a2233' },
-      { id: 'nandgaon', name: 'नंदगाँव', native: 'Nandgaon', line: 'नंद बाबा का गाँव, जहाँ कृष्ण का परिवार रहा।', art: 'tile-parivar', tint: '#4a3320' },
-      { id: 'gokul', name: 'गोकुल', native: 'Gokul', line: 'जहाँ बालकृष्ण ग्वालों के बीच पले-बढ़े।', art: 'story-giriraj', tint: '#34462f' },
-      { id: 'radhakund', name: 'राधा कुंड', native: 'Radha Kund', line: 'गोवर्धन के पास राधा जी का पावन कुंड, हर भक्त का प्रिय स्थान।', art: 'story-mansi-ganga', tint: '#2d4a4a' },
+      { id: 'vrindavan', name: 'वृन्दावन', native: 'Vrindavan', line: 'जहाँ मंदिरों, कुंजों और गलियों में कृष्ण की किशोर लीलाएँ आज भी गूँजती हैं।', art: 'vrindavan-keshi', tint: '#5a2431' },
+      { id: 'mathura', name: 'मथुरा', native: 'Mathura', line: 'यमुना के तट पर बसा श्रीकृष्ण का जन्मस्थान।', art: 'mathura-ghat-boats', tint: '#3c2a1f' },
+      { id: 'govardhan', name: 'गोवर्धन', native: 'Govardhan', line: 'वह पावन पर्वत जिसे कृष्ण ने ग्रामवासियों के लिए उठाया, जिसकी परिक्रमा श्रद्धालु पैदल करते हैं।', art: 'govardhan-hill', tint: '#27402f' },
+      { id: 'barsana', name: 'बरसाना', native: 'Barsana', line: 'राधा रानी का गाँव, मैदान के ऊपर पहाड़ियों पर बसा।', art: 'barsana-radharani', tint: '#6a2233' },
+      { id: 'nandgaon', name: 'नंदगाँव', native: 'Nandgaon', line: 'नंद बाबा का गाँव, जहाँ कृष्ण का परिवार रहा।', art: 'nandgaon-view', tint: '#4a3320' },
+      { id: 'gokul', name: 'गोकुल', native: 'Gokul', line: 'जहाँ बालकृष्ण ग्वालों के बीच पले-बढ़े।', art: 'gokul-ramanreti', tint: '#34462f' },
+      { id: 'radhakund', name: 'राधा कुंड', native: 'Radha Kund', line: 'गोवर्धन के पास राधा जी का पावन कुंड, हर भक्त का प्रिय स्थान।', art: 'radhakund', tint: '#2d4a4a' },
     ],
   },
   features: {
@@ -269,27 +270,28 @@ const hi: Content = {
     title: 'स्थान को अपनी कथा स्वयं सुनाने दें।',
     lead: 'मानसी गंगा से राधा कुंड की ओर चल रहे हैं? कथा खोलें और आपका फ़ोन आपकी भाषा में उसे पढ़कर सुनाएगा, और आपकी दृष्टि रास्ते पर बनी रहेगी।',
     stories: [
-      { name: 'गिरिराज', where: 'गोवर्धन', art: 'story-giriraj' },
-      { name: 'मानसी गंगा', where: 'गोवर्धन', art: 'story-mansi-ganga' },
-      { name: 'राधा कुंड', where: 'राधा कुंड', art: 'story-radha-kund' },
+      { name: 'गिरिराज', where: 'गोवर्धन', art: 'art-govardhan' },
+      { name: 'मानसी गंगा', where: 'गोवर्धन', art: 'art-night-walk' },
+      { name: 'राधा कुंड', where: 'राधा कुंड', art: 'art-radha-enters' },
     ],
     nowPlaying: 'अभी पढ़कर सुनाया जा रहा है',
     readAloud: 'आपके फ़ोन द्वारा पढ़कर सुनाया जाता है',
     truth: 'कथाएँ आपके फ़ोन की अपनी आवाज़ में पढ़कर सुनाई जाती हैं। रिकॉर्ड की हुई आवाज़ तभी जोड़ी जाती है जब उसके अधिकार हमारे पास हों।',
+    artNote: 'चित्र ऐतिहासिक मुग़ल और पहाड़ी कृतियाँ हैं, जो उदाहरण के रूप में दिखाई गई हैं। केवल गिरिराज का चित्र अपनी कथा को दर्शाता है।',
     chips: ['कथाएँ', 'स्थान के अनुसार', 'आपके आसपास'],
   },
   heritage: {
     eyebrow: 'पावन धरोहर',
     title: 'एक भूमि, पवित्रता के अनेक रूप।',
     lead: 'ब्रज केवल एक मंदिर नहीं, पूरा भूदृश्य है: मंदिर, कुंड, घाट, वन और उन्हें जोड़ने वाली लंबी पदयात्राएँ। ऐप का एटलस इन्हें सार्वजनिक स्रोतों से जुटाता है।',
-    source: 'एटलस सार्वजनिक स्रोतों से बना है और उसकी समीक्षा अभी जारी है। चित्र चित्रित कलाकृतियाँ हैं, फ़ोटो नहीं।',
+    source: 'एटलस सार्वजनिक स्रोतों से बना है और उसकी समीक्षा अभी जारी है। फ़ोटो असली स्थानों की हैं और श्रेय-पृष्ठ पर उनका श्रेय दिया गया है।',
     items: [
-      { id: 'temples', label: 'मंदिर', title: 'मंदिर', body: 'वृन्दावन और मथुरा के भव्य मंदिरों से लेकर गाँव के किनारे के छोटे देवालयों तक।', art: 'place-banke-bihari' },
-      { id: 'kunds', label: 'कुंड और सरोवर', title: 'कुंड और सरोवर', body: 'ठहरा हुआ जल, जो पास में हुई किसी लीला की स्मृति से पावन माना जाता है।', art: 'story-mansi-ganga' },
-      { id: 'ghats', label: 'घाट', title: 'यमुना के घाट', body: 'नदी तक उतरती सीढ़ियाँ, जो सूर्योदय और संध्या आरती के समय सबसे जीवंत होती हैं।', art: 'landscape' },
-      { id: 'leela', label: 'लीला स्थल', title: 'लीला स्थल', body: 'वे स्थान जहाँ ब्रज के अनुसार कृष्ण और राधा ने खेला, गाया और मिले।', art: 'story-radha-kund' },
-      { id: 'vans', label: 'पावन वन', title: 'वन और उपवन', body: 'बारह वन और उनके कुंज, नाम में भी और पदयात्रा में भी जीवित।', art: 'tile-journey' },
-      { id: 'routes', label: 'परिक्रमा मार्ग', title: 'परिक्रमा मार्ग', body: 'भक्ति की पदयात्राएँ, नंगे पाँव, मित्रों के साथ और कभी मौन में।', art: 'yatra', note: 'गोवर्धन परिक्रमा: लगभग 21 किमी (मार्ग OpenStreetMap से लिया गया)।' },
+      { id: 'temples', label: 'मंदिर', title: 'मंदिर', body: 'वृन्दावन और मथुरा के भव्य मंदिरों से लेकर गाँव के किनारे के छोटे देवालयों तक।', art: 'temple-shahji' },
+      { id: 'kunds', label: 'कुंड और सरोवर', title: 'कुंड और सरोवर', body: 'ठहरा हुआ जल, जो पास में हुई किसी लीला की स्मृति से पावन माना जाता है।', art: 'radhakund-2' },
+      { id: 'ghats', label: 'घाट', title: 'यमुना के घाट', body: 'नदी तक उतरती सीढ़ियाँ, जो सूर्योदय और संध्या आरती के समय सबसे जीवंत होती हैं।', art: 'vrindavan-keshi-wide' },
+      { id: 'leela', label: 'लीला स्थल', title: 'लीला स्थल', body: 'वे स्थान जहाँ ब्रज के अनुसार कृष्ण और राधा ने खेला, गाया और मिले।', art: 'govardhan-daan-ghati' },
+      { id: 'vans', label: 'पावन वन', title: 'वन और उपवन', body: 'बारह वन और उनके कुंज, नाम में भी और पदयात्रा में भी जीवित।', art: 'nidhivan' },
+      { id: 'routes', label: 'परिक्रमा मार्ग', title: 'परिक्रमा मार्ग', body: 'भक्ति की पदयात्राएँ, नंगे पाँव, मित्रों के साथ और कभी मौन में।', art: 'govardhan-parikrama', note: 'गोवर्धन परिक्रमा: लगभग 21 किमी (मार्ग OpenStreetMap से लिया गया)।' },
     ],
   },
   seva: {

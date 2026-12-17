@@ -19,7 +19,7 @@ export function Analytics() {
   const ev = cmd.data?.events;
   return (
     <>
-      <PageHeader title="Engagement" sub="Who uses the app, how often and where. Counts are devices, not people, unless stated." actions={since(a?.since ?? null)} />
+      <PageHeader module="analytics" title="Engagement" sub="Who uses the app, how often and where. Counts are devices, not people, unless stated." actions={since(a?.since ?? null)} />
       {q.isError ? <ErrorState error={q.error} onRetry={() => void q.refetch()} /> : q.isPending ? <Skeleton className="h-80 w-full" /> : !a?.daily ? noEvents('Engagement analytics') : (
         <Stagger className="space-y-5">
           <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -59,7 +59,7 @@ export function RetentionPage() {
   const at = (d: number) => r?.points?.find((p) => p.day === d);
   return (
     <>
-      <PageHeader title="Retention" sub="Share of new devices that come back on day 1, 7 and 30, and weekly cohorts." actions={since(r?.since ?? null)} />
+      <PageHeader module="analytics" title="Retention" sub="Share of new devices that come back on day 1, 7 and 30, and weekly cohorts." actions={since(r?.since ?? null)} />
       {q.isError ? <ErrorState error={q.error} onRetry={() => void q.refetch()} /> : q.isPending ? <Skeleton className="h-80 w-full" /> : !r?.points ? noEvents('Retention') : (
         <Stagger className="space-y-5">
           <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -84,7 +84,7 @@ export function FunnelsPage() {
   const f = useQuery({ queryKey: ['funnel', k, range.from, range.to], queryFn: () => api.funnel(k, range.from, range.to), enabled: !!k });
   return (
     <>
-      <PageHeader title="Funnels" sub="Where people drop off. Each step counts devices that reached it, in order." />
+      <PageHeader module="analytics" title="Funnels" sub="Where people drop off. Each step counts devices that reached it, in order." />
       {list.isError ? <ErrorState error={list.error} onRetry={() => void list.refetch()} /> : (
         <div className="space-y-4">
           {list.data ? <Segmented label="Funnel" value={k} onChange={setKey} options={list.data.map((x) => ({ value: x.key, label: x.label }))} /> : <Skeleton className="h-8 w-80" />}
@@ -101,7 +101,7 @@ export function CoveragePage() {
   const q = useQuery({ queryKey: ['coverage'], queryFn: api.coverage });
   return (
     <>
-      <PageHeader title="Tracking coverage" sub="Every event the app may send, how much has arrived, and what is still not tracked." />
+      <PageHeader module="analytics" title="Tracking coverage" sub="Every event the app may send, how much has arrived, and what is still not tracked." />
       {q.isError ? <ErrorState error={q.error} onRetry={() => void q.refetch()} /> : q.isPending ? <Skeleton className="h-80 w-full" /> : (
         <Panel pad={false}>
           <div className="overflow-x-auto"><table className="w-full text-[13px]"><thead><tr className="border-b border-[var(--line)] text-left text-[11px] uppercase tracking-wide text-[var(--muted)]"><th className="p-3">Event</th><th>Module</th><th>Properties</th><th className="text-right">Received</th><th className="pr-3 text-right">Last seen</th></tr></thead>

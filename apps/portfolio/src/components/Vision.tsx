@@ -1,4 +1,5 @@
 import type { Content } from '@/lib/content';
+import { Photo } from './Photo';
 
 export function Vision({ c }: { c: Content }) {
   const v = c.vision;
@@ -14,8 +15,7 @@ export function Vision({ c }: { c: Content }) {
             <p className="mt-8 max-w-xl text-lg text-ink-soft" data-reveal>{v.body}</p>
           </div>
           <div data-mask className="relative mx-auto aspect-[720/636] w-full max-w-[460px] overflow-hidden rounded-[36px] bg-paper">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img data-mask-inner data-parallax="-0.1" src="/img/explore.webp" alt="" className="h-full w-full object-cover" />
+            <Photo data-mask-inner data-parallax="-0.1" id="barsana-radharani-2" locale={c.nav.other === 'हिन्दी' ? 'en' : 'hi'} sizes="(min-width: 1024px) 640px, 125vw" className="h-full w-full object-cover" />
           </div>
         </div>
 

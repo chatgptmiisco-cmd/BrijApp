@@ -1,13 +1,14 @@
 import { useQuery } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronsLeft, ChevronsRight, LogOut, Menu, Moon, Search, Sun } from 'lucide-react';
+import { ChevronsLeft, ChevronsRight, LogOut, Menu, Palette, Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { Badge, Button, Kbd, cx, spring } from '../ds/ui.tsx';
 import { useMe } from '../hooks/queries.ts';
 import { useRange } from '../hooks/range.tsx';
 import { useAuth } from '../hooks/useAuth.tsx';
-import { useTheme } from '../hooks/useTheme.ts';
+import { useTheme } from '../hooks/useTheme.tsx';
+import { THEMES } from '../lib/themes.ts';
 import { fixturesOn } from '../lib/api.ts';
 import { NAV, crumbs, type NavItem } from '../lib/nav.ts';
 import { presetRange, rangeLabel, type Range } from '../lib/range.ts';
@@ -58,7 +59,8 @@ function SideLink({ item, collapsed, onNav }: { item: NavItem; collapsed: boolea
 
 export function Shell() {
   const { signOut, session } = useAuth();
-  const { mode, toggle } = useTheme();
+  const { theme, setTheme } = useTheme();
+  const [themeMenu, setThemeMenu] = useState(false);
   const me = useMe();
   const loc = useLocation();
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem('mb-nav') === '1');
@@ -99,20 +101,20 @@ export function Shell() {
   );
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col"><div className="ambient" aria-hidden />
       {import.meta.env.DEV && fixturesOn() ? <div className="shrink-0 bg-warn px-3 py-0.5 text-center text-[11px] font-medium text-white">Test fixtures, not real data</div> : null}
       <div className="flex min-h-0 flex-1">
-      <aside className={cx('hidden shrink-0 border-r border-[var(--line)] bg-[var(--panel)] transition-[width] duration-200 lg:block', collapsed ? 'w-[60px]' : 'w-[248px]')}>{side}</aside>
+      <aside className={cx('side-surface hidden shrink-0 border-r border-[var(--line)] transition-[width] duration-200 lg:block', collapsed ? 'w-[60px]' : 'w-[248px]')}>{side}</aside>
       <AnimatePresence>
         {open ? (
           <>
             <motion.div className="fixed inset-0 z-40 bg-ink-950/50 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
-            <motion.aside className="fixed inset-y-0 left-0 z-50 w-[260px] border-r border-[var(--line)] bg-[var(--panel)] lg:hidden" initial={{ x: -280 }} animate={{ x: 0 }} exit={{ x: -280 }} transition={spring}>{side}</motion.aside>
+            <motion.aside className="side-surface fixed inset-y-0 left-0 z-50 w-[260px] border-r border-[var(--line)] lg:hidden" initial={{ x: -280 }} animate={{ x: 0 }} exit={{ x: -280 }} transition={spring}>{side}</motion.aside>
           </>
         ) : null}
       </AnimatePresence>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 shrink-0 min-w-0 items-center gap-3 border-b border-[var(--line)] bg-[var(--panel)]/80 px-4 backdrop-blur">
+        <header className="flex h-14 shrink-0 min-w-0 items-center gap-3 border-b border-[var(--line)] bg-[var(--panel)]/75 px-4 backdrop-blur-md">
           <button className="lg:hidden" aria-label="Open menu" onClick={() => setOpen(true)}><Menu className="size-5" /></button>
           <div className="hidden min-w-0 shrink-0 whitespace-nowrap text-[13px] xl:block" aria-label="Breadcrumb">
             <span className="text-[var(--muted)]">{crumb?.group ?? 'Brij'}</span><span className="mx-1.5 text-[var(--muted)]">/</span><span className="font-semibold">{crumb?.label ?? 'Not found'}</span>
@@ -124,7 +126,24 @@ export function Shell() {
           <span className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap text-[11px] text-[var(--muted)] 2xl:flex" title="Result of the last connection check">
             <span className={cx('size-1.5 rounded-full', ping.isError ? 'bg-bad' : ping.data ? 'bg-ok' : 'bg-ink-300')} />{ping.isError ? 'Offline' : ping.dataUpdatedAt ? `Live · ${ago(new Date(ping.dataUpdatedAt).toISOString())}` : 'Connecting'}
           </span>
-          <button onClick={toggle} aria-label={mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} className="grid size-9 place-items-center rounded-lg text-[var(--muted)] hover:bg-black/[.05] dark:hover:bg-white/[.07]">{mode === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}</button>
+          <div className="relative">
+            <button onClick={() => setThemeMenu((v) => !v)} aria-haspopup="menu" aria-expanded={themeMenu} aria-label="Change theme" className="grid size-9 place-items-center rounded-lg text-[var(--muted)] hover:bg-black/[.05] dark:hover:bg-white/[.07]"><Palette className="size-4" /></button>
+            <AnimatePresence>
+              {themeMenu ? (
+                <>
+                  <div className="fixed inset-0 z-40" onClick={() => setThemeMenu(false)} />
+                  <motion.ul role="menu" initial={{ opacity: 0, y: -6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }} transition={spring} className="absolute right-0 top-11 z-50 w-64 rounded-xl border border-[var(--line-strong)] bg-[var(--panel)] p-1.5 shadow-[var(--shadow-pop)]">
+                    {THEMES.map((t) => (
+                      <li key={t.id} role="none"><button role="menuitemradio" aria-checked={theme === t.id} onClick={() => { setTheme(t.id); setThemeMenu(false); }} className={cx('flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left', theme === t.id ? 'bg-saffron-400/15' : 'hover:bg-black/[.04] dark:hover:bg-white/[.06]')}>
+                        <span className="flex -space-x-1">{t.swatch.map((c) => <span key={c} className="size-3.5 rounded-full border border-black/10" style={{ background: c }} />)}</span>
+                        <span className="min-w-0"><span className="block text-[13px] font-medium">{t.name}</span><span className="block truncate text-[11px] text-[var(--muted)]">{t.tagline}</span></span>
+                      </button></li>
+                    ))}
+                  </motion.ul>
+                </>
+              ) : null}
+            </AnimatePresence>
+          </div>
           <div className="flex items-center gap-2">
             <div className="hidden text-right leading-tight lg:block"><p className="max-w-[160px] truncate text-xs font-medium">{session?.user.email}</p>{me.data ? <Badge tone="brand">{ROLE_LABEL[me.data.role] ?? me.data.role}</Badge> : null}</div>
             <Button size="sm" variant="ghost" onClick={() => void signOut()} aria-label="Sign out" icon={<LogOut className="size-4" />} />
