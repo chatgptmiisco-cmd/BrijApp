@@ -34,3 +34,10 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 npm-debug.log*
+
+# Web builds (generated; rebuilt by `npm run build`)
+.next/
+out/
+apps/portfolio/public/admin/
+apps/portfolio/shots/
+__pycache__/
