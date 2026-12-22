@@ -3,7 +3,8 @@
 Status: IMPLEMENTED and unit-tested (app 14 tests, send function 8 tests, tsc clean, full app suite 400 pass). NOT tested on a phone, not deployed. Android first; iPhone needs an Apple developer account and an APNs key (not available yet).
 
 ## What it does
-- **Settings > Notifications** (new screen). The person turns it on; only then does Android/iOS ask for notification permission. Nothing is asked at start-up.
+- **Asked once, right after login or sign-up** (`PushBridge` > `offerOnce`): the phone's notification permission prompt appears about 1.5 seconds after a person signs in, and only if this build can do push, they have not already chosen in Settings and it was not asked before. Allowing registers the phone; refusing is remembered and not asked again. A guest is never asked.
+- **Settings > Notifications** stays the place to turn it on or off later.
 - The phone gets an Expo push token and saves it to the person's account (`public.push_tokens`, several phones per person allowed). Turning off or logging out removes it; the server also deletes tokens the push service reports as dead. Guests (not logged in) cannot receive push.
 - A tapped notification can open an in-app screen (`data.route`, plain app paths only; web addresses are ignored).
 - The server sends through the **send-push** Edge Function (Expo push service -> Firebase Cloud Messaging on Android). Keep messages generic: no names, places, amounts or religious activity (they show on the lock screen).
@@ -28,3 +29,9 @@ Code: `src/core/push/*` (service, prefs, PushBridge), `features/settings/Notific
 
 ## Not built yet (from PRODUCT_SPEC 10.2)
 Quiet hours (21:00-08:00), a weekly frequency limit, per-category controls (RSVP, seva, announcements, marketing), an outbox that creates messages from events, an in-app notification list, and iPhone push. Today a message is sent only by calling send-push yourself or from a trusted backend job.
+
+## My Seva: "your organisation request was decided"
+When an admin approves or rejects an organisation request in the admin console (Feedback & Moderation > Applications), the console calls the **seva-review-notify** Edge Function, which sends one push to the applicant's registered phones ("Good news: your organisation request was approved. Tap to see it." or "...has been reviewed..."). Tapping opens My Seva > My requests. The message carries no name or place.
+- Deploy once: `supabase functions deploy seva-review-notify` (JWT verification stays ON; it checks that the caller is an owner, content manager or support admin; no extra secret).
+- It only works for people who turned on Settings > Notifications on a build with the push setup above (Firebase file, FCM credentials, new native build). Otherwise the console says no notification was sent, and the person sees the result in My requests when they open it.
+- Only a decision made in the last hour can be announced (a repeated call later does nothing).

@@ -67,6 +67,13 @@ export const api = {
   purgeEvents: (days: number, reason: string) => call<{ deleted: number }>('admin_purge_events', { p_days: days, p_reason: reason }),
   // the seva review actions already exist in the database and check their own admin list
   sevaReviewApplication: (id: string, approve: boolean, note: string) => call<null>('seva_admin_review_application', { p_id: id, p_approve: approve, p_note: note }),
+  // Tells the applicant (push) that their request was decided. Best effort: the decision itself is already saved.
+  sevaNotifyDecision: async (applicationId: string): Promise<{ sent: number } | null> => {
+    try {
+      const { data, error } = await supabase.functions.invoke('seva-review-notify', { body: { applicationId } });
+      return error ? null : { sent: Number((data as { sent?: number } | null)?.sent ?? 0) };
+    } catch { return null; }
+  },
   sevaReviewChange: (id: string, approve: boolean) => call<null>('seva_admin_review_change', { p_id: id, p_approve: approve }),
   sevaResolveReport: (id: string, status: 'resolved' | 'dismissed') => call<null>('seva_admin_resolve_report', { p_id: id, p_status: status }),
   sevaSetStatus: (org: string, status: string) => call<null>('seva_admin_set_status', { p_org: org, p_status: status }),

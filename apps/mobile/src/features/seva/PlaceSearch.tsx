@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { MapPin } from 'lucide-react-native';
+import { StyleSheet, View } from 'react-native';
+import { MapPin, Pencil } from 'lucide-react-native';
 import { radius } from '@mera-braj/design-tokens';
 import { useTranslation } from 'react-i18next';
 import { AppText } from '@/components/AppText';
@@ -22,14 +22,14 @@ interface Props {
   readonly onPlace: (parts: PlaceParts, picked: string) => void;
   readonly multiline?: boolean;
   readonly error?: string;
+  readonly required?: boolean;
 }
 
 /** A text field with a Google Places dropdown. Without a Places key it is just a text field. */
-export function PlaceField({ label, value, onChangeText, mode, context, onPlace, multiline, error }: Props) {
+export function PlaceField({ label, value, onChangeText, mode, context, onPlace, multiline, error, required }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const [res, setRes] = useState<{ q: string; items: Suggestion[]; failed: boolean } | null>(null);
-  const [fieldHeight, setFieldHeight] = useState(56);
   const session = useRef(newSessionToken());
   const [skip, setSkip] = useState(''); // the text a pick just wrote: it is not searched again
   const query = value.trim();
@@ -62,19 +62,26 @@ export function PlaceField({ label, value, onChangeText, mode, context, onPlace,
     }
   };
 
+  // The person's own words are always allowed: the list only helps. This keeps what was typed and closes the list.
+  const keepTyped = () => {
+    setSkip(query);
+    setRes(null);
+  };
+
   return (
-    <View style={[styles.wrap, shown ? styles.wrapOpen : null]}>
-      <View onLayout={(e) => setFieldHeight(e.nativeEvent.layout.height)}>
-        <FormInput label={label} value={value} onChangeText={onChangeText} multiline={multiline} error={error} maxLength={multiline ? 400 : 80} />
-      </View>
+    <View style={styles.wrap}>
+      <FormInput label={label} value={value} onChangeText={onChangeText} multiline={multiline} error={error} required={required} maxLength={multiline ? 400 : 80} />
+      {/* The suggestions sit in the page flow, under the field (not floating over the next fields): a floating list lies outside the
+          field's own box, and Android does not pass taps to anything outside its parent, so the choices could not be tapped. */}
       {shown ? (
-        <View style={[styles.menu, { top: fieldHeight + 4, backgroundColor: colors.card, borderColor: colors.border }]} accessibilityRole="menu">
+        <View style={[styles.menu, { backgroundColor: colors.card, borderColor: colors.border }]} accessibilityRole="menu">
           {shown.items.length === 0 ? (
             <AppText variant="small" color="textSecondary" style={styles.empty}>
               {t(shown.failed ? 'seva.placeError' : 'seva.placeNone')}
             </AppText>
-          ) : (
-            <ScrollView style={styles.menuScroll} keyboardShouldPersistTaps="handled" nestedScrollEnabled>
+          ) : null}
+          {shown.items.length > 0 ? (
+            <View>
               {shown.items.map((s, i) => (
                 <PressableScale
                   key={s.placeId}
@@ -90,8 +97,19 @@ export function PlaceField({ label, value, onChangeText, mode, context, onPlace,
                   </View>
                 </PressableScale>
               ))}
-            </ScrollView>
-          )}
+            </View>
+          ) : null}
+          <PressableScale
+            onPress={keepTyped}
+            accessibilityRole="menuitem"
+            accessibilityLabel={t('seva.placeUseTyped', { name: query })}
+            style={[styles.item, { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.separator }]}
+          >
+            <Pencil size={18} color={colors.primary} />
+            <View style={styles.itemText}>
+              <AppText weight="medium" color="primary" numberOfLines={2}>{t('seva.placeUseTyped', { name: query })}</AppText>
+            </View>
+          </PressableScale>
         </View>
       ) : null}
     </View>
@@ -99,14 +117,8 @@ export function PlaceField({ label, value, onChangeText, mode, context, onPlace,
 }
 
 const styles = StyleSheet.create({
-  wrap: { position: 'relative' },
-  wrapOpen: { zIndex: 50, elevation: 50 }, // lift this field's menu above the fields below it
-  menu: {
-    position: 'absolute', left: 0, right: 0, zIndex: 50,
-    borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.lg, overflow: 'hidden',
-    shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4,
-  },
-  menuScroll: { maxHeight: 264 },
+  wrap: { gap: 6 },
+  menu: { borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.lg, overflow: 'hidden' },
   item: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 12, minHeight: 52 },
   itemText: { flex: 1 },
   empty: { padding: 14 },

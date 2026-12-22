@@ -40,10 +40,15 @@ function Pill({ label, on, onPress }: { label: string; on: boolean; onPress: () 
   );
 }
 
-function Label({ children }: { children: string }) {
+function Label({ children, required }: { children: string; required?: boolean }) {
   return (
     <AppText variant="small" weight="semibold" color="textSecondary" accessibilityRole="header">
       {children}
+      {required ? (
+        <AppText variant="small" weight="semibold" color="error">
+          {' *'}
+        </AppText>
+      ) : null}
     </AppText>
   );
 }
@@ -161,11 +166,17 @@ export function RegisterScreen() {
       ) : null}
 
       <AppText color="textSecondary">{claim ? t('seva.claimIntro', { name: claimOrg?.name ?? '' }) : t('seva.registerIntro')}</AppText>
+      <AppText variant="small" color="textSecondary">
+        <AppText variant="small" weight="semibold" color="error">
+          {'* '}
+        </AppText>
+        {t('seva.requiredNote')}
+      </AppText>
 
       {!claim ? (
         <>
-          <FormInput label={t('seva.f.name')} value={d.name} onChangeText={(v) => set('name', v)} maxLength={200} error={err('name', 'seva.e.name')} />
-          <FormInput label={t('seva.f.description')} value={d.description} onChangeText={(v) => set('description', v)} multiline maxLength={2000} error={err('description', 'seva.e.description')} />
+          <FormInput label={t('seva.f.name')} required value={d.name} onChangeText={(v) => set('name', v)} maxLength={200} error={err('name', 'seva.e.name')} />
+          <FormInput label={t('seva.f.description')} required value={d.description} onChangeText={(v) => set('description', v)} multiline maxLength={2000} error={err('description', 'seva.e.description')} />
           <PlaceField
             mode="state" label={t('seva.f.state')} value={d.state} onChangeText={(v) => set('state', v)}
             onPlace={() => undefined}
@@ -175,7 +186,7 @@ export function RegisterScreen() {
             onPlace={(p) => setD((x) => ({ ...x, state: x.state || p.state }))}
           />
           <PlaceField
-            mode="city" label={t('seva.f.city')} value={d.city} onChangeText={(v) => set('city', v)} context={[d.district, d.state].filter(Boolean).join(' ')} error={err('city', 'seva.e.city')}
+            mode="city" required label={t('seva.f.city')} value={d.city} onChangeText={(v) => set('city', v)} context={[d.district, d.state].filter(Boolean).join(' ')} error={err('city', 'seva.e.city')}
             onPlace={(p) => setD((x) => ({ ...x, state: p.state || x.state, district: p.district || x.district, pincode: p.pincode || x.pincode }))}
           />
           <PlaceField
@@ -183,12 +194,15 @@ export function RegisterScreen() {
             onPlace={(p) => setD((x) => ({ ...x, state: p.state || x.state, district: p.district || x.district, city: p.city || x.city, pincode: p.pincode || x.pincode }))}
           />
           <FormInput label={t('seva.f.pincode')} value={d.pincode} onChangeText={(v) => set('pincode', v)} keyboardType="number-pad" maxLength={10} />
-          <FormInput label={t('seva.f.phone')} value={d.phone} onChangeText={(v) => set('phone', phoneInput(v))} keyboardType="number-pad" maxLength={10} error={err('phone', 'seva.e.phone')} />
+          <AppText variant="caption" color="textSecondary">
+            {t('seva.contactOneOf')}
+          </AppText>
+          <FormInput label={t('seva.f.phone')} required value={d.phone} onChangeText={(v) => set('phone', phoneInput(v))} keyboardType="number-pad" maxLength={10} error={err('phone', 'seva.e.phone')} />
           <FormInput label={t('seva.f.whatsapp')} value={d.whatsapp} onChangeText={(v) => set('whatsapp', phoneInput(v))} keyboardType="number-pad" maxLength={10} error={err('whatsapp', 'seva.e.phone')} />
-          <FormInput label={t('seva.f.email')} value={d.email} onChangeText={(v) => set('email', v)} keyboardType="email-address" error={err('email', 'seva.e.email')} />
-          <FormInput label={t('seva.f.website')} value={d.website} onChangeText={(v) => set('website', v)} keyboardType="url" error={err('website', 'seva.e.website')} />
+          <FormInput label={t('seva.f.email')} required value={d.email} onChangeText={(v) => set('email', v)} keyboardType="email-address" error={err('email', 'seva.e.email')} />
+          <FormInput label={t('seva.f.website')} required value={d.website} onChangeText={(v) => set('website', v)} keyboardType="url" error={err('website', 'seva.e.website')} />
           {showErrors && errors.contact ? <AppText variant="small" color="error">{t('seva.e.contact')}</AppText> : null}
-          <FormInput label={t('seva.f.regNumber')} value={d.regNumber} onChangeText={(v) => set('regNumber', v)} error={err('regNumber', 'seva.e.regNumber')} />
+          <FormInput label={t('seva.f.regNumber')} required value={d.regNumber} onChangeText={(v) => set('regNumber', v)} error={err('regNumber', 'seva.e.regNumber')} />
 
           <AppText variant="body" display weight="bold" color="heading" accessibilityRole="header">
             {t('seva.moreAbout')}
@@ -199,7 +213,7 @@ export function RegisterScreen() {
               <Pill key={o} label={t(`seva.type.${o}`)} on={d.orgType === o} onPress={() => set('orgType', o as OrgType)} />
             ))}
           </View>
-          <Label>{t('seva.f.categories')}</Label>
+          <Label required>{t('seva.f.categories')}</Label>
           <View style={styles.wrap}>
             {CATEGORY_IDS.map((c) => (
               <Pill key={c} label={t(`seva.cat.${c}`)} on={d.categories.includes(c)} onPress={() => set('categories', toggle(d.categories, c))} />
@@ -224,7 +238,7 @@ export function RegisterScreen() {
         </>
       ) : null}
 
-      <Label>{t('seva.f.documents')}</Label>
+      <Label required>{t('seva.f.documents')}</Label>
       <AppText variant="caption" color="textSecondary">
         {t('seva.docsPrivate')}
       </AppText>

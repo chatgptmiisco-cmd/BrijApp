@@ -43,8 +43,13 @@ export function PushBridge() {
     if (kind !== 'account' || !ownerId) return undefined;
     const N = optionalModules.notifications();
     void pushService.refresh(ownerId);
+    // Just logged in or signed up: ask for notification permission once (a short pause lets the next screen settle first).
+    const offer = setTimeout(() => void pushService.offerOnce(ownerId, true), 1500);
     const rotated = N?.addPushTokenListener(() => void pushService.refresh(ownerId));
-    return () => rotated?.remove();
+    return () => {
+      clearTimeout(offer);
+      rotated?.remove();
+    };
   }, [kind, ownerId]);
 
   return null;

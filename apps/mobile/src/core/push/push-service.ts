@@ -1,8 +1,9 @@
 /**
  * Push notifications on this phone (Expo push service: Firebase Cloud Messaging on Android, APNs on iPhone).
  *
- * Opt-in only: the OS permission is requested when the person turns notifications on in Settings, never at start-up and
- * never in the background. The phone's token is then saved to the person's account (public.push_tokens) so the server can
+ * The OS permission is requested ONCE, right after the person logs in or signs up (so they can hear back about things like an
+ * organisation request), and whenever they turn notifications on in Settings; never at start-up for a guest and never in the
+ * background. If they say no, or already chose in Settings, the app does not ask again by itself. The phone's token is then saved to the person's account (public.push_tokens) so the server can
  * reach it; turning off or logging out removes it. A guest (no account) cannot receive push. Authoritative information always
  * stays visible in the app: push is best effort.
  *
@@ -35,6 +36,9 @@ export interface PushDeps {
     setEnabled(ownerId: string, on: boolean): Promise<void>;
     getToken(ownerId: string): Promise<string | null>;
     setToken(ownerId: string, token: string | null): Promise<void>;
+    hasChoice(ownerId: string): Promise<boolean>;
+    wasAsked(ownerId: string): Promise<boolean>;
+    markAsked(ownerId: string): Promise<void>;
   };
 }
 
@@ -92,6 +96,16 @@ export function createPushApi(deps: PushDeps) {
     }
   }
 
+  /** Turn on: OS permission, token, save to the account. Nothing is saved as "on" unless every step worked. */
+  async function enable(ownerId: string, signedIn: boolean): Promise<PushEnableResult> {
+    if (!signedIn) return 'signed-out';
+    const got = await getToken(true);
+    if ('reason' in got) return got.reason;
+    if (!(await register(ownerId, got.token))) return 'network';
+    await deps.prefs.setEnabled(ownerId, true);
+    return 'ok';
+  }
+
   return {
     /** What Settings shows. `signed-in` is false for a guest. */
     async state(ownerId: string | null, signedIn: boolean): Promise<PushState> {
@@ -109,14 +123,28 @@ export function createPushApi(deps: PushDeps) {
       return enabled ? 'on' : 'off';
     },
 
-    /** Turn on: OS permission, token, save to the account. Nothing is saved as "on" unless every step worked. */
-    async enable(ownerId: string, signedIn: boolean): Promise<PushEnableResult> {
-      if (!signedIn) return 'signed-out';
-      const got = await getToken(true);
-      if ('reason' in got) return got.reason;
-      if (!(await register(ownerId, got.token))) return 'network';
-      await deps.prefs.setEnabled(ownerId, true);
-      return 'ok';
+    enable,
+
+    /**
+     * Right after login / sign-up: ask for notification permission once. Skipped for a guest, when this build or phone cannot do
+     * push, when the person already chose in Settings, or when this offer was already made. Answered (allowed or refused) = never
+     * offered again; a network or setup failure is not counted, so the next start tries again. Never throws.
+     */
+    async offerOnce(ownerId: string, signedIn: boolean): Promise<'asked' | 'skipped'> {
+      try {
+        if (!signedIn) return 'skipped';
+        const N = deps.notifications();
+        if (!N || !deps.projectId() || !deps.isRealDevice() || deps.platform() === 'other') return 'skipped';
+        if ((await deps.prefs.wasAsked(ownerId)) || (await deps.prefs.hasChoice(ownerId))) return 'skipped';
+        const result = await enable(ownerId, true);
+        if (result === 'ok' || result === 'denied') {
+          await deps.prefs.markAsked(ownerId);
+          return 'asked';
+        }
+        return 'skipped';
+      } catch {
+        return 'skipped';
+      }
     },
 
     /** Turn off: remove the token from the account (best effort) and remember the choice on this phone. */

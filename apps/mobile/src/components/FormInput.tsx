@@ -16,6 +16,8 @@ interface FormInputProps {
   numeric?: boolean;
   autoFocus?: boolean;
   multiline?: boolean;
+  /** Marks the field as required with a red asterisk after its label. */
+  required?: boolean;
 }
 
 /** Labelled text field with an accessible, non-colour-only error message. */
@@ -30,6 +32,7 @@ export function FormInput({
   numeric,
   autoFocus,
   multiline,
+  required,
 }: FormInputProps) {
   const { colors, language } = useTheme();
   const scale = useTextScale();
@@ -37,6 +40,11 @@ export function FormInput({
     <View style={styles.wrap}>
       <AppText variant="small" weight="semibold">
         {label}
+        {required ? (
+          <AppText variant="small" weight="semibold" color="error">
+            {' *'}
+          </AppText>
+        ) : null}
       </AppText>
       <TextInput
         value={value}
@@ -49,6 +57,7 @@ export function FormInput({
         multiline={multiline}
         textAlignVertical={multiline ? 'top' : 'center'}
         accessibilityLabel={label}
+        aria-required={required}
         accessibilityHint={error}
         allowFontScaling={false}
         style={[

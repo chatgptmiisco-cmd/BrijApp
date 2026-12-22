@@ -24,6 +24,7 @@ import { GOLD_LINE, tileWash } from '@/theme/devotional';
 import { useTheme } from '@/theme/ThemeProvider';
 import { PhotoViewer, creditFor } from './SevaMedia';
 import { DonationNoteSheet, useDonationNotes } from './SevaDonations';
+import { useMyRequests } from './SevaRequests';
 import { formatRupees, totalRupees } from './donations-sql';
 import { fetchFacets, fetchOrg, myOrgIds, reportOrg, type Facet } from './seva-api';
 import {
@@ -93,6 +94,16 @@ function MyDonationsRow({ onPress }: { onPress: () => void }) {
   return <CardRow icon={Gift} tone="wash" title={t('seva.donationsRow')} sub={sub} onPress={onPress} />;
 }
 
+/** Hub row to the person's own organisation requests; only shown once they have sent one. */
+function MyRequestsRow({ onPress }: { onPress: () => void }) {
+  const { t } = useTranslation();
+  const { state } = useMyRequests();
+  if (!Array.isArray(state) || state.length === 0) return null;
+  const waiting = state.filter((a) => a.status === 'submitted').length;
+  const sub = waiting > 0 ? t('seva.requestsWaiting', { count: waiting }) : t('seva.requestsRowSub');
+  return <CardRow icon={Building2} tone="soft" title={t('seva.requestsTitle')} sub={sub} onPress={onPress} />;
+}
+
 function CardRow({ icon: Icon, tone, title, sub, onPress, circle = true }: { icon: LucideIcon; tone: 'soft' | 'wash'; title: string; sub: string; onPress: () => void; circle?: boolean }) {
   const { colors, isDark } = useTheme();
   return (
@@ -155,6 +166,7 @@ export function SevaHub() {
         </View>
       </View>
 
+      <MyRequestsRow onPress={() => router.push(path('/seva/requests'))} />
       <MyDonationsRow onPress={() => router.push(path('/seva/donations'))} />
 
       <PressableScale

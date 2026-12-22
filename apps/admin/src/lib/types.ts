@@ -68,7 +68,7 @@ export interface SevaOverview {
 }
 export interface Moderation {
   reports: { id: string; org_id: string; org: string | null; reason: string; note: string; created_at: string }[];
-  applications: { id: string; kind: string; org: string | null; name: string | null; created_at: string; documents: number }[];
+  applications: { id: string; kind: string; org: string | null; name: string | null; created_at: string; documents: number; org_type?: string | null; city?: string | null; district?: string | null; state?: string | null; phone?: string | null; email?: string | null; website?: string | null; reg_number?: string | null; description?: string | null; note?: string | null }[];
   changes: { id: string; org_id: string; org: string | null; fields: string[] | null; created_at: string }[];
 }
 export interface PushStats {

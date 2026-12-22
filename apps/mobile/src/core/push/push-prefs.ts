@@ -23,7 +23,14 @@ async function write(ownerId: string, key: string, value: string | null): Promis
   );
 }
 
+const ASKED = 'push.asked';
+
 export const pushPrefs = {
+  /** The person already made a choice on this phone (turned it on or off in Settings): never offer it again by itself. */
+  hasChoice: async (ownerId: string) => (await read(ownerId, ENABLED)) !== null,
+  /** The one automatic offer after login / sign-up has been made (or answered) for this person on this phone. */
+  wasAsked: async (ownerId: string) => (await read(ownerId, ASKED)) === '1',
+  markAsked: (ownerId: string) => write(ownerId, ASKED, '1'),
   isEnabled: async (ownerId: string) => (await read(ownerId, ENABLED)) === '1',
   setEnabled: (ownerId: string, on: boolean) => write(ownerId, ENABLED, on ? '1' : '0'),
   getToken: (ownerId: string) => read(ownerId, TOKEN),

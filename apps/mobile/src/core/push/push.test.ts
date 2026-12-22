@@ -8,7 +8,7 @@ const TOKEN = 'ExponentPushToken[abcdefghijklmnop]';
 function setup(over: { granted?: boolean; canAskAgain?: boolean; requestGrants?: boolean; token?: string | Error; rpcError?: boolean; client?: boolean; device?: boolean; projectId?: string | undefined; native?: boolean; platform?: 'android' | 'ios' | 'other' } = {}) {
   const rpcCalls: { fn: string; args: Record<string, unknown> }[] = [];
   const events: string[] = [];
-  const store = { enabled: false, token: null as string | null };
+  const store = { enabled: false, token: null as string | null, asked: false, choice: false };
   const notifications: NotificationsLike = {
     getPermissionsAsync: () => Promise.resolve({ granted: over.granted ?? true, canAskAgain: over.canAskAgain ?? true }),
     requestPermissionsAsync: () => { events.push('requestPermission'); return Promise.resolve({ granted: over.requestGrants ?? true }); },
@@ -30,9 +30,12 @@ function setup(over: { granted?: boolean; canAskAgain?: boolean; requestGrants?:
     clientFor: () => Promise.resolve(over.client === false ? null : client),
     prefs: {
       isEnabled: () => Promise.resolve(store.enabled),
-      setEnabled: (_o, on) => { store.enabled = on; return Promise.resolve(); },
+      setEnabled: (_o, on) => { store.enabled = on; store.choice = true; return Promise.resolve(); },
       getToken: () => Promise.resolve(store.token),
       setToken: (_o, t) => { store.token = t; return Promise.resolve(); },
+      hasChoice: () => Promise.resolve(store.choice),
+      wasAsked: () => Promise.resolve(store.asked),
+      markAsked: () => { store.asked = true; return Promise.resolve(); },
     },
   };
   return { api: createPushApi(deps), rpcCalls, events, store };
@@ -57,7 +60,7 @@ describe('turning push on', () => {
     assert.equal(await t.api.enable('owner-1', true), 'ok');
     assert.deepEqual(t.events, ['requestPermission', 'channel']);
     assert.deepEqual(t.rpcCalls, [{ fn: 'register_push_token', args: { p_token: TOKEN, p_platform: 'android', p_app_env: 'staging' } }]);
-    assert.deepEqual(t.store, { enabled: true, token: TOKEN });
+    assert.deepEqual({ enabled: t.store.enabled, token: t.store.token }, { enabled: true, token: TOKEN });
   });
   it('does not ask again when the permission is already granted', async () => {
     const t = setup({ granted: true });
@@ -73,7 +76,7 @@ describe('turning push on', () => {
   it('stays off when the person says no, and never saves a token', async () => {
     const t = setup({ granted: false, requestGrants: false });
     assert.equal(await t.api.enable('owner-1', true), 'denied');
-    assert.deepEqual(t.store, { enabled: false, token: null });
+    assert.deepEqual({ enabled: t.store.enabled, token: t.store.token }, { enabled: false, token: null });
     assert.equal(t.rpcCalls.length, 0);
   });
   it('does not even ask when the OS says it can no longer ask', async () => {
@@ -92,7 +95,7 @@ describe('turning push on', () => {
   it('is not turned on when the server cannot be reached', async () => {
     for (const t of [setup({ rpcError: true }), setup({ client: false })]) {
       assert.equal(await t.api.enable('owner-1', true), 'network');
-      assert.deepEqual(t.store, { enabled: false, token: null });
+      assert.deepEqual({ enabled: t.store.enabled, token: t.store.token }, { enabled: false, token: null });
     }
   });
 });
@@ -104,7 +107,7 @@ describe('turning push off, refresh and logout', () => {
     t.rpcCalls.length = 0;
     await t.api.disable('o');
     assert.deepEqual(t.rpcCalls, [{ fn: 'revoke_push_token', args: { p_token: TOKEN } }]);
-    assert.deepEqual(t.store, { enabled: false, token: null });
+    assert.deepEqual({ enabled: t.store.enabled, token: t.store.token }, { enabled: false, token: null });
   });
   it('off still works with no network, and the phone stops asking', async () => {
     const t = setup();
@@ -141,7 +144,7 @@ describe('turning push off, refresh and logout', () => {
     const t = setup();
     t.store.token = TOKEN;
     const slow = createPushApi({ ...({} as PushDeps), notifications: () => null, projectId: () => 'p', isRealDevice: () => true, platform: () => 'android', appEnv: () => 'dev',
-      clientFor: () => new Promise(() => undefined), prefs: { isEnabled: () => Promise.resolve(true), setEnabled: () => Promise.resolve(), getToken: () => Promise.resolve(TOKEN), setToken: () => Promise.resolve() } });
+      clientFor: () => new Promise(() => undefined), prefs: { isEnabled: () => Promise.resolve(true), setEnabled: () => Promise.resolve(), getToken: () => Promise.resolve(TOKEN), setToken: () => Promise.resolve(), hasChoice: () => Promise.resolve(true), wasAsked: () => Promise.resolve(true), markAsked: () => Promise.resolve() } });
     const started = Date.now();
     await slow.revokeForSignOut('o');
     assert.ok(Date.now() - started < 6000);
@@ -159,5 +162,43 @@ describe('state shown in Settings', () => {
     const on = setup(); on.store.enabled = true;
     assert.equal(await on.api.state('o', true), 'on');
     assert.equal(await setup({ granted: true }).api.state('o', true), 'off');
+  });
+});
+
+describe('the one offer after login / sign-up', () => {
+  it('asks the OS once, registers the phone and never offers again', async () => {
+    const t = setup({ granted: false });
+    assert.equal(await t.api.offerOnce('o', true), 'asked');
+    assert.equal(t.events.filter((e) => e === 'requestPermission').length, 1);
+    assert.deepEqual(t.store, { enabled: true, token: TOKEN, asked: true, choice: true });
+    t.events.length = 0;
+    assert.equal(await t.api.offerOnce('o', true), 'skipped');
+    assert.equal(t.events.length, 0, 'no second prompt');
+  });
+  it('a refusal counts as answered: not asked again, and notifications stay off', async () => {
+    const t = setup({ granted: false, requestGrants: false });
+    assert.equal(await t.api.offerOnce('o', true), 'asked');
+    assert.equal(t.store.enabled, false);
+    assert.equal(t.store.asked, true);
+    assert.equal(await t.api.offerOnce('o', true), 'skipped');
+  });
+  it('never asks a guest, or someone who already chose in Settings', async () => {
+    const t = setup({ granted: false });
+    assert.equal(await t.api.offerOnce('g', false), 'skipped');
+    t.store.choice = true;
+    assert.equal(await t.api.offerOnce('o', true), 'skipped');
+    assert.equal(t.events.includes('requestPermission'), false);
+  });
+  it('does not ask on a phone or build that cannot do push', async () => {
+    for (const over of [{ native: false }, { projectId: undefined }, { device: false }, { platform: 'other' as const }]) {
+      const t = setup({ granted: false, ...over });
+      assert.equal(await t.api.offerOnce('o', true), 'skipped');
+      assert.equal(t.store.asked, false);
+    }
+  });
+  it('a network failure is not counted, so the next start tries again', async () => {
+    const t = setup({ granted: true, rpcError: true });
+    assert.equal(await t.api.offerOnce('o', true), 'skipped');
+    assert.equal(t.store.asked, false);
   });
 });

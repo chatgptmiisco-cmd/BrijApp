@@ -80,18 +80,18 @@ export async function amAdmin(): Promise<boolean> {
   return !!data;
 }
 
-export interface MyApplication { id: string; kind: 'register' | 'claim'; orgId: string | null; name: string; status: 'submitted' | 'approved' | 'rejected'; createdAt: string }
+export interface MyApplication { id: string; kind: 'register' | 'claim'; orgId: string | null; name: string; status: 'submitted' | 'approved' | 'rejected'; createdAt: string; city: string; reviewerNote: string | null }
 
 export async function myApplications(): Promise<Result<MyApplication[]>> {
   const a = await authed();
   if (isFail(a)) return a;
-  const { data, error } = await a.db.from('seva_applications').select('id,kind,org_id,payload,status,created_at').eq('user_id', a.userId).order('created_at', { ascending: false }).limit(20);
+  const { data, error } = await a.db.from('seva_applications').select('id,kind,org_id,payload,status,created_at,reviewer_note').eq('user_id', a.userId).order('created_at', { ascending: false }).limit(20);
   if (error) return fail(error, 'applications');
   return {
     ok: true,
     data: (data ?? []).map((r) => {
-      const x = r as { id: string; kind: 'register' | 'claim'; org_id: string | null; payload: { name?: string }; status: MyApplication['status']; created_at: string };
-      return { id: x.id, kind: x.kind, orgId: x.org_id, name: x.payload?.name ?? '', status: x.status, createdAt: x.created_at };
+      const x = r as { id: string; kind: 'register' | 'claim'; org_id: string | null; payload: { name?: string; city?: string }; status: MyApplication['status']; created_at: string; reviewer_note: string | null };
+      return { id: x.id, kind: x.kind, orgId: x.org_id, name: x.payload?.name ?? '', status: x.status, createdAt: x.created_at, city: x.payload?.city ?? '', reviewerNote: x.reviewer_note && x.reviewer_note.trim() !== '' ? x.reviewer_note.trim() : null };
     }),
   };
 }
