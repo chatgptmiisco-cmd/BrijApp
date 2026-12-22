@@ -4,8 +4,11 @@
   "private": true,
   "description": "Independent product showcase website for the Mera Brij mobile app. Not part of the app or its backend.",
   "scripts": {
+    "predev": "node scripts/sync-admin.mjs --if-missing",
     "dev": "next dev",
+    "prebuild": "node scripts/sync-admin.mjs",
     "build": "next build",
+    "admin": "node scripts/sync-admin.mjs",
     "start": "node scripts/serve.mjs 3100",
     "lint": "tsc --noEmit",
     "photos": "node scripts/build-photos.mjs",

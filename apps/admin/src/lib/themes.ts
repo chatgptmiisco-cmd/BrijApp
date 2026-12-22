@@ -8,7 +8,7 @@ export const THEMES: ThemeDef[] = [
   { id: 'kunj', name: 'Kunj', tagline: 'Forest green, cream and natural tones', dark: false, hero: 'path', swatch: ['#f3f1e3', '#e0dcc6', '#2f7549', '#16150f'] },
 ];
 export const themeById = (id: string | null | undefined): ThemeDef => THEMES.find((t) => t.id === id) ?? THEMES[0]!;
-export const art = (name: string, size: 'lg' | 'sm' = 'lg') => `/art/${name}-${size}.webp`;
+export const art = (name: string, size: 'lg' | 'sm' = 'lg') => `${import.meta.env.BASE_URL}art/${name}-${size}.webp`;
 
 /** Which picture each module wears (all files are local, in public/art). */
 export const MODULE_ART: Record<string, { img: string; eyebrow: string; accent?: string }> = {

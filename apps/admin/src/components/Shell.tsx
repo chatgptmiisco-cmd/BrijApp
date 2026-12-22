@@ -85,7 +85,7 @@ export function Shell() {
     <nav aria-label="Main" className="flex h-full flex-col">
       <div className={cx('flex items-center gap-3 px-4 pb-3 pt-4', collapsed && 'justify-center px-0')}>
         <span className="relative grid size-9 shrink-0 place-items-center rounded-[11px] bg-gradient-to-br from-saffron-400 to-saffron-600 shadow-[0_8px_18px_-8px_var(--color-saffron-600)] ring-1 ring-white/25">
-          <img src="/favicon.svg" alt="" className="size-6 rounded-md" />
+          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-6 rounded-md" />
         </span>
         {collapsed ? null : <div className="min-w-0 leading-tight"><p className="truncate text-[14px] font-semibold tracking-[-0.01em]">Brij Command Centre</p><p className="mt-0.5 text-[11px] font-medium text-[var(--muted)]">Mera Braj</p></div>}
       </div>

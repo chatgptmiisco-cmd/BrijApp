@@ -47,6 +47,9 @@ Instrumented in the app so far: app_open, screen_view, signup, yatra_start, yatr
 5. Sending push: deploy `supabase/functions/admin-send-push` (JWT verification on). It needs service-role insert on `audit_logs` and update on `app_installs`; if a grant is missing the send still completes and the audit insert is skipped. Until deployed, Notifications can draft but not send.
 6. `apps/admin/.env.local`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`.
 
+## Served under the website at /admin
+`apps/portfolio` builds the admin into `public/admin` (`scripts/sync-admin.mjs`, base `/admin/`, hash-style routes such as `/admin/#/users`, so no server rewrite is needed). `npm run dev` in `apps/portfolio` builds it once if missing, then `http://localhost:3000/admin` opens it; `npm run admin` rebuilds it after admin code changes. `npm run build` rebuilds it and ships it as `out/admin`, which `deploy.ps1` uploads with the site. `public/admin` is generated and git-ignored. The standalone dev server below still works for day-to-day admin work and has live reload.
+
 ## Run
 ```
 npm run dev:admin        # http://127.0.0.1:5174   (add ?fixtures=1 for built-in TEST data, dev server only)
