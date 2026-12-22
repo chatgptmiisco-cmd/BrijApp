@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { Modal, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { KeyboardAvoidingView, Modal, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, {
   runOnJS,
@@ -93,7 +93,7 @@ export function BottomSheet({ visible, onClose, title, children }: BottomSheetPr
             accessibilityLabel={title ?? 'Close'}
           />
         </Animated.View>
-        <View pointerEvents="box-none" style={styles.bottom}>
+        <KeyboardAvoidingView pointerEvents="box-none" behavior="padding" style={styles.bottom}>
           <GestureDetector gesture={pan}>
             <Animated.View
               accessibilityViewIsModal
@@ -112,7 +112,7 @@ export function BottomSheet({ visible, onClose, title, children }: BottomSheetPr
               {children}
             </Animated.View>
           </GestureDetector>
-        </View>
+        </KeyboardAvoidingView>
       </GestureHandlerRootView>
     </Modal>
   );

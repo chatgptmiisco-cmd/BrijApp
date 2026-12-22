@@ -38,6 +38,7 @@ import { useSankalpStore, type NewGoalInput } from '@/stores/sankalp-store';
 import { useEntering } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
 import { JapCounter } from './JapCounter';
+import { JapHistory } from './JapHistory';
 import { MonthCalendar } from './MonthCalendar';
 import { EditGoalControl } from './EditGoalControl';
 import { ReminderControl } from './ReminderControl';
@@ -146,7 +147,7 @@ export function SankalpHomeScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('modules.sankalp.name')} back />
+      <AppHeader title={t('modules.sankalp.name')} icon={Flower2} />
       <AppText variant="small" color="textSecondary" style={styles.note}>
         {t('sankalp.privacyNote')}
       </AppText>
@@ -321,7 +322,7 @@ export function NewSankalpScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('sankalp.formTitle')} back />
+      <AppHeader title={t('sankalp.formTitle')} />
 
       {step === 'pick' ? (
         <View style={styles.form}>
@@ -484,7 +485,7 @@ export function SankalpDetailScreen() {
   if (!goal || !progress) {
     return (
       <AppScreen edges={['top', 'bottom']}>
-        <AppHeader title={t('modules.sankalp.name')} back />
+        <AppHeader title={t('modules.sankalp.name')} icon={Flower2} />
         {loading ? null : <EmptyState icon={Flower2} title={t('sankalp.notFound')} body="" />}
       </AppScreen>
     );
@@ -492,6 +493,8 @@ export function SankalpDetailScreen() {
 
   const active = goal.status === 'active';
   const unit = unitLabel(t, goal);
+  // The Naam Jap page (name, glowing button, stats, history) replaces the plain progress card for an active jap goal.
+  const japPage = active && goal.isJap;
 
   const add = async (n: number) => {
     haptic.light();
@@ -503,8 +506,9 @@ export function SankalpDetailScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={goal.title} back />
+      <AppHeader title={goal.title} />
 
+      {japPage ? null : (
       <SpiritualCard tone={progress.done ? 'tinted' : 'accent'} style={styles.center}>
         <ProgressRing
           value={progress.fraction}
@@ -524,13 +528,14 @@ export function SankalpDetailScreen() {
         </AppText>
         {progress.done ? <StatusPill label={t('sankalp.completed')} tone="success" /> : null}
       </SpiritualCard>
+      )}
 
       {!active ? (
         <SpiritualCard tone="accent">
           <AppText color="textSecondary">{t('sankalp.pausedNote')}</AppText>
         </SpiritualCard>
       ) : goal.isJap ? (
-        <JapCounter goalId={goal.id} total={progress.total} />
+        <JapCounter goalId={goal.id} goalTitle={goal.title} total={progress.total} lifetime={lifetime} />
       ) : goal.kind === 'binary' ? (
         <PrimaryButton
           label={progress.done ? t('sankalp.doneToday') : t('sankalp.markDone')}
@@ -573,7 +578,7 @@ export function SankalpDetailScreen() {
         </SpiritualCard>
       )}
 
-      {active ? (
+      {active && !goal.isJap ? (
         <SecondaryButton
           label={t('sankalp.undo')}
           size="sm"
@@ -585,8 +590,9 @@ export function SankalpDetailScreen() {
       <View style={styles.gapTop} />
       <SectionHeader
         title={t('sankalp.historyTitle')}
-        subtitle={t('sankalp.lifetime', { total: lifetime })}
+        subtitle={japPage ? undefined : t('sankalp.lifetime', { total: lifetime })}
       />
+      {japPage ? <JapHistory goalId={goal.id} timezone={goal.timezone} total={progress.total} unit={unit} /> : null}
       <SpiritualCard>
         <MonthCalendar goal={goal} />
       </SpiritualCard>

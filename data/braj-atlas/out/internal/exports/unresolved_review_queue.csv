@@ -1,0 +1,5 @@
+﻿correction_id,correction_type,targets,action,evidence
+C0015,unresolved,BRJ-00674 ; BRJ-01086,no change; human decision needed,Suraj Kund 191 m apart; several Suraj Kunds exist in Braj - confirm which (AI evidence review 2026-12-10; awaiting human confirmation; no merge applied)
+C0019,unresolved,BRJ-01626 ; BRJ-01630,no change; human decision needed,both UPBTVP entries 40 m apart; Vrindavan has more than one Jugal Kishore temple - could be two buildings (AI evidence review 2026-12-10; awaiting human confirmation; no merge applied)
+C0022,unresolved,BRJ-01812 ; BRJ-01820,"leela 'Kisori-kunda, or Radha Kunda': human decision needed",guide entry equates Kisori-kunda with Radha Kunda; two Kishori Kund records exist - location check needed (AI evidence review; the association keeps its original evidence class; awaiting human confirmation)
+C0032,unresolved,BRJ-00240,leela 'belvan': human decision needed,Trust page is about the forest/village; OSM Belvan is a temple point - confirm (AI evidence review; the association keeps its original evidence class; awaiting human confirmation)

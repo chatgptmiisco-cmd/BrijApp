@@ -138,3 +138,214 @@ and background audio behaviour will be validated on real devices in Phase 05/16 
 
 ## Screen refactor
 - Thumbnails are the app's own illustrations, not photographs. Shravan length is an estimate. Parivar/Seva actions are local-only. Explore, Yatra, History, Sankalp, Home and Profile are not yet re-laid-out to the mockups.
+
+## Premium UI
+- Artwork is still mostly vector; only one painting exists. No screenshot comparison with the references has been done. Several reference features are intentionally absent (see docs/design/DESIGN_SYSTEM.md).
+
+- Explore shows no distances, routes or map. The new maroon is not yet in the native splash screen or notification accent (native rebuild). Visual match with the references is unverified.
+
+## Phone one-time-code login
+- Implemented client-side and as a Supabase Edge Function; NOT deployed, NOT tested against the live project or on a device. Unit tests use a fake auth client only; the Edge Function has no test and has never run. No code has been sent to a real phone.
+- Design: Supabase Auth (Brij's own project) generates and checks the code; the Send-SMS hook `supabase/functions/send-whatsapp-otp` delivers it on WhatsApp through Meta's Cloud API. Kundali AI's server and database are NOT used. Supabase's Phone provider was DISABLED when last checked, and the hook, its secrets and an approved WhatsApp template are not set up, so login and sign-up report an error until the owner does that.
+- WhatsApp needs a Meta Cloud API access token, phone-number id and an approved authentication/utility template under the SAME WhatsApp Business Account (a template approved for another business cannot be reused). The owner must supply these as Supabase secrets; none are in the repo. WhatsApp-only delivery means people without WhatsApp cannot sign in.
+- Login refuses a number with no account ("sign up first"); sign-up (name + mobile) creates the account, and on an existing number just signs that person in. The optional email field was removed from sign-up because nothing stores it (needs a schema change), and the password field was dropped. Email+password, Google and password reset are not connected and say "unavailable". The Terms checkbox links to the Privacy screen; there is no separate Terms document.
+- Signing in switches to a separate local owner. Journeys, sankalps and other guest data stay under the guest owner and are NOT merged or shown after login; they return on log out. The confirmed guest-merge screen is not built.
+- Only the refresh token and user id are kept in the secure store (only if "Remember me" is on); the Supabase session is not restored on restart, expiry is not detected, and cloud sync still runs as anonymous.
+- Login and log out are refused while a journey is being recorded.
+- New hi/hinglish/gu strings need native-speaker review.
+- Owner decision (no guest role): the app now requires a signed-in account. After the splash (and first-run onboarding) a signed-out person goes to Login; the tab screens redirect there too. This reverses PRODUCT_SPEC's browse-as-guest rule. Because sign-up is not connected yet, a person with no existing Kundali AI account cannot get into the app. A hidden local guest container still exists internally only to hold pre-login data; it is never offered to the user.
+
+## Profile name and photo
+- The name and profile photo are kept only on this phone (name in local preferences, photo as a 512 px JPEG with metadata removed in the app's document folder, per account owner). They are not uploaded or synced and are lost if the app data is cleared. The phone number cannot be edited (it is the login). The default picture is a painted sunrise, lotus and feather, not a photo of a person. Not verified on a device; new hi/hinglish/gu strings need native-speaker review.
+
+## Cloud save to the person's own Supabase account (2026-12-08)
+- Owner decision: data is saved to Supabase. Built (push only, NOT tested against the live project or on a device; the queue-building logic has unit tests): after sign-in the app queues and sends consent events, sankalps and their events, every SAVED journey (manual or GPS, with route points in batches of 200) and the profile name, through the durable outbox. It re-runs at app start, when the app returns to the front, every minute, and after saving a journey/sankalp entry.
+- Saved to the cloud: `consent_events`, `sankalp_definitions`, `sankalp_events`, `yatra_sessions`, `yatra_points`/`yatra_segments` (via `upload_yatra_batch`), `profiles.display_name`.
+- NOT saved to the cloud yet: journey photos and the profile photo (no storage bucket), Passport visits and QR scans, Shravan listening history, Content-manager items, Parivar/Seva choices, theme/language preferences, and edits made after a journey was first queued (journey name/note edits, sankalp edits other than a new version).
+- Not built: restoring data on a new phone or after reinstall (nothing is read back), deleting cloud data when "Delete my data" is used, account deletion, conflict handling between two phones. A rejected item is parked as "needs attention" and not shown in the UI yet.
+- Data made before sign-in stays under the old guest owner and is not uploaded (no merge flow).
+- Consent removed (owner decision 2026-12-08): there is NO "save to my account" consent step any more (prompt and Privacy switch removed; the app sends without checking). This reverses the earlier privacy design and PRODUCT_SPEC AUTH-04 for cloud data, including route points. Server side: migration `20261208100000_cloud_save_without_consent_gate.sql` makes `has_consent('cloud_backup')` mean "signed in". It is written but was NOT applied to the project at the time of writing (apply with `npx supabase db push --remote`); until it is applied the database still refuses uploads that have no consent record. Analytics/marketing consent is unchanged. Legal review of storing location data without a consent step is the owner's responsibility.
+
+## Always-on location: nearby places and daily distance (2026-12-08)
+
+Owner request: track location all the time, also with the app closed, to add up distance and suggest the
+places of the town the person is in. Built as an opt-in switch (Profile > Nearby places and distance),
+off until the signed-in person turns it on after reading the explanation on that screen.
+
+- **Not tested on any phone.** The background task, the foreground-service notification and the OS
+  permission flow behave differently across Android versions and makers' battery settings. Nothing here
+  claims it survives them. Real-device testing is required (drive/walk with the screen locked and the app
+  swiped away; repeat on at least one Xiaomi/Oppo/Vivo/Samsung phone).
+- **"App closed" means swiped away, not force-stopped, and not after a restart.** While it is on, Android
+  shows a permanent notification (required for a foreground service). If the person force-stops the app,
+  or the phone restarts, nothing runs again until the app is opened once (the app restarts it on launch
+  and whenever it comes to the front). Android 14 and many makers also limit background work.
+- **Town centres and radii are approximate** (`core/presence/regions.ts`), written from general knowledge,
+  not surveyed or checked on site. They only choose which town's suggestions to show.
+- **Temple lists (added 2026-12-08):** the owner's 44 Braj towns are in `core/presence/braj-towns.ts`, with
+  a built-in temple list for the towns where I was confident of the names (names only, English and Hindi;
+  Gujarati and Hinglish show the English name). Many small towns have an EMPTY list because no name was
+  confident enough: that means "not added", not "none". All temple names and all town centres were written
+  from general knowledge and are NOT reviewed by a local person; the app says so on the page. Only 15 towns
+  have a centre, so only those can be recognised from the phone's location; the rest appear on the Braj towns
+  page only. Places added to the place library (samples only in preview builds) are merged in.
+- **Brij Towns pages (2026-12-08):** Explore has a Brij Towns row, one banner (the town you are in, or the
+  Brij Towns invitation), "Places in <town>" and "Sacred Places Near You" (places of the nearest towns, never
+  the current one). Pages: `/brij-towns`, `/town`, `/nearby`, `/temple`. There are NO photographs: every town and
+  place gets a painted picture drawn in code (`components/TownArt.tsx`), chosen from its name, so the same
+  name always gets the same picture and two places can look alike. Real photos would need to be supplied.
+  The Explore banner's destination ("Govardhan Parikrama, 21 km") exists only for Govardhan
+  (`core/presence/routes.ts`): the commonly quoted length, written from general knowledge and not checked or
+  surveyed; "Explore Route" just opens Yatra (no route line or map). Other towns show no destination.
+  Explore no longer lists stories or library places (they have their own pages).
+  Distances in "Sacred Places Near You" are between TOWN CENTRES (approximate) and are shown as "About N km",
+  not as the distance from the phone. The banner has no "destination / route" line because no routes exist as
+  content. "I visited" on a place of the built-in list saves a self-recorded Passport visit with an id like
+  `c:vrindavan:banke-bihari-temple`; those visits do not count towards the library-based Passport progress.
+  Not yet checked on a device.
+- **What is kept:** distance per day, the town, and one overwritten "last position". No route, no trail.
+  All of it stays on the phone: it is NOT uploaded to Supabase and is not restored on a new phone yet. It is
+  included in "Download my data" and removed by "Delete my data".
+- **Distance** uses hypothesis thresholds (`core/presence/distance.ts`): poor fixes ignored, gaps over 30
+  minutes and speeds over about 200 km/h add nothing. It will differ from a Yatra recording and has not been
+  compared with real trips.
+- **Store/privacy:** continuous background location needs the Google Play background-location declaration
+  and an in-app prominent disclosure (the explanation on the settings screen is meant to serve as this, but
+  it has not been reviewed against the current policy), a matching privacy policy, and the iOS "Always"
+  purpose string (updated in app.config.ts; needs a native rebuild). Battery use is higher.
+- **Unsolved by design:** if a journey is interrupted while the app is in the background the always-on
+  task is not restarted until the app returns to the front.
+
+## Naam Jap page (2026-12-08)
+
+- The jap goal page follows design board 18: name picker (Radha, Krishna, Ram, Shiv, Hanuman), the glowing name on the
+  big button, tap animation (ring, floating name and a lotus/bow/spark), gold beads when a mala completes, a stats
+  card, one Undo button, a day-by-day history and the calendar. All motion stops with the phone's "remove animations"
+  setting. Not yet checked on a device.
+- The chosen name is saved per goal in the owner's local preferences (`jap.name.<goal id>`), only on the phone; it is
+  not synced and is not removed when only the goal is deleted (it goes with "Delete my data"). A goal that never had
+  a name chosen uses the name in its title (for example "Ram ...") and otherwise Radha.
+- Krishna, Shiv and Hanuman colours and the Ram/Radha palettes are the developer's choice, not owner-approved
+  designs. The board's pulsing "next bead" and the pencil button in the page header are not built (Edit name and
+  target is in the list at the bottom).
+- Hindi, Hinglish and Gujarati strings added for this page have not been reviewed by a native speaker.
+
+## Mera Bhajan (2026-12-08, owner-requested)
+
+**Scope conflict (RESOLVED 2026-12-09: owner approved; PRODUCT_SPEC.md and ARCHITECTURE.md section 2.3 amended).** `docs/PRODUCT_SPEC.md` and `docs/ARCHITECTURE.md` list a generic
+"bhajan library" as out of scope and fix the product at six modules. The owner asked for Mera Bhajan, a personal
+recording studio, as a feature of the app. It is built as a row on Home (not a seventh module tile) and is the
+person's OWN recordings only, not a library of other people's bhajans.
+
+**What works on the phone (not yet run on a device):**
+- Recording with pause/resume, real level bars from the recorder, a quiet/loud hint from real metering, a 3 minute
+  limit, preview, and pausing when the app goes to the background. Leaving the screen mid-recording keeps what was
+  sung as a draft.
+- Adding an existing audio file (checked by decoding it; at most 3 minutes and 40 MB).
+- Saved on this phone only (`local_bhajans` table + private `bhajans` folder). Rename, favourite, share the original
+  recording, delete, and removal with "Delete my data". My Bhajans with search and filters.
+- 16 styles and 18 instruments, "AI chooses the instruments", voice clean-up level, AI voice type and lyrics, all
+  saved with the recording. Four languages. Needs a NEW native build (microphone permission and the document picker).
+
+**What does NOT exist (do not describe as working):**
+- Making a song. Mode A (own voice with instruments) and Mode B (AI singing) need a studio worker (audio analysis,
+  accompaniment, mixing) and, for Mode B, a licensed AI singing provider. None is built or connected; the
+  "Make my bhajan" button is disabled and the screen says so. No provider was evaluated, no prices were verified
+  and no song was ever generated or listened to, so no quality or cost figure exists.
+- `supabase/migrations/20261208200000_mera_bhajan_studio.sql` holds the planned server tables (jobs state machine,
+  outputs, lyrics, quota, owner-only access). It is NOT applied or used by the app.
+- Not built: waveform of saved songs, stems/remix, notifications, uploads to a server, admin screens, the
+  "recommended styles" shelf on the home screen, melody-fidelity options (shown only when an engine really supports
+  them).
+- A recording is never sent anywhere. Before any upload exists, a consent screen and a privacy review are required.
+
+## Mera Bhajan generation, Phase 2 status (2026-12-09)
+
+See `docs/MERA_BHAJAN_PROVIDERS.md` (comparison, licences, costs) and `services/bhajan-worker/`.
+- **Mode A (own voice + instruments) runs for real on this laptop's CPU** (`python -m bhajan_worker.cli mode-a`).
+  It was only run on a SYNTHETIC test voice (no authorised real recording exists here) and **nobody has listened to
+  the result**. Instruments are procedurally synthesised, not real samples; expect them to sound simple. Free-tempo
+  singing gets no percussion. The tonic (Sa) estimate is unreliable on short tunes; the report flags it and a stated
+  tonic overrides it. Pitch correction and timing correction are NOT implemented (the voice is cleaned, not re-tuned).
+- **Mode B (AI singing) has NOT been run.** The ACE-Step 1.5 adapter and Modal deploy script are written from
+  documentation only and untested: no GPU here and no hosted endpoint. Melody preservation is unproven.
+- The Supabase migrations (`20261208200000`, `20261209100000`) are NOT applied anywhere and were not run against a
+  database. The mobile "Make my bhajan" button is NOT connected; nothing is uploaded; the consent screen is not built.
+- Not built: HTTP worker service, job runner loop calling `claim_bhajan_job`, Whisper/HeartTranscriptor lyric
+  transcription, Demucs separation, notifications, admin controls, cost accounting.
+
+### Mera Bhajan architecture update (2026-12-09, later)
+Supabase is the only backend; Modal is serverless compute only (ARCHITECTURE.md 2.4, docs/MERA_BHAJAN_DEPLOY.md).
+- Built and tested here: the Python job runner (claim, process, validate, upload, complete/fail, retries, cancel,
+  duplicate dispatch) against an in-memory Supabase stand-in: 9 tests pass.
+- Written but NOT RUN (no Supabase project/CLI, Deno, Postgres, Docker or Modal account here): the three SQL
+  migrations (they parse with a PostgreSQL parser, but were never executed, so RLS, storage policies, the
+  guard trigger and the worker functions are unproven), the Edge Functions `bhajan-generate` and `bhajan-sweep`
+  (TypeScript syntax-checked only), and the Modal apps for Mode A and Mode B.
+- The mobile app is still NOT connected: no upload, no consent screen, no Realtime status. The consent purpose
+  `bhajan_ai` exists only in the new server migration, not in the app's local consent ledger.
+- Realtime and signed URLs rely on Supabase behaviour that has not been exercised.
+
+### Mera Bhajan on Modal: first real run (2026-12-09)
+RAN on Modal (workspace chatgpt-miisco, CPU 2 cores / 4 GiB): the Mode A image builds (28 s) and the pipeline runs on the
+SYNTHETIC demo voice: 34.7 s for 40 s of audio, output checks ok (-16 LUFS, no clipping, accompaniment 14.8 dB under the
+voice), 1.2 MB MP3. Estimated compute about ₹0.1 (list price; not an invoice). Still NOT run: the Supabase-connected
+`modal_mode_a.py`/`modal_mode_b.py` apps, any GPU/ACE-Step run, and anything with a real recording. Correction: this
+Modal account shows only $1 (not $30) of free credit until a payment method is added; $1 covers roughly 50 short Mode B tests.
+
+### Mera Bhajan Phase 4 status (2026-12-10) — supersedes the older "not connected / not run" lines above where they conflict
+- **Executed (evidence):** the 4 Mera Bhajan migrations ran against the real production-labelled Supabase project inside a
+  transaction that cannot commit (`supabase/tests/bhajan_rollback_validation.sql`): 60 checks passed, 0 failed, and the
+  schema, row counts, policies, flags and migration list were identical before and after. The same checks plus 33 more
+  (real concurrent claims, lease/fencing, the real worker runner) pass on a local PostgreSQL 16. **Nothing is applied
+  permanently**; production needs the owner's explicit approval (docs/MERA_BHAJAN_DEPLOY.md has the diff, backup, rollback).
+- **Found by executing:** this project's default privileges give `anon`/`authenticated`/`service_role` TRUNCATE, REFERENCES,
+  TRIGGER and MAINTAIN on every new `public` table (TRUNCATE ignores row-level security). The new tables now revoke them.
+  The EXISTING tables have the same default grants; that is outside this change and left for the owner to decide.
+- **Backups:** `supabase backups list` shows no backup (`backups: []`, PITR off). The "recoverable backup before permanent
+  deployment" requirement is NOT satisfied yet.
+- **Not verified on the real stack (blocked on approval/secrets):** Edge Functions, Storage signed-URL expiry, Realtime,
+  the Modal worker against real Supabase, any real-recording run, Mode B inference, and the app on a device. The mobile
+  client (consent sheet, private upload with progress, request, Realtime + polling, restart recovery, cancel, retry, player,
+  share) is implemented and its flow is unit-tested against a fake backend (17 tests); it has NOT run against the real backend.
+  The XHR upload to a signed Storage URL (progress) is the least certain piece until a device test.
+- Generation stays OFF everywhere: server flags `bhajan.mode_a`, `bhajan.mode_b`, `bhajan.public` ship off and the allowlist
+  ships empty; the app additionally offers generation only in development/preview builds.
+- Mode A offers the app's 16 styles; the synthesiser renders tanpura, harmonium, bansuri, tabla, dholak, manjira, kartal,
+  mridangam and pakhawaj. Other instruments (sitar, sarangi, veena, santoor, violin, guitar, piano, bells, chorus) are listed
+  in the job report as `not_rendered`, not faked.
+- "Delete my data" removes the phone copies (recordings and songs). Server copies (private bucket files and rows) are not
+  deleted by it yet.
+- Modal: workspace `chatgpt-miisco`, billed cost $0.00; the smoke run consumed about $0.0028 of metered usage. The CLI does
+  not expose the plan name or credit balance (dashboard only). No payment method was added and no plan was changed.
+
+### Mera Bhajan: backup, privilege audit, Mode B preparation (2026-12-10, later)
+- A read-only logical backup of production was taken and restore-tested in an isolated local PostgreSQL (34 files, checksums,
+  row counts, per-table hashes and 5 catalog families all match). It is NOT a managed/PITR backup, contains no Storage file bytes
+  (there were none), and is stored outside the repo. Details: docs/MERA_BHAJAN_DEPLOY.md section 2.
+- Existing-table privilege audit: docs/DB_PRIVILEGE_AUDIT_2026-12-10.md (low today, latent hazard). Remediation is proposed there,
+  NOT applied, and is separate from Mera Bhajan.
+- ACE-Step adapter corrected to the documented API (status 0/1/2, `result` JSON string, `file` is a ready `/v1/audio?...` path,
+  `batch_size` 1, `use_random_seed`, `audio_format` wav, default checkpoint `acestep-v15-turbo` with 8 steps). Still NOT run against a
+  real server. Model card says `license: mit` and "commercial purposes"; that sentence is a card statement, not a licence term, and
+  no download size is published. The README states VRAM as "less than 4GB"; larger checkpoints need more, so measure on the L4.
+
+### Mera Bhajan deployed to production (2026-12-10)
+Applied with the owner's explicit approval after a refreshed, restore-tested backup and a 60/60 rollback validation: the 4
+migrations (flags OFF, allowlist empty, 3 private-storage policies, new tables carry no TRUNCATE/REFERENCES/TRIGGER grants).
+Edge Functions `bhajan-generate` (JWT on) and `bhajan-sweep` (secret header) are deployed; Modal Mode A is deployed and its trigger
+authenticates (401 without or with a wrong secret, 400 for a bad job id, 200 for a valid one). The recovery sweep runs from a Modal
+scheduled function (validated once, not yet scheduled). Until the owner saves the real Supabase worker key, the Modal secret
+`mera-bhajan-supabase` holds a PLACEHOLDER and the worker cannot authenticate to Supabase (jobs would fail). No generation has been
+run; no real recording was accessed.
+
+### Mera Bhajan Mode A on device: limits (2026-12-11)
+Memory and time figures are desktop (g++ in WSL) not phone figures; no real phone or iPhone run; lifecycle recovery verified only with simulated fakes; the tonic preview is Android only; background survival without a foreground service is unproven; musical quality is unevaluated. See docs/MERA_BHAJAN_MODE_A_ON_DEVICE.md section 9.
+
+### App heartbeat is automatic (2026-12-17)
+By owner decision the heartbeat runs for every install without a consent toggle, which departs from spec AUTH-04 (optional analytics as a separate affirmative choice). Payload is anonymous (random app ID, version, phone type, state). Privacy policy and Play Data Safety must disclose it. Also: anonymous RPC has no rate limit, no retention policy for `app_installs`, uninstall is inferred. See docs/APP_HEARTBEAT.md.
+
+### Admin console built ahead of the roadmap (2026-12-20)
+AGENTS.md scopes the repository to the mobile phases; by owner request `apps/admin` (Vite + React) was added anyway, as a read-only operations dashboard plus feature-flag switches. It is not the Next.js admin/partner portal of ADR-009 (no partner scope, no finance or privacy-request screens, no server-side rendering). Sign-in is email and password only (no MFA, by owner decision), although the architecture asks for MFA on privileged roles. Its backend (`supabase/proposed/20261220000000_admin_console.sql`) was applied by the owner through the SQL editor; sign-in to `/` is gated by a row in `admin_users`. See docs/ADMIN_CONSOLE.md.
+
+- **Admin Command Centre** (`apps/admin`): usage analytics start only when a mobile build with `core/analytics` ships and people keep Anonymous usage statistics on; no history before that. Passport, Parivar and Naam Jaap listening detail are phone-local and visible only as events. No feedback/crash collection exists. Notification scheduling and in-app announcements unsupported; `admin-send-push` not deployed; migration `20261221000000` not applied; seva review needs the admin in `seva_admins`. See `docs/ADMIN_CONSOLE.md`.

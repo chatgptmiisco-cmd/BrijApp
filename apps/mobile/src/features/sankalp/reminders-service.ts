@@ -11,22 +11,31 @@ export type ReminderAvailability = 'ok' | 'denied' | 'unavailable';
 
 let handlerSet = false;
 
+/** Show notifications while the app is open (reminders and push). Safe to call many times. */
+export function ensureNotificationHandler(): void {
+  const N = optionalModules.notifications();
+  if (!N || handlerSet) return;
+  try {
+    N.setNotificationHandler({
+      handleNotification: async () => ({
+        shouldShowBanner: true,
+        shouldShowList: true,
+        shouldPlaySound: false,
+        shouldSetBadge: false,
+      }),
+    });
+    handlerSet = true;
+  } catch (error) {
+    log.warn('could not set the notification handler', error);
+  }
+}
+
 /** Whether reminders can be shown. With `request`, asks the OS for permission (only when the person enables one). */
 export async function reminderPermission(request: boolean): Promise<ReminderAvailability> {
   const N = optionalModules.notifications();
   if (!N) return 'unavailable';
   try {
-    if (!handlerSet) {
-      N.setNotificationHandler({
-        handleNotification: async () => ({
-          shouldShowBanner: true,
-          shouldShowList: true,
-          shouldPlaySound: false,
-          shouldSetBadge: false,
-        }),
-      });
-      handlerSet = true;
-    }
+    ensureNotificationHandler();
     let status = await N.getPermissionsAsync();
     if (!status.granted && request && status.canAskAgain !== false) {
       status = await N.requestPermissionsAsync();

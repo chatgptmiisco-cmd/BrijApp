@@ -1,0 +1,417 @@
+[
+ {
+  "category": "naam_jaap",
+  "deity": "radha",
+  "id": "jai-shri-radhe"
+ },
+ {
+  "category": "naam_jaap",
+  "deity": "radha",
+  "id": "radhe-krishna-naam-jaap"
+ },
+ {
+  "category": "mantra",
+  "deity": "krishna",
+  "id": "shri-krishna-sharanam-mama"
+ },
+ {
+  "category": "stotra",
+  "deity": "radha",
+  "id": "radha-kripa-kataksha-stotra"
+ },
+ {
+  "category": "stotra",
+  "deity": "krishna",
+  "id": "krishna-kripa-kataksha-stotra"
+ },
+ {
+  "category": "aarti",
+  "deity": "krishna",
+  "id": "aarti-kunj-bihari-ki"
+ },
+ {
+  "category": "aarti",
+  "deity": "banke_bihari",
+  "id": "banke-bihari-aarti"
+ },
+ {
+  "category": "aarti",
+  "deity": "yamuna",
+  "id": "yamuna-aarti"
+ },
+ {
+  "category": "aarti",
+  "deity": "govardhan",
+  "id": "govardhan-aarti"
+ },
+ {
+  "category": "ashtakam",
+  "deity": "krishna",
+  "id": "damodarashtakam"
+ },
+ {
+  "category": "ashtakam",
+  "deity": "radha",
+  "id": "radhashtakam"
+ },
+ {
+  "category": "ashtakam",
+  "deity": "govardhan",
+  "id": "govardhanashtakam"
+ },
+ {
+  "category": "chalisa",
+  "deity": "radha",
+  "id": "shri-radha-chalisa"
+ },
+ {
+  "category": "chalisa",
+  "deity": "krishna",
+  "id": "shri-krishna-chalisa"
+ },
+ {
+  "category": "shlokas",
+  "deity": "krishna",
+  "id": "gita-dhyanam"
+ },
+ {
+  "category": "bhajan",
+  "deity": "krishna",
+  "id": "mere-to-giridhar-gopal"
+ },
+ {
+  "category": "dhun",
+  "deity": "radha",
+  "id": "jaya-radha-madhava"
+ },
+ {
+  "category": "aarti",
+  "deity": "shrinathji",
+  "id": "shri-nathji-aarti"
+ },
+ {
+  "category": "aarti",
+  "deity": "khatu_shyam",
+  "id": "khatu-shyam-aarti"
+ },
+ {
+  "category": "naam_jaap",
+  "deity": "khatu_shyam",
+  "id": "shyam-baba-naam-jaap"
+ },
+ {
+  "category": "aarti",
+  "deity": "tulsi",
+  "id": "tulsi-aarti"
+ },
+ {
+  "category": "mantra",
+  "deity": "tulsi",
+  "id": "tulsi-pranam-mantra"
+ },
+ {
+  "category": "dhun",
+  "deity": "krishna",
+  "id": "krishna-govind-hare-murari"
+ },
+ {
+  "category": "dhun",
+  "deity": "krishna",
+  "id": "hari-naam-sankirtan"
+ },
+ {
+  "category": "daily_prayer",
+  "deity": "other",
+  "id": "morning-prayers"
+ },
+ {
+  "category": "daily_prayer",
+  "deity": "other",
+  "id": "evening-prayers"
+ },
+ {
+  "category": "shlokas",
+  "deity": "other",
+  "id": "tvameva-mata"
+ },
+ {
+  "category": "shlokas",
+  "deity": "krishna",
+  "id": "vasudevasutam-devam"
+ },
+ {
+  "category": "vedic_chant",
+  "deity": "shiva",
+  "id": "rudram-namakam"
+ },
+ {
+  "category": "vedic_chant",
+  "deity": "vishnu",
+  "id": "narayana-suktam"
+ },
+ {
+  "category": "vedic_chant",
+  "deity": "saraswati",
+  "id": "medha-suktam"
+ },
+ {
+  "category": "vedic_chant",
+  "deity": "durga",
+  "id": "devi-suktam"
+ },
+ {
+  "category": "chalisa",
+  "deity": "shiva",
+  "id": "shiv-chalisa"
+ },
+ {
+  "category": "aarti",
+  "deity": "shiva",
+  "id": "om-jai-shiv-omkara"
+ },
+ {
+  "category": "mantra",
+  "deity": "shiva",
+  "id": "shiv-gayatri"
+ },
+ {
+  "category": "chalisa",
+  "deity": "parvati",
+  "id": "parvati-chalisa"
+ },
+ {
+  "category": "stotra",
+  "deity": "parvati",
+  "id": "gauri-stuti"
+ },
+ {
+  "category": "naam_jaap",
+  "deity": "sita",
+  "id": "sita-ram-naam-jaap"
+ },
+ {
+  "category": "bhajan",
+  "deity": "ram",
+  "id": "shri-ramchandra-kripalu"
+ },
+ {
+  "category": "bhajan",
+  "deity": "ram",
+  "id": "raghupati-raghav-raja-ram"
+ },
+ {
+  "category": "chalisa",
+  "deity": "hanuman",
+  "id": "hanuman-chalisa"
+ },
+ {
+  "category": "stotra",
+  "deity": "hanuman",
+  "id": "bajrang-baan"
+ },
+ {
+  "category": "ashtakam",
+  "deity": "hanuman",
+  "id": "hanuman-ashtak"
+ },
+ {
+  "category": "aarti",
+  "deity": "hanuman",
+  "id": "hanuman-aarti"
+ },
+ {
+  "category": "naam_jaap",
+  "deity": "hanuman",
+  "id": "jai-hanuman-naam-jaap"
+ },
+ {
+  "category": "mantra",
+  "deity": "hanuman",
+  "id": "hanuman-gayatri"
+ },
+ {
+  "category": "shlokas",
+  "deity": "hanuman",
+  "id": "sundarkand-path"
+ },
+ {
+  "category": "aarti",
+  "deity": "ram",
+  "id": "ram-aarti-aarti-shri-ramayan-ji"
+ },
+ {
+  "category": "chalisa",
+  "deity": "sita",
+  "id": "sita-chalisa"
+ },
+ {
+  "category": "mantra",
+  "deity": "ram",
+  "id": "ram-gayatri"
+ },
+ {
+  "category": "mantra",
+  "deity": "vishnu",
+  "id": "om-namo-bhagavate-vasudevaya"
+ },
+ {
+  "category": "mantra",
+  "deity": "vishnu",
+  "id": "om-namo-narayanaya"
+ },
+ {
+  "category": "aarti",
+  "deity": "vishnu",
+  "id": "om-jai-jagdish-hare"
+ },
+ {
+  "category": "shlokas",
+  "deity": "vishnu",
+  "id": "vishnu-stuti-shuklambaradharam"
+ },
+ {
+  "category": "chalisa",
+  "deity": "vishnu",
+  "id": "vishnu-chalisa"
+ },
+ {
+  "category": "aarti",
+  "deity": "vishnu",
+  "id": "ekadashi-aarti"
+ },
+ {
+  "category": "aarti",
+  "deity": "durga",
+  "id": "durga-aarti"
+ },
+ {
+  "category": "stotra",
+  "deity": "durga",
+  "id": "mahishasura-mardini-stotram"
+ },
+ {
+  "category": "aarti",
+  "deity": "lakshmi",
+  "id": "lakshmi-aarti"
+ },
+ {
+  "category": "mantra",
+  "deity": "saraswati",
+  "id": "saraswati-mantra"
+ },
+ {
+  "category": "mantra",
+  "deity": "lakshmi",
+  "id": "lakshmi-mantra"
+ },
+ {
+  "category": "chalisa",
+  "deity": "kali",
+  "id": "kali-chalisa"
+ },
+ {
+  "category": "mantra",
+  "deity": "kali",
+  "id": "kali-mantra"
+ },
+ {
+  "category": "aarti",
+  "deity": "durga",
+  "id": "santoshi-mata-aarti"
+ },
+ {
+  "category": "aarti",
+  "deity": "durga",
+  "id": "ambe-maa-aarti"
+ },
+ {
+  "category": "chalisa",
+  "deity": "gayatri",
+  "id": "gayatri-chalisa"
+ },
+ {
+  "category": "aarti",
+  "deity": "gayatri",
+  "id": "gayatri-aarti"
+ },
+ {
+  "category": "chalisa",
+  "deity": "ganesha",
+  "id": "ganesh-chalisa"
+ },
+ {
+  "category": "mantra",
+  "deity": "surya",
+  "id": "surya-mantra"
+ },
+ {
+  "category": "aarti",
+  "deity": "surya",
+  "id": "surya-aarti"
+ },
+ {
+  "category": "mantra",
+  "deity": "shani",
+  "id": "shani-mantra"
+ },
+ {
+  "category": "chalisa",
+  "deity": "shani",
+  "id": "shani-chalisa"
+ },
+ {
+  "category": "aarti",
+  "deity": "shani",
+  "id": "shani-aarti"
+ },
+ {
+  "category": "aarti",
+  "deity": "other",
+  "id": "guru-aarti"
+ },
+ {
+  "category": "aarti",
+  "deity": "other",
+  "id": "sai-aarti"
+ },
+ {
+  "category": "mantra",
+  "deity": "other",
+  "id": "kartikeya-mantra"
+ },
+ {
+  "category": "meditation",
+  "deity": "other",
+  "id": "dhyana-om-meditation"
+ },
+ {
+  "category": "naam_jaap",
+  "deity": "vishnu",
+  "id": "lakshmi-narayan-naam"
+ },
+ {
+  "category": "naam_jaap",
+  "deity": "radha",
+  "id": "radha-vallabh-naam"
+ },
+ {
+  "category": "dhun",
+  "deity": "radha",
+  "id": "radhe-radhe-shyam-dhun"
+ },
+ {
+  "category": "braj_ras",
+  "deity": "krishna",
+  "id": "braj-ras-holi-bhajan"
+ },
+ {
+  "category": "braj_ras",
+  "deity": "radha",
+  "id": "braj-ras-sanjhi"
+ },
+ {
+  "category": "braj_ras",
+  "deity": "radha",
+  "id": "braj-ras-vrindavan-pad"
+ }
+]

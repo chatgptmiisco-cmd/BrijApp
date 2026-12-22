@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+shots
+*.tsbuildinfo
+next-env.d.ts
+scripts/sourcing/cache
+
+# built from apps/admin by scripts/sync-admin.mjs
+public/admin

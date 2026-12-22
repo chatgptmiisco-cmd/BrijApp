@@ -1,3 +1,4 @@
+import { track } from '@/core/analytics/analytics-runtime';
 import { JourneyMap } from '@/core/maps/JourneyMap';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { filterJourneys, totalDistanceM, type PeriodFilter, type SourceFilter } from './history-filter';
@@ -24,6 +25,7 @@ import { SkeletonLoader } from '@/components/Progress';
 import { StatusPill } from '@/components/StatusPill';
 import { ConfirmationDialog } from '@/components/ConfirmationDialog';
 import { FormInput } from '@/components/FormInput';
+import { requestSync } from '@/core/sync/cloud-sync';
 import { PressableScale } from '@/components/PressableScale';
 import { EmptyState } from '@/components/States';
 import { useToast } from '@/components/Toast';
@@ -124,6 +126,7 @@ export function JourneyReviewScreen() {
     setSaving(true);
     try {
       await yatraRecorder.finish(open, completion);
+      if (completion === 'completed') track('yatra_complete');
       const owner = await identityRepository.ensureActiveOwner();
       const { db } = await getDatabase();
       await updateMeta(
@@ -135,6 +138,7 @@ export function JourneyReviewScreen() {
       );
       haptic.success();
       await refresh();
+      requestSync();
       router.replace('/yatra');
     } catch {
       toast.show(t('yatra.saveError'), 'error');
@@ -213,7 +217,7 @@ export function JourneyHistoryScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']} scroll={false}>
-      <AppHeader title={t('yatra.historyTitle')} back />
+      <AppHeader title={t('yatra.historyTitle')} />
       {!loaded ? (
         <View style={styles.skeletons}>
           <SkeletonLoader height={64} borderRadius={radius.xl} />
@@ -317,7 +321,7 @@ export function JourneyDetailScreen() {
   if (!session) {
     return (
       <AppScreen edges={['top', 'bottom']}>
-        <AppHeader title={t('yatra.detailTitle')} back />
+        <AppHeader title={t('yatra.detailTitle')} />
         <EmptyState icon={Footprints} title={t('yatra.notFound')} body="" />
       </AppScreen>
     );
@@ -340,7 +344,7 @@ export function JourneyDetailScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('yatra.detailTitle')} back />
+      <AppHeader title={t('yatra.detailTitle')} />
       <SpiritualCard tone="accent">
         <View style={styles.pillRow}>
           <SourceBadge session={session} />
@@ -484,6 +488,7 @@ export function ManualJourneyScreen() {
       });
       haptic.success();
       await refresh();
+      requestSync();
       router.back();
     } catch {
       toast.show(t('yatra.saveError'), 'error');
@@ -494,7 +499,7 @@ export function ManualJourneyScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('yatra.manualTitle')} back />
+      <AppHeader title={t('yatra.manualTitle')} />
       <AppText variant="small" color="textSecondary">
         {t('yatra.manualNote')}
       </AppText>

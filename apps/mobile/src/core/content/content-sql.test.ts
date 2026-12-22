@@ -57,7 +57,7 @@ test('seeding happens once; deleted samples stay deleted', async () => {
   assert.equal(await seedContentOnce(db, SEED_CONTENT, 'n'), true);
   const counts = await countContent(db);
   assert.equal(counts.story, 4);
-  assert.ok(counts.place >= 10 && counts.community >= 1 && counts.event >= 1 && counts.ngo >= 1 && counts.campaign >= 1);
+  assert.ok(counts.place >= 10 && counts.community >= 1 && counts.event >= 1 && counts.ngo === 0 && counts.campaign === 0);
   assert.ok((await listContent(db, 'place')).every((p) => p.sample));
   assert.equal(await deleteContent(db, 'sample-place-nidhivan'), true);
   assert.equal(await seedContentOnce(db, SEED_CONTENT, 'later'), false);
@@ -94,8 +94,6 @@ test('references are checked, and deleting a parent removes its children', async
   assert.equal((await listContent(db, 'event')).length, 2);
   await deleteContent(db, 'sample-community-ahmedabad');
   assert.equal((await listContent(db, 'event')).map((e) => e.id).join(), 'sample-event-yatra');
-  await deleteContent(db, 'sample-ngo-one');
-  assert.equal((await listContent(db, 'campaign')).length, 0);
 });
 
 test('preview choices are per owner and toggle on and off', async () => {

@@ -1,16 +1,19 @@
 import { randomUUID } from 'expo-crypto';
+import { Image } from 'expo-image';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { Check, Landmark, QrCode, Stamp } from 'lucide-react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { BadgeCheck, Check, ChevronRight, Circle, CircleCheck, Footprints, MapPin, Plus, QrCode, Stamp, type LucideIcon } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { radius, spacing } from '@mera-braj/design-tokens';
+import { mix, radius, spacing, withAlpha } from '@mera-braj/design-tokens';
 import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
+import { TitleBadge } from '@/components/TitleBadge';
 import { Art } from '@/components/art/Art';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
-import { ArtThumb, MediaRow } from '@/components/discovery';
+import { FilterChips, PlaceCard } from '@/components/discovery';
 import { IconButton } from '@/components/IconButton';
 import { PressableScale } from '@/components/PressableScale';
 import { ProgressBar, SkeletonLoader } from '@/components/Progress';
@@ -24,8 +27,11 @@ import { getDatabase } from '@/core/storage/database';
 import { createLogger } from '@/core/telemetry/logger';
 import { localDateOf } from '@/features/sankalp/dates';
 import { deviceTimeZone } from '@/stores/sankalp-store';
+import { useYatraStore } from '@/stores/yatra-store';
 import { useTheme } from '@/theme/ThemeProvider';
 import { artForKey } from '@/features/shravan/story-view';
+import { artwork } from '@/theme/artwork';
+import { placeArtworkKey, regionArtworkKey, stampArtworkKey } from '@/theme/artwork-keys';
 import { computeProgress, type PassportProgress } from './passport-progress';
 import { QrScannerPreview } from './QrScannerPreview';
 import { VisitsSection } from './VisitsSection';
@@ -113,167 +119,284 @@ function usePlaceVisitAction(reload: () => Promise<void>) {
   };
 }
 
-function StampCircle({ name, collected }: { name: string; collected: boolean }) {
+function PassportStat({ icon: Icon, value, label }: { icon: LucideIcon; value: string; label: string }) {
   const { colors } = useTheme();
-  const Icon = collected ? Stamp : Landmark;
   return (
-    <View style={styles.stamp} accessible accessibilityLabel={`${name}${collected ? '' : ''}`}>
-      <View
-        style={[
-          styles.stampDisc,
-          collected
-            ? { backgroundColor: colors.primarySoft, borderColor: colors.primary, borderWidth: 2 }
-            : { backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1, opacity: 0.7 },
-        ]}
-      >
-        <Icon size={26} color={collected ? colors.primary : colors.textSecondary} />
+    <View style={styles.stat} accessible accessibilityLabel={`${label}: ${value}`}>
+      <View style={[styles.statDisc, { backgroundColor: colors.primarySoft }]}>
+        <Icon size={19} color={colors.primary} />
       </View>
-      <AppText variant="caption" color="textSecondary" align="center" numberOfLines={2}>
-        {name}
-      </AppText>
+      <View style={styles.statText}>
+        <AppText variant="bodyLarge" roboto weight="bold" numberOfLines={1} maxScale={1.25}>
+          {value}
+        </AppText>
+        <AppText variant="caption" roboto color="textSecondary" numberOfLines={2} maxScale={1.25}>
+          {label}
+        </AppText>
+      </View>
     </View>
   );
 }
 
-/* ------------------------------------------------------------------ home (cover, collections, stamps) */
+/* ------------------------------------------------------------------ home (cover, stats, regions) */
+
+function PassportCover({ title, subtitle }: { title: string; subtitle: string }) {
+  const { theme } = useTheme();
+  const deep = theme.gradients.brand[1];
+  const image = artwork('homeHero');
+  return (
+    <View style={styles.cover}>
+      <LinearGradient colors={theme.gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+      {image ? (
+        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+          <Image source={image} contentFit="cover" contentPosition="right top" style={StyleSheet.absoluteFill} accessible={false} />
+          <LinearGradient
+            colors={[deep, withAlpha(deep, 0.82), withAlpha(deep, 0)]}
+            locations={[0.18, 0.4, 0.7]}
+            start={{ x: 0, y: 0.5 }}
+            end={{ x: 1, y: 0.5 }}
+            style={StyleSheet.absoluteFill}
+          />
+        </View>
+      ) : null}
+      <View pointerEvents="none" style={styles.coverFrame} />
+      <View style={styles.coverText}>
+        <AppText variant="title" display color="onHero" accessibilityRole="header">
+          {title}
+        </AppText>
+        <AppText variant="small" roboto color="onHero">
+          {subtitle}
+        </AppText>
+      </View>
+    </View>
+  );
+}
 
 export function PassportHome() {
   const { t } = useTranslation();
   const router = useRouter();
   const { colors } = useTheme();
   const { places, progress, loading } = usePassport();
+  const journeys = useYatraStore((s) => s.saved.length);
+  const percent = progress.placesTotal === 0 ? 0 : Math.round((progress.placesVisited / progress.placesTotal) * 100);
+  const skyline = artwork('deco.greeting');
+  const lotus = artwork('icon.lotus');
+  const allPlaces = () => router.push('/passport/collection' as never);
 
   return (
-    <AppScreen edges={['top', 'bottom']}>
-      <AppHeader
-        title={t('modules.passport.name')}
-        back
-        trailing={<IconButton icon={QrCode} accessibilityLabel={t('ui.qrScan')} onPress={() => router.push('/passport/scan' as never)} />}
-      />
-      <View style={[styles.cover, { backgroundColor: colors.primary }]}>
-        <View pointerEvents="none" style={styles.coverArt}>
-          <Art name="templeArch" width={92} onBrand />
+    <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
+      <View style={styles.header}>
+        <TitleBadge icon={Stamp} />
+        <View style={styles.grow}>
+          <AppText variant="title" display color="heading" accessibilityRole="header" numberOfLines={2}>
+            {t('modules.passport.name')}
+          </AppText>
+          <AppText variant="small" roboto color="textSecondary">
+            {t('ui.ppSub')}
+          </AppText>
         </View>
-        <AppText variant="title" color="onPrimary" align="center" accessibilityRole="header">
-          {t('modules.passport.name')}
-        </AppText>
-        <AppText variant="small" color="onPrimary" align="center">
-          {t('ui.passportCoverSub')}
-        </AppText>
-        <View style={[styles.coverDivider, { backgroundColor: colors.onPrimary }]} />
-        <View style={styles.coverStats}>
-          <View style={styles.coverStat}>
-            <AppText variant="headline" color="onPrimary">
-              {String(progress.placesVisited)}
-            </AppText>
-            <AppText variant="caption" color="onPrimary">
-              {t('ui.passportPlacesVisited')}
-            </AppText>
-          </View>
-          <View style={styles.coverStat}>
-            <AppText variant="headline" color="onPrimary">
-              {String(progress.collectionsComplete)}
-            </AppText>
-            <AppText variant="caption" color="onPrimary">
-              {t('ui.passportCollectionsComplete')}
-            </AppText>
-          </View>
-        </View>
+        <IconButton icon={QrCode} accessibilityLabel={t('ui.qrScan')} onPress={() => router.push('/passport/scan' as never)} style={styles.headerButton} />
+      </View>
+
+      <PassportCover title={t('ui.ppCoverTitle')} subtitle={t('ui.passportCoverSub')} />
+
+      <View style={[styles.statsStrip, { backgroundColor: colors.card }]}>
+        <PassportStat icon={MapPin} value={`${progress.placesVisited} / ${progress.placesTotal}`} label={t('ui.passportPlacesVisited')} />
+        <View style={[styles.statDivider, { backgroundColor: colors.separator }]} />
+        <PassportStat icon={Footprints} value={String(journeys)} label={t('ui.passportJourneys')} />
+        <View style={[styles.statDivider, { backgroundColor: colors.separator }]} />
+        <PassportStat icon={BadgeCheck} value={`${percent}%`} label={t('ui.passportCompletion')} />
       </View>
 
       {places.some((p) => p.sample) ? <StatusPill label={t('ui.passportSampleShort')} tone="warning" /> : null}
 
-      <AppText variant="subtitle" accessibilityRole="header">
-        {t('ui.passportCollections')}
-      </AppText>
       {loading ? (
-        <SkeletonLoader height={72} borderRadius={radius.xl} />
+        <SkeletonLoader height={120} borderRadius={radius.xl} />
       ) : progress.collections.length === 0 ? (
         <AppText color="textSecondary">{t('ui.contentEmptyHint')}</AppText>
       ) : (
-        progress.collections.map((c) => (
-          <PressableScale
-            key={c.region}
-            onPress={() => router.push({ pathname: '/passport/collection', params: { region: c.region } } as never)}
-            accessibilityRole="button"
-            accessibilityLabel={`${c.region}. ${t('ui.placesProgress', { done: c.visited, total: c.total })}`}
-            style={styles.collection}
-          >
-            <ArtThumb art={artForKey(c.region, PLACE_ART)} size={64} />
-            <View style={styles.grow}>
-              <AppText weight="bold">{c.region}</AppText>
-              <AppText variant="small" color="textSecondary">
-                {t('ui.placesProgress', { done: c.visited, total: c.total })}
-              </AppText>
-              <ProgressBar value={c.fraction} label={c.region} />
-            </View>
-          </PressableScale>
-        ))
-      )}
-
-      {places.length > 0 ? (
         <>
-          <AppText variant="subtitle" accessibilityRole="header">
-            {t('ui.passportStamps')}
-          </AppText>
-          <View style={styles.stampGrid}>
-            {places.slice(0, 9).map((p) => (
-              <StampCircle key={p.id} name={p.name} collected={progress.firstVisit.has(p.id)} />
+          <View style={styles.sectionHead}>
+            <AppText variant="subtitle" roboto weight="medium" accessibilityRole="header" style={styles.grow}>
+              {t('ui.ppProgress')}
+            </AppText>
+            <PressableScale onPress={allPlaces} accessibilityRole="button" accessibilityLabel={t('ui.ppViewAll')} style={styles.viewAll}>
+              <AppText variant="small" roboto weight="medium" color="primary">
+                {t('ui.ppViewAll')}
+              </AppText>
+              <ChevronRight size={16} color={colors.primary} />
+            </PressableScale>
+          </View>
+          <View style={styles.regionDots}>
+            {progress.collections.slice(0, 5).map((c) => (
+              <PressableScale
+                key={c.region}
+                onPress={() => router.push({ pathname: '/passport/collection', params: { region: c.region } } as never)}
+                accessibilityRole="button"
+                accessibilityLabel={`${c.region}. ${t('ui.ppProgressOf', { done: c.visited, total: c.total })}`}
+                style={styles.regionDot}
+              >
+                <View style={[styles.dot, c.visited > 0 ? { backgroundColor: colors.primary } : { backgroundColor: colors.primarySoft, borderColor: colors.border, borderWidth: 1.5 }]}>
+                  {c.visited > 0 ? <Check size={22} color={colors.onPrimary} strokeWidth={2.6} /> : null}
+                </View>
+                <AppText variant="caption" roboto color={c.visited > 0 ? 'text' : 'textSecondary'} numberOfLines={1} maxScale={1.2}>
+                  {c.region}
+                </AppText>
+              </PressableScale>
             ))}
           </View>
-        </>
-      ) : null}
 
+          <AppText variant="subtitle" roboto weight="medium" accessibilityRole="header">
+            {t('ui.ppByRegion')}
+          </AppText>
+          <View style={styles.regionCards}>
+            {progress.collections.map((c) => {
+              const first = places.find((p) => p.region === c.region);
+              const stamp = first ? artwork(stampArtworkKey(first.id)) : null;
+              const photo = artwork(regionArtworkKey(c.region));
+              return (
+                <PressableScale
+                  key={c.region}
+                  onPress={() => router.push({ pathname: '/passport/collection', params: { region: c.region } } as never)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${c.region}. ${t('ui.ppProgressOf', { done: c.visited, total: c.total })}`}
+                  style={[styles.regionCard, { backgroundColor: colors.accentSoft }]}
+                >
+                  <View style={[styles.regionPic, { backgroundColor: colors.primarySoft }]}>
+                    {photo ? (
+                      <Image source={photo} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
+                    ) : stamp ? (
+                      <Image source={stamp} style={styles.regionStamp} contentFit="contain" accessible={false} />
+                    ) : (
+                      <Art name={artForKey(c.region, PLACE_ART)} width={60} />
+                    )}
+                  </View>
+                  <View style={styles.regionBody}>
+                    <AppText variant="bodyLarge" display color="heading" numberOfLines={1}>
+                      {c.region}
+                    </AppText>
+                    <AppText variant="caption" roboto color="textSecondary" numberOfLines={1}>
+                      {t('ui.ppProgressOf', { done: c.visited, total: c.total })}
+                    </AppText>
+                    <ProgressBar value={c.fraction} label={c.region} />
+                  </View>
+                </PressableScale>
+              );
+            })}
+          </View>
+        </>
+      )}
+
+      <View style={[styles.tagline, { backgroundColor: colors.accentSoft }]}>
+        {skyline ? <Image source={skyline} contentFit="contain" contentPosition="bottom right" style={styles.taglineArt} accessible={false} /> : null}
+        {lotus ? <Image source={lotus} contentFit="contain" style={styles.taglineLotus} accessible={false} /> : null}
+        <AppText variant="bodyLarge" display italic color="text" style={styles.taglineText}>
+          {t('ui.ppTagline')}
+        </AppText>
+      </View>
+
+      <PrimaryButton label={t('ui.ppAdd')} icon={<Plus size={22} color={colors.onPrimary} />} onPress={() => router.push('/passport/history' as never)} />
       <SecondaryButton label={t('ui.passportHistory')} onPress={() => router.push('/passport/history' as never)} />
-      <AppText variant="caption" color="textSecondary" align="center">
+      <AppText variant="caption" roboto color="textSecondary" align="center">
         {t('ui.passportDisclaimer')}
       </AppText>
     </AppScreen>
   );
 }
 
-/* ------------------------------------------------------------------ one collection */
+/* ------------------------------------------------------------------ places list (all, or one region) */
 
 export function CollectionScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { colors } = useTheme();
-  const { region } = useLocalSearchParams<{ region?: string }>();
-  const { places, progress, loading, reload } = usePassport();
-  const markVisited = usePlaceVisitAction(reload);
-  const collection = progress.collections.find((c) => c.region === region);
-  const list = places.filter((p) => p.region === region);
+  const { colors, theme } = useTheme();
+  const params = useLocalSearchParams<{ region?: string }>();
+  const { places, progress, loading } = usePassport();
+  const [region, setRegion] = useState<string>(params.region ?? '');
+  const regions = progress.collections.map((c) => c.region);
+  const list = region === '' ? places : places.filter((p) => p.region === region);
+  const done = region === '' ? progress.placesVisited : (progress.collections.find((c) => c.region === region)?.visited ?? 0);
+  const total = region === '' ? progress.placesTotal : list.length;
+  const fraction = total === 0 ? 0 : done / total;
+  const deep = theme.gradients.brand[1];
+  const image = artwork('homeHero');
 
   return (
-    <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={region ?? t('ui.passportCollections')} back />
+    <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
+      <View style={styles.header}>
+        <AppText variant="title" display color="heading" accessibilityRole="header" numberOfLines={2} style={styles.grow}>
+          {t('modules.passport.name')}
+        </AppText>
+      </View>
+
       {loading ? (
-        <SkeletonLoader height={72} borderRadius={radius.xl} />
-      ) : !collection ? (
-        <EmptyState art="templeArch" title={t('ui.passportNotFound')} body="" />
+        <SkeletonLoader height={120} borderRadius={radius.xl} />
       ) : (
         <>
-          <View style={styles.collectionHead}>
-            <AppText variant="small" color="textSecondary">
-              {t('ui.placesProgress', { done: collection.visited, total: collection.total })}
-            </AppText>
-            <ProgressBar value={collection.fraction} label={region ?? ''} />
+          <View style={[styles.cover, styles.coverSlim]}>
+            <LinearGradient colors={theme.gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+            {image ? (
+              <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+                <Image source={image} contentFit="cover" contentPosition="right top" style={StyleSheet.absoluteFill} accessible={false} />
+                <LinearGradient colors={[deep, withAlpha(deep, 0.82), withAlpha(deep, 0)]} locations={[0.18, 0.4, 0.7]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} />
+              </View>
+            ) : null}
+            <View pointerEvents="none" style={styles.coverFrame} />
+            <View style={styles.coverText}>
+              <AppText variant="bodyLarge" display color="onHero">
+                {t('ui.ppCoverTitle')}
+              </AppText>
+              <AppText variant="caption" roboto color="onHero">
+                {t('ui.passportCoverSub')}
+              </AppText>
+            </View>
           </View>
+
+          <View style={[styles.progressCard, { backgroundColor: colors.card }]}>
+            <View style={styles.grow}>
+              <AppText variant="small" roboto color="textSecondary">
+                {t('ui.ppBookTitle')}
+              </AppText>
+              <AppText variant="title" display color="heading">
+                {t('ui.ppProgressOf', { done, total })}
+              </AppText>
+              <ProgressBar value={fraction} label={t('ui.ppBookTitle')} />
+            </View>
+          </View>
+
+          {regions.length > 1 ? (
+            <FilterChips
+              tall
+              label={t('ui.shrRegions')}
+              value={region}
+              onChange={setRegion}
+              options={[{ value: '', label: t('ui.ppAllPlaces') }, ...regions.map((r) => ({ value: r, label: r }))]}
+            />
+          ) : null}
+
+          {list.length === 0 ? <EmptyState art="templeArch" title={t('ui.passportNotFound')} body="" /> : null}
           {list.map((p) => {
-            const when = progress.firstVisit.get(p.id);
+            const visited = progress.firstVisit.has(p.id);
             return (
-              <MediaRow
+              <PlaceCard
                 key={p.id}
                 art={artForKey(p.id, PLACE_ART)}
+                image={artwork(placeArtworkKey(p.id)) ?? artwork(stampArtworkKey(p.id)) ?? artwork(regionArtworkKey(p.region))}
+                contain={artwork(placeArtworkKey(p.id)) === null && artwork(stampArtworkKey(p.id)) !== null}
                 title={p.name}
-                subtitle={when ? `${t('ui.placeVisited')} ${when}` : t('ui.passportNotYet')}
+                place={p.region}
                 onPress={() => router.push({ pathname: '/passport/place', params: { id: p.id } } as never)}
                 trailing={
-                  when ? (
-                    <Check size={22} color={colors.success} />
-                  ) : (
-                    <SecondaryButton size="sm" label={t('ui.placeIVisited')} onPress={() => void markVisited(p)} />
-                  )
+                  <View
+                    style={[styles.visitTag, { backgroundColor: visited ? mix(colors.card, colors.success, 0.16) : colors.primarySoft }]}
+                    accessible
+                    accessibilityLabel={visited ? t('ui.placeVisited') : t('ui.ppNotVisited')}
+                  >
+                    {visited ? <CircleCheck size={16} color={colors.success} /> : <Circle size={16} color={colors.primary} />}
+                    <AppText variant="caption" roboto weight="medium" color={visited ? 'success' : 'primary'} maxScale={1.2}>
+                      {visited ? t('ui.placeVisited') : t('ui.ppNotVisited')}
+                    </AppText>
+                  </View>
                 }
               />
             );
@@ -296,8 +419,8 @@ export function PlaceDetailsScreen() {
   const mine = visits.filter((v) => v.placeId === id);
 
   return (
-    <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('ui.placesTitle')} back />
+    <AppScreen edges={['top', 'bottom']} gap={14}>
+      <AppHeader title={t('ui.placesTitle')} />
       {loading ? (
         <SkeletonLoader height={160} borderRadius={radius.xl} />
       ) : !place ? (
@@ -347,8 +470,8 @@ export function PlaceDetailsScreen() {
 export function PassportHistoryScreen() {
   const { t } = useTranslation();
   return (
-    <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('ui.passportHistory')} back />
+    <AppScreen edges={['top', 'bottom']} gap={14}>
+      <AppHeader title={t('ui.passportHistory')} />
       <VisitsSection />
     </AppScreen>
   );
@@ -357,8 +480,8 @@ export function PassportHistoryScreen() {
 export function PassportScanScreen() {
   const { t } = useTranslation();
   return (
-    <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('ui.qrScan')} back />
+    <AppScreen edges={['top', 'bottom']} gap={14}>
+      <AppHeader title={t('ui.qrScan')} />
       <QrScannerPreview />
     </AppScreen>
   );
@@ -366,16 +489,33 @@ export function PassportScanScreen() {
 
 const styles = StyleSheet.create({
   grow: { flex: 1, gap: 4 },
-  cover: { borderRadius: radius.xxl, padding: spacing.xl, gap: spacing.sm, alignItems: 'center', overflow: 'hidden' },
-  coverArt: { marginBottom: spacing.xs },
-  coverDivider: { height: StyleSheet.hairlineWidth, alignSelf: 'stretch', opacity: 0.5, marginVertical: spacing.sm },
-  coverStats: { flexDirection: 'row', alignSelf: 'stretch', justifyContent: 'space-around' },
-  coverStat: { alignItems: 'center', gap: 2 },
-  collection: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm },
-  collectionHead: { gap: spacing.sm },
-  stampGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
-  stamp: { width: 88, alignItems: 'center', gap: 4 },
-  stampDisc: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },
+  header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  headerButton: { width: 46, height: 46, borderRadius: 23 },
+  cover: { height: 164, borderRadius: radius.xl, overflow: 'hidden', justifyContent: 'center' },
+  coverSlim: { height: 130 },
+  coverFrame: { position: 'absolute', top: 6, left: 6, right: 6, bottom: 6, borderRadius: 17, borderWidth: 1, borderColor: 'rgba(230,200,133,0.7)' },
+  coverText: { paddingHorizontal: 22, paddingVertical: 18, gap: spacing.sm, maxWidth: '62%' },
+  statsStrip: { flexDirection: 'row', alignItems: 'stretch', borderRadius: radius.xl, paddingVertical: spacing.md },
+  stat: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8 },
+  statDisc: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
+  statText: { flex: 1 },
+  statDivider: { width: StyleSheet.hairlineWidth },
+  sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.xs },
+  viewAll: { flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 36 },
+  regionDots: { flexDirection: 'row', justifyContent: 'space-between' },
+  regionDot: { width: 64, alignItems: 'center', gap: spacing.xs + 2 },
+  dot: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  regionCards: { flexDirection: 'row', flexWrap: 'wrap', columnGap: '3.5%', rowGap: spacing.sm + 2 },
+  regionCard: { width: '31%', borderRadius: 18, overflow: 'hidden', paddingBottom: spacing.md },
+  regionPic: { height: 84, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  regionStamp: { width: 70, height: 70 },
+  regionBody: { paddingHorizontal: 10, paddingTop: 8, gap: 4 },
+  tagline: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg, borderRadius: 18, overflow: 'hidden' },
+  taglineArt: { position: 'absolute', right: 0, bottom: 0, width: '58%', height: '100%', opacity: 0.7 },
+  taglineLotus: { width: 38, height: 34 },
+  taglineText: { flex: 1, maxWidth: '62%' },
+  progressCard: { flexDirection: 'row', alignItems: 'center', borderRadius: 20, padding: spacing.lg },
   placeCover: { borderRadius: radius.xxl, height: 160, alignItems: 'center', justifyContent: 'center' },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
+  visitTag: { flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 30, paddingHorizontal: 10, borderRadius: radius.pill },
 });

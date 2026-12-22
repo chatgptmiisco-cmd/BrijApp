@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "purpose": "Official/authoritative visitor information pilot for 10 Braj sacred places (Mera Braj heritage database).",
+    "retrieved_at": "2026-12-10",
+    "source_type_legend": {
+      "official_trust": "Website of the temple trust / managing body itself",
+      "government": "Government of India / Government of Uttar Pradesh / district administration site",
+      "institution": "Religious or educational institution that is not the managing body of the place",
+      "unofficial": "News media, travel aggregators, blogs, or portals not run by the managing body"
+    },
+    "caveats": [
+      "No official temple-trust website with published timings was reachable for Shri Krishna Janmasthan, Radha Rani (Shriji) Barsana, Govardhan shrines, Radha Kund, Kusum Sarovar, Nidhivan, Bhandirvan or Ter Kadamba.",
+      "Government sources (UPBTVP, UP Tourism, Incredible India) give timings that disagree with one another; all versions are recorded. Seasonal changeover dates are mostly not stated by government sources.",
+      "UPBTVP Mandir-Darshan page labels several afternoon/night closing times with 'प्रातः' (morning); values are transcribed as published (converted to AM/PM where unambiguous) and flagged.",
+      "Values were extracted by fetching pages; Hindi strings are reproduced as shown on the pages where available."
+    ]
+  },
+  "places": [
+    {
+      "place": "Shri Krishna Janmabhoomi (Katra Keshav Dev), Mathura",
+      "items": [
+        {"field": "official_website", "value": "No official website of Shri Krishna Janmasthan Seva Sansthan found or reachable (krishnajanmabhoomi.org does not resolve; krishnajanmabhoomi.com returned an empty page).", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": "no authoritative trust source found"},
+        {"field": "name", "value": "Shri Krishna Janambhumi / श्री कृष्ण जन्मभूमि", "source_url": "https://mathura.nic.in/tourist-place/shri-krishna-janambhumi/", "source_type": "government", "retrieved_at": "2026-12-10", "note": "Hindi form taken from the Hindi-version link of the district site"},
+        {"field": "name", "value": "Shri Krishna Janma Bhoomi (Krishna Janmasthan in captions); located in Katra Keshav Dev area", "source_url": "https://www.uptourism.gov.in/en/article/krishna-janmasthan-temple", "source_type": "government", "retrieved_at": "2026-12-10", "note": "UP Tourism"},
+        {"field": "name", "value": "श्री कृष्ण जन्मभूमि मंदिर / Shri Krishna Janmabhoomi Temple", "source_url": "https://www.upbtvp.in/Mandir-Darshan.php", "source_type": "government", "retrieved_at": "2026-12-10", "note": "UP Braj Teerth Vikas Parishad"},
+        {"field": "managing_body", "value": "Shri Krishna Janmasthan Seva Sansthan (secretary Kapil Sharma quoted)", "source_url": "https://www.amarujala.com/uttar-pradesh/mathura/darshan-timings-at-the-birthplace-to-change-starting-from-the-new-year-mathura-news-c-369-1-mt11017-143826-2026-03-18", "source_type": "unofficial", "retrieved_at": "2026-12-10", "note": "News report (Amar Ujala, 18 Mar 2026); government pages do not name the managing body"},
+        {"field": "timings_winter", "value": "6:00 AM–12:00 PM; 3:30 PM–8:00 PM (शीत ऋतु)", "source_url": "https://www.upbtvp.in/Mandir-Darshan.php", "source_type": "government", "retrieved_at": "2026-12-10", "note": "Page lists address as 'Bihari Pura, Raman Reti, Vrindavan' for this temple, an apparent copy error; page undated"},
+        {"field": "timings_summer", "value": "5:00 AM–12:00; 4:00 PM–9:00 PM (ग्रीष्म ऋतु)", "source_url": "https://www.upbtvp.in/Mandir-Darshan.php", "source_type": "government", "retrieved_at": "2026-12-10", "note": "12:00 labelled 'प्रातः' on page"},
+        {"field": "timings_summer", "value": "between 5:30 am till noon, and from 4:00 pm to 9:00 pm in the evening", "source_url": "https://www.uptourism.gov.in/en/article/krishna-janmasthan-temple", "source_type": "government", "retrieved_at": "2026-12-10", "note": "UP Tourism; differs from UPBTVP"},
+        {"field": "timings_winter", "value": "from 6:00 am to noon, from 3:00 pm to 8:00 pm in the evening", "source_url": "https://www.uptourism.gov.in/en/article/krishna-janmasthan-temple", "source_type": "government", "retrieved_at": "2026-12-10", "note": "UP Tourism; differs from UPBTVP evening opening (3:30 PM)"},
+        {"field": "timings_summer", "value": "From Chaitra Shukla Pratipada (19 March 2026): Garbh Grih 'सुबह 6:30 से रात्रि 9 बजे तक'; Bhagwat Bhawan and other temples 'सुबह 6:30 से दोपहर 1 बजे तक एवं शाम 4 बजे से रात्रि 9 बजे तक'", "source_url": "https://www.amarujala.com/uttar-pradesh/mathura/darshan-timings-at-the-birthplace-to-change-starting-from-the-new-year-mathura-news-c-369-1-mt11017-143826-2026-03-18", "source_type": "unofficial", "retrieved_at": "2026-12-10", "note": "News report quoting the Sansthan secretary; most recent dated statement found; conflicts with both government pages"},
+        {"field": "festivals", "value": "Janmashtami (midnight ceremony; infant Krishna bathed and placed in a silver cradle), July–September", "source_url": "https://uptourism.gov.in/en/article/mathura-vrindavan", "source_type": "government", "retrieved_at": "2026-12-10", "note": null},
+        {"field": "rules", "value": "No rules published on any official/government source found", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": "Unofficial sites claim mobiles/cameras/electronics are not allowed inside; not verified"},
+        {"field": "history_deity", "value": "Site where Krishna appeared in Kansa's prison; adjacent shrine marks where Ashtabhuja Yogmaya manifested", "source_url": "https://mathura.nic.in/tourist-place/shri-krishna-janambhumi/", "source_type": "government", "retrieved_at": "2026-12-10", "note": "paraphrase"}
+      ]
+    },
+    {
+      "place": "Shri Banke Bihari Temple, Vrindavan",
+      "items": [
+        {"field": "managing_body", "value": "High-Powered Management Committee constituted by the Supreme Court in August 2025 (headed by Justice (retd.) Ashok Kumar) supervises day-to-day functioning", "source_url": "https://www.livelaw.in/top-stories/banke-bihari-temple-supreme-court-issues-notice-to-high-powered-committee-on-plea-challenging-change-of-darshan-timings-513344", "source_type": "unofficial", "retrieved_at": "2026-12-10", "note": "Legal news; no website of the committee found. Timings were revised by the committee and are under challenge before the Supreme Court; the Allahabad HC upheld extended hours (Feb 2026) per LiveLaw"},
+        {"field": "name", "value": "Shri Banke Bihari Mandir, Vrindavan Dham / Shri Banke Bihariji Mandir (Vrindavan)", "source_url": "https://www.bihariji.org/public/darshan.aspx", "source_type": "unofficial", "retrieved_at": "2026-12-10", "note": "Portal states its content 'is managed by sewa adhikaris of Shri Banke Bihari Mandir, Vrindavan'; temple-affiliated but not the managing committee/trust"},
+        {"field": "name", "value": "बांके बिहारी मंदिर / Banke Bihari Temple; also 'Shri Bankey Bihari Mandir' (mathura.nic.in), 'Bankey Bihari Temple' (UP Tourism)", "source_url": "https://www.upbtvp.in/Mandir-Darshan.php", "source_type": "government", "retrieved_at": "2026-12-10", "note": null},
+        {"field": "timings_winter", "value": "8:45 AM–1:00 PM; 4:30 PM–8:30 PM", "source_url": "https://www.upbtvp.in/Mandir-Darshan.php", "source_type": "government", "retrieved_at": "2026-12-10", "note": null},
+        {"field": "timings_summer", "value": "7:45 AM–12:00; 5:30 PM–9:30 PM", "source_url": "https://www.upbtvp.in/Mandir-Darshan.php", "source_type": "government", "retrieved_at": "2026-12-10", "note": "12:00 labelled 'प्रातः' on page"},
+        {"field": "timings", "value": "Temple Summer Timings: 7.45am to 12.00pm, 5.30pm–9.30pm; Temple Winter Timings: 8.45am–1.00pm, 4.30pm–8.30pm", "source_url": "https://www.uptourism.gov.in/en/article/banke-bihari", "source_type": "government", "retrieved_at": "2026-12-10", "note": "Matches UPBTVP"},
+        {"field": "timings_winter", "value": "Winter (11 Nov – 24 Mar): Mandir open 08:45 AM / 04:30 PM; Shringar Aarti 09:00 AM; Bhog 12:00 Noon–12:30 PM and 07:30–08:00 PM; Aarti & closing 01:00 PM / 08:30 PM", "source_url": "https://www.bihariji.org/", "source_type": "unofficial", "retrieved_at": "2026-12-10", "note": "Sewa-adhikari portal; consistent with government winter timings; summer table not shown at retrieval"},
+        {"field": "timings_note", "value": "Timings change only on solar/lunar eclipses or certain festivals; open daily including national holidays; entry only during darshan hours", "source_url": "https://www.bihariji.org/public/darshan.aspx", "source_type": "unofficial", "retrieved_at": "2026-12-10", "note": "Sewa-adhikari portal"},
+        {"field": "rules", "value": "No VIP darshan system; peak days (Ekadashi, Poornima, Amavasya, weekends, holidays, 20 Dec–5 Jan, annual festivals) not advised for elderly, differently-abled, pregnant devotees and families with small children; assistance via token issued a day before, enter via gate no. 5, groups max 6", "source_url": "https://www.bihariji.org/public/darshan.aspx", "source_type": "unofficial", "retrieved_at": "2026-12-10", "note": "Sewa-adhikari portal. VIP pass abolition (Sept 2025) also reported by news (indiatvnews.com)"},
+        {"field": "festivals", "value": "Bihar Panchami (Margashirsha Shukla Panchami; appearance day of Bihariji) - listed for Mon 14 Dec 2026; Aamla Ekadashi (start of Holi celebrations); Holika Dahan", "source_url": "https://www.bihariji.org/", "source_type": "unofficial", "retrieved_at": "2026-12-10", "note": "Dates as shown on portal; mathura.nic.in captions mention Holi and Hindola darshan"},
+        {"field": "history_deity", "value": "Deity first worshipped at Nidhivan by Swami Haridas as Kunj-Bihari", "source_url": "https://mathura.nic.in/tourist-place/shri-banke-bihari/", "source_type": "government", "retrieved_at": "2026-12-10", "note": "paraphrase; UP Tourism says temple founded by followers of Swami Haridas"}
+      ]
+    },
+    {
+      "place": "Prem Mandir, Vrindavan (JKP)",
+      "items": [
+        {"field": "official_website", "value": "Jagadguru Kripalu Parishat site jkp.org.in has a Prem Mandir menu page (https://www.jkp.org.in/premmandir/) but no timings, rules or festival schedule were present at retrieval; contact page lists Prem Mandir phone +918882480000", "source_url": "https://www.jkp.org.in/contact-us/", "source_type": "official_trust", "retrieved_at": "2026-12-10", "note": "no official timings found on JKP site"},
+        {"field": "managing_body", "value": "Jagadguru Kripalu Parishat, described as an international non-profit, educational, spiritual, charitable trust", "source_url": "https://mathura.nic.in/tourist-place/prem-mandir/", "source_type": "government", "retrieved_at": "2026-12-10", "note": null},
+        {"field": "name", "value": "Prem Mandir / प्रेम मन्दिर; JKP calls it the 'Temple of Divine Love'", "source_url": "https://www.jkp.org.in/12th-anniversary-of-prem-mandir/", "source_type": "official_trust", "retrieved_at": "2026-12-10", "note": "Hindi form from mathura.nic.in Hindi link; UPBTVP writes प्रेम मंदिर, वृन्दावन"},
+        {"field": "timings", "value": "Morning Aarti 05:30 AM; Morning 08.30 AM to 12:00 PM; Evening 04:30 PM to 08:30 PM", "source_url": "https://www.incredibleindia.gov.in/en/uttar-pradesh/mathura/prem-mandir", "source_type": "government", "retrieved_at": "2026-12-10", "note": "Ministry of Tourism, Govt of India"},
+        {"field": "timings", "value": "Morning: 5:30 AM - 6:30 AM, 8:30 AM - 12:00 PM; Evening: 4:30 PM - 8:30 PM", "source_url": "https://www.uptourism.gov.in/en/article/prem-mandir", "source_type": "government", "retrieved_at": "2026-12-10", "note": "UP Tourism; consistent with Incredible India"},
+        {"field": "timings", "value": "Winter: 8:00 AM–1:00 PM; 4:00 PM–8:00 PM. Summer: 6:00 AM–12:00 PM; 5:00 PM–8:30 PM", "source_url": "https://www.upbtvp.in/Mandir-Darshan.php", "source_type": "government", "retrieved_at": "2026-12-10", "note": "UPBTVP; CONFLICTS with UP Tourism / Incredible India"},
+        {"field": "fountain_show", "value": "Summer (April 1 to September 30): 7:30 PM and 8:00 PM; Winter (October 1 to March 31): 7:00 PM to 7:30 PM", "source_url": "https://www.uptourism.gov.in/en/article/prem-mandir", "source_type": "government", "retrieved_at": "2026-12-10", "note": null},
+        {"field": "timings_unverified", "value": "Search snippet of a JKP brochure PDF quotes 'From 11th February 2019 8:30am - 12:00noon 4:30pm - 8:00pm'", "source_url": "https://www.jkp.org.in/wp-content/uploads/2019/02/Kirti-Mandir-Brochure.pdf", "source_type": "official_trust", "retrieved_at": "2026-12-10", "note": "Could not extract PDF text to confirm; brochure is titled Kirti Mandir (Barsana), so these timings may belong to Kirti Mandir, not Prem Mandir. Do not use without verification"},
+        {"field": "festivals", "value": "No festival list on official or government source; JKP publishes Prem Mandir anniversary posts (Feb) and Janmashtami/Radhashtami reports", "source_url": "https://www.jkp.org.in/celebrating-13-glorious-years-of-prem-mandir/", "source_type": "official_trust", "retrieved_at": "2026-12-10", "note": null},
+        {"field": "rules", "value": "No rules published on sources found", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": null},
+        {"field": "history_deity", "value": "Established by Jagadguru Shri Kripalu Ji Maharaj; construction began January 2001, opened to public 17 February 2012", "source_url": "https://mathura.nic.in/tourist-place/prem-mandir/", "source_type": "government", "retrieved_at": "2026-12-10", "note": "Incredible India: inaugurated February 2012, 54 acres, white marble"}
+      ]
+    },
+    {
+      "place": "Shri Radha Rani (Ladli Ji / Shriji) Temple, Barsana",
+      "items": [
+        {"field": "official_website", "value": "No official temple/trust website found", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": "no authoritative trust source found"},
+        {"field": "name", "value": "Shri Radha Rani Mandir, Barsana", "source_url": "https://mathura.nic.in/tourist-place/shri-radha-rani-mandir-barsana/", "source_type": "government", "retrieved_at": "2026-12-10", "note": null},
+        {"field": "name", "value": "राधा रानी मंदिर / Radha Rani Temple, Barsana", "source_url": "https://www.upbtvp.in/Mandir-Darshan.php", "source_type": "government", "retrieved_at": "2026-12-10", "note": null},
+        {"field": "name", "value": "Ladliji Temple (dedicated to Radha Rani); Incredible India also uses 'Ladliji Mandir'", "source_url": "https://www.uptourism.gov.in/en/post/barsana", "source_type": "government", "retrieved_at": "2026-12-10", "note": null},
+        {"field": "managing_body", "value": "Not stated on any government source found", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": "nandgramdham.org states the temple priests take initiation from Narayana Bhatta's descendants (institution, not managing-body statement)"},
+        {"field": "timings_winter", "value": "5:30 AM–2:00 PM; 5:00 PM–8:30 PM", "source_url": "https://www.upbtvp.in/Mandir-Darshan.php", "source_type": "government", "retrieved_at": "2026-12-10", "note": "only government source with timings"},
+        {"field": "timings_summer", "value": "5:00 AM–1:30; 5:00 PM–9:00 PM", "source_url": "https://www.upbtvp.in/Mandir-Darshan.php", "source_type": "government", "retrieved_at": "2026-12-10", "note": "1:30 labelled 'प्रातः' on page (presumably 1:30 PM)"},
+        {"field": "festivals", "value": "Lathmar Holi (Feb/March; Nandgaon men come to Barsana's Radha Rani temple, next day Barsana gopis go to Nandgaon); Radhashtami (Radha Rani's birthday)", "source_url": "https://www.incredibleindia.gov.in/en/uttar-pradesh/mathura/barsana", "source_type": "government", "retrieved_at": "2026-12-10", "note": "UPBTVP 2026 Holi calendar listed Lathmar Holi Barsana on 25.02.2026 (https://www.upbtvp.in/)"},
+        {"field": "parikrama", "value": "Barsana on a ~200 ft hill (Brahmasanu); Big parikrama 7 km, Choti parikrama 4 km; places: Sankari Khor, Radha Rani Temple, Priya Kund, Dangarh, Mangarh, Vilasgarh, Mor Kuti", "source_url": "https://mathura.nic.in/brij-parikrama/", "source_type": "government", "retrieved_at": "2026-12-10", "note": "page gives Barsana as 47 km from Mathura; UPBTVP explore page says 42 km"},
+        {"field": "rules", "value": "No rules published on sources found", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": null},
+        {"field": "history_deity", "value": "Barsana believed to be Radha's birthplace (daughter of Vrishabhanu); Ladliji Temple 'built in 1675'", "source_url": "https://www.uptourism.gov.in/en/post/barsana", "source_type": "government", "retrieved_at": "2026-12-10", "note": "paraphrase; nandgramdham.org says deity manifested via Narayana Bhatta's prayers c.1570 (institution)"}
+      ]
+    },
+    {
+      "place": "Govardhan (Giriraj; Mukharvind / Daan Ghati; parikrama)",
+      "items": [
+        {"field": "official_website", "value": "No official trust website found for Mukharvind or Daan Ghati temples", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": null},
+        {"field": "name", "value": "श्री गिरिराज जी मुखारविंद मंदिर / Shri Giriraj Ji Mukharvind Temple; दानघाटी मंदिर / Danghati Temple, Govardhan", "source_url": "https://www.upbtvp.in/Mandir-Darshan.php", "source_type": "government", "retrieved_at": "2026-12-10", "note": "Mukharvind address on page given as Vrindavan (apparent copy error)"},
+        {"field": "timings_mukharvind", "value": "Winter: 5:30 AM–11:00 AM; 4:00 PM–10:00 PM. Summer: 5:11 AM–11:00 AM; 4:00 PM–10:00 PM", "source_url": "https://www.upbtvp.in/Mandir-Darshan.php", "source_type": "government", "retrieved_at": "2026-12-10", "note": "'5:11' transcribed as published (possibly a typo)"},
+        {"field": "timings_daan_ghati", "value": "Winter: 7:50 AM–12:30 PM; 4:00 PM–8:30 PM. Summer: 5:50 AM–12:30; 4:30 PM–8:30 PM", "source_url": "https://www.upbtvp.in/Mandir-Darshan.php", "source_type": "government", "retrieved_at": "2026-12-10", "note": "12:30 labelled 'प्रातः' on page"},
+        {"field": "parikrama", "value": "Govardhan parikrama 21 km (7 kos); route includes Kusum Sarovar, Radhakund, Mansiganga, Udbhavkund, Govind Kund; done the entire year, esp. Poornima, Ekadashi, Gurupoornima, Govardhan Puja, Adhikmaas", "source_url": "https://mathura.nic.in/brij-parikrama/", "source_type": "government", "retrieved_at": "2026-12-10", "note": null},
+        {"field": "festivals", "value": "Guru Purnima (July/August), Annakut or Govardhan Puja (September–November), Deepawali (October/November)", "source_url": "https://uptourism.gov.in/en/article/mathura-vrindavan", "source_type": "government", "retrieved_at": "2026-12-10", "note": "UP Tourism also has a page on Govardhan Panchakosi Parikrama / Mudiya Purnima Mela helicopter tour: http://www.uptourism.gov.in/article/govardhan-panchakosi-parikrama (not fetched)"},
+        {"field": "rules", "value": "No rules published on sources found", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": null},
+        {"field": "history_deity", "value": "Krishna lifted Govardhan hill to shelter Braj from Indra; a temple on the hill built in 1520 by Vallabhacharya", "source_url": "https://www.uptourism.gov.in/en/article/govardhan", "source_type": "government", "retrieved_at": "2026-12-10", "note": "paraphrase"}
+      ]
+    },
+    {
+      "place": "Radha Kund (near Govardhan)",
+      "items": [
+        {"field": "official_website", "value": "No official managing-body website found", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": "no authoritative timings source found; it is an open kund, not a ticketed site"},
+        {"field": "name", "value": "Radhakund", "source_url": "https://uptourism.gov.in/en/article/mathura-vrindavan", "source_type": "government", "retrieved_at": "2026-12-10", "note": "UP Tourism also operates 'Rahi Tourist Bungalow, Radhakund' on the Govardhan parikrama route: https://uptourism.gov.in/en/article/rahi-tourist-bungalow-radhakund"},
+        {"field": "location", "value": "About 5 km north of Govardhan and 26 km west of Mathura; on the Govardhan parikrama route", "source_url": "https://uptourism.gov.in/en/article/mathura-vrindavan", "source_type": "government", "retrieved_at": "2026-12-10", "note": "per search-result excerpt of UP Tourism; the fetched page only named Radhakund among holy places - treat as needing re-check"},
+        {"field": "timings", "value": "none published", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": null},
+        {"field": "festivals", "value": "Ahoi Ashtami fair on the 8th day of the dark half of Kartik", "source_url": "https://uptourism.gov.in/en/article/mathura-vrindavan", "source_type": "government", "retrieved_at": "2026-12-10", "note": "per search-result excerpt; not confirmed in fetched page text"},
+        {"field": "history_deity", "value": "Said to be where Krishna killed the bull demon Arishta", "source_url": "https://uptourism.gov.in/en/article/mathura-vrindavan", "source_type": "government", "retrieved_at": "2026-12-10", "note": "per search-result excerpt"},
+        {"field": "history_deity", "value": "Jiva Goswami managed its excavation in 1542; Raghunatha Dasa Goswami lived beside it for four decades", "source_url": "https://nandgramdham.org/acharyas/jiva-goswami/leading-the-vrindavana-goswamis/", "source_type": "institution", "retrieved_at": "2026-12-10", "note": "per search-result excerpt; see also https://nandgramdham.org/acharyas/raghunatha-dasa-goswami/arrival-in-vrindavana/"}
+      ]
+    },
+    {
+      "place": "Kusum Sarovar (near Govardhan)",
+      "items": [
+        {"field": "name", "value": "Kusum Sarovar", "source_url": "https://www.incredibleindia.gov.in/en/uttar-pradesh/mathura/kusum-sarovar", "source_type": "government", "retrieved_at": "2026-12-10", "note": null},
+        {"field": "managing_body", "value": "Not stated on any source found", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": null},
+        {"field": "timings", "value": "Opening time: 06:00 AM; Closing time: 06:00 PM", "source_url": "https://www.incredibleindia.gov.in/en/uttar-pradesh/mathura/kusum-sarovar", "source_type": "government", "retrieved_at": "2026-12-10", "note": "Ministry of Tourism; only source with timings"},
+        {"field": "parikrama", "value": "On the Govardhan parikrama route", "source_url": "https://mathura.nic.in/brij-parikrama/", "source_type": "government", "retrieved_at": "2026-12-10", "note": null},
+        {"field": "history_deity", "value": "Carved chhatris memorialising Bharatpur royals; Raja Surajmal's chhatri has frescoes of court, processions, hunts and battles", "source_url": "https://www.uptourism.gov.in/en/article/govardhan", "source_type": "government", "retrieved_at": "2026-12-10", "note": "Incredible India: a natural pond before 1675; cenotaph of Suraj Mal and wives Kishori and Hansiya"},
+        {"field": "festivals_rules", "value": "none published", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": null}
+      ]
+    },
+    {
+      "place": "Nidhivan, Vrindavan",
+      "items": [
+        {"field": "official_website", "value": "No official website found", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": "no authoritative timings source found"},
+        {"field": "name", "value": "Nidhi Van", "source_url": "https://www.uptourism.gov.in/en/article/nidhi-van", "source_type": "government", "retrieved_at": "2026-12-10", "note": null},
+        {"field": "timings", "value": "Not published (UP Tourism page lists no hours)", "source_url": "https://www.uptourism.gov.in/en/article/nidhi-van", "source_type": "government", "retrieved_at": "2026-12-10", "note": "Not listed on UPBTVP Mandir-Darshan page either"},
+        {"field": "timings_unofficial", "value": "UNOFFICIAL claims: summer 5:00 AM–8:00 PM (closed 1:00–3:30 PM), winter 6:00 AM–7:00 PM; gates said to close after evening aarti (~7 PM) with nobody allowed inside overnight", "source_url": "https://en.wikipedia.org/wiki/Nidhivan,_Vrindavan", "source_type": "unofficial", "retrieved_at": "2026-12-10", "note": "From search summaries of Wikipedia and travel sites; inconsistent between sites; not for publication as fact"},
+        {"field": "history_deity", "value": "Contains the samadhi of Swami Haridas; Rang Mahal believed to be where Radha and Krishna adorned themselves before the Raas Leela; Banke Bihari believed to have appeared here", "source_url": "https://www.uptourism.gov.in/en/article/nidhi-van", "source_type": "government", "retrieved_at": "2026-12-10", "note": "paraphrase; mathura.nic.in Banke Bihari page also says deity first worshipped at Nidhivan"},
+        {"field": "festivals_rules", "value": "none published", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": null}
+      ]
+    },
+    {
+      "place": "Bhandirvan (near Mant, Mathura)",
+      "items": [
+        {"field": "official_website", "value": "No official or government page with visitor info found", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": "no authoritative source found"},
+        {"field": "name", "value": "BHANDIR VAN (heading with photos, no text) under Day 1 of Braj 84 Kos Parikrama", "source_url": "https://www.upbtvp.in/84kosparikrama.php", "source_type": "government", "retrieved_at": "2026-12-10", "note": "only government mention found"},
+        {"field": "name", "value": "Bhandiravana (one of the twelve forests of Vraja); Bhandiravata; Baladeva Mandira", "source_url": "https://www.nandgramdham.org/acharyas/narayana-bhatta-goswami/", "source_type": "institution", "retrieved_at": "2026-12-10", "note": null},
+        {"field": "timings", "value": "none published by any authoritative source", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": null},
+        {"field": "unofficial_info", "value": "UNOFFICIAL: Wikipedia describes 'Radha Krishna Vivah Sthali, Bhandirvan' in Mant constituency, with Bhandir Vat banyan (marriage site, Brahma officiating per tradition) and a Balarama shrine", "source_url": "https://www.wikipedia.org/wiki/Radha_Krishna_Vivah_Sthali,_Bhandirvan", "source_type": "unofficial", "retrieved_at": "2026-12-10", "note": "from search summary"}
+      ]
+    },
+    {
+      "place": "Ter Kadamba (near Nandgaon/Javat)",
+      "items": [
+        {"field": "official_website", "value": "No official or government page with visitor info found", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": "no authoritative source found"},
+        {"field": "name", "value": "TER KADAMBH (heading with photos, no text) under Day 1 of Braj 84 Kos Parikrama", "source_url": "https://www.upbtvp.in/84kosparikrama.php", "source_type": "government", "retrieved_at": "2026-12-10", "note": "only government mention found"},
+        {"field": "history_deity", "value": "Listed as site of Rupa Gosvami's bhajana-kuti (Ter-kadamba)", "source_url": "https://nandgramdham.org/acharyas/rupa-goswami/", "source_type": "institution", "retrieved_at": "2026-12-10", "note": "per search-result excerpt"},
+        {"field": "timings", "value": "none published by any authoritative source", "source_url": null, "source_type": null, "retrieved_at": "2026-12-10", "note": null}
+      ]
+    }
+  ],
+  "narayana_bhatta": {
+    "source_url": "https://www.nandgramdham.org/acharyas/narayana-bhatta-goswami/",
+    "source_type": "institution",
+    "retrieved_at": "2026-12-10",
+    "claims": [
+      "Appeared c. 1531 (sources vary) at Madhurapattana (Madurai), South India, in a Tailanga brahmana family; father Sri Bhattaji.",
+      "Held in his tradition to be an avatara of Narada Muni; distinguished from an unrelated Benares scholar of similar name.",
+      "Left home aged about 12-14 and reached Vraja c. 1545-46 CE.",
+      "Initiated near Radha-kunda by Krishna Dasa Brahmachari (whose own guru is given variously as Gadadhara Pandit or Gopala Bhatta Goswami).",
+      "Composed Vraja-bhakti-vilasa c. 1552-53 on the bank of Radha-kunda, based on the Varaha Purana; it names many groves, ponds and villages (one count: 333 sites). No other written works named.",
+      "Walked/traced the twelve forests (dvadasha-vana): Mahavana, Kamyavana, Madhuvana, Talavana, Kumudavana, Bahulavana, Bhandiravana, Bhadravana, Khadiravana, Lohavana, Vrindavana, Belvana; organised Braj into vana/upavana/prativana/adhivana within the 84 kos; credited with recovering lost deities and fixing boundaries.",
+      "Organised the 23-day Ban-yatra in Bhadrapada following the Vraja-bhakti-vilasa route; credited with reviving rasa-lila at the pastime sites (e.g. Sankari-khor, Barsana on Radhashtami).",
+      "Barsana Shriji (Ladli ji) deity said to have manifested through his prayers c. 1570 CE; temple priests said to take initiation from his descendants.",
+      "Later settled and married at Unchagaon near Barsana; samadhi there; Dauji temple at Unchagaon said to have been built on his instruction by Raja Todaramala. Disappearance date not reliably documented.",
+      "Page cites Vraja-bhakti-vilasa for sites such as Carcika-devi (Ullola-kunda), Madhusudana-kunda (Nandagrama), Mahavidya-devi, Manasa-devi, Satrughna Mandira (Madhuvana), Brahma-kunda (Govardhana); the page does not mention Ter Kadamba."
+    ]
+  }
+}

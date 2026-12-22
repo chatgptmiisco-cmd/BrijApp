@@ -1,0 +1,111 @@
+place_printed,settlement,district,state,category,source_id,page,already_known,compared_to
+"Govind Ghat, Gokul (Vallabha baithak 1)",Gokul,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 1 (index p. 16),maybe,"DOC-1039 Govind Ghat, Gokul (ghat known); baithak not recorded"
+"Thakurani Ghat, Gokul",Gokul,Mathura,Uttar Pradesh,ghat,pushtimarg_baithak_charitra,Vallabha no. 1,yes,"DOC-1038 Thakurani Ghat, Gokul"
+Gokul Bhitar ki baithak (Vallabha no. 2),Gokul,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 2 (index p. 18),no,not found in DOC or BRJ; BRJ-01157 Mahaprabhuji ki Badi Baithak is the nearest Gokul baithak
+"Shaiya Mandir baithak, Dwarkadhish temple, Gokul",Gokul,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 3 (index p. 20),maybe,no DOC; BRJ-01657 Dwarkadhish Bagichi (Mathura) is a different site
+"Vanshivat baithak, Vrindavan",Vrindavan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 4 (index p. 21),maybe,BRJ-01566 Banshivat Temple; baithak itself not recorded
+"Vishram Ghat baithak, Mathura",Mathura,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 5 (index p. 24),maybe,"BRJ-00268, BRJ-01453 Vishram Ghat (ghat known); baithak not recorded"
+Asikunda to Suryakund (settlement limits),Mathura,Mathura,Uttar Pradesh,route,pushtimarg_baithak_charitra,Vallabha no. 5,maybe,DOC-0337 Asikunda Ghat; Surya Kund of Mathura not matched (BRJ-00525 Surya Kund unlocated)
+"Madhuvan baithak at Madhav Kund, Mahauli",Maholi,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 6,maybe,"DOC-0254, DOC-0757 Madhuvan temples; Madhav Kund and baithak not recorded"
+Talvan Kund,Talvan,Mathura,Uttar Pradesh,kund,pushtimarg_baithak_charitra,Vallabha no. 7,maybe,DOC-0024 Talvan; DOC-0758 Balabhadra Kund (Talvan)
+Kumudvan (Kamodvan) baithak,Kumudvan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 7,maybe,DOC-0137 Kumudini Kund; baithak not recorded
+Shantanu Kund and Gandharva Kund (Kumudvan route),Kumudvan,Mathura,Uttar Pradesh,kund,pushtimarg_baithak_charitra,Vallabha no. 7,maybe,"DOC-0896 Shantanu Kund is at Kaman, not Kumudvan; Gandharva Kund not matched"
+Bahulavan baithak at Krishna Kund,Bati,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 8,maybe,"DOC-0141 Sankarshan Kund (Bahulavan), DOC-0255 Bahula Gau shrine; baithak not recorded"
+Jikhin (Jakhin) Baldevji,Jakhin,Mathura,Uttar Pradesh,temple,pushtimarg_baithak_charitra,Vallabha no. 8,yes,"DOC-0762 Jakhin; DOC-0763 Balbhadra Kund, Jakhin"
+Tos village (route stop),Tos,Mathura,Uttar Pradesh,village,pushtimarg_baithak_charitra,Vallabha no. 8,no,not found in DOC/BRJ search
+Radha Kund Vallabha baithak (chhonkar),Radha Kund,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 9,maybe,"DOC-0771 Mahaprabhu Baithak (Tamal Tala), Radha Kund; possibly the same"
+Eight sakhi kunds around Radha Kund,Radha Kund,Mathura,Uttar Pradesh,kund,pushtimarg_baithak_charitra,Vallabha no. 9,maybe,"DOC-0772-0788 sakhi kunjas at Radha Kund (kunj, not kund); not the same list"
+Kusum Sarovar (Kusumokhari) / Uddhava,Govardhan,Mathura,Uttar Pradesh,kund,pushtimarg_baithak_charitra,Vallabha no. 9,yes,BRJ-01303 Kusum Sarovar
+"Narad Kund, Gwal Pokhar (Govardhan route)",Govardhan,Mathura,Uttar Pradesh,kund,pushtimarg_baithak_charitra,Vallabha no. 9,maybe,BRJ-01301 Gwal Pokhra Kund; Narad Kund Govardhan not matched (DOC-0152 is Kaman)
+Mansi Ganga Vallabha baithaks (two),Govardhan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 10 (index p. 31),maybe,Mansi Ganga ghat/kund not matched by name here; BRJ-01173 Chakleshwar Mahadev; baithak not recorded
+Kilol Kund (Aring),Aring,Mathura,Uttar Pradesh,kund,pushtimarg_baithak_charitra,Vallabha no. 10,yes,BRJ-00926 Kilol Kund; also gaz_mathura_1911 Kilol Kund
+"Brahma Kund, Rinmochan, Papmochan, Dharmrochan, Nivartta Kund (Govardhan)",Govardhan,Mathura,Uttar Pradesh,kund,pushtimarg_baithak_charitra,Vallabha no. 10,maybe,not searched individually beyond Govardhan kund lists
+Parasoli baithak near Chandra Sarovar,Parasoli,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 11 (index p. 33),yes,"DOC-0852 Vallabhacharya Baithak, Parsoli"
+Chandra Kup (Parasoli),Parasoli,Mathura,Uttar Pradesh,kund,pushtimarg_baithak_charitra,Vallabha no. 11,no,not found
+Poonchhari (Giriraj parikrama),Govardhan,Mathura,Uttar Pradesh,village,pushtimarg_baithak_charitra,Vallabha no. 11,no,not found by name
+Paitha (Pento) and Lakshmi Kup,Paitha,Mathura,Uttar Pradesh,village,pushtimarg_baithak_charitra,Vallabha no. 11,yes,DOC-0054 Paitha-grama; Lakshmi Kup not recorded
+Anyor baithak at Saddu Pande house,Anyor,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 12,maybe,DOC-0263 Anyor temples; DOC-0854 Bajni Shila; house/baithak not recorded
+"Govind Kund baithak, Anyor",Anyor,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 13 (index p. 37),maybe,"BRJ-00594, BRJ-01639 Govind Kund (kund known); baithak not recorded"
+Madhuri Kund (Govardhan),Anyor,Mathura,Uttar Pradesh,kund,pushtimarg_baithak_charitra,Vallabha no. 13,yes,"DOC-0259 Madhuri Kund, Gobardhan"
+Saghan Kandara; Apsara Kund; Airavat Kund; Sankarshan Kund; Dandoti Shila (route),Govardhan,Mathura,Uttar Pradesh,route,pushtimarg_baithak_charitra,Vallabha no. 13,maybe,"BRJ-01289 Apsara Kund, BRJ-01291 Airavat Kund, BRJ-00599 Sankarshan Kund known; Saghan Kandara, Dandoti Shila not found"
+Sundar Shila baithak,Govardhan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 14,maybe,DOC-0264 Sundar Shila (site known); baithak not recorded
+Jatipura Giriraj baithak (chabutri),Jatipura,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 15 (index p. 40),maybe,"DOC-0019, DOC-0857 Jatipura; BRJ-01298 Gokulnathji ki Baithak; Vallabha baithak at Jatipura not recorded"
+"Gulal Kund, Bilchhu, Parmandra, Adi Badri, Indra Kup (route from Giriraj)",Govardhan,Mathura,Uttar Pradesh,route,pushtimarg_baithak_charitra,Vallabha no. 15,maybe,"DOC-0864 Gulal Kund (Gantholi), DOC-0858 Bilchhu Kund, DOC-0866 Adi Badri known; Parmandra, Indra Kup not matched"
+Kamvan baithak at Surabhi Kund,Kama,Bharatpur,Rajasthan,baithak,pushtimarg_baithak_charitra,Vallabha no. 16 (index p. 41),maybe,"DOC-0292 Surabhi-ban (Gobardhan, different); Kaman sites in DOC-0013-0906; Surabhi Kund at Kaman not recorded"
+"Surabhi Kund, Kaman (brahma-pishach legend)",Kama,Bharatpur,Rajasthan,kund,pushtimarg_baithak_charitra,Vallabha no. 16,no,not found at Kaman
+"Gahvar Van baithak, Barsana",Barsana,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 17 (index p. 43),maybe,"DOC-0496/DOC-1084 Gahvar Van (Vrindavan entries), BRJ-00988 Gahvar Van; baithak not recorded"
+"Prem Sarovar baithak, Barsana",Barsana,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 17,maybe,BRJ-00782 Prem Sarovar (kund known); baithak not recorded
+Piri Pokhar (Barsana route),Barsana,Mathura,Uttar Pradesh,kund,pushtimarg_baithak_charitra,Vallabha no. 17,maybe,"DOC-1180 Piri Pokhar, Jhundawai (different place)"
+"Sanket Van baithak, Krishna Kund, Barsana",Barsana,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 18 (index p. 44),maybe,"DOC-0073, DOC-0924, DOC-0925 Sanket sites; baithak not recorded"
+Rithora Chandravali Kund (Vallabha route),Rithora,Mathura,Uttar Pradesh,kund,pushtimarg_baithak_charitra,Vallabha no. 18,yes,"DOC-0926 Chandravali Kund, Rithora"
+"Nand Chhonkar near Pan Sarovar, Nandgaon",Nandgaon,Mathura,Uttar Pradesh,tree,pushtimarg_baithak_charitra,Vallabha no. 18,maybe,DOC-0268 Pan Sarovar known; Nand Chhonkar not recorded
+"Man Sarovar baithak, Nandgaon",Nandgaon,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 19 (index p. 46),maybe,"BRJ-00667 Mansarovara (other temple), DOC-0278 Man-sarovar wood (Pani-ganw, different); Nandgaon Man Sarovar not matched"
+"Karahla baithaks (Vallabha, Vitthalnath, Gokulnath)",Karahla,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 19,maybe,DOC-0245 Pisaya-Karahla Kadamb Khandi; baithaks not recorded
+"Anjanokhar, Pisaya, Khidravan, Jav Vat (route)",Nandgaon,Mathura,Uttar Pradesh,route,pushtimarg_baithak_charitra,Vallabha no. 19,maybe,"DOC-0245 Pisaya/Karahla known; Anjanokhar, Khidravan, Jav Vat not found"
+"Kokila Van baithak, Bathen",Bathen,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 20 (index p. 47),maybe,"DOC-0017 Bathen; DOC-0982 Ratnakar Sarovar Kokilavan; BRJ-00749, BRJ-01546, BRJ-01547 Kokila sites; baithak not recorded"
+Bhandir Van baithak,Bhandirvan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 21 (index p. 50),maybe,DOC-0276 Bhandirvan; DOC-0183 Vanshivat Bhandirvan; baithak not recorded (book says not manifest)
+"Kotvan, Shesh Shai, Ram Ghat, Gopi Ghat, Gunjavan, Nivaran Van, Chir Ghat, Nand Ghat (route)",Bhandirvan,Mathura,Uttar Pradesh,route,pushtimarg_baithak_charitra,Vallabha no. 21,maybe,"DOC-0076 Kotvan, DOC-0026 Sheshshayi, DOC-0006 Ram Ghat, DOC-0174 Nand Ghat known; Gunjavan, Nivaran Van not matched"
+"Mansarovar (Makhan) baithak, Mat",Mat,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vallabha no. 22 (index p. 53),maybe,DOC-0278 Mansarovar Van; baithak not recorded
+"Lohvan, Rawal, Baldevji, Mahavan, Chintaharan, Brahmand Ghat, Raman Sthal, Gop Kup, Utleshwar Ghat, Yashoda Ghat (route to Gokul)",Gokul,Mathura,Uttar Pradesh,route,pushtimarg_baithak_charitra,Vallabha no. 22,maybe,"DOC-1027, DOC-0079, DOC-0043, DOC-0509, DOC-1040 and BRJ-01489 known; Utleshwar Ghat not found"
+"Vitthalnath baithak, Navnitpriyaji temple, Gokul",Gokul,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 1 (index p. 175),no,Gokul baithaks other than Mahaprabhuji Badi Baithak (BRJ-01157) not recorded
+"Vitthalnath baithak in Mahaprabhuji's Badi Baithak, Gokul",Gokul,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 2 (index p. 175),maybe,BRJ-01157 Shri Mahaprabhu Ji Ki Badi Baithak
+"Vitthalnath baithak, Vanshivat, Vrindavan",Vrindavan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 3 (index p. 176),maybe,BRJ-01566 Banshivat Temple
+"Vitthalnath baithak under Shyam tamal, Radha Kund",Radha Kund,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 4,maybe,DOC-0771 Tamal Tala baithak (Mahaprabhu)
+"Vitthalnath baithaks, Chandra Sarovar (two) and Phulghar",Parasoli,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath nos. 5-6,maybe,"BRJ-01087, BRJ-01321 Chandra Sarovar; DOC-0851 Shringar Mandir"
+"Vitthalnath baithak, Mathuresh temple, Jatipura (Gopalpur)",Jatipura,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 7,maybe,"DOC-0019 Gokulnath Temple, Jatipura; Mathuresh temple not found"
+"Vitthalnath baithak, Kamvan Surabhi Kund",Kama,Bharatpur,Rajasthan,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 8,maybe,Kaman sites known; baithak not recorded
+"Vitthalnath baithak, Prem Sarovar",Barsana,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 9,maybe,BRJ-00782 Prem Sarovar
+"Vitthalnath baithak, Sanket Vat",Barsana,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 10,maybe,DOC-0925 Sanket Devi temple
+"Vitthalnath baithak, Rithora (Chandravali Kund)",Rithora,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 11,maybe,"DOC-0926 Chandravali Kund, Rithora"
+"Vitthalnath baithak, Karahla (near Shrinathji jalghara)",Karahla,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 12,maybe,DOC-0245 Karahla
+"Vitthalnath baithak, Kotvan (Sheetal Kund, kadamb khandi)",Kotvan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 13,maybe,DOC-0076 Kotvan
+"Vitthalnath baithak, Chir Ghat",Vrindavan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 14,maybe,"DOC-0102, DOC-0274 Chir Ghat"
+"Vitthalnath baithak, Vachhavan (Vatsavan)",Vatsavan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 15,maybe,DOC-1013 Vallabhacarya baithaka (Vatsavana); DOC-0014 Vatsavan
+"Vitthalnath baithak, Velvan (Yamuna bank)",Belvan,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Vitthalnath no. 16,maybe,DOC-1025 Vallabhacarya baithaka (Baelvana)
+"Giridharji baithak, Kamri cave and Chandrabhaga Kund",Kamri,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Giridhar no. 3,no,not found
+"Giridharji baithak, Narisemri, Balbhadra Kund",Narisemri,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Giridhar no. 4,maybe,DOC-0016 Nari-semri (village known); baithak not recorded
+"Gokulnath baithak, Gokulnath temple, Gokul",Gokul,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Gokulnath no. 1,maybe,BRJ-01298 Gokulnathji ki Baithak; DOC-0019 is Jatipura Gokulnath temple
+"Gokulnath baithak, Gopalpur (Jatipura)",Jatipura,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Gokulnath no. 5,maybe,"DOC-0019 Gokul-nath temple, Jatipura; BRJ-01298"
+"Gokulnath baithak, Rasoli",Rasoli,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Gokulnath no. 8,maybe,DOC-0922 Rasoli; DOC-0999 Rasauli
+"Harirai baithak, Vitthalnath temple, Gokul",Gokul,Mathura,Uttar Pradesh,baithak,pushtimarg_baithak_charitra,Harirai no. 1,no,not found
+Syama Dhak (Shrinathji baithak),Govardhan,Mathura,Uttar Pradesh,baithak,pushtimarg_baethakji_web,page 1,no,name unclear; not found
+Gulul Kund (Shrinathji baithak),Govardhan,Mathura,Uttar Pradesh,baithak,pushtimarg_baethakji_web,page 1,maybe,DOC-0864 Gulal Kund (Gantholi); BRJ Gulal Kund possible
+Tod's Ghana (Shrinathji baithak),Govardhan,Mathura,Uttar Pradesh,baithak,pushtimarg_baethakji_web,page 1,no,name unclear; not found
+"Mathura, Sat Ghara (Shrinathji Holi charan choki)",Mathura,Mathura,Uttar Pradesh,other,pushtimarg_baethakji_web,page 1,no,not found; Sat Ghara not in DOC/BRJ
+"Dhruva Kshetra (Nimbarka seat, Mathura)",Mathura,Mathura,Uttar Pradesh,other,wilson_sects_1846,p. 95,yes,DOC-0021 Dhruv Ghat; BRJ-01363 Dhruv Tila
+"Radha Vallabh temple, Vrindavan (Hari Vans, Samvat 1641)",Vrindavan,Mathura,Uttar Pradesh,temple,wilson_sects_1846,pp. 110-111,yes,"BRJ-01790, BRJ-01167 Radha Vallabh Temple"
+"Madhupura (Maholi), city of Madhu",Maholi,Mathura,Uttar Pradesh,village,asi_cunningham_v20,p. 31,yes,"DOC-0254, DOC-0757 Madhuvan/Maholi sites"
+"Katra (Keshav Dev), Mathura",Mathura,Mathura,Uttar Pradesh,temple,asi_cunningham_v20,p. 31,yes,Katra/Keshav Dev site in DOC and BRJ
+"Kesopura Mahalla, Mathura",Mathura,Mathura,Uttar Pradesh,other,asi_cunningham_v20,p. 31,no,not found by name
+Old Jumna channel under the Katra,Mathura,Mathura,Uttar Pradesh,river,asi_cunningham_v20,pp. 31-32,no,not found
+"Old fort on Jumna bank, Mathura (Upagupta monastery site)",Mathura,Mathura,Uttar Pradesh,monument,asi_cunningham_v20,p. 32,maybe,Kans Qila/old fort; not matched by name in search
+"Sital-ghati mound, Mathura",Mathura,Mathura,Uttar Pradesh,other,asi_cunningham_v20,p. 36,yes,DOC-0345 Sitala Ghat Tila
+Arjunpura Mahalla mound,Mathura,Mathura,Uttar Pradesh,other,asi_cunningham_v20,p. 36,no,not found
+Rani-ki-Mandi well (inscribed statue base),Mathura,Mathura,Uttar Pradesh,other,asi_cunningham_v20,p. 37,no,not found
+"Jaysinghpura mound, Mathura",Mathura,Mathura,Uttar Pradesh,other,asi_cunningham_v20,p. 37,yes,DOC-0312 Jaysinhpura khera; DOC-0548
+"Nabi Masjid (Jama Masjid), Mathura",Mathura,Mathura,Uttar Pradesh,monument,asi_cunningham_v20,p. 38,maybe,not specifically searched; likely present in BRJ
+Parkham colossal Devata statue (Yaksha),Parkham,Mathura,Uttar Pradesh,monument,asi_cunningham_v20,pp. 39-41,yes,BRJ-01861 Parkham Yaksha
+Mahwan mound (Pundarika Varna fragment),Mahwan,Mathura,Uttar Pradesh,other,asi_cunningham_v20,p. 41,no,not found
+"Assi-khamba masjid, Mahaban",Mahaban,Mathura,Uttar Pradesh,monument,asi_cunningham_v20,p. 42,maybe,"Mahaban sites DOC-0239, 0508, 1028; Assi Khamba not matched by name"
+"Tomb of Sayid Yahia, Mahaban",Mahaban,Mathura,Uttar Pradesh,samadhi,asi_cunningham_v20,p. 44,no,not found
+"Lohban (Lohajangha image, Krishna Kund, Krishna Kua)",Lohban,Mathura,Uttar Pradesh,van,asi_cunningham_v20,pp. 46-47,yes,"DOC-1027 Gopinath Mandir, Lohban"
+Pali-khera mound,Pali-khera,Mathura,Uttar Pradesh,other,asi_cunningham_v20,pp. 47-48,yes,BRJ-01889 Palikhera Mound
+Mora (inscribed well slab),Mora,Mathura,Uttar Pradesh,other,asi_cunningham_v20,pp. 48-49,maybe,"BRJ-00254, BRJ-01663 Mora (station only)"
+Anyor Buddha statue,Anyor,Mathura,Uttar Pradesh,monument,asi_cunningham_v20,p. 49,maybe,DOC-0263 Anyor temples; Buddha statue not recorded
+Kota (Kutak-ban) kund and causeway,Kota,Mathura,Uttar Pradesh,village,asi_cunningham_v20,pp. 49-51,yes,DOC-0658 Kota; BRJ-01345 Kota excavation site
+Chaumuha sarai and four-lion capital,Chaumuha,Mathura,Uttar Pradesh,monument,asi_cunningham_v20,pp. 52-53,yes,DOC-0015 Chaumuha sarae
+Tumaula (statue in tank),Tumaula,Mathura,Uttar Pradesh,village,asi_cunningham_v20,pp. 53-54,no,not found
+Kaman fort mound,Kama,Bharatpur,Rajasthan,monument,asi_cunningham_v20,p. 54,maybe,Kaman sites in DOC-0013-0906; fort itself not itemised
+"Chaonsat-khamba mosque, Kaman",Kama,Bharatpur,Rajasthan,monument,asi_cunningham_v20,pp. 55-57,no,not found; DOC-0899-0906 are Kaman gates
+Kaman Surasena inscription pillar,Kama,Bharatpur,Rajasthan,monument,asi_cunningham_v20,pp. 57-60,no,not found
+"Tomb of Abubakr Kandhari, Bayana",Bayana,Bharatpur,Rajasthan,samadhi,asi_cunningham_v20,p. 60,no,not found
+"Ambarikha mound, Mathura",Mathura,Mathura,Uttar Pradesh,other,asi_cunningham_v3,p. 14,no,not found
+"Malpura village and Pothra Kund, Mathura",Malpura,Mathura,Uttar Pradesh,village,asi_cunningham_v3,p. 15,no,not found
+"Chaubara mounds, Mathura",Mathura,Mathura,Uttar Pradesh,other,asi_cunningham_v3,p. 16,yes,"DOC-0307, DOC-0308 Chaubara/Chauwara; BRJ-01888"
+"Chaurasi mounds and Jambu Swami temple, Mathura",Mathura,Mathura,Uttar Pradesh,temple,asi_cunningham_v3,pp. 18-19,yes,"BRJ-01350, BRJ-01875 Chaurasi Jain temples"
+"Kankali mound, Mathura",Mathura,Mathura,Uttar Pradesh,other,asi_cunningham_v3,pp. 19-20,yes,"BRJ-01365, BRJ-01800, BRJ-01888 Kankali Tila"
+Balbhadra tank dharmsala (five railing pillars),Mathura,Mathura,Uttar Pradesh,other,asi_cunningham_v3,p. 20,maybe,Balbhadra Kund at Mathura not matched by name
+"Buteswar mound, Mathura",Mathura,Mathura,Uttar Pradesh,other,asi_cunningham_v3,p. 21,yes,BRJ-00080 Bhuteshwar Mahadev Temple
+"Jail mound, Mathura",Mathura,Mathura,Uttar Pradesh,other,asi_cunningham_v3,p. 16,yes,DOC-0302 Jail mound
+"Jalalpur tank mound, Collector's kacheri, Mathura",Jalalpur,Mathura,Uttar Pradesh,other,asi_cunningham_v17,p. 111,no,not found
+"Mathura Museum (pillar bases, Herakles group)",Mathura,Mathura,Uttar Pradesh,monument,asi_cunningham_v17,pp. 107-109,maybe,museum itself not searched

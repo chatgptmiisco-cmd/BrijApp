@@ -4,7 +4,7 @@ import type { SeedItem } from './content-sql.ts';
 /**
  * SAMPLE library, added once per device and marked as sample everywhere it is shown. Written by the
  * developer for testing: place names are real well-known places but NO coordinates are included and
- * nothing is marked reviewed; communities, events, NGOs and campaigns are invented examples and are
+ * nothing is marked reviewed; communities and events are invented examples and are
  * NOT real organisations. Replace or delete them from the Content manager.
  */
 const stories: SeedItem[] = SAMPLE_STORIES.map((s) => ({
@@ -95,47 +95,4 @@ const events: SeedItem[] = [
   },
 ];
 
-const ngos: SeedItem[] = [
-  {
-    id: 'sample-ngo-one',
-    kind: 'ngo',
-    data: {
-      city: 'Mathura',
-      name_en: 'Sample Seva Trust (not a real organisation)',
-      name_hi: 'नमूना सेवा ट्रस्ट (वास्तविक संस्था नहीं)',
-      about_en: 'An invented example used to show how an NGO page looks. It has not been verified by anyone.',
-      about_hi: 'एक काल्पनिक उदाहरण, जो दिखाता है कि संस्था का पृष्ठ कैसा दिखेगा। इसे किसी ने सत्यापित नहीं किया है।',
-      verified: false,
-    },
-  },
-];
-
-const campaigns: SeedItem[] = [
-  {
-    id: 'sample-campaign-trees',
-    kind: 'campaign',
-    data: {
-      ngo: 'sample-ngo-one',
-      type: 'volunteer',
-      title_en: 'Sample: Tree plantation drive',
-      title_hi: 'नमूना: वृक्षारोपण अभियान',
-      about_en: 'An invented example campaign for testing. Nothing here is real and no money can be given.',
-      about_hi: 'परीक्षण के लिए काल्पनिक अभियान। इसमें कुछ भी वास्तविक नहीं है और कोई धन नहीं दिया जा सकता।',
-      goal: 'Plant sample trees',
-    },
-  },
-  {
-    id: 'sample-campaign-clean',
-    kind: 'campaign',
-    data: {
-      ngo: 'sample-ngo-one',
-      type: 'volunteer',
-      title_en: 'Sample: Parikrama path cleaning',
-      title_hi: 'नमूना: परिक्रमा मार्ग सफ़ाई',
-      about_en: 'An invented example campaign for testing. Nothing here is real and no money can be given.',
-      about_hi: 'परीक्षण के लिए काल्पनिक अभियान। इसमें कुछ भी वास्तविक नहीं है और कोई धन नहीं दिया जा सकता।',
-    },
-  },
-];
-
-export const SEED_CONTENT: readonly SeedItem[] = [...stories, ...places, ...communities, ...events, ...ngos, ...campaigns];
+export const SEED_CONTENT: readonly SeedItem[] = [...stories, ...places, ...communities, ...events];

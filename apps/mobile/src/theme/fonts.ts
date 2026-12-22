@@ -12,6 +12,14 @@ import { NotoSansDevanagari_400Regular } from '@expo-google-fonts/noto-sans-deva
 import { NotoSansDevanagari_500Medium } from '@expo-google-fonts/noto-sans-devanagari/500Medium';
 import { NotoSansDevanagari_600SemiBold } from '@expo-google-fonts/noto-sans-devanagari/600SemiBold';
 import { NotoSansDevanagari_700Bold } from '@expo-google-fonts/noto-sans-devanagari/700Bold';
+import { Roboto_400Regular } from '@expo-google-fonts/roboto/400Regular';
+import { Roboto_500Medium } from '@expo-google-fonts/roboto/500Medium';
+import { Lora_400Regular } from '@expo-google-fonts/lora/400Regular';
+import { Lora_500Medium } from '@expo-google-fonts/lora/500Medium';
+import { Lora_700Bold } from '@expo-google-fonts/lora/700Bold';
+import { Lora_700Bold_Italic } from '@expo-google-fonts/lora/700Bold_Italic';
+import { NotoSerifDevanagari_600SemiBold } from '@expo-google-fonts/noto-serif-devanagari/600SemiBold';
+import { NotoSerifGujarati_600SemiBold } from '@expo-google-fonts/noto-serif-gujarati/600SemiBold';
 import { type FontWeightToken } from '@mera-braj/design-tokens';
 import { type Locale } from '@mera-braj/i18n';
 
@@ -35,6 +43,15 @@ const FONT_FILES = {
   NotoSansGujarati_500Medium,
   NotoSansGujarati_600SemiBold,
   NotoSansGujarati_700Bold,
+  // Display (devotional headings): one semibold weight per script keeps the download small.
+  Roboto_400Regular,
+  Roboto_500Medium,
+  Lora_400Regular,
+  Lora_500Medium,
+  Lora_700Bold,
+  Lora_700Bold_Italic,
+  NotoSerifDevanagari_600SemiBold,
+  NotoSerifGujarati_600SemiBold,
 };
 
 const WEIGHT_SUFFIX: Record<FontWeightToken, string> = {
@@ -48,6 +65,38 @@ export function fontFamilyFor(language: Locale, weight: FontWeightToken): string
   const family =
     language === 'hi' ? 'NotoSansDevanagari' : language === 'gu' ? 'NotoSansGujarati' : 'Manrope';
   return `${family}_${WEIGHT_SUFFIX[weight]}`;
+}
+
+/**
+ * Serif display family for editorial headings (screen titles, section titles, the greeting). Lora
+ * for English and Hinglish, Noto Serif Devanagari for Hindi, Noto Serif Gujarati for Gujarati
+ * (all SIL OFL 1.1). Buttons, numbers, GPS figures and navigation keep the sans families.
+ */
+export function displayFontFamily(language: Locale, italic = false): string {
+  return language === 'hi'
+    ? 'NotoSerifDevanagari_600SemiBold'
+    : language === 'gu'
+      ? 'NotoSerifGujarati_600SemiBold'
+      : italic
+        ? 'Lora_700Bold_Italic'
+        : 'Lora_700Bold';
+}
+
+/** Serif for short descriptive lines (captions, taglines) on Latin-script languages; Hindi and Gujarati keep their sans family. */
+export function serifBodyFamily(language: Locale, weight: FontWeightToken): string | null {
+  if (language === 'hi' || language === 'gu') return null;
+  return weight === 'regular' ? 'Lora_400Regular' : weight === 'medium' ? 'Lora_500Medium' : 'Lora_700Bold';
+}
+
+/** Roboto (the phone's own sans look) for the Explore screen on Latin-script languages; other scripts keep their family. */
+export function robotoFamily(language: Locale, weight: FontWeightToken): string | null {
+  if (language === 'hi' || language === 'gu') return null;
+  return weight === 'regular' ? 'Roboto_400Regular' : 'Roboto_500Medium';
+}
+
+/** Lora has a normal x-height, so Latin headings are drawn at their nominal size. */
+export function displaySizeFactor(_language: Locale): number {
+  return 1;
 }
 
 /** Loads every font file once. The root layout holds the splash until this reports loaded. */

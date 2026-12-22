@@ -1,0 +1,9 @@
+{
+ "unique_place_keys_union": 2621,
+ "newdoc_overlap": {
+  "no_candidate_name_match": 560,
+  "probable_existing_candidate (exact name core)": 48,
+  "possible_existing_candidate (close name core)": 31,
+  "too_short_to_test": 17
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "items": [],
+ "pending": [
+  {
+   "compositionId": "hanuman-chalisa",
+   "reason": "Round 2: still none. No properly licensed recitation found. archive.org 'Hanuman Chalisa' (HanumanChalisa_985, CC0) is a 31-min ritual file by unidentified 'B'; Swami Atmananda's items are discourses (PD mark) or CC BY-NC-ND; others NC/ND. Commons has none."
+  },
+  {
+   "compositionId": "om-jai-jagdish-hare",
+   "reason": "Round 2: candidate exists but NOT acquired: OmJaiJagdishHare.mp3 (8:13) in archive.org item HindiBhajans-shriHariOmSharanJi (CC0 set by uploader govind13298, creator 'Shri hari om sharan ji'; same basis as the accepted Santoshi aarti, but bulk upload with unverified rights chain; the performer name matches a well-known commercial bhajan singer). Not downloaded because rights chain is unverified; acquire only if the owner accepts the uploader's CC0 mark (as was done for Santoshi). Previous reason: No CC0/PD/CC BY(-SA) recording found on Commons or archive.org."
+  },
+  {
+   "compositionId": "aarti-kunj-bihari-ki",
+   "reason": "Round 2: candidate exists but NOT acquired: AartiKunjBihariKi.mp3 (4:19) in archive.org item HindiBhajans-shriHariOmSharanJi (CC0 set by uploader govind13298, creator 'Shri hari om sharan ji'; same basis as the accepted Santoshi aarti, but bulk upload with unverified rights chain; the performer name matches a well-known commercial bhajan singer). Not downloaded because rights chain is unverified; acquire only if the owner accepts the uploader's CC0 mark (as was done for Santoshi). Previous reason: None found. Commons 'Aarti Shri Radha Govind' (CC0) is a different aarti (ASR: Radha Govind aarti lyrics)."
+  },
+  {
+   "compositionId": "vakratunda-mahakaya",
+   "reason": "Round 2: still none. None found."
+  },
+  {
+   "compositionId": "saraswati-vandana",
+   "reason": "Round 2: still none. None found."
+  },
+  {
+   "compositionId": "asato-ma-sadgamaya",
+   "reason": "Round 2: still none. None found."
+  },
+  {
+   "compositionId": "sarve-bhavantu-sukhinah",
+   "reason": "Round 2: still none. None found."
+  },
+  {
+   "compositionId": "shanti-path",
+   "reason": "Round 2: still none. None found."
+  },
+  {
+   "compositionId": "shri-krishna-sharanam-mama",
+   "reason": "Round 2: still none. None found."
+  },
+  {
+   "compositionId": "radha-kripa-kataksha-stotra",
+   "reason": "Round 2: still none. None found."
+  },
+  {
+   "compositionId": "shri-ram-jai-ram-jai-jai-ram",
+   "reason": "Round 2: candidate exists but NOT acquired: OmShreeRamJiRamJaiJaiRam-Kirtangungaan.mp3 (2:31) in archive.org item HindiBhajans-shriHariOmSharanJi (CC0 set by uploader govind13298, creator 'Shri hari om sharan ji'; same basis as the accepted Santoshi aarti, but bulk upload with unverified rights chain; the performer name matches a well-known commercial bhajan singer). Not downloaded because rights chain is unverified; acquire only if the owner accepts the uploader's CC0 mark (as was done for Santoshi). Previous reason: None found."
+  },
+  {
+   "compositionId": "madhurashtakam",
+   "reason": "Round 2: still none. None found."
+  },
+  {
+   "compositionId": "hanuman-aarti",
+   "reason": "Round 2: candidate exists but NOT acquired: BandanKotiKapeesKi.mp3 (6:46) or MahabirHanumanGusai (lyrics unverified) in archive.org item HindiBhajans-shriHariOmSharanJi (CC0 set by uploader govind13298, creator 'Shri hari om sharan ji'; same basis as the accepted Santoshi aarti, but bulk upload with unverified rights chain; the performer name matches a well-known commercial bhajan singer). Not downloaded because rights chain is unverified; acquire only if the owner accepts the uploader's CC0 mark (as was done for Santoshi). Previous reason: Only archive.org 'Aarti Keejei Hanuman Lala Ki' (Granth-Nidhi, CC0 claim). ASR matched the aarti, but Granth-Nidhi is a bulk uploader of 'Bhakti Songs' with unknown performer/rights chain, likely commercial rips, so rejected."
+  },
+  {
+   "compositionId": "ganesh-aarti / shri-ganesh-vandana",
+   "reason": "Round 2: still none. Commons 'Aarti Puja, Ganpati Vandana' (CC0) ASR gave 'Vighna harana Gauri ke nandan sumir sada sukhdahi', which is not Jai Ganesh Deva; catalogue text unknown, not matched."
+  },
+  {
+   "compositionId": "shiv-chalisa",
+   "reason": "Round 2: still none. Only Granth-Nidhi 'Shiv Chalisa Super Fast' (CC0 claim, same rights concern); rejected."
+  },
+  {
+   "compositionId": "lakshmi-aarti",
+   "reason": "Commons File:Aarti Puja, Lakshmi Laxmi.ogg (CC0, 4:59, from the same Hari Om Sharan item) was downloaded and mastered but REJECTED: ASR of the first 30 s heard 'Lakshmi maiya ... teri aarti ... kripa barsa do', which is a different Lakshmi aarti, not 'Om Jai Lakshmi Mata'. Files removed."
+  },
+  {
+   "compositionId": "shri-ganesh-vandana",
+   "reason": "Commons File:Aarti Puja, Ganpati Vandana.ogg (CC0, 1:16) ASR heard 'vighna harana gauri ke nandan sumir sada sukhdaye', a different Ganesh prayer than 'Gajananam Bhootaganadi'. Rejected, files removed."
+  }
+ ],
+ "notes": "Round 2 (Commons API search was slow/throttled; searched aarti/chalisa/stotram/mantra queries plus archive.org item metadata). No new item passed licence + content + rights-chain checks. Commons CC0 files found but not matching a catalogue composition: Om-arti.ogg (word pronunciation), Gayatri mantra.ogg (Wilfredor, CC0; gayatri-mantra not in round-1 acquired list; not checked here), Sanskrit chanting for Aarti Puja Prayer (Radha Govind aarti, already rejected as different aarti)."
+}

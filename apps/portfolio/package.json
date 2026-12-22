@@ -1,0 +1,34 @@
+{
+  "name": "brij-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent product showcase website for the Mera Brij mobile app. Not part of the app or its backend.",
+  "scripts": {
+    "predev": "node scripts/sync-admin.mjs --if-missing",
+    "dev": "next dev",
+    "prebuild": "node scripts/sync-admin.mjs",
+    "build": "next build",
+    "admin": "node scripts/sync-admin.mjs",
+    "start": "node scripts/serve.mjs 3100",
+    "lint": "tsc --noEmit",
+    "photos": "node scripts/build-photos.mjs",
+    "shots": "node scripts/shots.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.0",
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "puppeteer-core": "^24.0.0",
+    "sharp": "^0.34.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.9.0"
+  }
+}

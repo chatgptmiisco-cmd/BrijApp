@@ -18,6 +18,7 @@ export function ensureContentSeeded(): Promise<void> {
       await seedContentOnce(db, SEED_CONTENT, new Date().toISOString());
     } catch (error) {
       log.warn('could not seed the sample content', error);
+      seeding = null; // try again on the next read instead of staying empty until the app restarts
     }
   })();
   return seeding;

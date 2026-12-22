@@ -30,21 +30,23 @@ export const leaseRegistry = new LeaseRegistry();
 let appliedKey: string | null = null;
 
 const keyOf = (p: LocationPolicy) => `${p.background}|${p.accuracy}|${p.purposes.join(',')}`;
-
 async function startNative(policy: LocationPolicy): Promise<void> {
   const accuracy = policy.accuracy === 'high' ? Location.Accuracy.High : Location.Accuracy.Balanced;
+  // The always-on "presence" purpose alone needs far less than a recorded journey: a position every
+  // minute or 50 m is enough for daily distance and the current town, and spares the battery.
+  const presenceOnly = policy.purposes.length === 1 && policy.purposes[0] === 'presence';
   await Location.startLocationUpdatesAsync(LOCATION_TASK, {
     accuracy,
     // Hypotheses from spec §7.5; tune on field walks.
-    timeInterval: 5000,
-    distanceInterval: 5,
+    timeInterval: presenceOnly ? 60000 : 5000,
+    distanceInterval: presenceOnly ? 50 : 5,
     pausesUpdatesAutomatically: false,
     showsBackgroundLocationIndicator: true,
-    activityType: Location.ActivityType.Fitness,
+    activityType: presenceOnly ? Location.ActivityType.Other : Location.ActivityType.Fitness,
     foregroundService: {
       // Neutral wording on purpose: this notification can appear on the lock screen (spec §10.2).
       notificationTitle: i18n.t('common.appName'),
-      notificationBody: i18n.t('yatra.notificationBody'),
+      notificationBody: i18n.t(presenceOnly ? 'presence.notificationBody' : 'yatra.notificationBody'),
       killServiceOnDestroy: false,
     },
   });

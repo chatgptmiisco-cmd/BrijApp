@@ -1,0 +1,186 @@
+[
+ {
+  "id": "hero-mathura-vishram",
+  "kind": "photo",
+  "file": "Vishram Ghat.jpg",
+  "focal": "60% 55%",
+  "alt": "Evening at Vishram Ghat, Mathura: devotees on the steps and boats on the Yamuna as the lamps come on before the evening aarti.",
+  "altHi": "मथुरा के विश्राम घाट की संध्या: सीढ़ियों पर श्रद्धालु और यमुना में नावें, संध्या आरती से पहले दीप जलते हुए।"
+ },
+ {
+  "id": "mathura-ghat-boats",
+  "kind": "photo",
+  "file": "Mathura, India (21001787409).jpg",
+  "focal": "50% 60%",
+  "alt": "Painted boats waiting at a Yamuna ghat in Mathura in the morning mist.",
+  "altHi": "सुबह की धुंध में मथुरा के यमुना घाट पर प्रतीक्षा करती रंगीन नावें।",
+  "square": true,
+  "squareOnly": true
+ },
+ {
+  "id": "vrindavan-keshi",
+  "kind": "photo",
+  "file": "KesiGhat River.JPG",
+  "focal": "72% 50%",
+  "alt": "Carved sandstone pavilions and steps of Keshi Ghat on the Yamuna at Vrindavan.",
+  "altHi": "वृन्दावन में यमुना किनारे केशी घाट की नक्काशीदार बलुआ पत्थर की छतरियाँ और सीढ़ियाँ।",
+  "square": true,
+  "squareOnly": true
+ },
+ {
+  "id": "vrindavan-keshi-wide",
+  "kind": "photo",
+  "file": "Kesi Ghat - panoramio.jpg",
+  "focal": "60% 50%",
+  "alt": "The old haveli walls and spire above Keshi Ghat, Vrindavan, seen from the Yamuna.",
+  "altHi": "यमुना से दिखता वृन्दावन का केशी घाट, पुरानी हवेलियों की दीवारें और ऊपर उठा शिखर।"
+ },
+ {
+  "id": "govardhan-hill",
+  "kind": "photo",
+  "file": "Govardhan hill, Govardhan.jpg",
+  "focal": "45% 55%",
+  "alt": "Weathered sandstone outcrops on Govardhan Hill.",
+  "altHi": "गोवर्धन पर्वत की घिसी हुई बलुआ पत्थर की चट्टानें।",
+  "square": true,
+  "squareOnly": true
+ },
+ {
+  "id": "govardhan-daan-ghati",
+  "kind": "photo",
+  "file": "Daan Ghati Temple in Govardhan 2014-10-03.jpg",
+  "focal": "50% 40%",
+  "alt": "The Daan Ghati temple at Govardhan, with the scene of Krishna lifting the hill sculpted on its roof.",
+  "altHi": "गोवर्धन का दान घाटी मंदिर, छत पर कृष्ण द्वारा पर्वत उठाने का शिल्प।"
+ },
+ {
+  "id": "govardhan-parikrama",
+  "kind": "photo",
+  "file": "Giriraj dham.jpg",
+  "focal": "50% 55%",
+  "alt": "The parikrama path beside the rocky slope of Giriraj at Jatipura, Govardhan.",
+  "altHi": "गोवर्धन के जतीपुरा में गिरिराज की चट्टानी ढलान के साथ परिक्रमा मार्ग।"
+ },
+ {
+  "id": "barsana-radharani",
+  "kind": "photo",
+  "file": "Radharani Temple Barsana 3.jpg",
+  "focal": "45% 40%",
+  "alt": "The sandstone colonnade and domed pavilions of the Radha Rani (Shriji) temple at Barsana.",
+  "altHi": "बरसाना के श्री राधा रानी (श्रीजी) मंदिर के बलुआ पत्थर के स्तंभ-गलियारे और गुंबददार छतरियाँ।",
+  "square": true,
+  "squareOnly": true
+ },
+ {
+  "id": "barsana-radharani-2",
+  "kind": "photo",
+  "file": "Shri Radha Rani Temple (27155).jpg",
+  "focal": "50% 45%",
+  "alt": "The Radha Rani temple at Barsana under a clear blue sky.",
+  "altHi": "नीले आकाश के नीचे बरसाना का राधा रानी मंदिर।"
+ },
+ {
+  "id": "nandgaon-view",
+  "kind": "photo",
+  "file": "नंदगाँव का एक दृश्य.JPG",
+  "focal": "50% 50%",
+  "alt": "Nandgaon, with the temple of Nand Bhavan on its hill above green fields.",
+  "altHi": "हरे खेतों के ऊपर पहाड़ी पर नंद भवन मंदिर के साथ नंदगाँव।",
+  "square": true,
+  "squareOnly": true
+ },
+ {
+  "id": "gokul-ramanreti",
+  "kind": "photo",
+  "file": "Ramanreti (52210).jpg",
+  "focal": "35% 55%",
+  "alt": "A devotee touches the sacred sand of Raman Reti, Gokul, under old trees.",
+  "altHi": "गोकुल की रमण रेती में पुराने वृक्षों के नीचे पावन रेत को छूती एक श्रद्धालु।",
+  "square": true,
+  "squareOnly": true
+ },
+ {
+  "id": "radhakund",
+  "kind": "photo",
+  "file": "Radha kund.jpg",
+  "focal": "50% 50%",
+  "alt": "The still water of Radha Kund with its ghats and temples along the far bank.",
+  "altHi": "राधा कुंड का शांत जल और दूर किनारे पर घाट व मंदिर।",
+  "square": true
+ },
+ {
+  "id": "radhakund-2",
+  "kind": "photo",
+  "file": "Radha Kund 2.jpg",
+  "focal": "60% 55%",
+  "alt": "Radha Kund seen across the water, with its temple spire above the ghats.",
+  "altHi": "जल के पार से दिखता राधा कुंड, घाटों के ऊपर मंदिर का शिखर।"
+ },
+ {
+  "id": "nidhivan",
+  "kind": "photo",
+  "file": "Nidhivan.jpg",
+  "focal": "50% 55%",
+  "alt": "Twisted old tulsi trees in the sandy grove of Nidhivan, Vrindavan.",
+  "altHi": "वृन्दावन के निधिवन की रेतीली कुंज में मुड़े-तुड़े पुराने तुलसी वृक्ष।"
+ },
+ {
+  "id": "temple-shahji",
+  "kind": "photo",
+  "file": "Shahji Temple Courtyard and Spiral Pillars.jpg",
+  "focal": "50% 50%",
+  "alt": "Spiral marble pillars in the courtyard of the Shahji temple, Vrindavan.",
+  "altHi": "वृन्दावन के शाहजी मंदिर के प्रांगण में संगमरमर के घुमावदार स्तंभ।"
+ },
+ {
+  "id": "seva-cow",
+  "kind": "photo",
+  "file": "A cow in India 01141.jpg",
+  "focal": "55% 50%",
+  "alt": "A cow grazing in a green field. A general photograph of the animals that gaushalas care for; not taken in Braj.",
+  "altHi": "हरे मैदान में चरती एक गाय। गौशालाएँ जिन पशुओं की सेवा करती हैं, उनकी सामान्य तस्वीर; ब्रज में नहीं ली गई।",
+  "max": 800
+ },
+ {
+  "id": "art-govardhan",
+  "kind": "art",
+  "file": "Krishna Holds Up Mount Govardhan to Shelter the Villagers of Braj, ca.1590–95, The Met.jpg",
+  "focal": "50% 30%",
+  "alt": "Painting, about 1590–95: Krishna holds up Mount Govardhan to shelter the villagers of Braj.",
+  "altHi": "लगभग 1590–95 का चित्र: कृष्ण गोवर्धन पर्वत उठाकर ब्रजवासियों को आश्रय देते हैं।",
+  "max": 1200
+ },
+ {
+  "id": "art-night-walk",
+  "kind": "art",
+  "file": "Radha and Krishna Walking at Night, folio from the Tehri Garhwal series of the Gita Govinda.jpg",
+  "focal": "50% 50%",
+  "alt": "Pahari painting: Radha and Krishna walking together through a grove at night.",
+  "altHi": "पहाड़ी चित्र: रात में कुंज से साथ चलते राधा और कृष्ण।",
+  "max": 1200
+ },
+ {
+  "id": "art-radha-enters",
+  "kind": "art",
+  "file": "Radha Enters Krishna's Intimate World.jpg",
+  "focal": "50% 50%",
+  "alt": "Pahari painting: Radha, with a companion, approaches Krishna waiting by a river in a grove.",
+  "altHi": "पहाड़ी चित्र: नदी किनारे कुंज में प्रतीक्षा करते कृष्ण के पास सखी के साथ आती राधा।",
+  "max": 1200
+ },
+ {
+  "id": "hero-mathura-vishram-m",
+  "kind": "photo",
+  "file": "Vishram Ghat.jpg",
+  "crop": [
+   0.43,
+   0,
+   0.375,
+   1
+  ],
+  "focal": "50% 55%",
+  "alt": "Evening at Vishram Ghat, Mathura: devotees on the steps and boats on the Yamuna as the lamps come on before the evening aarti.",
+  "altHi": "मथुरा के विश्राम घाट की संध्या: सीढ़ियों पर श्रद्धालु और यमुना में नावें, संध्या आरती से पहले दीप जलते हुए।",
+  "variantOf": "hero-mathura-vishram"
+ }
+]

@@ -1,0 +1,233 @@
+﻿inventory,list_code,ordinal,name_as_printed,name_hi,settlement_name,canonical_code,geo_precision,confidence,source_url,retrieved_on
+halt,GROWSE,,Hodal,,,,,,,
+halt,GROWSE,,Kewar-ban,,,DOC-0095,,,,
+halt,GROWSE,,Kosi,,,,,,,
+halt,GROWSE,,Madhu-ban,,,BRJ-01421,,,,
+halt,GROWSE,,Museum (Thornhill's Folly),,,DOC-0351,,,,
+halt,VMP,,Deravali,,,,,,,
+halt,VMP,,Dirghapura,,,,,,,
+halt,VMP,,Papadavana,,,DOC-0204,,,,
+halt,VMP,,Vimala-kunda,,,BRJ-00806,,,,
+halt,VMP,,Yasoda-kunda,,,,,,,
+padav,upbtvp_84kos_page,0,32 padav sthal (count only; names not printed),,,,,low,https://www.amarujala.com/uttar-pradesh/mathura/hema-malini-visited-43-villages-and-visited-32-halting-places-mathura-news-mtr5165689159,2026-12-10
+padav,upbtvp_84kos_page,0,Kamyavan - Gopinath ji (tour itinerary mention),,,,,low,https://shrimathuraji.com/braj-chaurasi-84-kos-yatra-tour/,2026-12-10
+padav,upbtvp_84kos_page,1,Mathura & Vrindavan Padav,,,,,low,https://thebraj.org/84-kos,2026-12-10
+padav,upbtvp_84kos_page,2,"Madhuvan, Talavan & Kumudvan",,,,,low,https://thebraj.org/84-kos,2026-12-10
+padav,upbtvp_84kos_page,3,"Bahulavan, Radha Kund & Govardhan",,,,,low,https://thebraj.org/84-kos,2026-12-10
+padav,upbtvp_84kos_page,4,Barsana & Gahvarvan Padav,,,,,low,https://thebraj.org/84-kos,2026-12-10
+padav,upbtvp_84kos_page,5,"Nandgaon, Javath & Kokilavan",,,,,low,https://thebraj.org/84-kos,2026-12-10
+padav,upbtvp_84kos_page,6,Kamyavan & Charan Pahadi,,,,,low,https://thebraj.org/84-kos,2026-12-10
+padav,upbtvp_84kos_page,7,Kotvan & Seshasayi (Haryana Border),,,,,low,https://thebraj.org/84-kos,2026-12-10
+padav,upbtvp_84kos_page,8,"Bhandirvan, Gokul & Baldeo Padav",,,,,low,https://thebraj.org/84-kos,2026-12-10
+padav,upbtvp_plan_p187,,Barsana,,Barsana,,settlement-level only; the map is schematic and the camp site within the settlement is NOT located,map_icon,,
+padav,upbtvp_plan_p187,,Cheer Ghat,,,,not located (Cheer Ghat: a ghat near Vrindavan; padav icon drawn beside it),map_icon,,
+padav,upbtvp_plan_p187,,Deeg,,Deeg,,settlement-level only; the map is schematic and the camp site within the settlement is NOT located,map_icon,,
+padav,upbtvp_plan_p187,,Gokul,,Gokul,,settlement-level only; the map is schematic and the camp site within the settlement is NOT located,map_icon,,
+padav,upbtvp_plan_p187,,Jatipura,,Jatipura,,settlement-level only; the map is schematic and the camp site within the settlement is NOT located,map_icon,,
+padav,upbtvp_plan_p187,,Kamyavan,,Kaman,,settlement-level only; the map is schematic and the camp site within the settlement is NOT located,map_icon,,
+padav,upbtvp_plan_p187,,Kosi Kalan,,Kosi Kalan,,settlement-level only; the map is schematic and the camp site within the settlement is NOT located,map_icon,,
+padav,upbtvp_plan_p187,,Lohaban,,Lohaban,,settlement-level only; the map is schematic and the camp site within the settlement is NOT located,map_icon,,
+padav,upbtvp_plan_p187,,Mahaban,,Mahaban,,settlement-level only; the map is schematic and the camp site within the settlement is NOT located,map_icon,,
+padav,upbtvp_plan_p187,,Mathura,,Mathura,,settlement-level only; the map is schematic and the camp site within the settlement is NOT located,map_icon,,
+padav,upbtvp_plan_p187,,Radha Kund,,Radha Kund,,settlement-level only; the map is schematic and the camp site within the settlement is NOT located,map_icon,,
+padav,upbtvp_plan_p187,,Vrindavan,,Vrindavan,,settlement-level only; the map is schematic and the camp site within the settlement is NOT located,map_icon,,
+route_point,upbtvp_84kos_page,1,BELVAN,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,1,भक्त ध्रुव तपोस्थली,भक्त ध्रुव तपोस्थली,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,1,मथुरा (प्रारम्भ),मथुरा (प्रारम्भ),,,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,2,BHANDIR VAN,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,2,तालवन,तालवन,,,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,2,मधुवन,मधुवन,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,3,BANSIVAT,,,NOCOORD:traditional_docs:upbtvp_84kos_2022:03,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,3,कुमुदवन,कुमुदवन,,VAN-kumudavana,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,3,तालवन,तालवन,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,4,RADHARANI MANSAROVAR,,,NOCOORD:traditional_docs:upbtvp_84kos_2022:04,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,4,कुमुदवन,कुमुदवन,,VAN-kumudavana,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,4,चन्द्र सरोवर,चन्द्र सरोवर,,,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,5,RAVAL,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,5,गोवर्धन,गोवर्धन,,,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,5,शांतनु कुण्ड,शांतनु कुण्ड,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,6,BANDI ANANDI,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,6,बहज,बहज,,,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,6,सतोहा,सतोहा,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,7,DAU JI BALDEV,,,NOCOORD:traditional_docs:upbtvp_84kos_2022:07,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,7,डीग,डीग,,,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,7,बहुलावन,बहुलावन,,VAN-bahulavana,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,8,CHINTAHARAN MAHADEV,,,NOCOORD:traditional_docs:upbtvp_84kos_2022:08,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,8,आदि बद्रीनाथ,आदि बद्रीनाथ,,,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,8,राधा-कृष्ण कुण्ड,राधा-कृष्ण कुण्ड,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,9,BRAHMANDGHAT,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,9,केदारनाथ,केदारनाथ,,,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,9,गोवर्धन,गोवर्धन,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,10,MADHUVAN,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,10,काम्यवन,काम्यवन,,VAN-kamyavana,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,10,चरण पहाड़ी,चरण पहाड़ी,,,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,11,TALAVAN,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,11,बरसाना,बरसाना,,osm_pbf:node/245761113,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,11,संच्दर सरोवर,संच्दर सरोवर,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,12,KUMUDVAN,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,12,जतीपुरा,जतीपुरा,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,12,नन्दगाँव,नन्दगाँव,,,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,13,SHANTANU KUND,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,13,डीग का लक्ष्मण मंदिर,डीग का लक्ष्मण मंदिर,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,13,शेषशायी लक्ष्मी नारायण,शेषशायी लक्ष्मी नारायण,,,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,14,BAHULAVAN,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,14,शेरगढ़,शेरगढ़,,,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,14,साक्षी गोपाल मंदिर,साक्षी गोपाल मंदिर,,DOC-0197,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,15,PAINTHA GRAM,,,NOCOORD:traditional_docs:upbtvp_84kos_2022:15,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,15,जल महल,जल महल,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,15,भद्रवन,भद्रवन,,,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,16,SHYAM DHAK,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,16,कुमुदवन,कुमुदवन,,VAN-kumudavana,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,16,भाण्डीरवन,भाण्डीरवन,,VAN-bhandiravana,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,17,BUDA BADRI,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,17,चरन पहाड़ी कुण्ड,चरन पहाड़ी कुण्ड,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,17,वृन्दावन,वृन्दावन,,,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,18,KEDARNATH,,,NOCOORD:traditional_docs:upbtvp_84kos_2022:19,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,18,काम्यवन,काम्यवन,,VAN-kamyavana,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,18,गोकुल,गोकुल,,osm_pbf:node/2377766084,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,19,KAMVAN,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,19,बरसाना,बरसाना,,osm_pbf:node/245761113,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,19,रमण रेती,रमण रेती,,DOC-0509,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,20,UNCHAGAON,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,20,नंदगाँव,नंदगाँव,,osm_pbf:node/3429749321,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,20,मथुरा (परिक्रमा पूर्ण),मथुरा (परिक्रमा पूर्ण),,,,low,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+route_point,upbtvp_84kos_page,21,"KANGANKUND, KAREHLA",,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,21,जावट,जावट,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,22,KAMAI,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,22,कोकिलावन,कोकिलावन,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,23,CHIKSAULI,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,23,कोसी,कोसी,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,24,TUNG VIDYA SAKHI,,,NOCOORD:traditional_docs:upbtvp_84kos_2022:25,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,24,शेरगढ़,शेरगढ़,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,25,RANGDEVI SAKHI,,,NOCOORD:traditional_docs:upbtvp_84kos_2022:26,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,25,चीर घाट,चीर घाट,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,26,PREM SAROVAR,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,26,नौहझील,नौहझील,,DOC-0007,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,27,"NAND BABA MANDIR, NANDGAON",,,NOCOORD:traditional_docs:upbtvp_84kos_2022:28,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,27,श्री भद्रवन,श्री भद्रवन,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,28,VRINDA KUND,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,28,भांडीरवन,भांडीरवन,,DOC-0276,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,29,PAVAN SAROVAR,,,NOCOORD:traditional_docs:upbtvp_84kos_2022:30,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,29,बेलवन,बेलवन,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,30,ASHESHWAR MAHADEV,,,NOCOORD:traditional_docs:upbtvp_84kos_2022:31,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,30,राया वन,राया वन,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,31,TER KADAMBH,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,31,गोपाल कुण्ड,गोपाल कुण्ड,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,32,GIDOH,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,32,कबीर कुण्ड,कबीर कुण्ड,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,33,"MAHAPRABHU JI KI BAITHAK,KOTVAN",,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,33,भोयी कुण्ड,भोयी कुण्ड,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,34,"SHESH SHAHI MADIR,SHIR SAGAR",,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,34,ग्राम पडरारी के वनखंडी में शिव मंदिर,ग्राम पडरारी के वनखंडी में शिव मंदिर,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,35,NANDVAN DHAM KOTVAN,,,NOCOORD:traditional_docs:upbtvp_84kos_2022:36,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,35,दाऊजी,दाऊजी,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,36,KOSI,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,36,महावन,महावन,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,37,FALEN,,,NOCOORD:traditional_docs:upbtvp_84kos_2022:38,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,37,ब्रह्मांड घाट,ब्रह्मांड घाट,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,38,PAIGAON,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,38,चिंताहरण महादेव,चिंताहरण महादेव,,,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,39,KHELAN VAN,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,39,गोकुल,गोकुल,,osm_pbf:node/2377766084,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,40,AAINCHA DAU JI,,,NOCOORD:traditional_docs:upbtvp_84kos_2022:41,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,40,लोहवन,लोहवन,,VAN-lohavana,,low,https://bharatdiscovery.org/india/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C_%E0%A4%9A%E0%A5%8C%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%80_%E0%A4%95%E0%A5%8B%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE,2026-12-10
+route_point,upbtvp_84kos_page,41,VIHAR VAN,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,42,TAPOVAN,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,43,CHEER GHAT,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+route_point,upbtvp_84kos_page,44,GARUD GOVIND,,,,,medium,https://www.upbtvp.in/84kosparikrama.php,2026-12-10
+upvan,growse_manual_24_upabans,1,Gokul,गोकुल,Gokul,,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+upvan,growse_manual_24_upabans,2,Gobardhan,गोवर्धन,Govardhan,,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+upvan,growse_manual_24_upabans,3,Barsana,बरसाना,Barsana,,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+upvan,growse_manual_24_upabans,4,Nand-ganw,नंदगाँव,Nandgaon,,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+upvan,growse_manual_24_upabans,5,Sanket,संकेत,Sanket,osm_pbf:node/6301195540,settlement point; the van/upvan's traditional extent is NOT established,unique,,
+upvan,growse_manual_24_upabans,6,Paramadra,परमदरा,Parmandra,,settlement point; the van/upvan's traditional extent is NOT established,unique,,
+upvan,growse_manual_24_upabans,7,Aring,अड़ींग,Aring,osm_pbf:node/245759628,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+upvan,growse_manual_24_upabans,8,Sessai,सेसई (शेषशायी),,DOC-0026,not located,none,,
+upvan,growse_manual_24_upabans,9,Mat,माँट,Mant,,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+upvan,growse_manual_24_upabans,10,Uncha-ganw,ऊँचागाँव,Unchagaon,,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+upvan,growse_manual_24_upabans,11,Khel-ban,खेलनवन,,DOC-0272,not located,none,,
+upvan,growse_manual_24_upabans,12,Sri-kund,श्रीकुंड (राधाकुंड),Radha Kund,,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+upvan,growse_manual_24_upabans,13,Gandharv-ban,गंधर्ववन,,,not located,none,,
+upvan,growse_manual_24_upabans,14,Parsoli,परसौली,Pasoli,osm_pbf:node/6173815338,settlement point; the van/upvan's traditional extent is NOT established,unique,,
+upvan,growse_manual_24_upabans,15,Bilchhu,बिलछू,,,not located,none,,
+upvan,growse_manual_24_upabans,16,Bachh-ban,बच्छवन,Bachhaban,,settlement point; the van/upvan's traditional extent is NOT established,unique,,
+upvan,growse_manual_24_upabans,17,Adi-badri,आदि बद्री,,DOC-0866,not located,none,,
+upvan,growse_manual_24_upabans,18,Karahla,करहला,Karhela,,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+upvan,growse_manual_24_upabans,19,Ajnokh,अंजनौख,Ajnokh,osm_pbf:node/6304592612,settlement point; the van/upvan's traditional extent is NOT established,unique,,
+upvan,growse_manual_24_upabans,20,Pisaya,पिसाया,,,not located,none,,
+upvan,growse_manual_24_upabans,21,Kokila-ban,कोकिलावन,,BRJ-00749,not located,none,,
+upvan,growse_manual_24_upabans,22,Dadhi-ganw,दधिगाँव,Dahgaon,,settlement point; the van/upvan's traditional extent is NOT established,unique,,
+upvan,growse_manual_24_upabans,23,Kot-ban,कोटवन,Kotwan,DOC-0076,settlement point; the van/upvan's traditional extent is NOT established,unique,,
+upvan,growse_manual_24_upabans,24,Raval,रावल,Raval,,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+upvan,restoration project,,Brahma Kund (Vrindavan),,,,,,https://brajfoundation.org/,2026-12-10
+upvan,restoration project,,Brahma Van (Chaumuha),,,NOCOORD:braj_foundation_public:brahm-van-chaumuha-mathura,,,https://brajfoundation.org/,2026-12-10
+upvan,restoration project,,Gahvar Van (Barsana),,,,,,https://brajfoundation.org/,2026-12-10
+upvan,restoration project,,Jai Kund (Jait),,,,,,https://brajfoundation.org/,2026-12-10
+upvan,restoration project,,Karoli Ghat (Vrindavan),,,,,,https://brajfoundation.org/,2026-12-10
+upvan,restoration project,,Koiley Ghat,,,,,,https://brajfoundation.org/,2026-12-10
+upvan,restoration project,,Rinmochan Kund (Govardhan),,,,,,https://brajfoundation.org/,2026-12-10
+upvan,restoration project,,Rudra Kund (Jati Pura),,,NOCOORD:braj_foundation_public:rudra-kund-jatipura-govardhan,,,https://brajfoundation.org/,2026-12-10
+upvan,restoration project,,Sankarshan Kund (Govardhan),,,,,,https://brajfoundation.org/,2026-12-10
+upvan,upvan,,"(3 Upavans - count only, unnamed)",,,,,,https://thebraj.org/84-kos,2026-12-10
+upvan,van/upvan,,"count only: 12 वन, 24 उपवन",,,,,,https://bharatdiscovery.org/,2026-12-10
+upvan,van/upvan,,"count only: 36 groves/mini-forests (Van-Upvan), ~1100 ponds",,,,,,https://www.hindu-blog.com/2025/11/braj-chaurasi-kos-parikrama-in-hinduism.html,2026-12-10
+van,growse_manual_12_bans,1,Madhu-ban,मधुवन,Maholi,BRJ-01421,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+van,growse_manual_12_bans,2,Tal-ban,तालवन,Tarsi,,settlement point; the van/upvan's traditional extent is NOT established,unique,,
+van,growse_manual_12_bans,3,Kumud-ban,कुमुदवन,,,not located,none,,
+van,growse_manual_12_bans,4,Bahula-ban,बहुलावन,Bati,,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+van,growse_manual_12_bans,5,Kam-ban,कामवन (काम्यवन),Kaman,,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+van,growse_manual_12_bans,6,Khadira-ban,खदिरवन,Khaira,osm_pbf:node/6296237052,settlement point; the van/upvan's traditional extent is NOT established,unique,,
+van,growse_manual_12_bans,7,Brinda-ban,वृंदावन,Vrindavan,,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+van,growse_manual_12_bans,8,Bhadra-ban,भद्रवन,,BRJ-00946,not located,none,,
+van,growse_manual_12_bans,9,Bhandir-ban,भांडीरवन,,DOC-0276,not located,none,,
+van,growse_manual_12_bans,10,Bel-ban,बेलवन,,,not located,none,,
+van,growse_manual_12_bans,11,Loha-ban,लोहवन,Lohaban,,settlement point; the van/upvan's traditional extent is NOT established,unique,,
+van,growse_manual_12_bans,12,Maha-ban,महावन,Mahaban,,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+van,growse_vbv_12_bans,1,Maha-ban,महावन,Mahaban,,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+van,growse_vbv_12_bans,2,Kamya-ban,काम्यवन,Kaman,,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+van,growse_vbv_12_bans,3,Kokila-ban,कोकिलावन,,BRJ-00749,not located,none,,
+van,growse_vbv_12_bans,4,Tal-ban,तालवन,Tarsi,,settlement point; the van/upvan's traditional extent is NOT established,unique,,
+van,growse_vbv_12_bans,5,Kumud-ban,कुमुदवन,,,not located,none,,
+van,growse_vbv_12_bans,6,Bhandir-ban,भांडीरवन,,DOC-0276,not located,none,,
+van,growse_vbv_12_bans,7,Chhatra-ban,छत्रवन,,,not located,none,,
+van,growse_vbv_12_bans,8,Khadira-ban,खदिरवन,Khaira,osm_pbf:node/6296237052,settlement point; the van/upvan's traditional extent is NOT established,unique,,
+van,growse_vbv_12_bans,9,Loha-ban,लोहवन,Lohaban,,settlement point; the van/upvan's traditional extent is NOT established,unique,,
+van,growse_vbv_12_bans,10,Bhadra-ban,भद्रवन,,BRJ-00946,not located,none,,
+van,growse_vbv_12_bans,11,Bahula-ban,बहुलावन,Bati,,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+van,growse_vbv_12_bans,12,Vilva-ban (Bel-ban),बिल्ववन (बेलवन),,,not located,none,,
+van,"parikrama (local circuit place, not van)",,Danghati Temple [Govardhan Parikrama 21 km],,,,,,https://mathura.nic.in/brij-parikrama/,2026-12-10
+van,"parikrama (local circuit place, not van)",,Govind Kund [Govardhan Parikrama 21 km],,,,,,https://mathura.nic.in/brij-parikrama/,2026-12-10
+van,"parikrama (local circuit place, not van)",,Jatipura [Govardhan Parikrama 21 km],,,,,,https://mathura.nic.in/brij-parikrama/,2026-12-10
+van,"parikrama (local circuit place, not van)",,Kusum Sarovar [Govardhan Parikrama 21 km],,,,,,https://mathura.nic.in/brij-parikrama/,2026-12-10
+van,"parikrama (local circuit place, not van)",,Mansiganga [Govardhan Parikrama 21 km],,,,,,https://mathura.nic.in/brij-parikrama/,2026-12-10
+van,"parikrama (local circuit place, not van)",,Poonchri Kalotha (Rajasthan) [Govardhan Parikrama 21 km],,,,,,https://mathura.nic.in/brij-parikrama/,2026-12-10
+van,"parikrama (local circuit place, not van)",,Radhakund [Govardhan Parikrama 21 km],,,,,,https://mathura.nic.in/brij-parikrama/,2026-12-10
+van,"parikrama (local circuit place, not van)",,Udbhavkund [Govardhan Parikrama 21 km],,,,,,https://mathura.nic.in/brij-parikrama/,2026-12-10
+van,van,,"Bhadravan described as ""one of the twelve vans of Braj""",,,,,,https://bhagwatam.com/braj-chaurasi-kos-parikrama-marg/,2026-12-10
+van,van,,"count only: 12 Forests (Van), 24 Gardens, 20 Kunds",,,,,,https://mathura.nic.in/?p=28213,2026-12-10
+van,"van (as printed under ""Dvadasa Vans"")",,Bahulavan (Bati),,,,,,https://thebraj.org/84-kos,2026-12-10
+van,"van (as printed under ""Dvadasa Vans"")",,Belvan (Bilvavan),,,VAN-belavana,,,https://thebraj.org/84-kos,2026-12-10
+van,"van (as printed under ""Dvadasa Vans"")",,Bhadravan,,,,,,https://thebraj.org/84-kos,2026-12-10
+van,"van (as printed under ""Dvadasa Vans"")",,Bhandiravan,,,,,,https://thebraj.org/84-kos,2026-12-10
+van,"van (as printed under ""Dvadasa Vans"")",,Kamyavan (Kama),,,,,,https://thebraj.org/84-kos,2026-12-10
+van,"van (as printed under ""Dvadasa Vans"")",,Khadiravan (Khaira),,,DOC-0166,,,https://thebraj.org/84-kos,2026-12-10
+van,"van (as printed under ""Dvadasa Vans"")",,Kumudvan,,,,,,https://thebraj.org/84-kos,2026-12-10
+van,"van (as printed under ""Dvadasa Vans"")",,Lohavan,,,,,,https://thebraj.org/84-kos,2026-12-10
+van,"van (as printed under ""Dvadasa Vans"")",,Madhuvan (Maholi),,,,,,https://thebraj.org/84-kos,2026-12-10
+van,"van (as printed under ""Dvadasa Vans"")",,Mahavan (Gokul Heartland),,,,,,https://thebraj.org/84-kos,2026-12-10
+van,"van (as printed under ""Dvadasa Vans"")",,Nidhivan,,,BRJ-00915,,,https://thebraj.org/84-kos,2026-12-10
+van,"van (as printed under ""Dvadasa Vans"")",,Seva Kunj,,,,,,https://thebraj.org/84-kos,2026-12-10
+van,"van (as printed under ""Dvadasa Vans"")",,Talavan (Tarauli),,,,,,https://thebraj.org/84-kos,2026-12-10
+van,"van (as printed under ""Dvadasa Vans"")",,Vrindavan forest,,,,,,https://thebraj.org/84-kos,2026-12-10
+van,vmp_padma_12_vanas,1,Mahavana,,Mahaban,VAN-mahavana,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+van,vmp_padma_12_vanas,2,Kamyavana,,Kaman,,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+van,vmp_padma_12_vanas,3,Madhuvana,,Maholi,VAN-madhuvana,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+van,vmp_padma_12_vanas,4,Talavana,,Tarsi,VAN-talavana,settlement point; the van/upvan's traditional extent is NOT established,unique,,
+van,vmp_padma_12_vanas,5,Kumudavana,,,VAN-kumudavana,not located,none,,
+van,vmp_padma_12_vanas,6,Bhandiravana,,,VAN-bhandiravana,not located,none,,
+van,vmp_padma_12_vanas,7,Vrindavana,,Vrindavan,VAN-vrindavana,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+van,vmp_padma_12_vanas,8,Khadiravana,,Khaira,VAN-khadiravana,settlement point; the van/upvan's traditional extent is NOT established,unique,,
+van,vmp_padma_12_vanas,9,Lohavana,,Lohaban,VAN-lohavana,settlement point; the van/upvan's traditional extent is NOT established,unique,,
+van,vmp_padma_12_vanas,10,Bhadravana,,,VAN-bhadravana,not located,none,,
+van,vmp_padma_12_vanas,11,Bahulavana,,Bati,VAN-bahulavana,settlement point; the van/upvan's traditional extent is NOT established,alias,,
+van,vmp_padma_12_vanas,12,Baelvana,,,,not located,none,,

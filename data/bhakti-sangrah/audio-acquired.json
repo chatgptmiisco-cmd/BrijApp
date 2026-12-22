@@ -1,0 +1,135 @@
+{
+ "items": [
+  {
+   "compositionId": "om-chanting",
+   "file": "audio-poc/acquired/om-chanting/om-chanting_cc0_titodutta.mp3",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Om.ogg",
+   "sourcePageTitle": "File:Om.ogg",
+   "author": "Tito Dutta",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "Om.ogg by Tito Dutta, Wikimedia Commons, CC0 1.0 (attribution not required)",
+   "allowModification": true,
+   "durationSec": 1.3,
+   "sha256": "251e6b9fb7cdad2bca8a535f3f229ebd70d6737e8a8d4670d8010a62c08ba864",
+   "processing": "Mastered with the master_human.py chain (leading/trailing silence trim, 70 Hz high-pass, afftdn denoise, light EQ, compressor, loudnorm -16 LUFS / TP -1.5), mono 44.1 kHz MP3 96 kbps. Original kept alongside as original_*.",
+   "contentCheck": "Title/description only ('Om pronunciation'); not ASR-checked.",
+   "notes": "Single ~1.3 s Om clip (catalogue marks om-chanting jaapSingleClipNeeded). It is a pronunciation sample, not a long chant; app can loop it. Peak -2.3 dB."
+  },
+  {
+   "compositionId": "guru-brahma-guru-vishnu",
+   "file": "audio-poc/acquired/guru-brahma-guru-vishnu/guru-stotram_cc0_atmananda.mp3",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sanskrit_Chanting_Guru_Stotram.ogg",
+   "sourcePageTitle": "File:Sanskrit Chanting Guru Stotram.ogg",
+   "author": "Swami Atmananda",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "Sanskrit Chanting Guru Stotram by Swami Atmananda, Wikimedia Commons, CC0 1.0 (attribution not required)",
+   "allowModification": true,
+   "durationSec": 292.5,
+   "sha256": "205858dbb501f57b2ece4dbaddac1941585fb8c7edd9ee3b50727dcc13363d4a",
+   "processing": "Mastered with the master_human.py chain (leading/trailing silence trim, 70 Hz high-pass, afftdn denoise, light EQ, compressor, loudnorm -16 LUFS / TP -1.5), mono 44.1 kHz MP3 96 kbps. Original kept alongside as original_*.",
+   "contentCheck": "Commons title/description 'Guru Stotram'; whisper-small Hindi ASR on a 60 s excerpt recognised 'gurur brahma gurur vishnur gurur devo maheshwaraha ... tasmai shri gurave namaha' plus akhanda-mandalakaram verse. Only the opening was checked, not the whole 4:52. ASR is not a pronunciation review.",
+   "notes": "Full Guru Stotram (several verses), not only the one verse. Mean -15.7 dB, peak -0.2 dB."
+  },
+  {
+   "compositionId": "shiv-tandav-stotram",
+   "file": "audio-poc/acquired/shiv-tandav-stotram/shivatandav_pd_vinayjoshi.mp3",
+   "sourceUrl": "https://archive.org/details/ShivatandavStotram-vinayJoshi",
+   "sourcePageTitle": "Shivatandav Stotram-Vinay Joshi",
+   "author": "vinay vinayak joshi (Internet Archive creator field)",
+   "licence": "Public Domain Dedication (legacy CC publicdomain, set by uploader)",
+   "licenceUrl": "http://creativecommons.org/licenses/publicdomain/",
+   "attribution": "Shivatandav Stotram by Vinay Joshi, Internet Archive, public domain dedication",
+   "allowModification": true,
+   "durationSec": 259.6,
+   "sha256": "e8c0d33e32d513ce4eb9aa98e6b7a0d823cb73b16484a434d6bdda1510c67a90",
+   "processing": "Mastered with the master_human.py chain (leading/trailing silence trim, 70 Hz high-pass, afftdn denoise, light EQ, compressor, loudnorm -16 LUFS / TP -1.5), mono 44.1 kHz MP3 96 kbps. Original kept alongside as original_*. Source was the archive.org 64 kbps derivative MP3.",
+   "contentCheck": "Title match; ASR on a 25 s excerpt gave 'dharadharendra nandini vilasa bandhu bandhura sphura digantasantati' (a Shiva Tandava Stotram line). Completeness not verified: 4:19 may cover fewer than all 15 verses.",
+   "notes": "Licence is the uploader's own dedication; that the uploader is the performer is inferred from the creator field, not confirmed. Peak 0.0 dB (slight clip risk); consider re-limiting."
+  },
+  {
+   "compositionId": "santoshi-mata-aarti",
+   "file": "audio-poc/acquired/santoshi-mata-aarti/santoshi-aarti_cc0_harionsharan.mp3",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aarti_Puja,_deity_Santoshi.ogg",
+   "sourcePageTitle": "File:Aarti Puja, deity Santoshi.ogg",
+   "author": "Shri hari om sharan ji",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "Aarti Puja, deity Santoshi by Shri hari om sharan ji, Wikimedia Commons, CC0 1.0 (attribution not required)",
+   "allowModification": true,
+   "durationSec": 151.2,
+   "sha256": "e49059ad7ce32298b2a5abc71d57824ddbc0dd345f731a9a543240ff90153ff8",
+   "processing": "Mastered with the master_human.py chain (leading/trailing silence trim, 70 Hz high-pass, afftdn denoise, light EQ, compressor, loudnorm -16 LUFS / TP -1.5), mono 44.1 kHz MP3 96 kbps. Original kept alongside as original_*.",
+   "contentCheck": "Commons description 'chant used during aarti to Santoshi Mata'; ASR excerpt contained 'Santoshi Maa' repeatedly. Exact lyric/completeness against the catalogue aarti not verified.",
+   "notes": "Peak 0.0 dB (slight clip risk). Performer/uploader claim of own work taken from Commons."
+  }
+ ],
+ "pending": [
+  {
+   "compositionId": "hanuman-chalisa",
+   "reason": "No properly licensed recitation found. archive.org 'Hanuman Chalisa' (HanumanChalisa_985, CC0) is a 31-min ritual file by unidentified 'B'; Swami Atmananda's items are discourses (PD mark) or CC BY-NC-ND; others NC/ND. Commons has none."
+  },
+  {
+   "compositionId": "om-jai-jagdish-hare",
+   "reason": "No CC0/PD/CC BY(-SA) recording found on Commons or archive.org."
+  },
+  {
+   "compositionId": "aarti-kunj-bihari-ki",
+   "reason": "None found. Commons 'Aarti Shri Radha Govind' (CC0) is a different aarti (ASR: Radha Govind aarti lyrics)."
+  },
+  {
+   "compositionId": "vakratunda-mahakaya",
+   "reason": "None found."
+  },
+  {
+   "compositionId": "saraswati-vandana",
+   "reason": "None found."
+  },
+  {
+   "compositionId": "asato-ma-sadgamaya",
+   "reason": "None found."
+  },
+  {
+   "compositionId": "sarve-bhavantu-sukhinah",
+   "reason": "None found."
+  },
+  {
+   "compositionId": "shanti-path",
+   "reason": "None found."
+  },
+  {
+   "compositionId": "shri-krishna-sharanam-mama",
+   "reason": "None found."
+  },
+  {
+   "compositionId": "radha-kripa-kataksha-stotra",
+   "reason": "None found."
+  },
+  {
+   "compositionId": "shri-ram-jai-ram-jai-jai-ram",
+   "reason": "None found."
+  },
+  {
+   "compositionId": "madhurashtakam",
+   "reason": "None found."
+  },
+  {
+   "compositionId": "hanuman-aarti",
+   "reason": "Only archive.org 'Aarti Keejei Hanuman Lala Ki' (Granth-Nidhi, CC0 claim). ASR matched the aarti, but Granth-Nidhi is a bulk uploader of 'Bhakti Songs' with unknown performer/rights chain, likely commercial rips, so rejected."
+  },
+  {
+   "compositionId": "lakshmi-aarti",
+   "reason": "Commons 'Aarti Puja, Lakshmi Laxmi' (CC0) exists but ASR excerpt ('Lakshmi maiya') could not confirm it is Om Jai Lakshmi Mata; not accepted."
+  },
+  {
+   "compositionId": "ganesh-aarti / shri-ganesh-vandana",
+   "reason": "Commons 'Aarti Puja, Ganpati Vandana' (CC0) ASR gave 'Vighna harana Gauri ke nandan sumir sada sukhdahi', which is not Jai Ganesh Deva; catalogue text unknown, not matched."
+  },
+  {
+   "compositionId": "shiv-chalisa",
+   "reason": "Only Granth-Nidhi 'Shiv Chalisa Super Fast' (CC0 claim, same rights concern); rejected."
+  }
+ ],
+ "note": "Nothing here is pronunciation- or listening-reviewed. ASR = whisper-small Hindi on short excerpts. Freesound was not searched (needs API key). Uploader-asserted licences were not independently verified beyond the file pages."
+}

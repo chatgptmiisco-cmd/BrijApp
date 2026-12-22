@@ -1,0 +1,242 @@
+{
+  "items": [
+    {
+      "deityId": "radha",
+      "file": "radha.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Radha_Waiting_for_Krishna.jpg",
+      "title": "Radha Waiting for Krishna",
+      "author": "Raja Ravi Varma",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Raja Ravi Varma, Radha Waiting for Krishna - Raja Ravi Varma - Public domain - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Radha_Waiting_for_Krishna.jpg)",
+      "sha256": "7ea3f2edf68fb984f74595b8d66a7988874c4a77c80dc80f0453c655d2f7daa9",
+      "width": 487,
+      "height": 644
+    },
+    {
+      "deityId": "krishna",
+      "file": "krishna.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yashoda_with_Krishna,_Raja_Ravi_Varma.jpg",
+      "title": "Yashoda with Krishna, Raja Ravi Varma",
+      "author": "Raja Ravi Varma",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Yashoda with Krishna, Raja Ravi Varma - Raja Ravi Varma - Public domain - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Yashoda_with_Krishna,_Raja_Ravi_Varma.jpg)",
+      "sha256": "52cb2aa2374c67cd45be332653002a3d5db30e22b7f496f30af76bb06412d86e",
+      "width": 648,
+      "height": 800
+    },
+    {
+      "deityId": "shrinathji",
+      "file": "shrinathji.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shrinathji_Swaroop.png",
+      "title": "Shrinathji Swaroop",
+      "author": "Karodimal/Kajodimal Ratan Lal",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attribution": "Shrinathji Swaroop - Karodimal/Kajodimal Ratan Lal - CC BY-SA 4.0 - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Shrinathji_Swaroop.png)",
+      "sha256": "addffcf9405b1dea8a2306cc07d60b925f51947ddff7694f79a20b11e7f031f0",
+      "width": 464,
+      "height": 777
+    },
+    {
+      "deityId": "govardhan",
+      "file": "govardhan.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krishna_Holds_Up_Mount_Govardhan_to_Shelter_the_Villagers_of_Braj,_ca.1590%E2%80%9395,_The_Met.jpg",
+      "title": "Krishna Holds Up Mount Govardhan to Shelter the Villagers of Braj, ca.1590–95, The Met",
+      "author": "Miskin",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Krishna Holds Up Mount Govardhan to Shelter the Villagers of Braj, ca.1590–95, The Met - Miskin - Public domain - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Krishna_Holds_Up_Mount_Govardhan_to_Shelter_the_Villagers_of_Braj,_ca.1590%E2%80%9395,_The_Met.jpg)",
+      "sha256": "62cab2cb48b4edfdd4a8a984df2b762341c6fb7908efaa5ca04069bdc652775d",
+      "width": 558,
+      "height": 800
+    },
+    {
+      "deityId": "yamuna",
+      "file": "yamuna.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamuna_with_her_mount_tortoise.jpg",
+      "title": "Yamuna with her mount tortoise",
+      "author": "Gayatree Tripathy",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attribution": "Yamuna with her mount tortoise - Gayatree Tripathy - CC BY-SA 4.0 - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Yamuna_with_her_mount_tortoise.jpg)",
+      "sha256": "6def5587440a72c47258f741b1152e3e1ac5e5d03ee63e340fc06a17aebb2d7d",
+      "width": 572,
+      "height": 800
+    },
+    {
+      "deityId": "tulsi",
+      "file": "tulsi.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tulsi_1_20170708.jpg",
+      "title": "Tulsi 1 20170708",
+      "author": "Niranjan Arminius",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attribution": "Tulsi 1 20170708 - Niranjan Arminius - CC BY-SA 4.0 - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Tulsi_1_20170708.jpg)",
+      "sha256": "bba97e2b106a18f4e2b7bdba016fb25096834eae9dad4f319300fed067c0a587",
+      "width": 800,
+      "height": 723
+    },
+    {
+      "deityId": "ram",
+      "file": "ram.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ravi_Varma-Rama-breaking-bow.jpg",
+      "title": "Sri Rama breaking the bow",
+      "author": "Raja Ravi Varma",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Ravi Varma-Rama-breaking-bow - Raja Ravi Varma - Public domain - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Ravi_Varma-Rama-breaking-bow.jpg)",
+      "sha256": "5754357bc58a48549370416f5f85e499f7bd4a0dd79d7fe362fb8a3816318a2a",
+      "width": 522,
+      "height": 800
+    },
+    {
+      "deityId": "sita",
+      "file": "sita.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sita_in_Ashoka_Grove.jpg",
+      "title": "Sita in Ashoka Grove",
+      "author": "Raja Ravi Varma",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Sita in Ashoka Grove - Raja Ravi Varma - Public domain - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Sita_in_Ashoka_Grove.jpg)",
+      "sha256": "e272c6a2e0a5b65a751e2e61d9d3bb08be6b14ad72a121679855105aef8d50d3",
+      "width": 638,
+      "height": 800
+    },
+    {
+      "deityId": "hanuman",
+      "file": "hanuman.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bhaktha_Hanuman.jpg",
+      "title": "Bhaktha Hanuman",
+      "author": "Ravi Varma Press",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Bhaktha Hanuman - Ravi Varma Press - Public domain - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Bhaktha_Hanuman.jpg)",
+      "sha256": "09d2c95e3c24932a4c959dda985c1596c74d68f9e92efe9cb3c39b6576bfd240",
+      "width": 437,
+      "height": 640
+    },
+    {
+      "deityId": "shiva",
+      "file": "shiva.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_Oleograph_of_Shiva,_Parvati_and_Nandi_by_Raja_Ravi_Varma.jpg",
+      "title": "An Oleograph of Shiva, Parvati and Nandi by Raja Ravi Varma",
+      "author": "Raja Ravi Varma (1848-1906)",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "An Oleograph of Shiva, Parvati and Nandi by Raja Ravi Varma - Raja Ravi Varma (1848-1906) - Public domain - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:An_Oleograph_of_Shiva,_Parvati_and_Nandi_by_Raja_Ravi_Varma.jpg)",
+      "sha256": "454233760e42433756c69362cff1fdf829042a00297f418191c9d75982306d0f",
+      "width": 545,
+      "height": 800
+    },
+    {
+      "deityId": "parvati",
+      "file": "parvati.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shiva_Parvati_Ganesha.jpg",
+      "title": "Shiva Parvati Ganesha",
+      "author": "Raja Ravi Varma",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Shiva Parvati Ganesha - Raja Ravi Varma - Public domain - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Shiva_Parvati_Ganesha.jpg)",
+      "sha256": "c57c0ece6b25a48b2e8d5c31d49d9c302824d7982d2fb03b5ba80cbd22281543",
+      "width": 386,
+      "height": 549
+    },
+    {
+      "deityId": "ganesha",
+      "file": "ganesha.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ganapati1.jpg",
+      "title": "Riddhi Siddhi Ganapathi",
+      "author": "Raja Ravi Varma",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Ganapati1 - Raja Ravi Varma - Public domain - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Ganapati1.jpg)",
+      "sha256": "63f61baa4344fdb306858197b7fc6b02548401341d7f88ab96d76b839c8d86b3",
+      "width": 461,
+      "height": 640
+    },
+    {
+      "deityId": "lakshmi",
+      "file": "lakshmi.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Goddess_Lakshmi,_1896.jpg",
+      "title": "Goddess Lakshmi",
+      "author": "Raja Ravi Varma",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Raja Ravi Varma, Goddess Lakshmi, 1896 - Raja Ravi Varma - Public domain - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Goddess_Lakshmi,_1896.jpg)",
+      "sha256": "f4dc554ac868cb0c59fc7b9f023544a8180a551930b28d04b16dbb0fbb658905",
+      "width": 565,
+      "height": 800
+    },
+    {
+      "deityId": "durga",
+      "file": "durga.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Durga_by_Raja_Ravi_Varma.jpg",
+      "title": "Durga",
+      "author": "Raja Ravi Varma",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Durga by Raja Ravi Varma - Raja Ravi Varma - Public domain - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Durga_by_Raja_Ravi_Varma.jpg)",
+      "sha256": "404bae670167ee73d99a788464d16b822c504b2f7aab125f05a7d1fbd419425e",
+      "width": 500,
+      "height": 648
+    },
+    {
+      "deityId": "kali",
+      "file": "kali.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kali_by_Raja_Ravi_Varma.jpg",
+      "title": "Kali trampling Shiva",
+      "author": "Raja Ravi Varma",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Kali by Raja Ravi Varma - Raja Ravi Varma - Public domain - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Kali_by_Raja_Ravi_Varma.jpg)",
+      "sha256": "0f830a8a2c7a6d59effbb0c494e0e811007c2b329ca9f6b2a6ad17a968b1aa1a",
+      "width": 576,
+      "height": 800
+    },
+    {
+      "deityId": "saraswati",
+      "file": "saraswati.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saraswati_-_Raja_Ravi_Varma.jpg",
+      "title": "Saraswati",
+      "author": "Raja Ravi Varma",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Saraswati - Raja Ravi Varma - Raja Ravi Varma - Public domain - via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Saraswati_-_Raja_Ravi_Varma.jpg)",
+      "sha256": "33e2fc991596fcc44730745dc2d36fbb6756cdb769977cbf780530ce8718f549",
+      "width": 590,
+      "height": 800
+    }
+  ],
+  "pending": [
+    {
+      "deityId": "banke_bihari",
+      "reason": "Only candidate (Commons Banke Bihari Vrindavan.jpg) shows a different shrine (Radha Sneh Bihari); other results are modern photos of uncertain subject. No verified free artwork."
+    },
+    {
+      "deityId": "jagannath",
+      "reason": "No suitable public-domain/CC artwork identified on Wikimedia Commons within search effort (Commons API was heavily rate-limited)."
+    },
+    {
+      "deityId": "khatu_shyam",
+      "reason": "No suitable public-domain/CC artwork identified on Wikimedia Commons within search effort (Commons API was heavily rate-limited)."
+    },
+    {
+      "deityId": "vishnu",
+      "reason": "No suitable public-domain/CC artwork identified on Wikimedia Commons within search effort (Commons API was heavily rate-limited)."
+    },
+    {
+      "deityId": "gayatri",
+      "reason": "No suitable public-domain/CC artwork identified on Wikimedia Commons within search effort (Commons API was heavily rate-limited)."
+    },
+    {
+      "deityId": "surya",
+      "reason": "No suitable public-domain/CC artwork identified on Wikimedia Commons within search effort (Commons API was heavily rate-limited)."
+    },
+    {
+      "deityId": "shani",
+      "reason": "No suitable public-domain/CC artwork identified on Wikimedia Commons within search effort (Commons API was heavily rate-limited)."
+    }
+  ]
+}

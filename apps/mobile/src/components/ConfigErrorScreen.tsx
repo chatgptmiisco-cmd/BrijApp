@@ -1,3 +1,5 @@
+import * as SplashScreen from 'expo-splash-screen';
+import { useEffect } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -8,6 +10,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
  */
 export function ConfigErrorScreen({ issues }: { issues: readonly string[] }) {
   const insets = useSafeAreaInsets();
+  // The root layout keeps the native splash up until the app is ready; on a configuration error it never becomes ready,
+  // so hide it here or this screen would stay invisible behind the splash.
+  useEffect(() => {
+    void SplashScreen.hideAsync();
+  }, []);
   return (
     <ScrollView
       style={styles.screen}

@@ -26,7 +26,7 @@ interface ConsentStoreState {
   readonly loadedForOwner: string | null;
   load(ownerId: string): Promise<void>;
   /** Persists first, then updates state. Throws if the choice could not be stored. */
-  setPurpose(purpose: ConsentPurpose, granted: boolean, source: string): Promise<void>;
+  setPurpose(purpose: ConsentPurpose, granted: boolean, source: string): Promise<ConsentEvent>;
 }
 
 export const useConsentStore = create<ConsentStoreState>()((set, get) => ({
@@ -57,5 +57,6 @@ export const useConsentStore = create<ConsentStoreState>()((set, get) => ({
     };
     await consentRepository.append(ownerId, event); // durable before the UI changes
     set({ state: { ...get().state, [purpose]: granted } });
+    return event;
   },
 }));

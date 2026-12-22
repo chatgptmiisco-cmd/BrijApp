@@ -1,0 +1,80 @@
+[
+ {
+  "id": "rudram-namakam",
+  "title": {
+   "en": "Shri Rudram (Namakam)",
+   "hi": "श्री रुद्रम् नमकम्",
+   "gu": "શ્રી રુદ્રમ્ નમકમ્",
+   "hinglish": null
+  },
+  "category": "vedic_chant",
+  "deity": "shiva",
+  "traditionalSource": "Krishna Yajurveda (Taittiriya Samhita 4.5)",
+  "earlierBlocker": "Long Vedic text (11 anuvakas); not retrievable verbatim and completely with available tools; sanskritdocuments.org terms prohibit automated ingestion; Wikisource page not located and API access rate-limited."
+ },
+ {
+  "id": "narayana-suktam",
+  "title": {
+   "en": "Narayana Suktam",
+   "hi": "नारायण सूक्त",
+   "gu": "નારાયણ સૂક્ત",
+   "hinglish": null
+  },
+  "category": "vedic_chant",
+  "deity": "vishnu",
+  "traditionalSource": "Taittiriya Aranyaka",
+  "earlierBlocker": "Text not located on a freely reusable page retrievable with available tools (Sanskrit Wikisource search found nothing; sanskritdocuments.org forbids automated use)."
+ },
+ {
+  "id": "medha-suktam",
+  "title": {
+   "en": "Medha Suktam",
+   "hi": "मेधा सूक्त",
+   "gu": "મેધા સૂક્ત",
+   "hinglish": null
+  },
+  "category": "vedic_chant",
+  "deity": "saraswati",
+  "traditionalSource": "Mahanarayana Upanishad",
+  "earlierBlocker": "Text not located on a freely reusable page retrievable with available tools (Sanskrit Wikisource search found nothing)."
+ },
+ {
+  "id": "devi-suktam",
+  "title": {
+   "en": "Devi Suktam",
+   "hi": "देवी सूक्त",
+   "gu": "દેવી સૂક્ત",
+   "hinglish": null
+  },
+  "category": "vedic_chant",
+  "deity": "durga",
+  "traditionalSource": "Rigveda 10.125",
+  "earlierBlocker": "Ambiguous: assignment says Rigveda 10.125 (Vak/Devi Suktam, on sa.wikisource, CC BY-SA 4.0), but the sa.wikisource page titled 'देवी सूक्तम्' is the 31-verse Durga Saptashati 'नमो देव्यै महादेव्यै' hymn. The fetch tool would not return either full text verbatim, so no text was copied; needs manual copying from sa.wikisource."
+ },
+ {
+  "id": "om-namo-bhagavate-vasudevaya",
+  "title": {
+   "en": "Om Namo Bhagavate Vasudevaya",
+   "hi": "ॐ नमो भगवते वासुदेवाय",
+   "gu": "ૐ નમો ભગવતે વાસુદેવાય",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "vishnu",
+  "traditionalSource": "Dvadashakshara mantra, Bhagavata Purana",
+  "earlierBlocker": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+ },
+ {
+  "id": "om-namo-narayanaya",
+  "title": {
+   "en": "Om Namo Narayanaya",
+   "hi": "ॐ नमो नारायणाय",
+   "gu": "ૐ નમો નારાયણાય",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "vishnu",
+  "traditionalSource": "Ashtakshara mantra (Narayana Upanishad)",
+  "earlierBlocker": "text not located in a reliable, reusable, copyable source in this session (Hindi/Gujarati/Sanskrit Wikisource lack it, Sanskrit Documents terms restrict reuse and AI extraction, web fetch tool refuses verbatim reproduction of verse text, Wikimedia API rate-limited); not written from memory per instructions"
+ }
+]

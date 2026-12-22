@@ -1,3 +1,4 @@
+import { Image, type ImageSource } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, View } from 'react-native';
 import { radius, spacing } from '@mera-braj/design-tokens';
@@ -14,6 +15,8 @@ interface ImmersiveCardProps {
   title: string;
   subtitle?: string;
   art: ArtName;
+  /** Real artwork when a file exists (artwork registry); the vector `art` is the fallback. */
+  image?: ImageSource | null;
   variant?: ImmersiveVariant;
   /** Fixed card height; the illustration is sized and positioned from it. */
   height?: number;
@@ -31,6 +34,7 @@ export function ImmersiveCard({
   title,
   subtitle,
   art,
+  image,
   variant = 'brand',
   height = 132,
   status,
@@ -61,7 +65,11 @@ export function ImmersiveCard({
         />
       )}
       <View pointerEvents="none" style={[styles.art, { right: -artWidth * 0.12, bottom: -artWidth * 0.08 }]}>
-        <Art name={art} width={artWidth} onBrand={onBrand} opacity={onBrand ? 0.85 : 1} />
+        {image ? (
+          <Image source={image} style={{ width: artWidth, height: artWidth }} contentFit="contain" accessible={false} />
+        ) : (
+          <Art name={art} width={artWidth} onBrand={onBrand} opacity={onBrand ? 0.85 : 1} />
+        )}
       </View>
       <View style={styles.text}>
         <AppText variant="bodyLarge" weight="bold" color={textColor} numberOfLines={2}>

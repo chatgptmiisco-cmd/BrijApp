@@ -1,0 +1,322 @@
+{
+ "generated": "2026-12-11",
+ "note": "integrity manifest of handover artefacts; raw sources under data/braj-atlas/raw and staging are preserved in place",
+ "files": {
+  "supabase/proposed/20261211000000_braj_atlas_knowledge_base.sql": {
+   "bytes": 19631,
+   "sha256": "0a1f9d503137e5369bae60996aecf58cfec542b9f6fb4ddc7e6b22d45e4f545c"
+  },
+  "supabase/proposed/20261212000000_braj_atlas_knowledge_extension.sql": {
+   "bytes": 11799,
+   "sha256": "fbec2dc3d06c45b3ef03572739d8948dc00f730d1843f9d5ff3ad98a62993f1e"
+  },
+  "supabase/proposed/test/00_supabase_stubs.sql": {
+   "bytes": 1020,
+   "sha256": "6293afd1290942eadc677c25df12e3621698d2b60faac63f0488d06f66d3e77e"
+  },
+  "data/braj-atlas/out/internal/db_backup/braj_atlas_local.dump": {
+   "bytes": 5554291,
+   "sha256": "2ce6e4a23bebce4dbe25370a1fcb53089b9760966ae50463584e90ede480e414"
+  },
+  "data/braj-atlas/out/internal/braj_master_locations_corrected.csv": {
+   "bytes": 519532,
+   "sha256": "eb746dc980887ab3656d0e1967529d890f80258991f429018f9610781b223792"
+  },
+  "data/braj-atlas/out/internal/corrections/changes.jsonl": {
+   "bytes": 24926,
+   "sha256": "b0c27a264c83a0de652f96179bbc9fdfebecf0ea94189761c93b286274d87845"
+  },
+  "data/braj-atlas/research/kb/documented_places.jsonl": {
+   "bytes": 1011957,
+   "sha256": "a8b04fae783193873e0edb968e138b468806f71448784f1b225aeb5c1ca0771b"
+  },
+  "data/braj-atlas/research/kb/documented_places_geo.jsonl": {
+   "bytes": 609169,
+   "sha256": "f5874a24de3ae651a1bc0ae5090ea6429e210d1f97537cc326f898a44d655492"
+  },
+  "data/braj-atlas/research/kb/identity_resolutions.json": {
+   "bytes": 2477,
+   "sha256": "050f38f4fc32db698b6543e36e558561a8a0d21192ef47829082028f78a398bc"
+  },
+  "data/braj-atlas/research/kb/settlement_resolutions.csv": {
+   "bytes": 58183,
+   "sha256": "96d105a2c58dabcdd99d8bbb6d230bd759d6acb687b49c93b7331a14e85de400"
+  },
+  "data/braj-atlas/research/kb/gazetteer_maybe_review.csv": {
+   "bytes": 49700,
+   "sha256": "7e4cb0b2cc9f2724110c563cc3bf324b70ac41c61ce36dda499bab85d8e34bb9"
+  },
+  "data/braj-atlas/research/batch/claims_matched.jsonl": {
+   "bytes": 3249626,
+   "sha256": "132a1dc30355554492dd3a42c2fc8b9f6f49b6c6670f2a31598a5f5d7874cfb6"
+  },
+  "data/braj-atlas/research/profiles/profiles_all.jsonl": {
+   "bytes": 5764490,
+   "sha256": "dbea15033449e9bda7a9a9580c5773684b59b7c2f70fc8fb8b52e8172d79c43a"
+  },
+  "data/braj-atlas/out/internal/db_integrity_report.json": {
+   "bytes": 11958,
+   "sha256": "bd41c4553368a03ec8b32bf8415c47e1ce51f89135a4ebe44ad4ccada0b93b63"
+  },
+  "data/braj-atlas/out/internal/fresh_recreate_check.json": {
+   "bytes": 802,
+   "sha256": "85b9c3895939fca6c3ab79d70ae1c6124bb316e71297d7d5bb8aada422d81d4b"
+  },
+  "tools/braj_atlas\\db_export.py": {
+   "bytes": 8093,
+   "sha256": "7ba3d977fd26122432651513f367ed6118b0019771cdf28df7f5f950eb54dbae"
+  },
+  "tools/braj_atlas\\db_handover_check.py": {
+   "bytes": 1453,
+   "sha256": "551cc65f4a12c524ce0ff0bcc77d24f8b831977d4bde0fd2a3fa4d6fba8a0796"
+  },
+  "tools/braj_atlas\\db_import.py": {
+   "bytes": 38676,
+   "sha256": "4ab934b9931f5b60decf8828a204136ab753d7cfc3a7c4f705d8747fefe44724"
+  },
+  "tools/braj_atlas\\db_integrity.py": {
+   "bytes": 20777,
+   "sha256": "8147b5423608e5854d0fe93471e08e2132a18f5ab864a036d7e4d617ef774d16"
+  },
+  "tools/braj_atlas\\db_pipeline.py": {
+   "bytes": 1461,
+   "sha256": "e4a2f22b439ec2bf35de82ed15b67290c000565a527e9fe7a120fa30100e0143"
+  },
+  "tools/braj_atlas\\db_queries.py": {
+   "bytes": 9044,
+   "sha256": "88f5e1431dd6297364db492c738003e92f5e13a6577030ef3168d6cb026f6dea"
+  },
+  "tools/braj_atlas\\db_test.py": {
+   "bytes": 20393,
+   "sha256": "9129d690641b74d5f0a9ff8a95545855192697416c240dd0409b3667911f04d3"
+  },
+  "data/braj-atlas/out/internal/exports\\claims.csv": {
+   "bytes": 965367,
+   "sha256": "122693b108ba06785a0da1946dcd3ea61991697106826f6ca2a7924e05cb01fc"
+  },
+  "data/braj-atlas/out/internal/exports\\documented_places_without_coordinates.csv": {
+   "bytes": 266859,
+   "sha256": "aeb663596edc2701d59ecb50a1b9fdee53b40e43963120436fb3638349a54f7c"
+  },
+  "data/braj-atlas/out/internal/exports\\duplicate_decisions.csv": {
+   "bytes": 11854,
+   "sha256": "bcbdd71ed02ed33b19a1f6484332ea7eb4ae2b07d453021d2321f8b2f4678397"
+  },
+  "data/braj-atlas/out/internal/exports\\exports_manifest.json": {
+   "bytes": 999,
+   "sha256": "db248275aebb9af69dd8757429d45332f1d81abb19d55072c1d977303e1217a2"
+  },
+  "data/braj-atlas/out/internal/exports\\geographic_precision_report.csv": {
+   "bytes": 4256,
+   "sha256": "c9e45a1aedd66234983a308025a19397287eea35a2ae2342a414065613548d89"
+  },
+  "data/braj-atlas/out/internal/exports\\ghats.csv": {
+   "bytes": 45239,
+   "sha256": "4e2ef01a85add5b503bd9a0d92b9caa26fe01b37ed54aebc091668f7d465159b"
+  },
+  "data/braj-atlas/out/internal/exports\\kunds_sarovars.csv": {
+   "bytes": 29146,
+   "sha256": "32145f1d83e4fb93110f98f9d3a5a8da7a54362652414a3d227264c2e2819a5e"
+  },
+  "data/braj-atlas/out/internal/exports\\leela_sthals.csv": {
+   "bytes": 33843,
+   "sha256": "4a52ffd6e3f4bb7e81019c220a98e1d7f6afef19bff38d01deca82ecf1303047"
+  },
+  "data/braj-atlas/out/internal/exports\\licensing_report.csv": {
+   "bytes": 1500,
+   "sha256": "abf41c025a29a9b9bf4f1dbf96a10f5c5130ffe3edcc67cb0ade76c0cb71ee4f"
+  },
+  "data/braj-atlas/out/internal/exports\\official_timings.csv": {
+   "bytes": 4187,
+   "sha256": "45b2d8382656724441fcb945fccdde2e3a3fc0a338c626faddbfe8e00ed67c6b"
+  },
+  "data/braj-atlas/out/internal/exports\\parikrama_routes.geojson": {
+   "bytes": 16174,
+   "sha256": "ea607b7893c608b7c4b62df2a0c690d2e031b5f434aeb878c1199fa0bb6d3bfb"
+  },
+  "data/braj-atlas/out/internal/exports\\parikrama_stops_inventory.csv": {
+   "bytes": 68808,
+   "sha256": "ad107f6f9ee95629cc24acbb2f2d84e137fc506275ddaec3d781b258b859947d"
+  },
+  "data/braj-atlas/out/internal/exports\\photos_and_licences.csv": {
+   "bytes": 62848,
+   "sha256": "a9a9d066179a78e917940777485ff107a14d9f3d855f44f4bca89d3556d6fa88"
+  },
+  "data/braj-atlas/out/internal/exports\\places_canonical_located.csv": {
+   "bytes": 381269,
+   "sha256": "c2837dc63bbe02e9b6b34df20f2e9abbebbd8ae6922b5261d93607baf691644e"
+  },
+  "data/braj-atlas/out/internal/exports\\places_master.csv": {
+   "bytes": 1263904,
+   "sha256": "c3c3b856a55383a723559f1642f3fdce75e6e5f2986ebb4e3dcefa14f5fd2162"
+  },
+  "data/braj-atlas/out/internal/exports\\places_master.geojson": {
+   "bytes": 2235760,
+   "sha256": "c556bc72524d9543ffd4e07dcb74be10354a446eb2436f6682759bfb1d1b1bc3"
+  },
+  "data/braj-atlas/out/internal/exports\\places_master.json": {
+   "bytes": 2965904,
+   "sha256": "0c39beed62829f64cfedf676c74bfd72eba3c58d6c06dec7705529dffdf0424e"
+  },
+  "data/braj-atlas/out/internal/exports\\profiles_current.csv": {
+   "bytes": 4561975,
+   "sha256": "3db1de1b40b763a3cb1b70b211c593c861dbec396a9b1192d3d2fc2619241f35"
+  },
+  "data/braj-atlas/out/internal/exports\\scripture_place_links.csv": {
+   "bytes": 158776,
+   "sha256": "c0a602a73ae8a2612832d2e7b84db153b0a1a77879eed7c7ebf9ef0478c56c68"
+  },
+  "data/braj-atlas/out/internal/exports\\scripture_references.csv": {
+   "bytes": 106899,
+   "sha256": "551eb654066e96ebddbe2bf5539e85939e6cdd166d2d4fb9caee938f7bc144ca"
+  },
+  "data/braj-atlas/out/internal/exports\\source_leads_without_coordinates.csv": {
+   "bytes": 25536,
+   "sha256": "941afea43da4f4d3d6c5b06bceedb08d5eeb3754458f6ef7a4a93e352d8647c7"
+  },
+  "data/braj-atlas/out/internal/exports\\source_registry.csv": {
+   "bytes": 3531,
+   "sha256": "36747047bb2421bc955702cf2e2ece5d64b1f0d2da3d58dac0493db1208b253a"
+  },
+  "data/braj-atlas/out/internal/exports\\temples.csv": {
+   "bytes": 180781,
+   "sha256": "0a795f52dffc1818b601ec0e8f3b2f8037f8fd5c1379d6f7dfebd3e81ab21998"
+  },
+  "data/braj-atlas/out/internal/exports\\traditional_inventory.csv": {
+   "bytes": 37861,
+   "sha256": "d40f6526c8a9b7f2880c9dfa6ee67b406d62dbd94a1e17430e9dae65360bf5d7"
+  },
+  "data/braj-atlas/out/internal/exports\\unresolved_review_queue.csv": {
+   "bytes": 1097,
+   "sha256": "e2ac09c5242becd0a37e4a09f265f37c9d45003de76f8063ba564f5161f5cb49"
+  },
+  "data/braj-atlas/out/internal/exports\\vans_upvans_forests.csv": {
+   "bytes": 33972,
+   "sha256": "264248d11a88fe004f40a18f8bff09964e2fdc097b05412cf0eba0e283a7179c"
+  },
+  "data/braj-atlas/out/internal/exports\\villages_settlements.csv": {
+   "bytes": 443677,
+   "sha256": "558187ae1a01b46fee8b4d062dce4eb4c0405971ffb5313e939e25235adb871c"
+  },
+  "data/braj-atlas/research/batch/claims_new\\asi_cunningham_v17.jsonl": {
+   "bytes": 6071,
+   "sha256": "98c6dacb149d46e03762e3f20ebc71388d064577f1258eb250e688b948da33d8"
+  },
+  "data/braj-atlas/research/batch/claims_new\\asi_cunningham_v20.jsonl": {
+   "bytes": 41621,
+   "sha256": "0af7ac5e12ececda9e27b6594d5ed4fea0f2c4c0078f1ac89956d8aeaeedaee7"
+  },
+  "data/braj-atlas/research/batch/claims_new\\asi_cunningham_v3.jsonl": {
+   "bytes": 12989,
+   "sha256": "dd736ceaabec2fe1d487898b1138113b79e55c5e856678056c55d86adf10e0f4"
+  },
+  "data/braj-atlas/research/batch/claims_new\\gaz_agra_1905.jsonl": {
+   "bytes": 35912,
+   "sha256": "23ae60a62aaa6070dda8d5bc6197509a905f9ac8dd62e1414179773f73929b2e"
+  },
+  "data/braj-atlas/research/batch/claims_new\\gaz_aligarh_1909.jsonl": {
+   "bytes": 12503,
+   "sha256": "d59b3a08f881ef548012897f33e3472746fa84e402b458e7bc811b9c850dbadf"
+  },
+  "data/braj-atlas/research/batch/claims_new\\gaz_atkinson_1884.jsonl": {
+   "bytes": 55147,
+   "sha256": "35b69590e439a375ccd26df5b542f804a257cede3c56bd95de1bc1871a62f24d"
+  },
+  "data/braj-atlas/research/batch/claims_new\\gaz_bharatpur_1905.jsonl": {
+   "bytes": 50380,
+   "sha256": "b38454b83fae5b4a53a2304ee0d023cb889cd7f86407988f224ad30a9e080682"
+  },
+  "data/braj-atlas/research/batch/claims_new\\gaz_bharatpur_1905_p2.jsonl": {
+   "bytes": 35722,
+   "sha256": "684488fb3eb63787d3f62d5b1b670c6b604b7912ad7664a9691c9a30f5eefe3c"
+  },
+  "data/braj-atlas/research/batch/claims_new\\gaz_bulandshahr_1922.jsonl": {
+   "bytes": 7229,
+   "sha256": "75c7ce2e8b299c7c34387b7ea86b4f85f05e646b75eca8756aec62a63e915c36"
+  },
+  "data/braj-atlas/research/batch/claims_new\\gaz_etah_1911.jsonl": {
+   "bytes": 11416,
+   "sha256": "76b4ad880e555f55ffb2af251500e211c0941d68de7c88418b5fa4f21982ad04"
+  },
+  "data/braj-atlas/research/batch/claims_new\\gaz_gurgaon_1884.jsonl": {
+   "bytes": 22703,
+   "sha256": "ca58858b73cb8a07014d9c7bf26ca380d85d19eb2c5de1a704cb1e48f51f0007"
+  },
+  "data/braj-atlas/research/batch/claims_new\\gaz_gurgaon_1884_p2.jsonl": {
+   "bytes": 28708,
+   "sha256": "339dc7e70a26c6609478316bc35581d34fc29223853614f718cac495ee346da2"
+  },
+  "data/braj-atlas/research/batch/claims_new\\gaz_mathura_1911.jsonl": {
+   "bytes": 36060,
+   "sha256": "4e5e061936e8dd870fca4ace25fd473d7405690553506c4ff14b7283f2bdc1a6"
+  },
+  "data/braj-atlas/research/batch/claims_new\\gaz_mathura_1911_p2.jsonl": {
+   "bytes": 154419,
+   "sha256": "9bfe6aac0ff38688d52ba955fc459f7049967226e8e06b6c37ae1db63c350190"
+  },
+  "data/braj-atlas/research/batch/claims_new\\gaz_ulwur_1878.jsonl": {
+   "bytes": 12432,
+   "sha256": "6e9fdb96edf92a45648703b29482fef463d7f0cb703d23faa4386ead01938c13"
+  },
+  "data/braj-atlas/research/batch/claims_new\\gaz_ulwur_1878_p2.jsonl": {
+   "bytes": 47052,
+   "sha256": "3d5b660e61b30741d506a0df1f0cabecc6349df26bf45b74ff9ab1d09f249297"
+  },
+  "data/braj-atlas/research/batch/claims_new\\new_places_gaz_a.csv": {
+   "bytes": 15122,
+   "sha256": "853546c066e8daa4e7058603313a3ce90a36df3bb10d65d935c8d9582da6065f"
+  },
+  "data/braj-atlas/research/batch/claims_new\\new_places_gaz_b.csv": {
+   "bytes": 60486,
+   "sha256": "e5f767f4ffabb80c50c4d1926145bc0142153d6177eb14d957a371ede4e6f3a0"
+  },
+  "data/braj-atlas/research/batch/claims_new\\new_places_gaz_c.csv": {
+   "bytes": 11966,
+   "sha256": "b3fc7f2b19ff8bc551cbad21a55cae8a4524bcf793706d4a431ef063ee06e118"
+  },
+  "data/braj-atlas/research/batch/claims_new\\new_places_src_d.csv": {
+   "bytes": 19038,
+   "sha256": "3222713d0f462f35f320ecb327682a1c2ae8c9ff038ba5172a8904070756965e"
+  },
+  "data/braj-atlas/research/batch/claims_new\\new_places_summary.csv": {
+   "bytes": 20813,
+   "sha256": "b222fa944403b10c690c219a1cf2e694d9286ab6e87ac731c0755cffa322fffc"
+  },
+  "data/braj-atlas/research/batch/claims_new\\pushtimarg_baethakji_web.jsonl": {
+   "bytes": 6744,
+   "sha256": "329c33b85b5099c5e12f75417cf23a7ce75bba6a05992e7f91c41483d3799bc2"
+  },
+  "data/braj-atlas/research/batch/claims_new\\pushtimarg_baithak_charitra.jsonl": {
+   "bytes": 89706,
+   "sha256": "20cc89c18561ca5171e3da31c6a734c8ac868a13965c1f193d72aad595f7d0ab"
+  },
+  "data/braj-atlas/research/batch/claims_new\\sources_log.md": {
+   "bytes": 6034,
+   "sha256": "43da94cfc76f4db1dcf47d34760dc4e49bfdfef2fcb805f39bd170ee028bc7f8"
+  },
+  "data/braj-atlas/research/batch/claims_new\\sources_log_gaz_a.md": {
+   "bytes": 4354,
+   "sha256": "f3d810e6cc55416d378417df0351422bc12500ec81c0f41bcbbd58058081e85c"
+  },
+  "data/braj-atlas/research/batch/claims_new\\sources_log_gaz_b.md": {
+   "bytes": 7001,
+   "sha256": "7ed3024688ded5181c79d2e85539a23e03b6c31080aa29629759a56dc99fc5b9"
+  },
+  "data/braj-atlas/research/batch/claims_new\\sources_log_gaz_c.md": {
+   "bytes": 5532,
+   "sha256": "9d03e99c6323ae1e3cf51efc68be497624567943168a410266cc5aeec1ea55ea"
+  },
+  "data/braj-atlas/research/batch/claims_new\\sources_log_src_d.md": {
+   "bytes": 10226,
+   "sha256": "84dd88ea266952d805c6a32d5636479610b6307047b9ac64f38d934d45c9d6ab"
+  },
+  "data/braj-atlas/research/batch/claims_new\\vallabha_sketch_1918.jsonl": {
+   "bytes": 4767,
+   "sha256": "a306367e4573d6bc04eba31483264f8a5723383a44a8a14e2d8b60172b761f7c"
+  },
+  "data/braj-atlas/research/batch/claims_new\\wilson_sects_1846.jsonl": {
+   "bytes": 6341,
+   "sha256": "8527378291b3a6bf5956b7b25861d931328f5e92a36fb12ba40a48e7597840d5"
+  }
+ }
+}

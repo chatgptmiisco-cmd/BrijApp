@@ -1,9 +1,10 @@
 import { Stack } from 'expo-router';
-import { previewFeaturesEnabled } from '@/core/config/feature-flags';
-import { ModuleScreen } from '@/features/modules/ModuleScreen';
 
-/** Seva stack. Production has no Seva content or verified partners yet, so it keeps the plain "not available" screen. */
+/**
+ * My Seva stack (NGO directory, profiles, registration / claim, manage, admin review).
+ * It stays behind the module flag until the owner applies the seva_directory migration, imports the data and approves release
+ * (see docs/SEVA_DIRECTORY.md, "Pending owner tasks"); production keeps the plain "not available" screen until then.
+ */
 export default function SevaLayout() {
-  if (!previewFeaturesEnabled()) return <ModuleScreen module="seva" back />;
   return <Stack screenOptions={{ headerShown: false }} />;
 }

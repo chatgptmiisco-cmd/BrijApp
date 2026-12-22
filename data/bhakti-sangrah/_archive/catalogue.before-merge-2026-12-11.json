@@ -1,0 +1,4110 @@
+{
+ "schema": 2,
+ "generated": "2026-12-10",
+ "note": "Draft catalogue (146 entries). 5 POC texts merged; all verification flags false. 20 entries carry productionTarget20.",
+ "entries": [
+  {
+   "id": "radhe-radhe-naam-jaap",
+   "title": {
+    "en": "Radhe Radhe Naam Jaap",
+    "hi": "राधे राधे नाम जाप",
+    "gu": "રાધે રાધે નામ જાપ",
+    "hinglish": null
+   },
+   "deity": "radha",
+   "category": "naam_jaap",
+   "traditionalSource": "Naam sankirtan, living Braj tradition",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "daily",
+   "text": {
+    "original": "राधे राधे",
+    "script": "devanagari",
+    "transliteration": "rādhe rādhe",
+    "meaning": null,
+    "reviewStatus": "cross_checked_against_wikisource_NOT_scholar_verified",
+    "sourceReferences": [
+     "Living naam tradition of Braj; no scriptural verse. Text is a devotional name, not a quoted composition."
+    ],
+    "knownVariations": "Also 'Radhe Radhe Shyam', 'Jai Shri Radhe'. 'राधे' is the vocative of 'राधा'.",
+    "status": {
+     "sourceVerified": false,
+     "textVerified": false,
+     "translationReviewed": false,
+     "pronunciationReviewed": false,
+     "approvedForProduction": false
+    }
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 1,
+   "productionTarget20": {
+    "rank": 3,
+    "approach": "HUMAN_RECORDING (Braj devotee/temple) - highest priority for authenticity",
+    "reason": "No free recording exists. Short, so cheap to commission; synthesis is not acceptable for the central Braj name."
+   }
+  },
+  {
+   "id": "radha-naam-jaap",
+   "title": {
+    "en": "Radha Naam Jaap",
+    "hi": "राधा नाम जाप",
+    "gu": "રાધા નામ જાપ",
+    "hinglish": null
+   },
+   "deity": "radha",
+   "category": "naam_jaap",
+   "traditionalSource": "Naam sankirtan",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 2
+  },
+  {
+   "id": "jai-shri-radhe",
+   "title": {
+    "en": "Jai Shri Radhe",
+    "hi": "जय श्री राधे",
+    "gu": "જય શ્રી રાધે",
+    "hinglish": null
+   },
+   "deity": "radha",
+   "category": "naam_jaap",
+   "traditionalSource": "Naam sankirtan",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 3
+  },
+  {
+   "id": "radhe-krishna-naam-jaap",
+   "title": {
+    "en": "Radhe Krishna Naam Jaap",
+    "hi": "राधे कृष्ण नाम जाप",
+    "gu": "રાધે કૃષ્ણ નામ જાપ",
+    "hinglish": null
+   },
+   "deity": "radha",
+   "category": "naam_jaap",
+   "traditionalSource": "Naam sankirtan",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 4
+  },
+  {
+   "id": "hare-krishna-mahamantra",
+   "title": {
+    "en": "Hare Krishna Mahamantra",
+    "hi": "हरे कृष्ण महामंत्र",
+    "gu": "હરે કૃષ્ણ મહામંત્ર",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "mahamantra",
+   "traditionalSource": "Kali-Santarana Upanishad (traditional attribution)",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": true,
+   "occasion": "daily",
+   "text": {
+    "original": "हरे कृष्ण हरे कृष्ण । कृष्ण कृष्ण हरे हरे । हरे राम हरे राम । राम राम हरे हरे",
+    "script": "devanagari",
+    "transliteration": "hare kṛṣṇa hare kṛṣṇa | kṛṣṇa kṛṣṇa hare hare | hare rāma hare rāma | rāma rāma hare hare",
+    "meaning": null,
+    "reviewStatus": "cross_checked_against_wikisource_NOT_scholar_verified",
+    "sourceReferences": [
+     "Kali-Santarana Upanishad (Krishna Yajurveda), traditional attribution",
+     "https://en.wikipedia.org/wiki/Hare_Krishna_(mantra) (secondary)"
+    ],
+    "knownVariations": "Gaudiya order shown (Hare Krishna first). Some editions of the Upanishad and other traditions give the Hare Rama half first. Both are traditional; do not 'correct' one to the other.",
+    "status": {
+     "sourceVerified": false,
+     "textVerified": false,
+     "translationReviewed": false,
+     "pronunciationReviewed": false,
+     "approvedForProduction": false
+    }
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 5,
+   "productionTarget20": {
+    "rank": 4,
+    "approach": "EXISTING_OPEN (PD kirtan, pending creator confirmation) + HUMAN_RECORDING for a clean single-repetition clip",
+    "reason": "Long kirtan exists; tap clip needs a clean 1-repetition recording."
+   }
+  },
+  {
+   "id": "shri-krishna-sharanam-mama",
+   "title": {
+    "en": "Shri Krishna Sharanam Mama",
+    "hi": "श्री कृष्ण शरणं मम",
+    "gu": "શ્રી કૃષ્ણ શરણં મમ",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "mantra",
+   "traditionalSource": "Ashtakshara mantra tradition (Pushtimarg)",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 6,
+   "productionTarget20": {
+    "rank": 17,
+    "approach": "HUMAN_RECORDING; reviewed synthesis possible for the jaap clip only after engine approval",
+    "reason": "Short naam mantra."
+   }
+  },
+  {
+   "id": "madhurashtakam",
+   "title": {
+    "en": "Madhurashtakam",
+    "hi": "मधुराष्टकम्",
+    "gu": "મધુરાષ્ટકમ્",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "ashtakam",
+   "traditionalSource": "Vallabhacharya",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 7,
+   "productionTarget20": {
+    "rank": 15,
+    "approach": "HUMAN_RECORDING (Braj/Pushtimarg singer)",
+    "reason": "Braj priority; Vallabhacharya text."
+   }
+  },
+  {
+   "id": "krishnashtakam",
+   "title": {
+    "en": "Krishnashtakam",
+    "hi": "कृष्णाष्टकम्",
+    "gu": "કૃષ્ણાષ્ટકમ્",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "ashtakam",
+   "traditionalSource": "Attributed to Adi Shankaracharya",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "janmashtami",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 8
+  },
+  {
+   "id": "radha-kripa-kataksha-stotra",
+   "title": {
+    "en": "Radha Kripa Kataksha Stotra",
+    "hi": "राधा कृपा कटाक्ष स्तोत्र",
+    "gu": "રાધા કૃપા કટાક્ષ સ્તોત્ર",
+    "hinglish": null
+   },
+   "deity": "radha",
+   "category": "stotra",
+   "traditionalSource": "Traditionally from the Urdhvamnaya Tantra",
+   "sourceStatus": "to_verify",
+   "jaapSingleClipNeeded": false,
+   "occasion": "radhashtami",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 9,
+   "productionTarget20": {
+    "rank": 16,
+    "approach": "HUMAN_RECORDING (Braj singer)",
+    "reason": "Long stotra; text variants exist: choose one tradition and record the choice."
+   }
+  },
+  {
+   "id": "krishna-kripa-kataksha-stotra",
+   "title": {
+    "en": "Shri Krishna Kripa Kataksha Stotra",
+    "hi": "श्री कृष्ण कृपा कटाक्ष स्तोत्र",
+    "gu": "શ્રી કૃષ્ણ કૃપા કટાક્ષ સ્તોત્ર",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "stotra",
+   "traditionalSource": "Attributed to Adi Shankaracharya",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "janmashtami",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 10
+  },
+  {
+   "id": "aarti-kunj-bihari-ki",
+   "title": {
+    "en": "Aarti Kunj Bihari Ki",
+    "hi": "आरती कुंज बिहारी की",
+    "gu": "આરતી કુંજ બિહારીની",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "evening",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 11,
+   "productionTarget20": {
+    "rank": 10,
+    "approach": "HUMAN_RECORDING (Braj temple singer) ; Braj priority",
+    "reason": "Core Braj aarti."
+   }
+  },
+  {
+   "id": "banke-bihari-aarti",
+   "title": {
+    "en": "Banke Bihari Aarti",
+    "hi": "बांके बिहारी आरती",
+    "gu": "બાંકે બિહારી આરતી",
+    "hinglish": null
+   },
+   "deity": "banke_bihari",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "evening",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 12
+  },
+  {
+   "id": "yamunashtakam",
+   "title": {
+    "en": "Yamunashtakam",
+    "hi": "यमुनाष्टकम्",
+    "gu": "યમુનાષ્ટકમ્",
+    "hinglish": null
+   },
+   "deity": "yamuna",
+   "category": "ashtakam",
+   "traditionalSource": "Vallabhacharya",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 13
+  },
+  {
+   "id": "yamuna-aarti",
+   "title": {
+    "en": "Yamuna Aarti",
+    "hi": "यमुना आरती",
+    "gu": "યમુના આરતી",
+    "hinglish": null
+   },
+   "deity": "yamuna",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "evening",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 14
+  },
+  {
+   "id": "govardhan-aarti",
+   "title": {
+    "en": "Govardhan Aarti",
+    "hi": "गोवर्धन आरती",
+    "gu": "ગોવર્ધન આરતી",
+    "hinglish": null
+   },
+   "deity": "govardhan",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti (Giriraj Dharan)",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "govardhan_puja",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 15
+  },
+  {
+   "id": "achyutam-keshavam",
+   "title": {
+    "en": "Achyutam Keshavam",
+    "hi": "अच्युतम् केशवम्",
+    "gu": "અચ્યુતમ્ કેશવમ્",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "bhajan",
+   "traditionalSource": "Traditional bhajan (not the same as Achyutashtakam)",
+   "sourceStatus": "to_verify",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 16
+  },
+  {
+   "id": "govind-damodar-madhaveti",
+   "title": {
+    "en": "Govind Damodar Madhaveti",
+    "hi": "गोविन्द दामोदर माधवेति",
+    "gu": "ગોવિંદ દામોદર માધવેતિ",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "stotra",
+   "traditionalSource": "Govinda Damodara Stotram, attributed to Bilvamangala Thakura",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 17
+  },
+  {
+   "id": "damodarashtakam",
+   "title": {
+    "en": "Damodarashtakam",
+    "hi": "दामोदराष्टकम्",
+    "gu": "દામોદરાષ્ટકમ્",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "ashtakam",
+   "traditionalSource": "Padma Purana (Kartika Mahatmya)",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "kartik",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 18
+  },
+  {
+   "id": "radhashtakam",
+   "title": {
+    "en": "Radhashtakam",
+    "hi": "राधाष्टकम्",
+    "gu": "રાધાષ્ટકમ્",
+    "hinglish": null
+   },
+   "deity": "radha",
+   "category": "ashtakam",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "to_verify",
+   "jaapSingleClipNeeded": false,
+   "occasion": "radhashtami",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 19
+  },
+  {
+   "id": "govardhanashtakam",
+   "title": {
+    "en": "Govardhanashtakam",
+    "hi": "गोवर्धनाष्टकम्",
+    "gu": "ગોવર્ધનાષ્ટકમ્",
+    "hinglish": null
+   },
+   "deity": "govardhan",
+   "category": "ashtakam",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "to_verify",
+   "jaapSingleClipNeeded": false,
+   "occasion": "govardhan_puja",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 20
+  },
+  {
+   "id": "shri-radha-chalisa",
+   "title": {
+    "en": "Shri Radha Chalisa",
+    "hi": "श्री राधा चालीसा",
+    "gu": "શ્રી રાધા ચાલીસા",
+    "hinglish": null
+   },
+   "deity": "radha",
+   "category": "chalisa",
+   "traditionalSource": "Traditional chalisa",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "radhashtami",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 21
+  },
+  {
+   "id": "shri-krishna-chalisa",
+   "title": {
+    "en": "Shri Krishna Chalisa",
+    "hi": "श्री कृष्ण चालीसा",
+    "gu": "શ્રી કૃષ્ણ ચાલીસા",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "chalisa",
+   "traditionalSource": "Traditional chalisa",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "janmashtami",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 22
+  },
+  {
+   "id": "gopi-geet",
+   "title": {
+    "en": "Gopi Geet",
+    "hi": "गोपी गीत",
+    "gu": "ગોપી ગીત",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "shlokas",
+   "traditionalSource": "Bhagavata Purana 10.31",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 23
+  },
+  {
+   "id": "venu-geet",
+   "title": {
+    "en": "Venu Geet",
+    "hi": "वेणु गीत",
+    "gu": "વેણુ ગીત",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "shlokas",
+   "traditionalSource": "Bhagavata Purana 10.21",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 24
+  },
+  {
+   "id": "gita-dhyanam",
+   "title": {
+    "en": "Gita Dhyanam",
+    "hi": "गीता ध्यानम्",
+    "gu": "ગીતા ધ્યાનમ્",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "shlokas",
+   "traditionalSource": "Traditional invocation preceding the Bhagavad Gita",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 25
+  },
+  {
+   "id": "mere-to-giridhar-gopal",
+   "title": {
+    "en": "Mere To Giridhar Gopal",
+    "hi": "मेरे तो गिरधर गोपाल",
+    "gu": "મેરે તો ગિરધર ગોપાલ",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "bhajan",
+   "traditionalSource": "Attributed to Mirabai (text; any tune has its own rights)",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 26
+  },
+  {
+   "id": "bhaja-govindam",
+   "title": {
+    "en": "Bhaja Govindam",
+    "hi": "भज गोविन्दम्",
+    "gu": "ભજ ગોવિંદમ્",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "stotra",
+   "traditionalSource": "Attributed to Adi Shankaracharya",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 27
+  },
+  {
+   "id": "jaya-radha-madhava",
+   "title": {
+    "en": "Jaya Radha Madhava",
+    "hi": "जय राधा माधव",
+    "gu": "જય રાધા માધવ",
+    "hinglish": null
+   },
+   "deity": "radha",
+   "category": "dhun",
+   "traditionalSource": "Traditional kirtan",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 28
+  },
+  {
+   "id": "shri-nathji-aarti",
+   "title": {
+    "en": "Shri Nathji Aarti",
+    "hi": "श्रीनाथजी आरती",
+    "gu": "શ્રીનાથજી આરતી",
+    "hinglish": null
+   },
+   "deity": "shrinathji",
+   "category": "aarti",
+   "traditionalSource": "Pushtimarg tradition",
+   "sourceStatus": "to_verify",
+   "jaapSingleClipNeeded": false,
+   "occasion": "morning",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 29
+  },
+  {
+   "id": "jagannath-ashtakam",
+   "title": {
+    "en": "Jagannath Ashtakam",
+    "hi": "जगन्नाथाष्टकम्",
+    "gu": "જગન્નાથાષ્ટકમ્",
+    "hinglish": null
+   },
+   "deity": "jagannath",
+   "category": "ashtakam",
+   "traditionalSource": "Attributed to Adi Shankaracharya",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "rath_yatra",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 30
+  },
+  {
+   "id": "khatu-shyam-aarti",
+   "title": {
+    "en": "Khatu Shyam Aarti (Om Jai Shyam Hare)",
+    "hi": "खाटू श्याम आरती",
+    "gu": "ખાટુ શ્યામ આરતી",
+    "hinglish": null
+   },
+   "deity": "khatu_shyam",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "evening",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 31
+  },
+  {
+   "id": "shyam-baba-naam-jaap",
+   "title": {
+    "en": "Shyam Baba Naam Jaap",
+    "hi": "श्याम बाबा नाम जाप",
+    "gu": "શ્યામ બાબા નામ જાપ",
+    "hinglish": null
+   },
+   "deity": "khatu_shyam",
+   "category": "naam_jaap",
+   "traditionalSource": "Naam tradition",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 32
+  },
+  {
+   "id": "tulsi-aarti",
+   "title": {
+    "en": "Tulsi Aarti",
+    "hi": "तुलसी आरती",
+    "gu": "તુલસી આરતી",
+    "hinglish": null
+   },
+   "deity": "tulsi",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "evening",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 33
+  },
+  {
+   "id": "tulsi-pranam-mantra",
+   "title": {
+    "en": "Tulsi Pranam Mantra",
+    "hi": "तुलसी प्रणाम मंत्र",
+    "gu": "તુલસી પ્રણામ મંત્ર",
+    "hinglish": null
+   },
+   "deity": "tulsi",
+   "category": "mantra",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "to_verify",
+   "jaapSingleClipNeeded": false,
+   "occasion": "morning",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 34
+  },
+  {
+   "id": "krishna-govind-hare-murari",
+   "title": {
+    "en": "Hey Govind Hey Gopal / Govind Hare Murari",
+    "hi": "हे गोविन्द हे गोपाल",
+    "gu": "હે ગોવિંદ હે ગોપાલ",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "dhun",
+   "traditionalSource": "Traditional dhun",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 35
+  },
+  {
+   "id": "hari-naam-sankirtan",
+   "title": {
+    "en": "Hari Bol Naam Sankirtan",
+    "hi": "हरि बोल नाम संकीर्तन",
+    "gu": "હરિ બોલ નામ સંકીર્તન",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "dhun",
+   "traditionalSource": "Naam sankirtan",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 36
+  },
+  {
+   "id": "gayatri-mantra",
+   "title": {
+    "en": "Gayatri Mantra",
+    "hi": "गायत्री मंत्र",
+    "gu": "ગાયત્રી મંત્ર",
+    "hinglish": null
+   },
+   "deity": "gayatri",
+   "category": "mantra",
+   "traditionalSource": "Rigveda 3.62.10",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": true,
+   "occasion": "sandhya",
+   "text": {
+    "original": "ॐ भूर्भुवः स्वः । तत्सवितुर्वरेण्यं । भर्गो देवस्य धीमहि । धियो यो नः प्रचोदयात्",
+    "script": "devanagari",
+    "transliteration": "oṃ bhūr bhuvaḥ svaḥ | tat savitur vareṇyaṃ | bhargo devasya dhīmahi | dhiyo yo naḥ pracodayāt ||",
+    "meaning": null,
+    "reviewStatus": "cross_checked_against_wikisource_NOT_scholar_verified",
+    "sourceReferences": [
+     "Rigveda 3.62.10 (the opening 'om bhur bhuvah svah' is the traditional vyahriti prefix, not part of the Rigveda verse)",
+     "https://sa.wikisource.org/wiki/गायत्री_मन्त्र_घनपाठ",
+     "https://sa.wikisource.org/wiki/सामवेदः/कौथुमीया/संहिता/ग्रामगेयः/प्रपाठकः_०१/गायत्रम्"
+    ],
+    "knownVariations": "Some recitations omit the vyahritis or add 'om' before and after; Samaveda text has chant-notation marks. Vedic recitation uses svara (udatta/anudatta/svarita) which this POC does NOT render.",
+    "status": {
+     "sourceVerified": false,
+     "textVerified": false,
+     "translationReviewed": false,
+     "pronunciationReviewed": false,
+     "approvedForProduction": false
+    }
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 37,
+   "productionTarget20": {
+    "rank": 1,
+    "approach": "HUMAN_RECORDING (Vedic reciter) + existing CC0 recordings as stopgap candidates",
+    "reason": "Vedic mantra: svara matters; CC0 recording by Rameshvar exists (needs reviewer). Jaap clip from human recording."
+   }
+  },
+  {
+   "id": "mahamrityunjaya-mantra",
+   "title": {
+    "en": "Mahamrityunjaya Mantra",
+    "hi": "महामृत्युंजय मंत्र",
+    "gu": "મહામૃત્યુંજય મંત્ર",
+    "hinglish": null
+   },
+   "deity": "shiva",
+   "category": "mantra",
+   "traditionalSource": "Rigveda 7.59.12",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": true,
+   "occasion": "daily",
+   "text": {
+    "original": "ॐ त्र्यम्बकं यजामहे । सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान् । मृत्योर्मुक्षीय मामृतात्",
+    "script": "devanagari",
+    "transliteration": "oṃ tryambakaṃ yajāmahe | sugandhiṃ puṣṭivardhanam | urvārukam iva bandhanān | mṛtyor mukṣīya māmṛtāt ||",
+    "meaning": null,
+    "reviewStatus": "cross_checked_against_wikisource_NOT_scholar_verified",
+    "sourceReferences": [
+     "Rigveda 7.59.12 (also Yajurveda; Taittiriya Samhita 1.8.6.2)",
+     "https://sa.wikisource.org/wiki/महामृत्युंजय_घनपाठ",
+     "https://sa.wikisource.org/wiki/महामृत्युञ्जयमन्त्र:"
+    ],
+    "knownVariations": "Samhita sandhi is 'बन्धनान्मृत्योर्मुक्षीय मामृतात्' (read as written here); some editions print 'माऽमृतात्'. Phrase breaks here are for breath only. Many printed versions prefix 'ॐ'.",
+    "status": {
+     "sourceVerified": false,
+     "textVerified": false,
+     "translationReviewed": false,
+     "pronunciationReviewed": false,
+     "approvedForProduction": false
+    }
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 38,
+   "productionTarget20": {
+    "rank": 2,
+    "approach": "HUMAN_RECORDING (Vedic reciter)",
+    "reason": "Vedic; only FAL (copyleft) recording found; no clean one."
+   }
+  },
+  {
+   "id": "om-chanting",
+   "title": {
+    "en": "Om Chanting",
+    "hi": "ॐ उच्चारण",
+    "gu": "ૐ ઉચ્ચારણ",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "meditation",
+   "traditionalSource": "Pranava, Mandukya Upanishad",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": true,
+   "occasion": "meditation",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 39,
+   "productionTarget20": {
+    "rank": 8,
+    "approach": "EXISTING_OPEN (Om.ogg CC0, 1.3 s) for tap clip + HUMAN_RECORDING for long meditation",
+    "reason": "Single Om clip is clean today."
+   }
+  },
+  {
+   "id": "asato-ma-sadgamaya",
+   "title": {
+    "en": "Asato Ma Sadgamaya",
+    "hi": "असतो मा सद्गमय",
+    "gu": "અસતો મા સદ્ગમય",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "shanti_path",
+   "traditionalSource": "Brihadaranyaka Upanishad 1.3.28",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 40,
+   "productionTarget20": {
+    "rank": 18,
+    "approach": "HUMAN_RECORDING or reviewed synthesis (voice-only)",
+    "reason": "Short Upanishadic verse."
+   }
+  },
+  {
+   "id": "sarve-bhavantu-sukhinah",
+   "title": {
+    "en": "Sarve Bhavantu Sukhinah",
+    "hi": "सर्वे भवन्तु सुखिनः",
+    "gu": "સર્વે ભવન્તુ સુખિનઃ",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "shanti_path",
+   "traditionalSource": "Traditional shanti verse (exact source to be verified)",
+   "sourceStatus": "to_verify",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 41,
+   "productionTarget20": {
+    "rank": 19,
+    "approach": "HUMAN_RECORDING or reviewed synthesis (voice-only)",
+    "reason": "Short verse; confirm exact source text first."
+   }
+  },
+  {
+   "id": "guru-brahma-guru-vishnu",
+   "title": {
+    "en": "Guru Brahma Guru Vishnu (Guru Stotram)",
+    "hi": "गुरुर्ब्रह्मा गुरुर्विष्णुः",
+    "gu": "ગુરુર્બ્રહ્મા ગુરુર્વિષ્ણુ",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "stotra",
+   "traditionalSource": "Guru Gita (Skanda Purana)",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "guru_purnima",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 42,
+   "productionTarget20": {
+    "rank": 12,
+    "approach": "EXISTING candidate (Swami Atmananda, on hold) or HUMAN_RECORDING",
+    "reason": "Contact uploader/organisation for authority."
+   }
+  },
+  {
+   "id": "karagre-vasate-lakshmi",
+   "title": {
+    "en": "Karagre Vasate Lakshmi",
+    "hi": "कराग्रे वसते लक्ष्मीः",
+    "gu": "કરાગ્રે વસતે લક્ષ્મી",
+    "hinglish": null
+   },
+   "deity": "lakshmi",
+   "category": "daily_prayer",
+   "traditionalSource": "Traditional morning verse",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "morning",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 43
+  },
+  {
+   "id": "samudra-vasane-devi",
+   "title": {
+    "en": "Samudra Vasane Devi (Bhumi Vandana)",
+    "hi": "समुद्रवसने देवि",
+    "gu": "સમુદ્રવસને દેવિ",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "daily_prayer",
+   "traditionalSource": "Traditional prayer to Mother Earth",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "morning",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 44
+  },
+  {
+   "id": "deep-jyoti-mantra",
+   "title": {
+    "en": "Deep Jyoti Mantra (Shubham Karoti)",
+    "hi": "दीप ज्योति मंत्र",
+    "gu": "દીપ જ્યોતિ મંત્ર",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "daily_prayer",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "evening",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 45
+  },
+  {
+   "id": "bhojan-mantra",
+   "title": {
+    "en": "Bhojan Mantra (Brahmarpanam)",
+    "hi": "भोजन मंत्र",
+    "gu": "ભોજન મંત્ર",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "daily_prayer",
+   "traditionalSource": "Bhagavad Gita 4.24 and traditional",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "meals",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 46
+  },
+  {
+   "id": "kshama-prarthana",
+   "title": {
+    "en": "Kshama Prarthana",
+    "hi": "क्षमा प्रार्थना",
+    "gu": "ક્ષમા પ્રાર્થના",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "daily_prayer",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "after_puja",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 47
+  },
+  {
+   "id": "shanti-path",
+   "title": {
+    "en": "Shanti Path",
+    "hi": "शांति पाठ",
+    "gu": "શાંતિ પાઠ",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "shanti_path",
+   "traditionalSource": "Vedic shanti mantras (Dyauh Shantih)",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 48,
+   "productionTarget20": {
+    "rank": 20,
+    "approach": "HUMAN_RECORDING (Vedic reciter)",
+    "reason": "Vedic shanti mantras; svara."
+   }
+  },
+  {
+   "id": "purnamadah-purnamidam",
+   "title": {
+    "en": "Purnamadah Purnamidam",
+    "hi": "पूर्णमदः पूर्णमिदम्",
+    "gu": "પૂર્ણમદઃ પૂર્ણમિદમ્",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "shanti_path",
+   "traditionalSource": "Isha Upanishad invocation / Brihadaranyaka 5.1.1",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 49
+  },
+  {
+   "id": "morning-prayers",
+   "title": {
+    "en": "Morning Prayers (Prabhat Prarthana)",
+    "hi": "प्रातः प्रार्थना",
+    "gu": "પ્રાતઃ પ્રાર્થના",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "daily_prayer",
+   "traditionalSource": "Compiled traditional verses (compilation to be reviewed)",
+   "sourceStatus": "to_verify",
+   "jaapSingleClipNeeded": false,
+   "occasion": "morning",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 50
+  },
+  {
+   "id": "evening-prayers",
+   "title": {
+    "en": "Evening Prayers (Sandhya Prarthana)",
+    "hi": "सायं प्रार्थना",
+    "gu": "સાયં પ્રાર્થના",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "daily_prayer",
+   "traditionalSource": "Compiled traditional verses (compilation to be reviewed)",
+   "sourceStatus": "to_verify",
+   "jaapSingleClipNeeded": false,
+   "occasion": "evening",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 51
+  },
+  {
+   "id": "prabhati-slokas-kara-darshanam",
+   "title": {
+    "en": "Kara Darshan and Prabhati Shlokas",
+    "hi": "कर दर्शन प्रभाती श्लोक",
+    "gu": "કર દર્શન પ્રભાતી શ્લોક",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "shlokas",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "morning",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 52
+  },
+  {
+   "id": "shanta-akaram-bhujagashayanam",
+   "title": {
+    "en": "Shantakaram Bhujagashayanam",
+    "hi": "शान्ताकारं भुजगशयनं",
+    "gu": "શાન્તાકારં ભુજગશયનં",
+    "hinglish": null
+   },
+   "deity": "vishnu",
+   "category": "shlokas",
+   "traditionalSource": "Traditional Vishnu dhyana shloka",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 53
+  },
+  {
+   "id": "sarasvati-namastubhyam",
+   "title": {
+    "en": "Saraswati Namastubhyam (Vidyarambha)",
+    "hi": "सरस्वति नमस्तुभ्यं",
+    "gu": "સરસ્વતિ નમસ્તુભ્યં",
+    "hinglish": null
+   },
+   "deity": "saraswati",
+   "category": "shlokas",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "study",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 54
+  },
+  {
+   "id": "tvameva-mata",
+   "title": {
+    "en": "Tvameva Mata Cha Pita Tvameva",
+    "hi": "त्वमेव माता च पिता त्वमेव",
+    "gu": "ત્વમેવ માતા ચ પિતા ત્વમેવ",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "shlokas",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 55
+  },
+  {
+   "id": "vasudevasutam-devam",
+   "title": {
+    "en": "Vasudeva Sutam Devam",
+    "hi": "वसुदेवसुतं देवं",
+    "gu": "વસુદેવસુતં દેવં",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "shlokas",
+   "traditionalSource": "Traditional (Krishnashtakam opening)",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 56
+  },
+  {
+   "id": "brahma-murari-surarchita-lingam",
+   "title": {
+    "en": "Brahma Murari Surarchita Lingam",
+    "hi": "ब्रह्ममुरारि सुरार्चित लिङ्गम्",
+    "gu": "બ્રહ્મમુરારિ સુરાર્ચિત લિંગમ્",
+    "hinglish": null
+   },
+   "deity": "shiva",
+   "category": "stotra",
+   "traditionalSource": "Lingashtakam opening line",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "monday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 57
+  },
+  {
+   "id": "surya-namaskar-mantras",
+   "title": {
+    "en": "Surya Namaskar Mantras",
+    "hi": "सूर्य नमस्कार मंत्र",
+    "gu": "સૂર્ય નમસ્કાર મંત્ર",
+    "hinglish": null
+   },
+   "deity": "surya",
+   "category": "vedic_chant",
+   "traditionalSource": "Traditional 12 names",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "morning",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 58
+  },
+  {
+   "id": "shri-ganesh-vandana",
+   "title": {
+    "en": "Shri Ganesh Vandana (Gajananam Bhootaganadi)",
+    "hi": "गजाननं भूतगणादिसेवितं",
+    "gu": "ગજાનનં ભૂતગણાદિસેવિતં",
+    "hinglish": null
+   },
+   "deity": "ganesha",
+   "category": "shlokas",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 59
+  },
+  {
+   "id": "purusha-suktam",
+   "title": {
+    "en": "Purusha Suktam",
+    "hi": "पुरुष सूक्त",
+    "gu": "પુરુષ સૂક્ત",
+    "hinglish": null
+   },
+   "deity": "vishnu",
+   "category": "vedic_chant",
+   "traditionalSource": "Rigveda 10.90",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "vedic",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 60
+  },
+  {
+   "id": "rudram-namakam",
+   "title": {
+    "en": "Shri Rudram (Namakam)",
+    "hi": "श्री रुद्रम् नमकम्",
+    "gu": "શ્રી રુદ્રમ્ નમકમ્",
+    "hinglish": null
+   },
+   "deity": "shiva",
+   "category": "vedic_chant",
+   "traditionalSource": "Krishna Yajurveda (Taittiriya Samhita 4.5)",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "vedic",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 61
+  },
+  {
+   "id": "narayana-suktam",
+   "title": {
+    "en": "Narayana Suktam",
+    "hi": "नारायण सूक्त",
+    "gu": "નારાયણ સૂક્ત",
+    "hinglish": null
+   },
+   "deity": "vishnu",
+   "category": "vedic_chant",
+   "traditionalSource": "Taittiriya Aranyaka",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "vedic",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 62
+  },
+  {
+   "id": "medha-suktam",
+   "title": {
+    "en": "Medha Suktam",
+    "hi": "मेधा सूक्त",
+    "gu": "મેધા સૂક્ત",
+    "hinglish": null
+   },
+   "deity": "saraswati",
+   "category": "vedic_chant",
+   "traditionalSource": "Mahanarayana Upanishad",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "study",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 63
+  },
+  {
+   "id": "shri-suktam",
+   "title": {
+    "en": "Shri Suktam",
+    "hi": "श्री सूक्त",
+    "gu": "શ્રી સૂક્ત",
+    "hinglish": null
+   },
+   "deity": "lakshmi",
+   "category": "vedic_chant",
+   "traditionalSource": "Rigveda Khila",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "friday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 64
+  },
+  {
+   "id": "devi-suktam",
+   "title": {
+    "en": "Devi Suktam",
+    "hi": "देवी सूक्त",
+    "gu": "દેવી સૂક્ત",
+    "hinglish": null
+   },
+   "deity": "durga",
+   "category": "vedic_chant",
+   "traditionalSource": "Rigveda 10.125",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "navratri",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 65
+  },
+  {
+   "id": "om-namah-shivaya",
+   "title": {
+    "en": "Om Namah Shivaya",
+    "hi": "ॐ नमः शिवाय",
+    "gu": "ૐ નમઃ શિવાય",
+    "hinglish": null
+   },
+   "deity": "shiva",
+   "category": "naam_jaap",
+   "traditionalSource": "Panchakshara, Krishna Yajurveda (Rudram)",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": true,
+   "occasion": "monday",
+   "text": {
+    "original": "ॐ नमः शिवाय",
+    "script": "devanagari",
+    "transliteration": "oṃ namaḥ śivāya",
+    "meaning": null,
+    "reviewStatus": "cross_checked_against_wikisource_NOT_scholar_verified",
+    "sourceReferences": [
+     "Krishna Yajurveda, Taittiriya Samhita 4.5.8.1 (Shri Rudram, Namakam) for 'namah shivaya'; 'Om' prefix per Shaiva tradition",
+     "https://en.wikipedia.org/wiki/Om_Namah_Shivaya (secondary)"
+    ],
+    "knownVariations": "Written 'Om Namah Shivaya' / 'Aum Namah Shivay'; Hindi speakers drop the final 'a' of 'Shivaya'.",
+    "status": {
+     "sourceVerified": false,
+     "textVerified": false,
+     "translationReviewed": false,
+     "pronunciationReviewed": false,
+     "approvedForProduction": false
+    }
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 66,
+   "productionTarget20": {
+    "rank": 5,
+    "approach": "HUMAN_RECORDING (jaap clip) ; BY-SA recording only after legal review",
+    "reason": "Short mantra; easy to record well."
+   }
+  },
+  {
+   "id": "shiv-tandav-stotram",
+   "title": {
+    "en": "Shiv Tandav Stotram",
+    "hi": "शिव तांडव स्तोत्रम्",
+    "gu": "શિવ તાંડવ સ્તોત્રમ્",
+    "hinglish": null
+   },
+   "deity": "shiva",
+   "category": "stotra",
+   "traditionalSource": "Traditionally attributed to Ravana",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "mahashivratri",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 67,
+   "productionTarget20": {
+    "rank": 14,
+    "approach": "HUMAN_RECORDING (skilled reciter; fast metre) ; TTS not acceptable",
+    "reason": "Complex metre."
+   }
+  },
+  {
+   "id": "shiv-panchakshara-stotram",
+   "title": {
+    "en": "Shiv Panchakshara Stotram",
+    "hi": "शिव पञ्चाक्षर स्तोत्रम्",
+    "gu": "શિવ પંચાક્ષર સ્તોત્રમ્",
+    "hinglish": null
+   },
+   "deity": "shiva",
+   "category": "stotra",
+   "traditionalSource": "Attributed to Adi Shankaracharya",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "monday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 68
+  },
+  {
+   "id": "rudrashtakam",
+   "title": {
+    "en": "Rudrashtakam",
+    "hi": "रुद्राष्टकम्",
+    "gu": "રુદ્રાષ્ટકમ્",
+    "hinglish": null
+   },
+   "deity": "shiva",
+   "category": "ashtakam",
+   "traditionalSource": "Tulsidas, Ramcharitmanas Uttarakanda",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "monday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 69
+  },
+  {
+   "id": "lingashtakam",
+   "title": {
+    "en": "Lingashtakam",
+    "hi": "लिंगाष्टकम्",
+    "gu": "લિંગાષ્ટકમ્",
+    "hinglish": null
+   },
+   "deity": "shiva",
+   "category": "ashtakam",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "monday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 70
+  },
+  {
+   "id": "bilvashtakam",
+   "title": {
+    "en": "Bilvashtakam",
+    "hi": "बिल्वाष्टकम्",
+    "gu": "બિલ્વાષ્ટકમ્",
+    "hinglish": null
+   },
+   "deity": "shiva",
+   "category": "ashtakam",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "monday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 71
+  },
+  {
+   "id": "shiv-chalisa",
+   "title": {
+    "en": "Shiv Chalisa",
+    "hi": "शिव चालीसा",
+    "gu": "શિવ ચાલીસા",
+    "hinglish": null
+   },
+   "deity": "shiva",
+   "category": "chalisa",
+   "traditionalSource": "Traditional chalisa",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "monday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 72
+  },
+  {
+   "id": "om-jai-shiv-omkara",
+   "title": {
+    "en": "Om Jai Shiv Omkara",
+    "hi": "ॐ जय शिव ओंकारा",
+    "gu": "ૐ જય શિવ ઓમકારા",
+    "hinglish": null
+   },
+   "deity": "shiva",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti (authorship to be verified)",
+   "sourceStatus": "to_verify",
+   "jaapSingleClipNeeded": false,
+   "occasion": "evening",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 73
+  },
+  {
+   "id": "shiv-mahimna-stotram",
+   "title": {
+    "en": "Shiva Mahimna Stotram",
+    "hi": "शिव महिम्न स्तोत्रम्",
+    "gu": "શિવ મહિમ્ન સ્તોત્રમ્",
+    "hinglish": null
+   },
+   "deity": "shiva",
+   "category": "stotra",
+   "traditionalSource": "Attributed to Pushpadanta",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "monday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 74
+  },
+  {
+   "id": "dwadash-jyotirlinga-stotram",
+   "title": {
+    "en": "Dwadasha Jyotirlinga Stotram",
+    "hi": "द्वादश ज्योतिर्लिंग स्तोत्रम्",
+    "gu": "દ્વાદશ જ્યોતિર્લિંગ સ્તોત્રમ્",
+    "hinglish": null
+   },
+   "deity": "shiva",
+   "category": "stotra",
+   "traditionalSource": "Attributed to Adi Shankaracharya",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "monday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 75
+  },
+  {
+   "id": "shiv-gayatri",
+   "title": {
+    "en": "Shiva Gayatri Mantra",
+    "hi": "शिव गायत्री मंत्र",
+    "gu": "શિવ ગાયત્રી મંત્ર",
+    "hinglish": null
+   },
+   "deity": "shiva",
+   "category": "mantra",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "monday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 76
+  },
+  {
+   "id": "parvati-chalisa",
+   "title": {
+    "en": "Parvati Chalisa",
+    "hi": "पार्वती चालीसा",
+    "gu": "પાર્વતી ચાલીસા",
+    "hinglish": null
+   },
+   "deity": "parvati",
+   "category": "chalisa",
+   "traditionalSource": "Traditional chalisa",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "monday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 77
+  },
+  {
+   "id": "gauri-stuti",
+   "title": {
+    "en": "Gauri Stuti (Jai Jai Giribar Raj Kishori)",
+    "hi": "जय जय गिरिबरराज किशोरी",
+    "gu": "જય જય ગિરિવરરાજ કિશોરી",
+    "hinglish": null
+   },
+   "deity": "parvati",
+   "category": "stotra",
+   "traditionalSource": "Tulsidas, Ramcharitmanas Balakanda",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 78
+  },
+  {
+   "id": "shri-ram-jai-ram-jai-jai-ram",
+   "title": {
+    "en": "Shri Ram Jai Ram Jai Jai Ram",
+    "hi": "श्री राम जय राम जय जय राम",
+    "gu": "શ્રી રામ જય રામ જય જય રામ",
+    "hinglish": null
+   },
+   "deity": "ram",
+   "category": "naam_jaap",
+   "traditionalSource": "Traditional Ram taraka mantra",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 79,
+   "productionTarget20": {
+    "rank": 6,
+    "approach": "HUMAN_RECORDING",
+    "reason": "Naam jaap; catalogue id: shri-ram-jai-ram-jai-jai-ram / sita-ram-naam-jaap."
+   }
+  },
+  {
+   "id": "sita-ram-naam-jaap",
+   "title": {
+    "en": "Sita Ram Naam Jaap",
+    "hi": "सीताराम नाम जाप",
+    "gu": "સીતારામ નામ જાપ",
+    "hinglish": null
+   },
+   "deity": "sita",
+   "category": "naam_jaap",
+   "traditionalSource": "Naam tradition",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 80
+  },
+  {
+   "id": "ram-raksha-stotra",
+   "title": {
+    "en": "Shri Ram Raksha Stotra",
+    "hi": "श्री राम रक्षा स्तोत्र",
+    "gu": "શ્રી રામ રક્ષા સ્તોત્ર",
+    "hinglish": null
+   },
+   "deity": "ram",
+   "category": "stotra",
+   "traditionalSource": "Budha Kaushika Rishi (traditional)",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "ram_navami",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 81
+  },
+  {
+   "id": "shri-ramchandra-kripalu",
+   "title": {
+    "en": "Shri Ram Chandra Kripalu Bhajman",
+    "hi": "श्री रामचन्द्र कृपालु भजमन",
+    "gu": "શ્રી રામચંદ્ર કૃપાલુ ભજમન",
+    "hinglish": null
+   },
+   "deity": "ram",
+   "category": "bhajan",
+   "traditionalSource": "Tulsidas, Vinay Patrika",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 82
+  },
+  {
+   "id": "raghupati-raghav-raja-ram",
+   "title": {
+    "en": "Raghupati Raghav Raja Ram",
+    "hi": "रघुपति राघव राजा राम",
+    "gu": "રઘુપતિ રાઘવ રાજા રામ",
+    "hinglish": null
+   },
+   "deity": "ram",
+   "category": "bhajan",
+   "traditionalSource": "Traditional (Lakshmanacharya attribution to be verified)",
+   "sourceStatus": "to_verify",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 83
+  },
+  {
+   "id": "hanuman-chalisa",
+   "title": {
+    "en": "Hanuman Chalisa",
+    "hi": "हनुमान चालीसा",
+    "gu": "હનુમાન ચાલીસા",
+    "hinglish": null
+   },
+   "deity": "hanuman",
+   "category": "chalisa",
+   "traditionalSource": "Tulsidas",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "tuesday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 84,
+   "productionTarget20": {
+    "rank": 7,
+    "approach": "HUMAN_RECORDING (singer/reciter, ~8 min) ; TTS not recommended",
+    "reason": "Long, rhythmic, devotional; no free recording found."
+   }
+  },
+  {
+   "id": "bajrang-baan",
+   "title": {
+    "en": "Bajrang Baan",
+    "hi": "बजरंग बाण",
+    "gu": "બજરંગ બાણ",
+    "hinglish": null
+   },
+   "deity": "hanuman",
+   "category": "stotra",
+   "traditionalSource": "Traditionally ascribed to Tulsidas (disputed)",
+   "sourceStatus": "disputed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "tuesday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 85
+  },
+  {
+   "id": "hanuman-ashtak",
+   "title": {
+    "en": "Sankat Mochan Hanuman Ashtak",
+    "hi": "संकट मोचन हनुमान अष्टक",
+    "gu": "સંકટ મોચન હનુમાન અષ્ટક",
+    "hinglish": null
+   },
+   "deity": "hanuman",
+   "category": "ashtakam",
+   "traditionalSource": "Ascribed to Tulsidas",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "tuesday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 86
+  },
+  {
+   "id": "hanuman-aarti",
+   "title": {
+    "en": "Hanuman Aarti (Aarti Kije Hanuman Lala Ki)",
+    "hi": "हनुमान आरती",
+    "gu": "હનુમાન આરતી",
+    "hinglish": null
+   },
+   "deity": "hanuman",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "tuesday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 87
+  },
+  {
+   "id": "jai-hanuman-naam-jaap",
+   "title": {
+    "en": "Jai Shri Hanuman Naam Jaap",
+    "hi": "जय श्री हनुमान नाम जाप",
+    "gu": "જય શ્રી હનુમાન નામ જાપ",
+    "hinglish": null
+   },
+   "deity": "hanuman",
+   "category": "naam_jaap",
+   "traditionalSource": "Naam tradition",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "tuesday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 88
+  },
+  {
+   "id": "hanuman-gayatri",
+   "title": {
+    "en": "Hanuman Gayatri Mantra",
+    "hi": "हनुमान गायत्री मंत्र",
+    "gu": "હનુમાન ગાયત્રી મંત્ર",
+    "hinglish": null
+   },
+   "deity": "hanuman",
+   "category": "mantra",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "tuesday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 89
+  },
+  {
+   "id": "sundarkand-path",
+   "title": {
+    "en": "Sundarkand (selected)",
+    "hi": "सुंदरकांड",
+    "gu": "સુંદરકાંડ",
+    "hinglish": null
+   },
+   "deity": "hanuman",
+   "category": "shlokas",
+   "traditionalSource": "Tulsidas, Ramcharitmanas (full) or Valmiki Ramayana",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "tuesday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 90
+  },
+  {
+   "id": "ram-aarti-aarti-shri-ramayan-ji",
+   "title": {
+    "en": "Aarti Shri Ramayan Ji Ki",
+    "hi": "आरती श्री रामायण जी की",
+    "gu": "આરતી શ્રી રામાયણજીની",
+    "hinglish": null
+   },
+   "deity": "ram",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 91
+  },
+  {
+   "id": "sita-chalisa",
+   "title": {
+    "en": "Sita Chalisa",
+    "hi": "सीता चालीसा",
+    "gu": "સીતા ચાલીસા",
+    "hinglish": null
+   },
+   "deity": "sita",
+   "category": "chalisa",
+   "traditionalSource": "Traditional chalisa",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "sita_navami",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 92
+  },
+  {
+   "id": "ram-gayatri",
+   "title": {
+    "en": "Ram Gayatri Mantra",
+    "hi": "राम गायत्री मंत्र",
+    "gu": "રામ ગાયત્રી મંત્ર",
+    "hinglish": null
+   },
+   "deity": "ram",
+   "category": "mantra",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 93
+  },
+  {
+   "id": "aditya-hridayam",
+   "title": {
+    "en": "Aditya Hridayam",
+    "hi": "आदित्य हृदयम्",
+    "gu": "આદિત્ય હૃદયમ્",
+    "hinglish": null
+   },
+   "deity": "surya",
+   "category": "stotra",
+   "traditionalSource": "Valmiki Ramayana, Yuddha Kanda (Sarga 107)",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "sunday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 94
+  },
+  {
+   "id": "om-namo-bhagavate-vasudevaya",
+   "title": {
+    "en": "Om Namo Bhagavate Vasudevaya",
+    "hi": "ॐ नमो भगवते वासुदेवाय",
+    "gu": "ૐ નમો ભગવતે વાસુદેવાય",
+    "hinglish": null
+   },
+   "deity": "vishnu",
+   "category": "mantra",
+   "traditionalSource": "Dvadashakshara mantra, Bhagavata Purana",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": true,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 95
+  },
+  {
+   "id": "om-namo-narayanaya",
+   "title": {
+    "en": "Om Namo Narayanaya",
+    "hi": "ॐ नमो नारायणाय",
+    "gu": "ૐ નમો નારાયણાય",
+    "hinglish": null
+   },
+   "deity": "vishnu",
+   "category": "mantra",
+   "traditionalSource": "Ashtakshara mantra (Narayana Upanishad)",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": true,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 96
+  },
+  {
+   "id": "vishnu-sahasranama",
+   "title": {
+    "en": "Vishnu Sahasranama",
+    "hi": "विष्णु सहस्रनाम",
+    "gu": "વિષ્ણુ સહસ્રનામ",
+    "hinglish": null
+   },
+   "deity": "vishnu",
+   "category": "sahasranama",
+   "traditionalSource": "Mahabharata, Anushasana Parva",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "ekadashi",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 97
+  },
+  {
+   "id": "om-jai-jagdish-hare",
+   "title": {
+    "en": "Om Jai Jagdish Hare",
+    "hi": "ॐ जय जगदीश हरे",
+    "gu": "ૐ જય જગદીશ હરે",
+    "hinglish": null
+   },
+   "deity": "vishnu",
+   "category": "aarti",
+   "traditionalSource": "Text attributed to Shardha Ram Phillauri (to be verified)",
+   "sourceStatus": "to_verify",
+   "jaapSingleClipNeeded": false,
+   "occasion": "evening",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 98,
+   "productionTarget20": {
+    "rank": 9,
+    "approach": "HUMAN_RECORDING (singer); text attributed to Shardha Ram Phillauri (d. 1881) so text is likely public domain, any tune needs checking",
+    "reason": "Tune rights must be checked."
+   }
+  },
+  {
+   "id": "narayana-kavacham",
+   "title": {
+    "en": "Narayana Kavacham",
+    "hi": "नारायण कवचम्",
+    "gu": "નારાયણ કવચમ્",
+    "hinglish": null
+   },
+   "deity": "vishnu",
+   "category": "stotra",
+   "traditionalSource": "Bhagavata Purana 6.8",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 99
+  },
+  {
+   "id": "vishnu-stuti-shuklambaradharam",
+   "title": {
+    "en": "Shuklambaradharam Vishnum",
+    "hi": "शुक्लाम्बरधरं विष्णुं",
+    "gu": "શુક્લામ્બરધરં વિષ્ણું",
+    "hinglish": null
+   },
+   "deity": "vishnu",
+   "category": "shlokas",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 100
+  },
+  {
+   "id": "vishnu-chalisa",
+   "title": {
+    "en": "Vishnu Chalisa",
+    "hi": "विष्णु चालीसा",
+    "gu": "વિષ્ણુ ચાલીસા",
+    "hinglish": null
+   },
+   "deity": "vishnu",
+   "category": "chalisa",
+   "traditionalSource": "Traditional chalisa",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "thursday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 101
+  },
+  {
+   "id": "ekadashi-aarti",
+   "title": {
+    "en": "Ekadashi Mata Aarti",
+    "hi": "एकादशी माता आरती",
+    "gu": "એકાદશી માતા આરતી",
+    "hinglish": null
+   },
+   "deity": "vishnu",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "ekadashi",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 102
+  },
+  {
+   "id": "durga-chalisa",
+   "title": {
+    "en": "Durga Chalisa",
+    "hi": "दुर्गा चालीसा",
+    "gu": "દુર્ગા ચાલીસા",
+    "hinglish": null
+   },
+   "deity": "durga",
+   "category": "chalisa",
+   "traditionalSource": "Traditional chalisa",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "navratri",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 103
+  },
+  {
+   "id": "durga-aarti",
+   "title": {
+    "en": "Durga Aarti (Jai Ambe Gauri)",
+    "hi": "दुर्गा आरती जय अम्बे गौरी",
+    "gu": "દુર્ગા આરતી જય અંબે ગૌરી",
+    "hinglish": null
+   },
+   "deity": "durga",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "navratri",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 104
+  },
+  {
+   "id": "navarna-mantra",
+   "title": {
+    "en": "Navarna Mantra",
+    "hi": "नवार्ण मंत्र",
+    "gu": "નવાર્ણ મંત્ર",
+    "hinglish": null
+   },
+   "deity": "durga",
+   "category": "mantra",
+   "traditionalSource": "Devi Mahatmya tradition",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": true,
+   "occasion": "navratri",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 105
+  },
+  {
+   "id": "ya-devi-sarva-bhuteshu",
+   "title": {
+    "en": "Ya Devi Sarva Bhuteshu",
+    "hi": "या देवी सर्वभूतेषु",
+    "gu": "યા દેવી સર્વભૂતેષુ",
+    "hinglish": null
+   },
+   "deity": "durga",
+   "category": "stotra",
+   "traditionalSource": "Devi Mahatmya (Durga Saptashati) ch. 5",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "navratri",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 106
+  },
+  {
+   "id": "mahishasura-mardini-stotram",
+   "title": {
+    "en": "Mahishasura Mardini Stotram (Ayigiri Nandini)",
+    "hi": "महिषासुरमर्दिनी स्तोत्रम्",
+    "gu": "મહિષાસુરમર્દિની સ્તોત્રમ્",
+    "hinglish": null
+   },
+   "deity": "durga",
+   "category": "stotra",
+   "traditionalSource": "Traditional (authorship disputed)",
+   "sourceStatus": "disputed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "navratri",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 107
+  },
+  {
+   "id": "lalita-sahasranama",
+   "title": {
+    "en": "Lalita Sahasranama",
+    "hi": "ललिता सहस्रनाम",
+    "gu": "લલિતા સહસ્રનામ",
+    "hinglish": null
+   },
+   "deity": "durga",
+   "category": "sahasranama",
+   "traditionalSource": "Brahmanda Purana",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "friday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 108
+  },
+  {
+   "id": "lakshmi-aarti",
+   "title": {
+    "en": "Lakshmi Aarti (Om Jai Lakshmi Mata)",
+    "hi": "लक्ष्मी आरती",
+    "gu": "લક્ષ્મી આરતી",
+    "hinglish": null
+   },
+   "deity": "lakshmi",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "diwali",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 109
+  },
+  {
+   "id": "kanakadhara-stotram",
+   "title": {
+    "en": "Kanakadhara Stotram",
+    "hi": "कनकधारा स्तोत्रम्",
+    "gu": "કનકધારા સ્તોત્રમ્",
+    "hinglish": null
+   },
+   "deity": "lakshmi",
+   "category": "stotra",
+   "traditionalSource": "Attributed to Adi Shankaracharya",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "friday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 110
+  },
+  {
+   "id": "saraswati-vandana",
+   "title": {
+    "en": "Saraswati Vandana (Ya Kundendu Tusharahara)",
+    "hi": "सरस्वती वंदना",
+    "gu": "સરસ્વતી વંદના",
+    "hinglish": null
+   },
+   "deity": "saraswati",
+   "category": "stotra",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "vasant_panchami",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 111,
+   "productionTarget20": {
+    "rank": 13,
+    "approach": "HUMAN_RECORDING",
+    "reason": "Traditional verse; singer or reciter."
+   }
+  },
+  {
+   "id": "saraswati-mantra",
+   "title": {
+    "en": "Saraswati Mantra",
+    "hi": "सरस्वती मंत्र",
+    "gu": "સરસ્વતી મંત્ર",
+    "hinglish": null
+   },
+   "deity": "saraswati",
+   "category": "mantra",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "vasant_panchami",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 112
+  },
+  {
+   "id": "lakshmi-mantra",
+   "title": {
+    "en": "Lakshmi Beej Mantra",
+    "hi": "लक्ष्मी बीज मंत्र",
+    "gu": "લક્ષ્મી બીજ મંત્ર",
+    "hinglish": null
+   },
+   "deity": "lakshmi",
+   "category": "mantra",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "friday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 113
+  },
+  {
+   "id": "mahalakshmi-ashtakam",
+   "title": {
+    "en": "Mahalakshmi Ashtakam",
+    "hi": "महालक्ष्मी अष्टकम्",
+    "gu": "મહાલક્ષ્મી અષ્ટકમ્",
+    "hinglish": null
+   },
+   "deity": "lakshmi",
+   "category": "ashtakam",
+   "traditionalSource": "Indra, Padma Purana (traditional attribution)",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "friday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 114
+  },
+  {
+   "id": "durga-saptashati-kavacham",
+   "title": {
+    "en": "Devi Kavacham",
+    "hi": "देवी कवच",
+    "gu": "દેવી કવચ",
+    "hinglish": null
+   },
+   "deity": "durga",
+   "category": "stotra",
+   "traditionalSource": "Markandeya Purana (Devi Mahatmya)",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "navratri",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 115
+  },
+  {
+   "id": "kali-chalisa",
+   "title": {
+    "en": "Kali Chalisa",
+    "hi": "काली चालीसा",
+    "gu": "કાળી ચાલીસા",
+    "hinglish": null
+   },
+   "deity": "kali",
+   "category": "chalisa",
+   "traditionalSource": "Traditional chalisa",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "amavasya",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 116
+  },
+  {
+   "id": "kali-mantra",
+   "title": {
+    "en": "Kali Mantra",
+    "hi": "काली मंत्र",
+    "gu": "કાળી મંત્ર",
+    "hinglish": null
+   },
+   "deity": "kali",
+   "category": "mantra",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "amavasya",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 117
+  },
+  {
+   "id": "santoshi-mata-aarti",
+   "title": {
+    "en": "Santoshi Mata Aarti",
+    "hi": "संतोषी माता आरती",
+    "gu": "સંતોષી માતા આરતી",
+    "hinglish": null
+   },
+   "deity": "durga",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "friday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 118
+  },
+  {
+   "id": "ambe-maa-aarti",
+   "title": {
+    "en": "Ambe Maa Aarti (Gujarati)",
+    "hi": "अंबे माँ की आरती (गुजराती)",
+    "gu": "અંબે માની આરતી",
+    "hinglish": null
+   },
+   "deity": "durga",
+   "category": "aarti",
+   "traditionalSource": "Traditional Gujarati aarti",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "navratri",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 119
+  },
+  {
+   "id": "gayatri-chalisa",
+   "title": {
+    "en": "Gayatri Chalisa",
+    "hi": "गायत्री चालीसा",
+    "gu": "ગાયત્રી ચાલીસા",
+    "hinglish": null
+   },
+   "deity": "gayatri",
+   "category": "chalisa",
+   "traditionalSource": "Traditional chalisa",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 120
+  },
+  {
+   "id": "gayatri-aarti",
+   "title": {
+    "en": "Gayatri Aarti",
+    "hi": "गायत्री आरती",
+    "gu": "ગાયત્રી આરતી",
+    "hinglish": null
+   },
+   "deity": "gayatri",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 121
+  },
+  {
+   "id": "om-gan-ganapataye-namah",
+   "title": {
+    "en": "Om Gan Ganapataye Namah",
+    "hi": "ॐ गं गणपतये नमः",
+    "gu": "ૐ ગં ગણપતયે નમઃ",
+    "hinglish": null
+   },
+   "deity": "ganesha",
+   "category": "mantra",
+   "traditionalSource": "Ganapati Upanishad tradition",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": true,
+   "occasion": "wednesday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 122
+  },
+  {
+   "id": "vakratunda-mahakaya",
+   "title": {
+    "en": "Vakratunda Mahakaya",
+    "hi": "वक्रतुण्ड महाकाय",
+    "gu": "વક્રતુંડ મહાકાય",
+    "hinglish": null
+   },
+   "deity": "ganesha",
+   "category": "shlokas",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "wednesday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 123,
+   "productionTarget20": {
+    "rank": 11,
+    "approach": "HUMAN_RECORDING or reviewed synthesis for voice-only",
+    "reason": "Short shloka."
+   }
+  },
+  {
+   "id": "ganesh-aarti",
+   "title": {
+    "en": "Ganesh Aarti (Jai Ganesh Deva)",
+    "hi": "गणेश आरती",
+    "gu": "ગણેશ આરતી",
+    "hinglish": null
+   },
+   "deity": "ganesha",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "ganesh_chaturthi",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 124
+  },
+  {
+   "id": "ganesh-atharvashirsha",
+   "title": {
+    "en": "Ganesh Atharvashirsha",
+    "hi": "गणपति अथर्वशीर्ष",
+    "gu": "ગણપતિ અથર્વશીર્ષ",
+    "hinglish": null
+   },
+   "deity": "ganesha",
+   "category": "vedic_chant",
+   "traditionalSource": "Atharvaveda (Ganapati Upanishad)",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "ganesh_chaturthi",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 125
+  },
+  {
+   "id": "ganesh-chalisa",
+   "title": {
+    "en": "Ganesh Chalisa",
+    "hi": "गणेश चालीसा",
+    "gu": "ગણેશ ચાલીસા",
+    "hinglish": null
+   },
+   "deity": "ganesha",
+   "category": "chalisa",
+   "traditionalSource": "Traditional chalisa",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "wednesday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 126
+  },
+  {
+   "id": "sankat-nashan-ganesh-stotra",
+   "title": {
+    "en": "Sankat Nashan Ganesh Stotra",
+    "hi": "संकटनाशन गणेश स्तोत्र",
+    "gu": "સંકટનાશન ગણેશ સ્તોત્ર",
+    "hinglish": null
+   },
+   "deity": "ganesha",
+   "category": "stotra",
+   "traditionalSource": "Narada Purana",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "sankashti",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 127
+  },
+  {
+   "id": "surya-mantra",
+   "title": {
+    "en": "Surya Mantra",
+    "hi": "सूर्य मंत्र",
+    "gu": "સૂર્ય મંત્ર",
+    "hinglish": null
+   },
+   "deity": "surya",
+   "category": "mantra",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "sunday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 128
+  },
+  {
+   "id": "surya-aarti",
+   "title": {
+    "en": "Surya Dev Aarti (Om Jai Surya Bhagwan)",
+    "hi": "सूर्य देव आरती",
+    "gu": "સૂર્ય દેવ આરતી",
+    "hinglish": null
+   },
+   "deity": "surya",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "sunday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 129
+  },
+  {
+   "id": "shani-mantra",
+   "title": {
+    "en": "Shani Mantra",
+    "hi": "शनि मंत्र",
+    "gu": "શનિ મંત્ર",
+    "hinglish": null
+   },
+   "deity": "shani",
+   "category": "mantra",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "saturday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 130
+  },
+  {
+   "id": "shani-chalisa",
+   "title": {
+    "en": "Shani Chalisa",
+    "hi": "शनि चालीसा",
+    "gu": "શનિ ચાલીસા",
+    "hinglish": null
+   },
+   "deity": "shani",
+   "category": "chalisa",
+   "traditionalSource": "Traditional chalisa",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "saturday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 131
+  },
+  {
+   "id": "shani-aarti",
+   "title": {
+    "en": "Shani Dev Aarti (Jai Jai Shani Dev)",
+    "hi": "शनि देव आरती",
+    "gu": "શનિ દેવ આરતી",
+    "hinglish": null
+   },
+   "deity": "shani",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "saturday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 132
+  },
+  {
+   "id": "navagraha-stotram",
+   "title": {
+    "en": "Navagraha Stotram",
+    "hi": "नवग्रह स्तोत्रम्",
+    "gu": "નવગ્રહ સ્તોત્રમ્",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "stotra",
+   "traditionalSource": "Attributed to Vyasa",
+   "sourceStatus": "attributed",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 133
+  },
+  {
+   "id": "guru-aarti",
+   "title": {
+    "en": "Guru Aarti (Om Jai Guru Deva)",
+    "hi": "गुरु आरती",
+    "gu": "ગુરુ આરતી",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "guru_purnima",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 134
+  },
+  {
+   "id": "sai-aarti",
+   "title": {
+    "en": "Aarti Sai Baba",
+    "hi": "साईं आरती",
+    "gu": "સાંઈ આરતી",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "aarti",
+   "traditionalSource": "Traditional aarti (Madhyahna aarti text)",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "thursday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 135
+  },
+  {
+   "id": "dattatreya-mantra",
+   "title": {
+    "en": "Om Dram Dattatreyaya Namah",
+    "hi": "ॐ द्रां दत्तात्रेयाय नमः",
+    "gu": "ૐ દ્રાં દત્તાત્રેયાય નમઃ",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "mantra",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "thursday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 136
+  },
+  {
+   "id": "kartikeya-mantra",
+   "title": {
+    "en": "Kartikeya (Murugan) Mantra",
+    "hi": "कार्तिकेय मंत्र",
+    "gu": "કાર્તિકેય મંત્ર",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "mantra",
+   "traditionalSource": "Traditional",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "tuesday",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 137
+  },
+  {
+   "id": "mangal-bhavan-amangal-hari",
+   "title": {
+    "en": "Mangal Bhavan Amangal Hari",
+    "hi": "मंगल भवन अमंगल हारी",
+    "gu": "મંગલ ભવન અમંગલ હારી",
+    "hinglish": null
+   },
+   "deity": "ram",
+   "category": "bhajan",
+   "traditionalSource": "Tulsidas, Ramcharitmanas Balakanda",
+   "sourceStatus": "scripture",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 138
+  },
+  {
+   "id": "dhyana-om-meditation",
+   "title": {
+    "en": "Om Meditation (long)",
+    "hi": "ॐ ध्यान",
+    "gu": "ૐ ધ્યાન",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "meditation",
+   "traditionalSource": "Pranava meditation (no text)",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "meditation",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 139
+  },
+  {
+   "id": "shanti-mantra-sarvesham",
+   "title": {
+    "en": "Sarveshaam Svasti Bhavatu",
+    "hi": "सर्वेषां स्वस्तिर्भवतु",
+    "gu": "સર્વેષાં સ્વસ્તિર્ભવતુ",
+    "hinglish": null
+   },
+   "deity": "other",
+   "category": "shanti_path",
+   "traditionalSource": "Traditional shanti mantra",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 140
+  },
+  {
+   "id": "lakshmi-narayan-naam",
+   "title": {
+    "en": "Lakshmi Narayan Naam Jaap",
+    "hi": "लक्ष्मी नारायण नाम जाप",
+    "gu": "લક્ષ્મી નારાયણ નામ જાપ",
+    "hinglish": null
+   },
+   "deity": "vishnu",
+   "category": "naam_jaap",
+   "traditionalSource": "Naam tradition",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 141
+  },
+  {
+   "id": "radha-vallabh-naam",
+   "title": {
+    "en": "Shri Radha Vallabh Shri Harivansh",
+    "hi": "श्री राधा वल्लभ श्री हरिवंश",
+    "gu": "શ્રી રાધા વલ્લભ શ્રી હરિવંશ",
+    "hinglish": null
+   },
+   "deity": "radha",
+   "category": "naam_jaap",
+   "traditionalSource": "Radha Vallabh sampraday naam",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": true,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 142
+  },
+  {
+   "id": "radhe-radhe-shyam-dhun",
+   "title": {
+    "en": "Radhe Radhe Shyam Naam Dhun",
+    "hi": "राधे राधे श्याम धुन",
+    "gu": "રાધે રાધે શ્યામ ધૂન",
+    "hinglish": null
+   },
+   "deity": "radha",
+   "category": "dhun",
+   "traditionalSource": "Traditional dhun",
+   "sourceStatus": "traditional",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 143
+  },
+  {
+   "id": "braj-ras-holi-bhajan",
+   "title": {
+    "en": "Braj Holi Rasiya (Rasiya geet)",
+    "hi": "ब्रज रसिया",
+    "gu": "વ્રજ રસિયા",
+    "hinglish": null
+   },
+   "deity": "krishna",
+   "category": "braj_ras",
+   "traditionalSource": "Braj folk tradition (individual compositions to be sourced)",
+   "sourceStatus": "to_verify",
+   "jaapSingleClipNeeded": false,
+   "occasion": "holi",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 144
+  },
+  {
+   "id": "braj-ras-sanjhi",
+   "title": {
+    "en": "Sanjhi Pad (Braj Ras)",
+    "hi": "सांझी पद",
+    "gu": "સાંઝી પદ",
+    "hinglish": null
+   },
+   "deity": "radha",
+   "category": "braj_ras",
+   "traditionalSource": "Braj tradition (specific padas to be sourced)",
+   "sourceStatus": "to_verify",
+   "jaapSingleClipNeeded": false,
+   "occasion": "shraddh",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 145
+  },
+  {
+   "id": "braj-ras-vrindavan-pad",
+   "title": {
+    "en": "Vrindavan Pad (Sur / Haridas / Hit Harivansh)",
+    "hi": "वृन्दावन पद",
+    "gu": "વૃંદાવન પદ",
+    "hinglish": null
+   },
+   "deity": "radha",
+   "category": "braj_ras",
+   "traditionalSource": "Braj poets (specific padas to be sourced)",
+   "sourceStatus": "to_verify",
+   "jaapSingleClipNeeded": false,
+   "occasion": "daily",
+   "text": {
+    "original": null,
+    "script": "devanagari",
+    "transliteration": null,
+    "meaning": null,
+    "reviewStatus": "not_started"
+   },
+   "translationReview": "hi_gu_titles_unreviewed",
+   "status": "draft",
+   "audioStatus": "none",
+   "audioVariants": [],
+   "sortPriority": 146
+  }
+ ]
+}

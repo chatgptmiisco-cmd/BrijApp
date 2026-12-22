@@ -371,6 +371,89 @@ export function brandMarkSvg(p: ArtPalette): string {
   );
 }
 
+
+// ---------------------------------------------------------------------------------------------
+// Soft illustrated scenes for the Home tiles (natural colours, the same in every theme). Their left
+// edge fades to transparent so they melt into any tile colour.
+// ---------------------------------------------------------------------------------------------
+
+function fadeLeft(id: string, from: number, to: number): string {
+  return (
+    `<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="0"><stop offset="${from}" stop-color="#000"/>` +
+    `<stop offset="${to}" stop-color="#fff"/></linearGradient><mask id="${id}"><rect width="100%" height="100%" fill="url(#${id}g)"/></mask></defs>`
+  );
+}
+
+function tree(cx: number, base: number, scale: number): string {
+  const trunk = `<path d="M${f(cx - 3 * scale)} ${f(base)} C${f(cx - 2 * scale)} ${f(base - 14 * scale)} ${f(cx - 3 * scale)} ${f(base - 22 * scale)} ${f(cx - 6 * scale)} ${f(base - 30 * scale)} L${f(cx + 6 * scale)} ${f(base - 30 * scale)} C${f(cx + 3 * scale)} ${f(base - 22 * scale)} ${f(cx + 2 * scale)} ${f(base - 14 * scale)} ${f(cx + 3 * scale)} ${f(base)} Z" fill="#8A5F3E"/>`;
+  const blob = (dx: number, dy: number, r: number, fill: string) =>
+    `<circle cx="${f(cx + dx * scale)}" cy="${f(base - 36 * scale + dy * scale)}" r="${f(r * scale)}" fill="${fill}"/>`;
+  return (
+    trunk +
+    blob(-12, 4, 13, '#5E9A4C') +
+    blob(12, 4, 13, '#5E9A4C') +
+    blob(0, -8, 16, '#6FAE58') +
+    blob(-6, -12, 9, '#8CC46B') +
+    blob(9, -4, 8, '#84BC64')
+  );
+}
+
+/** A winding footpath between green hills with trees: the "My Brij Journey" tile scene. */
+export function pathSceneSvg(): string {
+  const body =
+    fadeLeft('pf', 0.05, 0.42) +
+    `<g mask="url(#pf)">` +
+    `<path d="M40 180 C70 120 130 96 220 92 L220 180 Z" fill="#D5E4BF"/>` +
+    `<path d="M60 180 C100 132 160 118 220 116 L220 180 Z" fill="#BCD79F"/>` +
+    tree(172, 112, 0.95) +
+    tree(112, 128, 0.6) +
+    tree(205, 132, 0.5) +
+    `<path d="M62 180 C84 168 136 164 128 150 C120 136 82 140 100 126 C112 117 142 120 146 112 L153 113 C150 124 124 124 118 131 C112 140 138 146 148 156 C158 168 150 176 150 180 Z" fill="#F4ECD8"/>` +
+    `<path d="M62 180 C84 168 136 164 128 150 C120 136 82 140 100 126" stroke="#E4D6B6" stroke-width="1.6" fill="none"/>` +
+    `<path d="M170 180 C176 170 182 168 190 170 C198 172 204 176 206 180 Z" fill="#A9CC87"/>` +
+    `<g stroke="#8FB56E" stroke-width="1.6" stroke-linecap="round"><path d="M156 172 l-2 -7 M160 172 l1 -8 M164 172 l3 -6"/><path d="M196 160 l-2 -6 M200 160 l1 -7"/></g>` +
+    `<circle cx="184" cy="176" r="2" fill="#E9A0B0"/><circle cx="192" cy="173" r="1.8" fill="#F2C86B"/><circle cx="176" cy="178" r="1.6" fill="#F2C86B"/>` +
+    `</g>`;
+  return svg('0 0 220 180', body);
+}
+
+/** A tulsi mala with a gold tassel over pale leaves: the "My Sankalp" tile scene. */
+export function malaLeavesSvg(): string {
+  const cx = 112;
+  const cy = 72;
+  const rx = 50;
+  const ry = 58;
+  const tilt = (-14 * Math.PI) / 180;
+  const defs =
+    `<defs><radialGradient id="bead" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#C98A58"/><stop offset="0.6" stop-color="#8F5A34"/><stop offset="1" stop-color="#5E3820"/></radialGradient>` +
+    `<linearGradient id="tas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDB84A"/><stop offset="1" stop-color="#C98A1E"/></linearGradient></defs>`;
+  const leaf = (x: number, y: number, rot: number, len: number, fill: string) =>
+    `<path d="M0 0 C${f(len * 0.25)} ${f(-len * 0.28)} ${f(len * 0.75)} ${f(-len * 0.26)} ${f(len)} 0 C${f(len * 0.75)} ${f(len * 0.26)} ${f(len * 0.25)} ${f(len * 0.28)} 0 0 Z" fill="${fill}" transform="translate(${x} ${y}) rotate(${rot})"/>`;
+  const leaves =
+    leaf(112, 178, -62, 104, '#C4D8AA') +
+    leaf(128, 178, -34, 96, '#B3CC95') +
+    leaf(120, 178, -92, 84, '#D0E0B8') +
+    leaf(100, 178, -118, 70, '#BBD2A0');
+  let beads = '';
+  const n = 24;
+  for (let i = 0; i < n; i++) {
+    // leave a gap near the bottom (angle ~90deg) for the tassel
+    const a = ((-80 + (i / (n - 1)) * 340) * Math.PI) / 180 + Math.PI / 2 + 0.28;
+    const x = rx * Math.cos(a);
+    const y = ry * Math.sin(a);
+    const px = cx + x * Math.cos(tilt) - y * Math.sin(tilt);
+    const py = cy + x * Math.sin(tilt) + y * Math.cos(tilt);
+    beads += `<circle cx="${f(px)}" cy="${f(py)}" r="7.6" fill="url(#bead)"/><circle cx="${f(px - 2)}" cy="${f(py - 2.4)}" r="1.9" fill="#F3D2A8" opacity="0.7"/>`;
+  }
+  const tx = cx + 2;
+  const ty = cy + ry - 4;
+  const tassel =
+    `<circle cx="${f(tx)}" cy="${f(ty + 10)}" r="5.2" fill="url(#tas)"/>` +
+    `<path d="M${f(tx - 6)} ${f(ty + 14)} L${f(tx + 6)} ${f(ty + 14)} L${f(tx + 9)} ${f(ty + 40)} L${f(tx - 9)} ${f(ty + 40)} Z" fill="url(#tas)"/>` +
+    `<g stroke="#B7791A" stroke-width="0.8" opacity="0.7"><path d="M${f(tx - 3)} ${f(ty + 18)} V${f(ty + 40)} M${f(tx)} ${f(ty + 18)} V${f(ty + 40)} M${f(tx + 3)} ${f(ty + 18)} V${f(ty + 40)}"/></g>`;
+  return svg('0 0 200 180', defs + leaves + beads + tassel);
+}
+
 export const ART = {
   feather: featherSvg,
   lotus: lotusSvg,
@@ -383,5 +466,8 @@ export const ART = {
   /** Richer Brij dawn for the Home hero (sun, Govardhan, temple arch, Yamuna, lotuses, kadamba, feather). */
   heroScene: heroSceneSvg,
   brandMark: brandMarkSvg,
+  /** Natural-colour tile scenes (ignore the palette). */
+  pathScene: (_p: ArtPalette): string => pathSceneSvg(),
+  malaLeaves: (_p: ArtPalette): string => malaLeavesSvg(),
 } as const;
 export type ArtName = keyof typeof ART;

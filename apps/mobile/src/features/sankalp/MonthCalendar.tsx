@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
   },
   row: { flexDirection: 'row' },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
-  cell: { width: `${100 / 7}%`, alignItems: 'center', paddingVertical: 2 },
+  cell: { width: '14.28%', alignItems: 'center', paddingVertical: 2 },
   day: {
     width: 42,
     height: 48,

@@ -1,0 +1,979 @@
+{"id": "BRJ-00001", "en": "samshan ghat", "hi": "श्मशान घाट", "gu": "સ્મશાન ઘાટ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00002", "en": "Bhaktiedanta Swami Goshala", "hi": "भक्तिवेदांत स्वामी गोशाला", "gu": "ભક્તિવેદાંત સ્વામી ગોશાળા", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00005", "en": "Tulsi Kund", "hi": "तुलसी कुंड", "gu": "તુલસી કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00008", "en": "Masjid Bhagmal Ki Baithak", "hi": "मस्जिद भागमल की बैठक", "gu": "મસ્જિદ ભાગમલ કી બૈઠક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00011", "en": "Shamshan Ghat", "hi": "श्मशान घाट", "gu": "સ્મશાન ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00012", "en": "Rupa Gosvami Bhadjan Kutir", "hi": "रूप गोस्वामी भजन कुटीर", "gu": "રૂપ ગોસ્વામી ભજન કુટીર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00013", "en": "Ghats", "hi": "घाट", "gu": "ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00015", "en": "နယူးဒေလီမြန်မာကျောင်း", "hi": "नई दिल्ली म्यांमार विहार", "gu": "નઈ દિલ્લી મ્યાંમાર વિહાર", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00027", "en": "shri hanuman mandir", "hi": "श्री हनुमान मंदिर", "gu": "શ્રી હનુમાન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00029", "en": "narsi garden", "hi": "नरसी गार्डन", "gu": "નરસી ગાર્ડન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00030", "en": "park 2", "hi": "पार्क 2", "gu": "પાર્ક 2", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00031", "en": "hanuman temple", "hi": "हनुमान मंदिर", "gu": "હનુમાન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00032", "en": "sikh temple", "hi": "सिख मंदिर", "gu": "સિખ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00033", "en": "friends park", "hi": "फ्रेंड्स पार्क", "gu": "ફ્રેંડ્સ પાર્ક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00035", "en": "radhika dham park", "hi": "राधिका धाम पार्क", "gu": "રાધિકા ધામ પાર્ક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00036", "en": "trees park", "hi": "ट्रीज़ पार्क", "gu": "ટ્રીઝ પાર્ક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00050", "en": "NATURAL", "hi": "नेचुरल", "gu": "નેચુરલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00052", "en": "Surya Narayan Mandir", "hi": "सूर्य नारायण मंदिर", "gu": "સૂર્ય નારાયણ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00053", "en": "Colorful Gate", "hi": "कलरफुल गेट", "gu": "કલરફુલ ગેટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00054", "en": "Yellow Temple", "hi": "येलो मंदिर", "gu": "યેલો મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00058", "en": "Gurudwara Sri Guru Singh Sabha", "hi": "गुरुद्वारा श्री गुरु सिंह सभा", "gu": "ગુરુદ્વારા શ્રી ગુરુ સિંહ સભા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00059", "en": "Panch Mukhi Temple", "hi": "पंचमुखी मंदिर", "gu": "પંચમુખી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00060", "en": "Sachin Laur shaurya Sthal", "hi": "सचिन लौर शौर्य स्थल", "gu": "સચિન લૌર શૌર્ય સ્થલ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00061", "en": "Samadhi", "hi": "समाधि", "gu": "સમાધિ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00064", "en": "Shri Prachin Hanuman Mandir", "hi": "श्री प्राचीन हनुमान मंदिर", "gu": "શ્રી પ્રાચીન હનુમાન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00065", "en": "Baba Jai Guru Dev Shanti Sthal", "hi": "बाबा जय गुरु देव शांति स्थल", "gu": "બાબા જય ગુરુ દેવ શાંતિ સ્થલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00067", "en": "Shiv Temple", "hi": "शिव मंदिर", "gu": "શિવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00068", "en": "Devi Temple", "hi": "देवी मंदिर", "gu": "દેવી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00071", "en": "DEVI MAA TEMPLE", "hi": "देवी माँ मंदिर", "gu": "દેવી માં મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00077", "en": "Radha Nagar Gurudwara", "hi": "राधा नगर गुरुद्वारा", "gu": "રાધા નગર ગુરુદ્વારા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00078", "en": "Hanuman Mandir", "hi": "हनुमान मंदिर", "gu": "હનુમાન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00080", "en": "Bhuteshwar Mahadev Temple", "hi": "भूतेश्वर महादेव मंदिर", "gu": "ભૂતેશ્વર મહાદેવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00082", "en": "Punjabi Park", "hi": "पंजाबी पार्क", "gu": "પંજાબી પાર્ક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00086", "en": "Amarnath Vidya Asharam Play Ground", "hi": "अमरनाथ विद्या आश्रम प्ले ग्राउंड", "gu": "અમરનાથ વિદ્યા આશ્રમ પ્લે ગ્રાઉંડ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00087", "en": "Banmal Asharam", "hi": "बनमाल आश्रम", "gu": "બનમાલ આશ્રમ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00089", "en": "Kankali Park", "hi": "कंकाली पार्क", "gu": "કંકાલી પાર્ક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00090", "en": "Radha Krishna Mandir", "hi": "राधा कृष्ण मंदिर", "gu": "રાધા કૃષ્ણ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00095", "en": "Jaigurudev Asharam", "hi": "जयगुरुदेव आश्रम", "gu": "જયગુરુદેવ આશ્રમ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00096", "en": "Baldev Puri Park", "hi": "बलदेव पुरी पार्क", "gu": "બલદેવ પુરી પાર્ક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00102", "en": "Shree Ladli Jee Maharaj Barsana", "hi": "श्री लाडली जी महाराज बरसाना", "gu": "શ્રી લાડલી જી મહારાજ બરસાના", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00104", "en": "Mharo Pyaro Barsana", "hi": "म्हारो प्यारो बरसाना", "gu": "મ્હારો પ્યારો બરસાના", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00108", "en": "Sri chintamani kunj", "hi": "श्री चिंतामणि कुंज", "gu": "શ્રી ચિંતામણિ કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00109", "en": "Sant Vriddh Ashram", "hi": "संत वृद्ध आश्रम", "gu": "સંત વૃદ્ધ આશ્રમ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00112", "en": "Dakshin Mukhi Hanuman Mandir", "hi": "दक्षिण मुखी हनुमान मंदिर", "gu": "દક્ષિણ મુખી હનુમાન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00117", "en": "Masjid Eidgah", "hi": "मस्जिद ईदगाह", "gu": "મસ્જિદ ઈદગાહ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00118", "en": "Makkah Masjid", "hi": "मक्का मस्जिद", "gu": "મક્કા મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00119", "en": "Masjid Aqsa, Ghaghwari", "hi": "मस्जिद अक़्सा, घघवारी", "gu": "મસ્જિદ અક્સા, ઘઘવારી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00120", "en": "Masjid Badhiya Wali. Ghaghwari", "hi": "मस्जिद बढ़िया वाली. घघवारी", "gu": "મસ્જિદ બઢિયા વાલી. ઘઘવારી", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00121", "en": "Masjid Noor, Ghaghwari", "hi": "मस्जिद नूर, घघवारी", "gu": "મસ્જિદ નૂર, ઘઘવારી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00122", "en": "Masjid Abubakar", "hi": "मस्जिद अबूबकर", "gu": "મસ્જિદ અબૂબકર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00123", "en": "Masjid", "hi": "मस्जिद", "gu": "મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00125", "en": "Masjid Raziya", "hi": "मस्जिद रज़िया", "gu": "મસ્જિદ રઝિયા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00126", "en": "Masjid Tibara Wali", "hi": "मस्जिद तिबारा वाली", "gu": "મસ્જિદ તિબારા વાલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00127", "en": "Masjid Bus Stand", "hi": "मस्जिद बस स्टैंड", "gu": "મસ્જિદ બસ સ્ટેન્ડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00128", "en": "Masjid Ali", "hi": "मस्जिद अली", "gu": "મસ્જિદ અલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00129", "en": "Masjid Dargah", "hi": "मस्जिद दरगाह", "gu": "મસ્જિદ દરગાહ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00130", "en": "Masjid Meenar Wali", "hi": "मस्जिद मीनार वाली", "gu": "મસ્જિદ મીનાર વાલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00131", "en": "Madina Mewat Masjid", "hi": "मदीना मेवात मस्जिद", "gu": "મદીના મેવાત મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00132", "en": "Masjid", "hi": "मस्जिद", "gu": "મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00135", "en": "Masjid Naumi", "hi": "मस्जिद नौमी", "gu": "મસ્જિદ નૌમી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00137", "en": "Masjid Dondri", "hi": "मस्जिद डोंडरी", "gu": "મસ્જિદ ડોંડરી", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00140", "en": "Eidgah", "hi": "ईदगाह", "gu": "ઈદગાહ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00141", "en": "Shivji Temple", "hi": "शिवजी मंदिर", "gu": "શિવજી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00142", "en": "Masjid Khadri Baas", "hi": "मस्जिद खदरी बास", "gu": "મસ્જિદ ખદરી બાસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00143", "en": "Masjid Chhallawas", "hi": "मस्जिद छल्लावास", "gu": "મસ્જિદ છલ્લાવાસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00144", "en": "Masjid Kheravas", "hi": "मस्जिद खेड़ावास", "gu": "મસ્જિદ ખેડાવાસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00146", "en": "Masjid Meel Madarsa", "hi": "मस्जिद मील मदरसा", "gu": "મસ્જિદ મીલ મદરસા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00147", "en": "Masjid Bus Stand, Jhantli", "hi": "मस्जिद बस स्टैंड, झांटली", "gu": "મસ્જિદ બસ સ્ટેન્ડ, ઝાંટલી", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00148", "en": "Masjid, Peepal Khera", "hi": "मस्जिद, पीपल खेड़ा", "gu": "મસ્જિદ, પીપલ ખેડા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00149", "en": "Masjid, Piproli", "hi": "मस्जिद, पिपरोली", "gu": "મસ્જિદ, પિપરોલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00150", "en": "Masjid salma", "hi": "मस्जिद सलमा", "gu": "મસ્જિદ સલમા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00153", "en": "Temple of Hanuman Ji", "hi": "हनुमान जी मंदिर", "gu": "હનુમાન જી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00164", "en": "Vrindavan Ras Mahima", "hi": "वृंदावन रस महिमा", "gu": "વૃંદાવન રસ મહિમા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00166", "en": "Masjid", "hi": "मस्जिद", "gu": "મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00167", "en": "Masjid Madarsa Faruque", "hi": "मस्जिद मदरसा फ़ारूक़", "gu": "મસ્જિદ મદરસા ફારૂક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00189", "en": "Hanuman Temple", "hi": "हनुमान मंदिर", "gu": "હનુમાન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00204", "en": "Green Zone", "hi": "ग्रीन ज़ोन", "gu": "ગ્રીન ઝોન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00212", "en": "Munger Raj Temple", "hi": "मुंगेर राज मंदिर", "gu": "મુંગેર રાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00223", "en": "Sri Sri Anu Giriraj Mandir", "hi": "श्री श्री अनु गिरिराज मंदिर", "gu": "શ્રી શ્રી અનુ ગિરિરાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00225", "en": "Sri Radha Shyamsundar Temple", "hi": "श्री राधा श्यामसुंदर मंदिर", "gu": "શ્રી રાધા શ્યામસુંદર મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00226", "en": "Sri Radha Gopinath Mandir", "hi": "श्री राधा गोपीनाथ मंदिर", "gu": "શ્રી રાધા ગોપીનાથ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00227", "en": "Sri Sri Radha Govinda Mandir", "hi": "श्री श्री राधा गोविंद मंदिर", "gu": "શ્રી શ્રી રાધા ગોવિંદ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00228", "en": "Sri Caitanya Mahaprabhu's Sitting Place", "hi": "श्री चैतन्य महाप्रभु सिटिंग प्लेस", "gu": "શ્રી ચૈતન્ય મહાપ્રભુ સિટિંગ પ્લેસ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00229", "en": "Mohana Kund", "hi": "मोहन कुंड", "gu": "મોહન કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00230", "en": "Vrinda Kunj", "hi": "वृंदा कुंज", "gu": "વૃંદા કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00231", "en": "Murari Gupta Jagannath Temple", "hi": "मुरारी गुप्त जगन्नाथ मंदिर", "gu": "મુરારી ગુપ્ત જગન્નાથ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00232", "en": "Pilot Baba Ashram", "hi": "पायलट बाबा आश्रम", "gu": "પાયલટ બાબા આશ્રમ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00235", "en": "Ramananda Ashram", "hi": "रामानंद आश्रम", "gu": "રામાનંદ આશ્રમ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00237", "en": "Phalen temple", "hi": "फालैन मंदिर", "gu": "ફાલૈન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00239", "en": "Bhandirvat", "hi": "भांडीरवट", "gu": "ભાંડીરવટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00240", "en": "Belvan", "hi": "बेलवन", "gu": "બેલવન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00241", "en": "Druva tila", "hi": "ध्रुव टीला", "gu": "ધ્રુવ ટીલા", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00242", "en": "Krishna-Balaram Temple", "hi": "कृष्ण-बलराम मंदिर", "gu": "કૃષ્ણ-બલરામ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00243", "en": "Pagal Baba temple", "hi": "पागल बाबा मंदिर", "gu": "પાગલ બાબા મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00262", "en": "radha kund", "hi": "राधा कुंड", "gu": "રાધા કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00264", "en": "Keshi Ghat", "hi": "केशी घाट", "gu": "કેશી ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00268", "en": "Vishram Ghat", "hi": "विश्राम घाट", "gu": "વિશ્રામ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00273", "en": "4 R(S)", "hi": "4 आर(एस)", "gu": "4 આર(એસ)", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00339", "en": "Ашрам Гаутамы риши", "hi": "गौतम ऋषि आश्रम", "gu": "ગૌતમ ઋષિ આશ્રમ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00340", "en": "Дерево Кришна-Баларама", "hi": "कृष्ण-बलराम वृक्ष", "gu": "કૃષ્ણ-બલરામ વૃક્ષ", "spelling_corrected": true, "uncertain": true}
+{"id": "BRJ-00342", "en": "Кришна-Баларам мандир", "hi": "कृष्ण-बलराम मंदिर", "gu": "કૃષ્ણ-બલરામ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00343", "en": "Тарас мандир", "hi": "तराश मंदिर", "gu": "તરાશ મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00344", "en": "Khram Katyayani", "hi": "कात्यायनी मंदिर", "gu": "કાત્યાયની મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00345", "en": "храм Ашта-сакхи", "hi": "अष्टसखी मंदिर", "gu": "અષ્ટસખી મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00390", "en": "Сурья гхат", "hi": "सूर्य घाट", "gu": "સૂર્ય ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00392", "en": "Pani-ghat", "hi": "पानी घाट", "gu": "પાની ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00393", "en": "Акрура-гхат", "hi": "अक्रूर घाट", "gu": "અક્રૂર ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00394", "en": "Храм Батхаран Бихари", "hi": "बथारन बिहारी मंदिर", "gu": "બથારન બિહારી મંદિર", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00395", "en": "Вараха-гхат", "hi": "वराह घाट", "gu": "વરાહ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00396", "en": "Мохана тер-гхат", "hi": "मोहन टेर घाट", "gu": "મોહન ટેર ઘાટ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00397", "en": "Храм Калия Мардана", "hi": "कालिय मर्दन मंदिर", "gu": "કાલિય મર્દન મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00399", "en": "Samadhi Bilvamangala", "hi": "समाधि बिल्वमंगल", "gu": "સમાધિ બિલ્વમંગલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00400", "en": "Khram Amiya Nimai", "hi": "अमिय निमाई मंदिर", "gu": "અમિય નિમાઈ મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00406", "en": "Храм Гопишвары Махадевы", "hi": "गोपीश्वर महादेव मंदिर", "gu": "ગોપીશ્વર મહાદેવ મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00407", "en": "Храм Радха Гопала", "hi": "राधा गोपाल मंदिर", "gu": "રાધા ગોપાલ મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00408", "en": "Храм Югалы Кишора", "hi": "युगल किशोर मंदिर", "gu": "યુગલ કિશોર મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00412", "en": "Югала-гхат", "hi": "युगल घाट", "gu": "યુગલ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00419", "en": "Джару Мандала", "hi": "झाड़ू मंडल", "gu": "ઝાડૂ મંડળ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00420", "en": "Шрингара ват", "hi": "शृंगार वट", "gu": "શૃંગાર વટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00422", "en": "Храм Вамши Гопала и Гададхарв Дант самадхи", "hi": "वंशी गोपाल मंदिर और गदाधर दंत समाधि", "gu": "વંશી ગોપાલ મંદિર અને ગદાધર દંત સમાધિ", "spelling_corrected": true, "uncertain": true}
+{"id": "BRJ-00424", "en": "Чир-гхат", "hi": "चीर घाट", "gu": "ચીર ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00427", "en": "Khram Sona Gaurangi", "hi": "सोना गौरांगी मंदिर", "gu": "સોના ગૌરાંગી મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00497", "en": "Gaur Das residence Man Mandir", "hi": "गौर दास रेज़िडेंस मान मंदिर", "gu": "ગૌર દાસ રેઝિડેંસ માન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00498", "en": "Ramesh baba residence", "hi": "रमेश बाबा रेज़िडेंस", "gu": "રમેશ બાબા રેઝિડેંસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00500", "en": "Durga Mandir", "hi": "दुर्गा मंदिर", "gu": "દુર્ગા મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00501", "en": "shri banke bihari g temple", "hi": "श्री बांके बिहारी जी मंदिर", "gu": "શ્રી બાંકે બિહારી જી મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00510", "en": "arya kanya gurukul", "hi": "आर्य कन्या गुरुकुल", "gu": "આર્ય કન્યા ગુરુકુલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00512", "en": "LAMORVAN MANDIR", "hi": "लमोरवन मंदिर", "gu": "લમોરવન મંદિર", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00518", "en": "Shantanukund", "hi": "शांतनु कुंड", "gu": "શાંતનુ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00525", "en": "Surya Kund", "hi": "सूर्य कुंड", "gu": "સૂર્ય કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00528", "en": "Chhappad(Pond), Banjiriyabas", "hi": "छप्पड़(पॉन्ड), बंजीरियाबास", "gu": "છપ્પડ(પૉન્ડ), બંજીરિયાબાસ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00529", "en": "Shiv mandir (sidh baba mandir)", "hi": "शिव मंदिर (सिद्ध बाबा मंदिर)", "gu": "શિવ મંદિર (સિદ્ધ બાબા મંદિર)", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00530", "en": "BKGS Main park", "hi": "बीकेजीएस मेन पार्क", "gu": "બીકેજીએસ મેન પાર્ક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00531", "en": "Chamunda Maa temple", "hi": "चामुंडा माँ मंदिर", "gu": "ચામુંડા માં મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00533", "en": "Main Pond", "hi": "मेन पॉन्ड", "gu": "મેન પૉન્ડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00534", "en": "BKGS park 2", "hi": "बीकेजीएस पार्क 2", "gu": "બીકેજીએસ પાર્ક 2", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00535", "en": "Sati Maa Temple", "hi": "सती माँ मंदिर", "gu": "સતી માં મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00536", "en": "Shiv Temple", "hi": "शिव मंदिर", "gu": "શિવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00538", "en": "YAKSHA POND", "hi": "यक्ष पॉन्ड", "gu": "યક્ષ પૉન્ડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00539", "en": "SATI POND", "hi": "सती पॉन्ड", "gu": "સતી પૉન્ડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00540", "en": "SATI MAIN POND", "hi": "सती मेन पॉन्ड", "gu": "સતી મેન પૉન્ડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00541", "en": "JMALPUR POND", "hi": "जमालपुर पॉन्ड", "gu": "જમાલપુર પૉન્ડ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00543", "en": "BIJARA kI POKHAR", "hi": "बिजारा की पोखर", "gu": "બિજારા કી પોખર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00544", "en": "Shiv mandir", "hi": "शिव मंदिर", "gu": "શિવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00548", "en": "NINAD GROUND", "hi": "निनाद ग्राउंड", "gu": "નિનાદ ગ્રાઉંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00550", "en": "Choki Thok Johad", "hi": "चोकी थोक जोहड़", "gu": "ચોકી થોક જોહડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00551", "en": "Guhuli Johad", "hi": "गुहुली जोहड़", "gu": "ગુહુલી જોહડ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00553", "en": "Ghaghwari Johad", "hi": "घघवारी जोहड़", "gu": "ઘઘવારી જોહડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00554", "en": "Chhajjuvas Johad", "hi": "छज्जूवास जोहड़", "gu": "છજ્જૂવાસ જોહડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00555", "en": "Chhachhiya Johad", "hi": "छछिया जोहड़", "gu": "છછિયા જોહડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00556", "en": "Raimaliya Johad", "hi": "रायमलिया जोहड़", "gu": "રાયમલિયા જોહડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00557", "en": "Kothi", "hi": "कोठी", "gu": "કોઠી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00559", "en": "Chaitanya Vihar Park 3", "hi": "चैतन्य विहार पार्क 3", "gu": "ચૈતન્ય વિહાર પાર્ક 3", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00560", "en": "Chaitanya Vihar Park 1", "hi": "चैतन्य विहार पार्क 1", "gu": "ચૈતન્ય વિહાર પાર્ક 1", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00561", "en": "Chaitanya Vihar Park 4", "hi": "चैतन्य विहार पार्क 4", "gu": "ચૈતન્ય વિહાર પાર્ક 4", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00562", "en": "Chaitanya Vihar Park 5", "hi": "चैतन्य विहार पार्क 5", "gu": "ચૈતન્ય વિહાર પાર્ક 5", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00563", "en": "Chaitanya Vihar Park 2", "hi": "चैतन्य विहार पार्क 2", "gu": "ચૈતન્ય વિહાર પાર્ક 2", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00565", "en": "Maa Jagdamba Usha Devi Mandir", "hi": "माँ जगदंबा उषा देवी मंदिर", "gu": "માં જગદંબા ઉષા દેવી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00567", "en": "Kuti Mandir", "hi": "कुटी मंदिर", "gu": "કુટી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00568", "en": "Triangle Community Park", "hi": "ट्रायंगल कम्युनिटी पार्क", "gu": "ટ્રાયંગલ કમ્યુનિટી પાર્ક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00569", "en": "MSP School Park", "hi": "एमएसपी स्कूल पार्क", "gu": "એમએસપી સ્કૂલ પાર્ક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00570", "en": "Square Community Park", "hi": "स्क्वायर कम्युनिटी पार्क", "gu": "સ્ક્વાયર કમ્યુનિટી પાર્ક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00571", "en": "Shahi Mosque Eidgah", "hi": "शाही मस्जिद ईदगाह", "gu": "શાહી મસ્જિદ ઈદગાહ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00573", "en": "Deeg Fort", "hi": "डीग फोर्ट", "gu": "ડીગ ફોર્ટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00574", "en": "Jal Mahal Pond", "hi": "जल महल पॉन्ड", "gu": "જલ મહેલ પૉન્ડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00575", "en": "Gopal Sagar", "hi": "गोपाल सागर", "gu": "ગોપાલ સાગર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00576", "en": "Shri Krishna Garbh Gruha", "hi": "श्री कृष्ण गर्भ गृह", "gu": "શ્રી કૃષ્ણ ગર્ભ ગૃહ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00579", "en": "Shrila Prabhupada's samadhi", "hi": "श्रील प्रभुपाद समाधि", "gu": "શ્રીલ પ્રભુપાદ સમાધિ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00581", "en": "Temple Kitchen", "hi": "मंदिर किचन", "gu": "મંદિર કિચન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00583", "en": "Old Kaliya Temple", "hi": "ओल्ड कालिया मंदिर", "gu": "ઓલ્ડ કાલિયા મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00584", "en": "Sripad Prabodhananda Sarasvati Samadhi", "hi": "श्रीपाद प्रबोधानंद सरस्वती समाधि", "gu": "શ્રીપાદ પ્રબોધાનંદ સરસ્વતી સમાધિ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00586", "en": "Kaliya Ghata", "hi": "कालिया घाट", "gu": "કાલિયા ઘાટ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00590", "en": "Shri Radha Damodar Mandir", "hi": "श्री राधा दामोदर मंदिर", "gu": "શ્રી રાધા દામોદર મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00591", "en": "Sri Gopal Bhatta Samadhi Mandir", "hi": "श्री गोपाल भट्ट समाधि मंदिर", "gu": "શ્રી ગોપાલ ભટ્ટ સમાધિ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00593", "en": "Sri Giriraja Govardhan (Govardhan Parvat)", "hi": "श्री गिरिराज गोवर्धन (गोवर्धन पर्वत)", "gu": "શ્રી ગિરિરાજ ગોવર્ધન (ગોવર્ધન પર્વત)", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00594", "en": "Govind Kund", "hi": "गोविंद कुंड", "gu": "ગોવિંદ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00595", "en": "Harideva Temple", "hi": "हरिदेव मंदिर", "gu": "હરિદેવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00596", "en": "Madhavendra Puri Bhadjan Kutir", "hi": "माधवेंद्र पुरी भजन कुटीर", "gu": "માધવેંદ્ર પુરી ભજન કુટીર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00597", "en": "Nrisimha Temple", "hi": "नृसिंह मंदिर", "gu": "નૃસિંહ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00598", "en": "Radha Kund", "hi": "राधा कुंड", "gu": "રાધા કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00599", "en": "Sankarshan Kund", "hi": "संकर्षण कुंड", "gu": "સંકર્ષણ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00601", "en": "Sanatana Goswami Bhajan Kutir", "hi": "सनातन गोस्वामी भजन कुटीर", "gu": "સનાતન ગોસ્વામી ભજન કુટીર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00602", "en": "Aerovat Kunda", "hi": "ऐरावत कुंड", "gu": "ઐરાવત કુંડ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00603", "en": "Shri Giriraj Ji Mukharvind Temple", "hi": "श्री गिरिराज जी मुखारविंद मंदिर", "gu": "શ્રી ગિરિરાજ જી મુખારવિંદ મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00604", "en": "Radha Uddhava Bihari Temple", "hi": "राधा उद्धव बिहारी मंदिर", "gu": "રાધા ઉદ્ધવ બિહારી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00605", "en": "Surbhi Kund", "hi": "सुरभि कुंड", "gu": "સુરભિ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00606", "en": "Uddhav Kund", "hi": "उद्धव कुंड", "gu": "ઉદ્ધવ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00608", "en": "Lalita Kund", "hi": "ललिता कुंड", "gu": "લલિતા કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00609", "en": "Radha Kund", "hi": "राधा कुंड", "gu": "રાધા કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00610", "en": "Samadhi Raghunath das goswami", "hi": "समाधि रघुनाथ दास गोस्वामी", "gu": "સમાધિ રઘુનાથ દાસ ગોસ્વામી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00611", "en": "Shyam Kund", "hi": "श्याम कुंड", "gu": "શ્યામ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00613", "en": "Ашешвара Махадев Мандир", "hi": "आशेश्वर महादेव मंदिर", "gu": "આશેશ્વર મહાદેવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00614", "en": "Ter Kadamb", "hi": "टेर कदंब", "gu": "ટેર કદંબ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00616", "en": "Pawan Sarowar", "hi": "पावन सरोवर", "gu": "પાવન સરોવર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00617", "en": "Nandababa Bhavan Temple", "hi": "नंदबाबा भवन मंदिर", "gu": "નંદબાબા ભવન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00618", "en": "Krishna Kund", "hi": "कृष्ण कुंड", "gu": "કૃષ્ણ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00621", "en": "Kushal Bihari Jaipur mandir", "hi": "कुशल बिहारी जयपुर मंदिर", "gu": "કુશલ બિહારી જયપુર મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00622", "en": "Temple Daan Bihari Ji", "hi": "मंदिर दान बिहारी जी", "gu": "મંદિર દાન બિહારી જી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00626", "en": "Rangeeli Mahal", "hi": "रंगीली महल", "gu": "રંગીલી મહેલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00633", "en": "Mor Kuti", "hi": "मोर कुटी", "gu": "મોર કુટી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00634", "en": "Стопа Кришны", "hi": "कृष्ण चरण", "gu": "કૃષ્ણ ચરણ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00636", "en": "Mohana Kund", "hi": "मोहन कुंड", "gu": "મોહન કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00637", "en": "Дахани кунда", "hi": "दोहनी कुंड", "gu": "દોહની કુંડ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00638", "en": "Bhanokhar Kund", "hi": "भानोखर कुंड", "gu": "ભાનોખર કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00642", "en": "keetham park", "hi": "कीठम पार्क", "gu": "કીઠમ પાર્ક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00643", "en": "Baba Jai Guru Dev Mandir", "hi": "बाबा जय गुरु देव मंदिर", "gu": "બાબા જય ગુરુ દેવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00661", "en": "Umrari Talav", "hi": "उमरारी तलाव", "gu": "ઉમરારી તલાવ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00662", "en": "Soor Sarovar Bird WLS", "hi": "सूर सरोवर बर्ड डब्ल्यूएलएस", "gu": "સૂર સરોવર બર્ડ ડબ્લ્યૂએલએસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00667", "en": "Mansarovara", "hi": "मानसरोवर", "gu": "માનસરોવર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00669", "en": "BKGS Main park", "hi": "बीकेजीएस मेन पार्क", "gu": "બીકેજીએસ મેન પાર્ક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00673", "en": "Chandra Kund", "hi": "चंद्र कुंड", "gu": "ચંદ્ર કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00674", "en": "Sūraj Kund", "hi": "सूरज कुंड", "gu": "સૂરજ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00681", "en": "Devraha Baba Ashram", "hi": "देवरहा बाबा आश्रम", "gu": "દેવરહા બાબા આશ્રમ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00682", "en": "Krishnakund", "hi": "कृष्णकुंड", "gu": "કૃષ્ણકુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00683", "en": "Rābar Kund", "hi": "राबर कुंड", "gu": "રાબર કુંડ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00686", "en": "Brahma Kund", "hi": "ब्रह्म कुंड", "gu": "બ્રહ્મ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00690", "en": "Sri Dauji Temple", "hi": "श्री दाऊजी मंदिर", "gu": "શ્રી દાઊજી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00691", "en": "Kans Qila", "hi": "कंस क़िला", "gu": "કંસ કિલા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00693", "en": "Krishnakund", "hi": "कृष्णकुंड", "gu": "કૃષ્ણકુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00699", "en": "Shantanu Bihari Temple", "hi": "शांतनु बिहारी मंदिर", "gu": "શાંતનુ બિહારી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00707", "en": "Gokul temple", "hi": "गोकुल मंदिर", "gu": "ગોકુલ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00710", "en": "Chintaharan Mandir", "hi": "चिंताहरण मंदिर", "gu": "ચિંતાહરણ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00715", "en": "Padmakund", "hi": "पद्मकुंड", "gu": "પદ્મકુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00716", "en": "ajay thakur pond", "hi": "अजय ठाकुर पॉन्ड", "gu": "અજય ઠાકુર પૉન્ડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00723", "en": "Kokilakund", "hi": "कोकिलाकुंड", "gu": "કોકિલાકુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00724", "en": "shanidev pond junsuti", "hi": "शनिदेव पॉन्ड जुनसुटी", "gu": "શનિદેવ પૉન્ડ જુનસુટી", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00725", "en": "mahadev lake junsuti", "hi": "महादेव लेक जुनसुटी", "gu": "મહાદેવ લેક જુનસુટી", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00726", "en": "pond junsuti", "hi": "पॉन्ड जुनसुटी", "gu": "પૉન્ડ જુનસુટી", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00746", "en": "Vihvala Kund", "hi": "विह्वल कुंड", "gu": "વિહ્વલ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00749", "en": "Kokilaban", "hi": "कोकिलाबन", "gu": "કોકિલાબન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00782", "en": "Prem Sarovar", "hi": "प्रेम सरोवर", "gu": "પ્રેમ સરોવર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00791", "en": "Daan-Ghati", "hi": "दान-घाटी", "gu": "દાન-ઘાટી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00793", "en": "Sri Sri Radha Banabihari Temple", "hi": "श्री श्री राधा बनबिहारी मंदिर", "gu": "શ્રી શ્રી રાધા બનબિહારી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00795", "en": "Shrinathji Temple", "hi": "श्रीनाथजी मंदिर", "gu": "શ્રીનાથજી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00796", "en": "Charan Pahari", "hi": "चरण पहाड़ी", "gu": "ચરણ પહાડી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00805", "en": "Yashoda Kund", "hi": "यशोदा कुंड", "gu": "યશોદા કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00806", "en": "Vimal Kund", "hi": "विमल कुंड", "gu": "વિમલ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00807", "en": "Charan Pahari Mandir", "hi": "चरण पहाड़ी मंदिर", "gu": "ચરણ પહાડી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00808", "en": "Madhusudana Kund", "hi": "मधुसूदन कुंड", "gu": "મધુસૂદન કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00810", "en": "Vrinda kund", "hi": "वृंदा कुंड", "gu": "વૃંદા કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00811", "en": "Padarganga Kund", "hi": "पदरगंगा कुंड", "gu": "પદરગંગા કુંડ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00812", "en": "Kishorikund", "hi": "किशोरीकुंड", "gu": "કિશોરીકુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00813", "en": "Gaun Kund", "hi": "गौन कुंड", "gu": "ગૌન કુંડ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00814", "en": "Chīr Kund", "hi": "चीर कुंड", "gu": "ચીર કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00828", "en": "Krishnakund", "hi": "कृष्णकुंड", "gu": "કૃષ્ણકુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00855", "en": "Храм Лал Бабу", "hi": "लाल बाबू मंदिर", "gu": "લાલ બાબુ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00892", "en": "Jaipur Mandir", "hi": "जयपुर मंदिर", "gu": "જયપુર મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00905", "en": "Бхаджан кутир Санатаны Госвами", "hi": "सनातन गोस्वामी भजन कुटीर", "gu": "સનાતન ગોસ્વામી ભજન કુટીર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00906", "en": "Адвайта ват", "hi": "अद्वैत वट", "gu": "અદ્વૈત વટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00907", "en": "Akshaya Patra Temple, Vrindavan", "hi": "अक्षय पात्र मंदिर, वृंदावन", "gu": "અક્ષય પાત્ર મંદિર, વૃંદાવન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00908", "en": "KC GROUND", "hi": "केसी ग्राउंड", "gu": "કેસી ગ્રાઉંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00911", "en": "Dussehra Ground sehnoli", "hi": "दशहरा ग्राउंड सेहनोली", "gu": "દશહરા ગ્રાઉંડ સેહનોલી", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00914", "en": "pokhar", "hi": "पोखर", "gu": "પોખર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00918", "en": "Govinda Kund", "hi": "गोविंद कुंड", "gu": "ગોવિંદ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00919", "en": "Shri Govind Dev Ji Temple", "hi": "श्री गोविंद देव जी मंदिर", "gu": "શ્રી ગોવિંદ દેવ જી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00920", "en": "Rangaji Bhag Garden", "hi": "रंगजी बाग गार्डन", "gu": "રંગજી બાગ ગાર્ડન", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00921", "en": "Motuhil Kund", "hi": "मोतुहिल कुंड", "gu": "મોતુહિલ કુંડ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00922", "en": "Davanala Kund", "hi": "दावानल कुंड", "gu": "દાવાનલ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00923", "en": "Ganga Kund", "hi": "गंगा कुंड", "gu": "ગંગા કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00924", "en": "Adeeng Fort", "hi": "अड़ींग फोर्ट", "gu": "અડીંગ ફોર્ટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00926", "en": "Kilol Kund", "hi": "किलोल कुंड", "gu": "કિલોલ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00927", "en": "Poos Mela Ground", "hi": "पूस मेला ग्राउंड", "gu": "પૂસ મેલા ગ્રાઉંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00928", "en": "Reda Taal", "hi": "रेडा ताल", "gu": "રેડા તાલ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00930", "en": "Jagannath Baba ki chhatri-Complex", "hi": "जगन्नाथ बाबा की छतरी-कॉम्प्लेक्स", "gu": "જગન્નાથ બાબા કી છતરી-કૉમ્પ્લેક્સ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00931", "en": "Shri Banke Bihari Mandir", "hi": "श्री बांके बिहारी मंदिर", "gu": "શ્રી બાંકે બિહારી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00932", "en": "Bagichi Wali Chhatri", "hi": "बगीची वाली छतरी", "gu": "બગીચી વાલી છતરી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00933", "en": "Dauji Ka Mandir", "hi": "दाऊजी का मंदिर", "gu": "દાઊજી કા મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00934", "en": "Purana Dauji Ka Mandir", "hi": "पुराना दाऊजी का मंदिर", "gu": "પુરાના દાઊજી કા મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00935", "en": "Pracheen Shakshi Gopal Mandir", "hi": "प्राचीन साक्षी गोपाल मंदिर", "gu": "પ્રાચીન સાક્ષી ગોપાલ મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00936", "en": "Sabzi Mandi", "hi": "सब्ज़ी मंडी", "gu": "સબ્ઝી મંડી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00937", "en": "Nadiya Gateway", "hi": "नदिया गेटवे", "gu": "નદિયા ગેટવે", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00938", "en": "Narsingha Gateway", "hi": "नरसिंह गेटवे", "gu": "નરસિંહ ગેટવે", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00939", "en": "Haldar Vidyapeeth", "hi": "हलधर विद्यापीठ", "gu": "હલધર વિદ્યાપીઠ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00940", "en": "Old Well", "hi": "ओल्ड वेल", "gu": "ઓલ્ડ વેલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00941", "en": "Girraj Ji Ka Madir", "hi": "गिर्राज जी का मंदिर", "gu": "ગિર્રાજ જી કા મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00942", "en": "Ksheer Sagar Kund", "hi": "क्षीर सागर कुंड", "gu": "ક્ષીર સાગર કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00943", "en": "Dharamshala", "hi": "धर्मशाला", "gu": "ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00944", "en": "Old Hanuman Temple", "hi": "ओल्ड हनुमान मंदिर", "gu": "ઓલ્ડ હનુમાન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00945", "en": "Hardev ji Temple", "hi": "हरदेव जी मंदिर", "gu": "હરદેવ જી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00946", "en": "Badri Bhawan", "hi": "बद्री भवन", "gu": "બદ્રી ભવન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00947", "en": "Modi Book Shop", "hi": "मोदी बुक शॉप", "gu": "મોદી બુક શૉપ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00948", "en": "Hathras Wali Dharamshala", "hi": "हाथरस वाली धर्मशाला", "gu": "હાથરસ વાલી ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00949", "en": "Purohit House-Pandit Bankelal Bariwale", "hi": "पुरोहित हाउस-पंडित बांकेलाल बारीवाले", "gu": "પુરોહિત હાઉસ-પંડિત બાંકેલાલ બારીવાલે", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00950", "en": "Revti Kund", "hi": "रेवती कुंड", "gu": "રેવતી કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00951", "en": "Sri Balbhadra Gaushala", "hi": "श्री बलभद्र गौशाला", "gu": "શ્રી બલભદ્ર ગૌશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00952", "en": "Shiv Mandir", "hi": "शिव मंदिर", "gu": "શિવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00953", "en": "Old Well", "hi": "ओल्ड वेल", "gu": "ઓલ્ડ વેલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00954", "en": "Baithaka", "hi": "बैठक", "gu": "બૈઠક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00955", "en": "Krishna Balram Temple", "hi": "कृष्ण बलराम मंदिर", "gu": "કૃષ્ણ બલરામ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00956", "en": "Radha Krishna Temple", "hi": "राधा कृष्ण मंदिर", "gu": "રાધા કૃષ્ણ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00957", "en": "Old Post Office", "hi": "ओल्ड पोस्ट ऑफिस", "gu": "ઓલ્ડ પોસ્ટ ઑફિસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00958", "en": "Shankarlal Mishra Haveli", "hi": "शंकरलाल मिश्रा हवेली", "gu": "શંકરલાલ મિશ્રા હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00959", "en": "Shyamsunder Haveli", "hi": "श्यामसुंदर हवेली", "gu": "શ્યામસુંદર હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00961", "en": "Darkhasi Haveli", "hi": "दरखासी हवेली", "gu": "દરખાસી હવેલી", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-00962", "en": "Nagu Well and Chowk", "hi": "नागू वेल और चौक", "gu": "નાગૂ વેલ અને ચોક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00963", "en": "Datia Wali Haveli", "hi": "दतिया वाली हवेली", "gu": "દતિયા વાલી હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00964", "en": "Old Post Office-2", "hi": "ओल्ड पोस्ट ऑफिस-2", "gu": "ઓલ્ડ પોસ્ટ ઑફિસ-2", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00965", "en": "Fatehgunj Haveli", "hi": "फतेहगंज हवेली", "gu": "ફતેહગંજ હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00966", "en": "Holika Chowk Wali Haveli", "hi": "होलिका चौक वाली हवेली", "gu": "હોલિકા ચોક વાલી હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00967", "en": "Holika Chowk", "hi": "होलिका चौक", "gu": "હોલિકા ચોક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00968", "en": "Dilli Wali Dharamshala", "hi": "दिल्ली वाली धर्मशाला", "gu": "દિલ્લી વાલી ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00970", "en": "Purohit House", "hi": "पुरोहित हाउस", "gu": "પુરોહિત હાઉસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00971", "en": "Old Well", "hi": "ओल्ड वेल", "gu": "ઓલ્ડ વેલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00972", "en": "Kedarnath Brajwasi Dharamshala", "hi": "केदारनाथ ब्रजवासी धर्मशाला", "gu": "કેદારનાથ બ્રજવાસી ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00973", "en": "Bagichi Wali Dharamshala", "hi": "बगीची वाली धर्मशाला", "gu": "બગીચી વાલી ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00974", "en": "Shiv Mandir Wala Kuan", "hi": "शिव मंदिर वाला कुआँ", "gu": "શિવ મંદિર વાલા કુઆં", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00975", "en": "Shiv Mandir", "hi": "शिव मंदिर", "gu": "શિવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00976", "en": "Bandi Annadi Temple and Kund", "hi": "बंदी आनंदी मंदिर और कुंड", "gu": "બંદી આનંદી મંદિર અને કુંડ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00977", "en": "Pracheen Sitla Mata Mandir", "hi": "प्राचीन शीतला माता मंदिर", "gu": "પ્રાચીન શીતલા માતા મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-00978", "en": "Sankri Khor Chowk", "hi": "सांकरी खोर चौक", "gu": "સાંકરી ખોર ચોક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00979", "en": "Ramleela Maidan", "hi": "रामलीला मैदान", "gu": "રામલીલા મૈદાન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00980", "en": "Ram Mandir", "hi": "राम मंदिर", "gu": "રામ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00981", "en": "Shri Ji Ki Chattri", "hi": "श्री जी की छतरी", "gu": "શ્રી જી કી છતરી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00982", "en": "Thakur Ji Ki Chattri", "hi": "ठाकुर जी की छतरी", "gu": "ઠાકુર જી કી છતરી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00983", "en": "Vilasgarh", "hi": "विलासगढ़", "gu": "વિલાસગઢ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00984", "en": "Chaupal", "hi": "चौपाल", "gu": "ચૌપાલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00986", "en": "Jal Vihar Kund", "hi": "जल विहार कुंड", "gu": "જલ વિહાર કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00987", "en": "Dohani Kund", "hi": "दोहनी कुंड", "gu": "દોહની કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00988", "en": "Gahvar Van", "hi": "गहवर वन", "gu": "ગહવર વન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00989", "en": "Gahvar Chowk", "hi": "गहवर चौक", "gu": "ગહવર ચોક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00990", "en": "Gopal Kuti", "hi": "गोपाल कुटी", "gu": "ગોપાલ કુટી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00991", "en": "Shri Guruvar Siddheshwar Samadhi", "hi": "श्री गुरुवर सिद्धेश्वर समाधि", "gu": "શ્રી ગુરુવર સિદ્ધેશ્વર સમાધિ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00992", "en": "Maan Mandir", "hi": "मान मंदिर", "gu": "માન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00993", "en": "Mahaprabhu Ji Ki Baithak", "hi": "महाप्रभु जी की बैठक", "gu": "મહાપ્રભુ જી કી બૈઠક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00994", "en": "Shiv Temple", "hi": "शिव मंदिर", "gu": "શિવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00995", "en": "Daangarh", "hi": "दानगढ़", "gu": "દાનગઢ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00996", "en": "Daangarh Baoli", "hi": "दानगढ़ बावली", "gu": "દાનગઢ બાવલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00997", "en": "Jaipur Mandir", "hi": "जयपुर मंदिर", "gu": "જયપુર મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-00999", "en": "Lakha Banjara Mahal", "hi": "लाखा बंजारा महल", "gu": "લાખા બંજારા મહેલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01000", "en": "Pracheen Mahibhan Ji Temple", "hi": "प्राचीन महीभान जी मंदिर", "gu": "પ્રાચીન મહીભાન જી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01001", "en": "Poddar Bhawan", "hi": "पोद्दार भवन", "gu": "પોદ્દાર ભવન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01002", "en": "Poddar Baghicha", "hi": "पोद्दार बगीचा", "gu": "પોદ્દાર બગીચા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01003", "en": "Sudama Chowk", "hi": "सुदामा चौक", "gu": "સુદામા ચોક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01004", "en": "Shri Ashtasakhi Temple", "hi": "श्री अष्टसखी मंदिर", "gu": "શ્રી અષ્ટસખી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01005", "en": "Vrishbhanu Mandir", "hi": "वृषभानु मंदिर", "gu": "વૃષભાનુ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01006", "en": "Lalita Mohan Mandir", "hi": "ललिता मोहन मंदिर", "gu": "લલિતા મોહન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01007", "en": "Kuan Chowk", "hi": "कुआँ चौक", "gu": "કુઆં ચોક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01008", "en": "Phool Gali Darwaza", "hi": "फूल गली दरवाज़ा", "gu": "ફૂલ ગલી દરવાજા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01009", "en": "Lala Balkrishna Das Haveli", "hi": "लाला बालकृष्ण दास हवेली", "gu": "લાલા બાલકૃષ્ણ દાસ હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01010", "en": "Barkhandi Baba Ki Dharamshala", "hi": "बरखंडी बाबा की धर्मशाला", "gu": "બરખંડી બાબા કી ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01011", "en": "Rangili Chowk", "hi": "रंगीली चौक", "gu": "રંગીલી ચોક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01012", "en": "Chaupal", "hi": "चौपाल", "gu": "ચૌપાલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01013", "en": "Hathras Dharamshala", "hi": "हाथरस धर्मशाला", "gu": "હાથરસ ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01014", "en": "Tantia Haveli", "hi": "टांटिया हवेली", "gu": "ટાંટિયા હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01015", "en": "Shri Radha Gopal Mandir", "hi": "श्री राधा गोपाल मंदिर", "gu": "શ્રી રાધા ગોપાલ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01016", "en": "Kaanch Mahal", "hi": "कांच महल", "gu": "કાંચ મહેલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01017", "en": "Bhumiya Baba Chowk", "hi": "भूमिया बाबा चौक", "gu": "ભૂમિયા બાબા ચોક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01018", "en": "Katara Haveli", "hi": "कटारा हवेली", "gu": "કટારા હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01019", "en": "Darwaza-1", "hi": "दरवाज़ा-1", "gu": "દરવાજા-1", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01020", "en": "Darwaza-2", "hi": "दरवाज़ा-2", "gu": "દરવાજા-2", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01021", "en": "Darwaza-3", "hi": "दरवाज़ा-3", "gu": "દરવાજા-3", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01022", "en": "Saat Chowk Wali Haveli", "hi": "सात चौक वाली हवेली", "gu": "સાત ચોક વાલી હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01023", "en": "Prathmik Vidhyalya", "hi": "प्राथमिक विद्यालय", "gu": "પ્રાથમિક વિદ્યાલય", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01025", "en": "Girdhar Gopal Temple", "hi": "गिरधर गोपाल मंदिर", "gu": "ગિરધર ગોપાલ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01026", "en": "Barsana Baoli", "hi": "बरसाना बावली", "gu": "બરસાના બાવલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01027", "en": "Pavilion", "hi": "पवेलियन", "gu": "પવેલિયન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01028", "en": "Vrishbhanu Kund", "hi": "वृषभानु कुंड", "gu": "વૃષભાનુ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01029", "en": "Jal Mahal", "hi": "जल महल", "gu": "જલ મહેલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01030", "en": "Pillar with Sanskrit inscription", "hi": "पिलर विद संस्कृत इंस्क्रिप्शन", "gu": "પિલર વિદ સંસ્કૃત ઇંસ્ક્રિપ્શન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01032", "en": "Kirti Kund", "hi": "कीर्ति कुंड", "gu": "કીર્તિ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01035", "en": "Chhatri-3 (Temple)", "hi": "छतरी-3 (मंदिर)", "gu": "છતરી-3 (મંદિર)", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01037", "en": "Chaturbhurji Temple", "hi": "चतुर्भुजी मंदिर", "gu": "ચતુર્ભુજી મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01038", "en": "Chhatriya Dharamshala", "hi": "छतरिया धर्मशाला", "gu": "છતરિયા ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01039", "en": "Calcutta wali Dharamshala", "hi": "कलकत्ता वाली धर्मशाला", "gu": "કલકત્તા વાલી ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01040", "en": "Radha Bagh", "hi": "राधा बाग", "gu": "રાધા બાગ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01041", "en": "Tungvidya Sakhi Mandir", "hi": "तुंगविद्या सखी मंदिर", "gu": "તુંગવિદ્યા સખી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01042", "en": "Ratan Kund", "hi": "रतन कुंड", "gu": "રતન કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01043", "en": "Rang Kund", "hi": "रंग कुंड", "gu": "રંગ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01044", "en": "Lalita-vivaha Mandapa", "hi": "ललिता-विवाह मंडप", "gu": "લલિતા-વિવાહ મંડપ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01045", "en": "Narayan Bhatt Samadhi", "hi": "नारायण भट्ट समाधि", "gu": "નારાયણ ભટ્ટ સમાધિ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01046", "en": "Lalita Sakhi Mandir", "hi": "ललिता सखी मंदिर", "gu": "લલિતા સખી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01047", "en": "Deha Kund", "hi": "देह कुंड", "gu": "દેહ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01048", "en": "Badraula Tila", "hi": "बदरौला टीला", "gu": "બદરૌલા ટીલા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01049", "en": "Shri Radha Govind Ji Temple", "hi": "श्री राधा गोविंद जी मंदिर", "gu": "શ્રી રાધા ગોવિંદ જી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01050", "en": "Hemraj Ki Chattri", "hi": "हेमराज की छतरी", "gu": "હેમરાજ કી છતરી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01051", "en": "Devalaya", "hi": "देवालय", "gu": "દેવાલય", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01052", "en": "Sudama Kuti Premsrovar", "hi": "सुदामा कुटी प्रेमसरोवर", "gu": "સુદામા કુટી પ્રેમસરોવર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01053", "en": "Shri Thakur Radha Govind Mandir", "hi": "श्री ठाकुर राधा गोविंद मंदिर", "gu": "શ્રી ઠાકુર રાધા ગોવિંદ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01054", "en": "Krishna Kund", "hi": "कृष्ण कुंड", "gu": "કૃષ્ણ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01055", "en": "Mahaprabhu Ji Ki Baithak", "hi": "महाप्रभु जी की बैठक", "gu": "મહાપ્રભુ જી કી બૈઠક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01056", "en": "Kunj", "hi": "कुंज", "gu": "કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01057", "en": "Sanket Vihar", "hi": "संकेत विहार", "gu": "સંકેત વિહાર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01058", "en": "Sanket Vihari Mandir", "hi": "संकेत विहारी मंदिर", "gu": "સંકેત વિહારી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01059", "en": "Chandrauli Kund", "hi": "चंद्रौली कुंड", "gu": "ચંદ્રૌલી કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01060", "en": "Sri Ghamand Dev Charya Ras Mandal", "hi": "श्री घमंड देवाचार्य रास मंडल", "gu": "શ્રી ઘમંડ દેવાચાર્ય રાસ મંડળ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01061", "en": "Kankana Kund", "hi": "कंकण कुंड", "gu": "કંકણ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01062", "en": "Ramesh Pandit Ki Haveli", "hi": "रमेश पंडित की हवेली", "gu": "રમેશ પંડિત કી હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01063", "en": "Shyamlal Pandit Haveli", "hi": "श्यामलाल पंडित हवेली", "gu": "શ્યામલાલ પંડિત હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01064", "en": "Karhala Kund", "hi": "करहला कुंड", "gu": "કરહલા કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01066", "en": "Karhala Kund", "hi": "करहला कुंड", "gu": "કરહલા કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01067", "en": "Sarai Shahi", "hi": "सराय शाही", "gu": "સરાય શાહી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01068", "en": "Shiv Temple", "hi": "शिव मंदिर", "gu": "શિવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01069", "en": "Tehsil wali Masjid", "hi": "तहसील वाली मस्जिद", "gu": "તહસીલ વાલી મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01070", "en": "Masjid wala Kuan", "hi": "मस्जिद वाला कुआँ", "gu": "મસ્જિદ વાલા કુઆં", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01071", "en": "Old Tehsil", "hi": "ओल्ड तहसील", "gu": "ઓલ્ડ તહસીલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01072", "en": "Old Post Office", "hi": "ओल्ड पोस्ट ऑफिस", "gu": "ઓલ્ડ પોસ્ટ ઑફિસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01073", "en": "Old Jail", "hi": "ओल्ड जेल", "gu": "ઓલ્ડ જેલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01074", "en": "Jeewan Bhawan", "hi": "जीवन भवन", "gu": "જીવન ભવન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01075", "en": "Makhan Ganj", "hi": "माखन गंज", "gu": "માખન ગંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01076", "en": "Birbal Bhawan", "hi": "बीरबल भवन", "gu": "બીરબલ ભવન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01077", "en": "Gadar Bohre Ki Haveli", "hi": "गदर बोहरे की हवेली", "gu": "ગદર બોહરે કી હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01078", "en": "Old Well", "hi": "ओल्ड वेल", "gu": "ઓલ્ડ વેલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01080", "en": "Kanna Wala Chowk", "hi": "कन्ना वाला चौक", "gu": "કન્ના વાલા ચોક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01081", "en": "Karan Singh Haveli", "hi": "करण सिंह हवेली", "gu": "કરણ સિંહ હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01083", "en": "Ram Chandra Bohre ki Haveli", "hi": "राम चंद्र बोहरे की हवेली", "gu": "રામ ચંદ્ર બોહરે કી હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01084", "en": "Chaupal", "hi": "चौपाल", "gu": "ચૌપાલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01085", "en": "Sri Radha Lal Bhawan", "hi": "श्री राधा लाल भवन", "gu": "શ્રી રાધા લાલ ભવન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01086", "en": "Suraj Kund", "hi": "सूरज कुंड", "gu": "સૂરજ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01087", "en": "Chandra Sarovar", "hi": "चंद्र सरोवर", "gu": "ચંદ્ર સરોવર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01088", "en": "Bhrama Temple", "hi": "ब्रह्मा मंदिर", "gu": "બ્રહ્મા મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01089", "en": "Kamal Kund", "hi": "कमल कुंड", "gu": "કમલ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01090", "en": "Unkown Tomb", "hi": "अननोन टॉम्ब", "gu": "અનનોન ટૉમ્બ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01091", "en": "Mazar", "hi": "मज़ार", "gu": "મઝાર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01093", "en": "Ruined Structure", "hi": "रुइन्ड स्ट्रक्चर", "gu": "રુઇન્ડ સ્ટ્રક્ચર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01095", "en": "Badd Wali Masjid", "hi": "बड़ वाली मस्जिद", "gu": "બડ વાલી મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01096", "en": "Idgah", "hi": "ईदगाह", "gu": "ઈદગાહ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01097", "en": "Ruined Structure", "hi": "रुइन्ड स्ट्रक्चर", "gu": "રુઇન્ડ સ્ટ્રક્ચર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01099", "en": "Potra Kund", "hi": "पोतरा कुंड", "gu": "પોતરા કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01100", "en": "Gokul School", "hi": "गोकुल स्कूल", "gu": "ગોકુલ સ્કૂલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01101", "en": "Moti Wali Dharamshala", "hi": "मोती वाली धर्मशाला", "gu": "મોતી વાલી ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01103", "en": "Nand Dwar", "hi": "नंद द्वार", "gu": "નંદ દ્વાર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01104", "en": "Shri Ratan Moti Sanskrit Mahavidhyalya", "hi": "श्री रतन मोती संस्कृत महाविद्यालय", "gu": "શ્રી રતન મોતી સંસ્કૃત મહાવિદ્યાલય", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01105", "en": "Kanya Poorv Madhyamik Vidyalaya", "hi": "कन्या पूर्व माध्यमिक विद्यालय", "gu": "કન્યા પૂર્વ માધ્યમિક વિદ્યાલય", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01106", "en": "Gateway of Kaka Ji Ka Nohra", "hi": "गेटवे ऑफ काका जी का नोहरा", "gu": "ગેટવે ઑફ કાકા જી કા નોહરા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01107", "en": "Shri Bhagwan Bajan Ashram", "hi": "श्री भगवान भजन आश्रम", "gu": "શ્રી ભગવાન ભજન આશ્રમ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01108", "en": "Shri Ballabhdas Karsandas Natha Dharamshala", "hi": "श्री बल्लभदास करसनदास नाथा धर्मशाला", "gu": "શ્રી બલ્લભદાસ કરસનદાસ નાથા ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01109", "en": "Kuan Wali Haveli", "hi": "कुआँ वाली हवेली", "gu": "કુઆં વાલી હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01112", "en": "Shri Baldau Ji Temple", "hi": "श्री बलदाऊ जी मंदिर", "gu": "શ્રી બલદાઊ જી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01116", "en": "Shop Godown", "hi": "शॉप गोडाउन", "gu": "શૉપ ગોડાઉન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01118", "en": "Balram Rewati Bhawan", "hi": "बलराम रेवती भवन", "gu": "બલરામ રેવતી ભવન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01119", "en": "Darshaneshwar Mahadev Temple", "hi": "दर्शनेश्वर महादेव मंदिर", "gu": "દર્શનેશ્વર મહાદેવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01123", "en": "Acharya Ji Ki Haveli", "hi": "आचार्य जी की हवेली", "gu": "આચાર્ય જી કી હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01124", "en": "Laxmi Niwas", "hi": "लक्ष्मी निवास", "gu": "લક્ષ્મી નિવાસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01125", "en": "Raas Chohatra", "hi": "रास चौतरा", "gu": "રાસ ચૌતરા", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01126", "en": "House Temple", "hi": "हाउस मंदिर", "gu": "હાઉસ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01127", "en": "Shri Balram Dev ji Temple", "hi": "श्री बलराम देव जी मंदिर", "gu": "શ્રી બલરામ દેવ જી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01128", "en": "Baraiya Bhawan- Dharamshala", "hi": "बरैया भवन- धर्मशाला", "gu": "બરૈયા ભવન- ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01130", "en": "Krishna Dwar", "hi": "कृष्ण द्वार", "gu": "કૃષ્ણ દ્વાર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01131", "en": "Shri Gopal Lal Ji Ka Mandir", "hi": "श्री गोपाल लाल जी का मंदिर", "gu": "શ્રી ગોપાલ લાલ જી કા મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01132", "en": "Hathras Wali Dharamshala", "hi": "हाथरस वाली धर्मशाला", "gu": "હાથરસ વાલી ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01133", "en": "Narsingh Bhawan", "hi": "नरसिंह भवन", "gu": "નરસિંહ ભવન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01134", "en": "Navijan Dharamshala", "hi": "नवीजन धर्मशाला", "gu": "નવીજન ધર્મશાળા", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01135", "en": "Nand Chowk", "hi": "नंद चौक", "gu": "નંદ ચોક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01136", "en": "Shri Govardhan Nath Ji Ka Mandir", "hi": "श्री गोवर्धन नाथ जी का मंदिर", "gu": "શ્રી ગોવર્ધન નાથ જી કા મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01137", "en": "Chandrma Dwar or Baldev Dwar", "hi": "चंद्रमा द्वार या बलदेव द्वार", "gu": "ચંદ્રમા દ્વાર કે બલદેવ દ્વાર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01138", "en": "Temple House", "hi": "मंदिर हाउस", "gu": "મંદિર હાઉસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01140", "en": "Shri Nand Yashodha Bhawan", "hi": "श्री नंद यशोदा भवन", "gu": "શ્રી નંદ યશોદા ભવન", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01141", "en": "Baikunth Dwar", "hi": "बैकुंठ द्वार", "gu": "બૈકુંઠ દ્વાર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01142", "en": "Shri Gopal Lal Maharaj Mandir", "hi": "श्री गोपाल लाल महाराज मंदिर", "gu": "શ્રી ગોપાલ લાલ મહારાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01143", "en": "Post Office", "hi": "पोस्ट ऑफिस", "gu": "પોસ્ટ ઑફિસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01144", "en": "Sri Raja Thakur Temple Pradhan Peeth", "hi": "श्री राजा ठाकुर मंदिर प्रधान पीठ", "gu": "શ્રી રાજા ઠાકુર મંદિર પ્રધાન પીઠ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01147", "en": "Baans Darwaza", "hi": "बांस दरवाज़ा", "gu": "બાંસ દરવાજા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01148", "en": "Gaushala", "hi": "गौशाला", "gu": "ગૌશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01149", "en": "Putna Kund", "hi": "पूतना कुंड", "gu": "પૂતના કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01150", "en": "Sri Vijay Hanuman Mandir", "hi": "श्री विजय हनुमान मंदिर", "gu": "શ્રી વિજય હનુમાન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01151", "en": "Srimad Vallabh Gaushala", "hi": "श्रीमद् वल्लभ गौशाला", "gu": "શ્રીમદ્ વલ્લભ ગૌશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01152", "en": "Kamal Kund Bagichi", "hi": "कमल कुंड बगीची", "gu": "કમલ કુંડ બગીચી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01153", "en": "Kamal Kund", "hi": "कमल कुंड", "gu": "કમલ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01154", "en": "Mor Wali Haveli", "hi": "मोर वाली हवेली", "gu": "મોર વાલી હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01155", "en": "Yogmaya Janmsthan Temple", "hi": "योगमाया जन्मस्थान मंदिर", "gu": "યોગમાયા જન્મસ્થાન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01156", "en": "Mandir Shri Nand Qila, Nand Bhawan", "hi": "मंदिर श्री नंद क़िला, नंद भवन", "gu": "મંદિર શ્રી નંદ કિલા, નંદ ભવન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01157", "en": "Shri Mahaprabhu Ji Ki Badi Baithak", "hi": "श्री महाप्रभु जी की बड़ी बैठक", "gu": "શ્રી મહાપ્રભુ જી કી બડી બૈઠક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01158", "en": "Haveli Sri Chinta Mani Madhav", "hi": "हवेली श्री चिंतामणि माधव", "gu": "હવેલી શ્રી ચિંતામણિ માધવ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01159", "en": "Shri Vitthalnath Temple & Shri Rai Prabhu Ki Baithak", "hi": "श्री विट्ठलनाथ मंदिर & श्री राय प्रभु की बैठक", "gu": "શ્રી વિટ્ઠલનાથ મંદિર & શ્રી રાય પ્રભુ કી બૈઠક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01160", "en": "Raman Niwas", "hi": "रमण निवास", "gu": "રમણ નિવાસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01161", "en": "Raman Niwas-Temple", "hi": "रमण निवास-मंदिर", "gu": "રમણ નિવાસ-મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01162", "en": "Ramleela Ground", "hi": "रामलीला ग्राउंड", "gu": "રામલીલા ગ્રાઉંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01163", "en": "Gopal Temple", "hi": "गोपाल मंदिर", "gu": "ગોપાલ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01164", "en": "Gop Taliya", "hi": "गोप तलैया", "gu": "ગોપ તલૈયા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01166", "en": "Shri Siddh Naath Baba Temple-Chhatri", "hi": "श्री सिद्ध नाथ बाबा मंदिर-छतरी", "gu": "શ્રી સિદ્ધ નાથ બાબા મંદિર-છતરી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01167", "en": "Shri Radha Vallabh Maharaj Temple", "hi": "श्री राधा वल्लभ महाराज मंदिर", "gu": "શ્રી રાધા વલ્લભ મહારાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01168", "en": "Radharaman Temple", "hi": "राधारमण मंदिर", "gu": "રાધારમણ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01171", "en": "Lal Pathar", "hi": "लाल पत्थर", "gu": "લાલ પત્થર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01172", "en": "Gateway to Chakleshwar Mahadev", "hi": "गेटवे टू चकलेश्वर महादेव", "gu": "ગેટવે ટૂ ચકલેશ્વર મહાદેવ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01173", "en": "Chakleshwar Mahadev Temple", "hi": "चकलेश्वर महादेव मंदिर", "gu": "ચકલેશ્વર મહાદેવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01175", "en": "Kunj", "hi": "कुंज", "gu": "કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01179", "en": "Pancha Tirtha Kund", "hi": "पंच तीर्थ कुंड", "gu": "પંચ તીર્થ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01180", "en": "Chhatri Bharatpur Maharaj-1", "hi": "छतरी भरतपुर महाराज-1", "gu": "છતરી ભરતપુર મહારાજ-1", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01181", "en": "Chhatri Bharatpur Maharaj-2", "hi": "छतरी भरतपुर महाराज-2", "gu": "છતરી ભરતપુર મહારાજ-2", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01184", "en": "Shri Girraj Temple", "hi": "श्री गिर्राज मंदिर", "gu": "શ્રી ગિર્રાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01185", "en": "Chhatri Sheela Ganga", "hi": "छतरी शीला गंगा", "gu": "છતરી શીલા ગંગા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01186", "en": "Ashta Sakhi Kund", "hi": "अष्ट सखी कुंड", "gu": "અષ્ટ સખી કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01189", "en": "Shri Laxmi Narayan Mandir", "hi": "श्री लक्ष्मी नारायण मंदिर", "gu": "શ્રી લક્ષ્મી નારાયણ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01190", "en": "Shri Kishori Shyam Ji Maharaj Temple", "hi": "श्री किशोरी श्याम जी महाराज मंदिर", "gu": "શ્રી કિશોરી શ્યામ જી મહારાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01191", "en": "Mansi Ganga Shiksha Peeth Kanya Vidhyalya", "hi": "मानसी गंगा शिक्षा पीठ कन्या विद्यालय", "gu": "માનસી ગંગા શિક્ષા પીઠ કન્યા વિદ્યાલય", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01192", "en": "Ghudsaal", "hi": "घुड़साल", "gu": "ઘુડસાલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01193", "en": "Dilliwali Kunj", "hi": "दिल्लीवाली कुंज", "gu": "દિલ્લીવાલી કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01194", "en": "Khas Mahal", "hi": "ख़ास महल", "gu": "ખાસ મહેલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01195", "en": "Shri Girraj Ji Maharaj Mukharvind Mandir", "hi": "श्री गिर्राज जी महाराज मुखारविंद मंदिर", "gu": "શ્રી ગિર્રાજ જી મહારાજ મુખારવિંદ મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01196", "en": "Gau Ghat Bridge", "hi": "गौ घाट ब्रिज", "gu": "ગૌ ઘાટ બ્રિજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01197", "en": "Shri Madhav Sanskrit Maha-Vidhyalya", "hi": "श्री माधव संस्कृत महा-विद्यालय", "gu": "શ્રી માધવ સંસ્કૃત મહા-વિદ્યાલય", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01198", "en": "Hodal Niwas", "hi": "होडल निवास", "gu": "હોડલ નિવાસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01201", "en": "Shri Radha Krishna Temple", "hi": "श्री राधा कृष्ण मंदिर", "gu": "શ્રી રાધા કૃષ્ણ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01202", "en": "Anand Bhawan Pustakalaya", "hi": "आनंद भवन पुस्तकालय", "gu": "આનંદ ભવન પુસ્તકાલય", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01203", "en": "Harideva Temple Gateway", "hi": "हरिदेव मंदिर गेटवे", "gu": "હરિદેવ મંદિર ગેટવે", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01204", "en": "Harideva Temple Chowk", "hi": "हरिदेव मंदिर चौक", "gu": "હરિદેવ મંદિર ચોક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01206", "en": "Maa Mansa Devi Temple", "hi": "माँ मनसा देवी मंदिर", "gu": "માં મનસા દેવી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01207", "en": "Brahma Kund", "hi": "ब्रह्म कुंड", "gu": "બ્રહ્મ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01208", "en": "Dharamshala and Chattris", "hi": "धर्मशाला और छतरियाँ", "gu": "ધર્મશાળા અને છતરિયાં", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01209", "en": "Bakalat Bhawan", "hi": "बकालत भवन", "gu": "બકાલત ભવન", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01210", "en": "Prahlad Bhawan", "hi": "प्रह्लाद भवन", "gu": "પ્રહ્લાદ ભવન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01212", "en": "Gangeshwar Mahadev Temple", "hi": "गंगेश्वर महादेव मंदिर", "gu": "ગંગેશ્વર મહાદેવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01213", "en": "Hansiya Rani Mahal (Ruins)", "hi": "हंसिया रानी महल (रुइन्स)", "gu": "હંસિયા રાની મહેલ (રુઇન્સ)", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01214", "en": "Well and Chowk", "hi": "वेल और चौक", "gu": "વેલ અને ચોક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01215", "en": "Aqueducts", "hi": "एक्वाडक्ट्स", "gu": "એક્વાડક્ટ્સ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01216", "en": "Hari Babu Sarvdayi Ki Haveli", "hi": "हरि बाबू सर्वदायी की हवेली", "gu": "હરિ બાબુ સર્વદાયી કી હવેલી", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01217", "en": "Harish Chandra Ji Ka Bada", "hi": "हरिश्चंद्र जी का बाड़ा", "gu": "હરિશ્ચંદ્ર જી કા બાડા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01218", "en": "Tripoliya Gateway", "hi": "त्रिपोलिया गेटवे", "gu": "ત્રિપોલિયા ગેટવે", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01221", "en": "Bahadur Singh Ki Kunj", "hi": "बहादुर सिंह की कुंज", "gu": "બહાદુર સિંહ કી કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01222", "en": "Mandi Darwaza", "hi": "मंडी दरवाज़ा", "gu": "મંડી દરવાજા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01223", "en": "Laxman Mandir", "hi": "लक्ष्मण मंदिर", "gu": "લક્ષ્મણ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01224", "en": "Kunj", "hi": "कुंज", "gu": "કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01225", "en": "Lala Ji Shop", "hi": "लाला जी शॉप", "gu": "લાલા જી શૉપ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01226", "en": "Thakur Dauji Maharaj Temple", "hi": "ठाकुर दाऊजी महाराज मंदिर", "gu": "ઠાકુર દાઊજી મહારાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01228", "en": "Sita Ram Mandir (Akhada)", "hi": "सीता राम मंदिर (अखाड़ा)", "gu": "સીતા રામ મંદિર (અખાડા)", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01229", "en": "Badan Singh Mahal Gateway", "hi": "बदन सिंह महल गेटवे", "gu": "બદન સિંહ મહેલ ગેટવે", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01230", "en": "Badan Singh Mahal", "hi": "बदन सिंह महल", "gu": "બદન સિંહ મહેલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01231", "en": "Badan Singh Mahal- Bagichi", "hi": "बदन सिंह महल- बगीची", "gu": "બદન સિંહ મહેલ- બગીચી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01232", "en": "Badan Singh Mahal-Kund", "hi": "बदन सिंह महल-कुंड", "gu": "બદન સિંહ મહેલ-કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01233", "en": "Kunj", "hi": "कुंज", "gu": "કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01236", "en": "Vishwakarma Temple", "hi": "विश्वकर्मा मंदिर", "gu": "વિશ્વકર્મા મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01237", "en": "Panchpujari Ki Chhatri", "hi": "पंचपुजारी की छतरी", "gu": "પંચપુજારી કી છતરી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01238", "en": "Bagichi", "hi": "बगीची", "gu": "બગીચી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01239", "en": "Baradari", "hi": "बारादरी", "gu": "બારાદરી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01240", "en": "Manasi Ganga", "hi": "मानसी गंगा", "gu": "માનસી ગંગા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01241", "en": "Purohit Ghat", "hi": "पुरोहित घाट", "gu": "પુરોહિત ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01242", "en": "Gau Ghat", "hi": "गौ घाट", "gu": "ગૌ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01243", "en": "Sajay vandan ghat", "hi": "सजय वंदन घाट", "gu": "સજય વંદન ઘાટ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01244", "en": "Mansa Devi Ghat", "hi": "मनसा देवी घाट", "gu": "મનસા દેવી ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01245", "en": "Chidiya Ghat", "hi": "चिड़िया घाट", "gu": "ચિડિયા ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01246", "en": "Aarti Ghat", "hi": "आरती घाट", "gu": "આરતી ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01247", "en": "Vaikunth Ghat", "hi": "वैकुंठ घाट", "gu": "વૈકુંઠ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01248", "en": "Lal Bahadur Shastri Ghat", "hi": "लाल बहादुर शास्त्री घाट", "gu": "લાલ બહાદુર શાસ્ત્રી ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01249", "en": "Gangeshwar Ghat", "hi": "गंगेश्वर घाट", "gu": "ગંગેશ્વર ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01250", "en": "Mohan Ji Ghat", "hi": "मोहन जी घाट", "gu": "મોહન જી ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01251", "en": "Gau Ghat", "hi": "गौ घाट", "gu": "ગૌ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01252", "en": "Jhar Phir Ghat", "hi": "झाड़ फिर घाट", "gu": "ઝાડ ફિર ઘાટ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01253", "en": "Suraj Ghat", "hi": "सूरज घाट", "gu": "સૂરજ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01254", "en": "Mahal Ghat", "hi": "महल घाट", "gu": "મહેલ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01255", "en": "Sai Gokul Ghat", "hi": "साई गोकुल घाट", "gu": "સાઈ ગોકુલ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01256", "en": "Bengali Ghat", "hi": "बंगाली घाट", "gu": "બંગાલી ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01257", "en": "Sidh baba Ghat", "hi": "सिद्ध बाबा घाट", "gu": "સિદ્ધ બાબા ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01258", "en": "Chetanya prabhu Ghat", "hi": "चैतन्य प्रभु घाट", "gu": "ચૈતન્ય પ્રભુ ઘાટ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01259", "en": "Chakaleshwar Ghat", "hi": "चकलेश्वर घाट", "gu": "ચકલેશ્વર ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01260", "en": "Mapurn Ghat", "hi": "मपूर्ण घाट", "gu": "મપૂર્ણ ઘાટ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01261", "en": "Manas Das Ghat", "hi": "मानस दास घाट", "gu": "માનસ દાસ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01262", "en": "Chhatri Ghat", "hi": "छतरी घाट", "gu": "છતરી ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01263", "en": "Giraj Ji Ghat", "hi": "गिर्राज जी घाट", "gu": "ગિર્રાજ જી ઘાટ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01264", "en": "Ganjan Ashram", "hi": "गंजन आश्रम", "gu": "ગંજન આશ્રમ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01265", "en": "Ginni Sadan", "hi": "गिन्नी सदन", "gu": "ગિન્ની સદન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01267", "en": "Gopal Ji Mandir", "hi": "गोपाल जी मंदिर", "gu": "ગોપાલ જી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01268", "en": "Nandram Narayan Das Gwalior Haveli", "hi": "नंदराम नारायण दास ग्वालियर हवेली", "gu": "નંદરામ નારાયણ દાસ ગ્વાલિયર હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01269", "en": "Giriraj Ashram", "hi": "गिरिराज आश्रम", "gu": "ગિરિરાજ આશ્રમ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01270", "en": "Kishor Orphan House", "hi": "किशोर ऑरफ़न हाउस", "gu": "કિશોર ઑરફન હાઉસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01271", "en": "Shri Laxmi Narayan Ji Temple", "hi": "श्री लक्ष्मी नारायण जी मंदिर", "gu": "શ્રી લક્ષ્મી નારાયણ જી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01274", "en": "Shri Giriraj Ji Maharaj Danghati Temple", "hi": "श्री गिरिराज जी महाराज दानघाटी मंदिर", "gu": "શ્રી ગિરિરાજ જી મહારાજ દાનઘાટી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01275", "en": "Shri Murari Kunj Saraswati Vidhya Mandir", "hi": "श्री मुरारी कुंज सरस्वती विद्या मंदिर", "gu": "શ્રી મુરારી કુંજ સરસ્વતી વિદ્યા મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01276", "en": "Ruggimal Dharamshala", "hi": "रुग्गीमल धर्मशाला", "gu": "રુગ્ગીમલ ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01277", "en": "Kunj", "hi": "कुंज", "gu": "કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01278", "en": "Thakur Ji Ki Haveli", "hi": "ठाकुर जी की हवेली", "gu": "ઠાકુર જી કી હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01279", "en": "Marwadi Temple- Sitaram and Satyanarayan Maharaj", "hi": "मारवाड़ी मंदिर- सीताराम और सत्यनारायण महाराज", "gu": "મારવાડી મંદિર- સીતારામ અને સત્યનારાયણ મહારાજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01280", "en": "Thakuran Ki Badi Haveli-Gateway", "hi": "ठाकुरान की बड़ी हवेली-गेटवे", "gu": "ઠાકુરાન કી બડી હવેલી-ગેટવે", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01282", "en": "Gauri Kund", "hi": "गौरी कुंड", "gu": "ગૌરી કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01283", "en": "Srinath Ji Prakat Sthali", "hi": "श्रीनाथ जी प्रकट स्थली", "gu": "શ્રીનાથ જી પ્રકટ સ્થલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01284", "en": "Madan Mohan Mandir", "hi": "मदन मोहन मंदिर", "gu": "મદન મોહન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01285", "en": "Radha Govind Temple", "hi": "राधा गोविंद मंदिर", "gu": "રાધા ગોવિંદ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01286", "en": "Gandhrav Kund", "hi": "गंधर्व कुंड", "gu": "ગંધર્વ કુંડ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01287", "en": "Narsingh Temple", "hi": "नरसिंह मंदिर", "gu": "નરસિંહ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01288", "en": "Naval Kund", "hi": "नवल कुंड", "gu": "નવલ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01289", "en": "Apsara Kund", "hi": "अप्सरा कुंड", "gu": "અપ્સરા કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01290", "en": "Shri Luk Luk Dauji Temple", "hi": "श्री लुक लुक दाऊजी मंदिर", "gu": "શ્રી લુક લુક દાઊજી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01291", "en": "Airavat Kund", "hi": "ऐरावत कुंड", "gu": "ઐરાવત કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01292", "en": "Hariju/ Harji Kund", "hi": "हरिजू/ हरजी कुंड", "gu": "હરિજૂ/ હરજી કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01293", "en": "Giriraj Bagh and Kund", "hi": "गिरिराज बाग और कुंड", "gu": "ગિરિરાજ બાગ અને કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01294", "en": "Rudra Kund", "hi": "रुद्र कुंड", "gu": "રુદ્ર કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01295", "en": "Moti Mahal", "hi": "मोती महल", "gu": "મોતી મહેલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01296", "en": "Narayan Kund", "hi": "नारायण कुंड", "gu": "નારાયણ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01297", "en": "Darwaza", "hi": "दरवाज़ा", "gu": "દરવાજા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01298", "en": "Shri Gokulnathji Ji Ki Baithak", "hi": "श्री गोकुलनाथजी जी की बैठक", "gu": "શ્રી ગોકુલનાથજી જી કી બૈઠક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01299", "en": "Shri Giriraj ji dandavt Shila", "hi": "श्री गिरिराज जी दंडवत शिला", "gu": "શ્રી ગિરિરાજ જી દંડવત શિલા", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01300", "en": "Old Shrinathji Temple", "hi": "ओल्ड श्रीनाथजी मंदिर", "gu": "ઓલ્ડ શ્રીનાથજી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01301", "en": "Gwal Pokhra Kund", "hi": "ग्वाल पोखरा कुंड", "gu": "ગ્વાલ પોખરા કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01302", "en": "Ratna Kund", "hi": "रत्न कुंड", "gu": "રત્ન કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01304", "en": "Chhatri Kusum Sarovar", "hi": "छतरी कुसुम सरोवर", "gu": "છતરી કુસુમ સરોવર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01305", "en": "Kusum Van", "hi": "कुसुम वन", "gu": "કુસુમ વન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01306", "en": "Shri Uddhav Bihari Ji Ka Temple", "hi": "श्री उद्धव बिहारी जी का मंदिर", "gu": "શ્રી ઉદ્ધવ બિહારી જી કા મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01308", "en": "Gwalior Mandir / Radha Kant Jugal Swaroop Mandir", "hi": "ग्वालियर मंदिर / राधा कांत जुगल स्वरूप मंदिर", "gu": "ગ્વાલિયર મંદિર / રાધા કાંત જુગલ સ્વરૂપ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01309", "en": "Shri Peeth Govardhan Temple", "hi": "श्री पीठ गोवर्धन मंदिर", "gu": "શ્રી પીઠ ગોવર્ધન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01310", "en": "Sri Sri Krishna Chaitanya Mahaprabhu Temple", "hi": "श्री श्री कृष्ण चैतन्य महाप्रभु मंदिर", "gu": "શ્રી શ્રી કૃષ્ણ ચૈતન્ય મહાપ્રભુ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01311", "en": "Giriraj Temple", "hi": "गिरिराज मंदिर", "gu": "ગિરિરાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01312", "en": "Malyaharini/ Malihari Kund", "hi": "माल्यहारिणी/ मालीहारी कुंड", "gu": "માલ્યહારિણી/ માલીહારી કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01313", "en": "Radha Krishna Pracheen Mandir", "hi": "राधा कृष्ण प्राचीन मंदिर", "gu": "રાધા કૃષ્ણ પ્રાચીન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01314", "en": "Manipuri Maharaj Temple", "hi": "मणिपुरी महाराज मंदिर", "gu": "મણિપુરી મહારાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01315", "en": "Radha Damodar Mandir", "hi": "राधा दामोदर मंदिर", "gu": "રાધા દામોદર મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01316", "en": "Radha Raman Temple", "hi": "राधा रमण मंदिर", "gu": "રાધા રમણ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01317", "en": "Radha Govinda PracheenTemple", "hi": "राधा गोविंद प्राचीन मंदिर", "gu": "રાધા ગોવિંદ પ્રાચીન મંદિર", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01319", "en": "Radha Govinda Temple", "hi": "राधा गोविंद मंदिर", "gu": "રાધા ગોવિંદ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01320", "en": "Ashta Sakhi Temple", "hi": "अष्ट सखी मंदिर", "gu": "અષ્ટ સખી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01321", "en": "Chandra Sarovar", "hi": "चंद्र सरोवर", "gu": "ચંદ્ર સરોવર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01322", "en": "Jal Mahal", "hi": "जल महल", "gu": "જલ મહેલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01323", "en": "Mahakavi Surdas Vidyalaya", "hi": "महाकवि सूरदास विद्यालय", "gu": "મહાકવિ સૂરદાસ વિદ્યાલય", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01325", "en": "Sur Kuti", "hi": "सूर कुटी", "gu": "સૂર કુટી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01326", "en": "Sur Samadhi", "hi": "सूर समाधि", "gu": "સૂર સમાધિ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01327", "en": "Baoli", "hi": "बावली", "gu": "બાવલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01328", "en": "Vallabhanikunj", "hi": "वल्लभनी कुंज", "gu": "વલ્લભની કુંજ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01330", "en": "Janki Vallabh Temple", "hi": "जानकी वल्लभ मंदिर", "gu": "જાનકી વલ્લભ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01331", "en": "Narayan Sarovar", "hi": "नारायण सरोवर", "gu": "નારાયણ સરોવર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01332", "en": "Radha Raman Temple", "hi": "राधा रमण मंदिर", "gu": "રાધા રમણ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01333", "en": "Chatarburj Temple", "hi": "चतुर्भुज मंदिर", "gu": "ચતુર્ભુજ મંદિર", "spelling_corrected": true, "uncertain": true}
+{"id": "BRJ-01334", "en": "Kheer Sagar", "hi": "खीर सागर", "gu": "ખીર સાગર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01335", "en": "Sarai", "hi": "सराय", "gu": "સરાય", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01336", "en": "Mahan", "hi": "महान", "gu": "મહાન", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01337", "en": "Bazaar Complex", "hi": "बाज़ार कॉम्प्लेक्स", "gu": "બજાર કૉમ્પ્લેક્સ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01339", "en": "Indarganj", "hi": "इंदरगंज", "gu": "ઇંદરગંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01340", "en": "Ratnakar Kund", "hi": "रत्नाकर कुंड", "gu": "રત્નાકર કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01341", "en": "Gomti Kund", "hi": "गोमती कुंड", "gu": "ગોમતી કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01342", "en": "Bridge", "hi": "ब्रिज", "gu": "બ્રિજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01344", "en": "Ancient site containing Fragments of Images", "hi": "एंशिएंट साइट कंटेनिंग फ्रैगमेंट्स ऑफ इमेजेस", "gu": "એંશિએંટ સાઇટ કંટેનિંગ ફ્રૈગમેંટ્સ ઑફ ઇમેજેસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01345", "en": "kota excavation site", "hi": "कोटा एक्सकेवेशन साइट", "gu": "કોટા એક્સકેવેશન સાઇટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01346", "en": "Babur ki Baoli", "hi": "बाबर की बावली", "gu": "બાબર કી બાવલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01347", "en": "Azamabad Serai", "hi": "आज़माबाद सराय", "gu": "આઝમાબાદ સરાય", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01348", "en": "Azamabad Sarai Masjid", "hi": "आज़माबाद सराय मस्जिद", "gu": "આઝમાબાદ સરાય મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01349", "en": "Jain Mandir Bagheechi", "hi": "जैन मंदिर बगीची", "gu": "જૈન મંદિર બગીચી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01350", "en": "Chaurasi Digambar Jain temple", "hi": "चौरासी दिगंबर जैन मंदिर", "gu": "ચૌરાસી દિગંબર જૈન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01351", "en": "Gurunanak Baghichi Gurudwara", "hi": "गुरुनानक बगीची गुरुद्वारा", "gu": "ગુરુનાનક બગીચી ગુરુદ્વારા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01352", "en": "Patang Wali Baghichi", "hi": "पतंग वाली बगीची", "gu": "પતંગ વાલી બગીચી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01353", "en": "Christ Church", "hi": "क्राइस्ट चर्च", "gu": "ક્રાઇસ્ટ ચર્ચ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01354", "en": "Sacred Heart Catholic Church", "hi": "सेक्रेड हार्ट कैथोलिक चर्च", "gu": "સેક્રેડ હાર્ટ કૅથોલિક ચર્ચ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01355", "en": "jain musseum", "hi": "जैन म्यूज़ियम", "gu": "જૈન મ્યૂઝિયમ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01356", "en": "Central Methodist", "hi": "सेंट्रल मेथोडिस्ट", "gu": "સેંટ્રલ મેથોડિસ્ટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01357", "en": "Navgrah Temple", "hi": "नवग्रह मंदिर", "gu": "નવગ્રહ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01358", "en": "Rangeshwar Mahadev Temple", "hi": "रंगेश्वर महादेव मंदिर", "gu": "રંગેશ્વર મહાદેવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01360", "en": "Old Post Office", "hi": "ओल्ड पोस्ट ऑफिस", "gu": "ઓલ્ડ પોસ્ટ ઑફિસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01361", "en": "Gurudwara Shri Guru Teg Bahadur Sahib", "hi": "गुरुद्वारा श्री गुरु तेग बहादुर साहिब", "gu": "ગુરુદ્વારા શ્રી ગુરુ તેગ બહાદુર સાહિબ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01362", "en": "Naag Tila", "hi": "नाग टीला", "gu": "નાગ ટીલા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01363", "en": "Dhruv Tila", "hi": "ध्रुव टीला", "gu": "ધ્રુવ ટીલા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01364", "en": "Shiv taal", "hi": "शिव ताल", "gu": "શિવ તાલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01366", "en": "Balbhadra Kund", "hi": "बलभद्र कुंड", "gu": "બલભદ્ર કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01367", "en": "Bhuteshwar Akhada", "hi": "भूतेश्वर अखाड़ा", "gu": "ભૂતેશ્વર અખાડા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01368", "en": "Mandir Shri Dauji Bhuteshwar", "hi": "मंदिर श्री दाऊजी भूतेश्वर", "gu": "મંદિર શ્રી દાઊજી ભૂતેશ્વર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01369", "en": "Badrinath Ji Ka Mandir", "hi": "बद्रीनाथ जी का मंदिर", "gu": "બદ્રીનાથ જી કા મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01370", "en": "Sayyed Baba Kabiruddin Dargah", "hi": "सैयद बाबा कबीरुद्दीन दरगाह", "gu": "સૈયદ બાબા કબીરુદ્દીન દરગાહ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01371", "en": "Potra Kund/Patit Pawan Kund", "hi": "पोतरा कुंड/पतित पावन कुंड", "gu": "પોતરા કુંડ/પતિત પાવન કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01372", "en": "Krishna Janam Bhoomi", "hi": "कृष्ण जन्म भूमि", "gu": "કૃષ્ણ જન્મ ભૂમિ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01373", "en": "Meena Masjid", "hi": "मीना मस्जिद", "gu": "મીના મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01374", "en": "Janam Bhoomi Railway Station", "hi": "जन्म भूमि रेलवे स्टेशन", "gu": "જન્મ ભૂમિ રેલવે સ્ટેશન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01375", "en": "Shahi Masjid", "hi": "शाही मस्जिद", "gu": "શાહી મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01376", "en": "Potra Kund Baoli", "hi": "पोतरा कुंड बावली", "gu": "પોતરા કુંડ બાવલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01377", "en": "Mathuranath Mahadev Temple", "hi": "मथुरानाथ महादेव मंदिर", "gu": "મથુરાનાથ મહાદેવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01378", "en": "Karachi Wali Haveli", "hi": "कराची वाली हवेली", "gu": "કરાચી વાલી હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01379", "en": "Katra Ghee", "hi": "कटरा घी", "gu": "કટરા ઘી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01380", "en": "Shri Ganga Dharamshala", "hi": "श्री गंगा धर्मशाला", "gu": "શ્રી ગંગા ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01381", "en": "Mathuranath temple", "hi": "मथुरानाथ मंदिर", "gu": "મથુરાનાથ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01382", "en": "Thakur Shri Dauji Maharaj Temple", "hi": "ठाकुर श्री दाऊजी महाराज मंदिर", "gu": "ઠાકુર શ્રી દાઊજી મહારાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01383", "en": "Jama Masjid", "hi": "जामा मस्जिद", "gu": "જામા મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01384", "en": "Shri Thakur Radha Krishna Maharaj Temple", "hi": "श्री ठाकुर राधा कृष्ण महाराज मंदिर", "gu": "શ્રી ઠાકુર રાધા કૃષ્ણ મહારાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01385", "en": "Thakur Kishori Raman Ji Maharaj Temple", "hi": "ठाकुर किशोरी रमण जी महाराज मंदिर", "gu": "ઠાકુર કિશોરી રમણ જી મહારાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01386", "en": "Gandhi Park", "hi": "गांधी पार्क", "gu": "ગાંધી પાર્ક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01387", "en": "Noorani Masjid", "hi": "नूरानी मस्जिद", "gu": "નૂરાની મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01388", "en": "Shri Jain Shwetamber Temple", "hi": "श्री जैन श्वेतांबर मंदिर", "gu": "શ્રી જૈન શ્વેતાંબર મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01389", "en": "Shri Chandra Prabhu Digamber Jain Temple", "hi": "श्री चंद्र प्रभु दिगंबर जैन मंदिर", "gu": "શ્રી ચંદ્ર પ્રભુ દિગંબર જૈન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01390", "en": "Thakur Shri Ram Chandra Ji Temple", "hi": "ठाकुर श्री राम चंद्र जी मंदिर", "gu": "ઠાકુર શ્રી રામ ચંદ્ર જી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01391", "en": "Kishori Raman Gunj", "hi": "किशोरी रमण गंज", "gu": "કિશોરી રમણ ગંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01392", "en": "Jawahar Primary Model School", "hi": "जवाहर प्राइमरी मॉडल स्कूल", "gu": "જવાહર પ્રાઇમરી મૉડલ સ્કૂલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01393", "en": "Kishori Raman Balika and Shilp Vidhyalya", "hi": "किशोरी रमण बालिका और शिल्प विद्यालय", "gu": "કિશોરી રમણ બાલિકા અને શિલ્પ વિદ્યાલય", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01394", "en": "Kala Mahal", "hi": "काला महल", "gu": "કાલા મહેલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01395", "en": "Shri Satyanarayan ji Maharaj Temple", "hi": "श्री सत्यनारायण जी महाराज मंदिर", "gu": "શ્રી સત્યનારાયણ જી મહારાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01396", "en": "Keshav Kunj", "hi": "केशव कुंज", "gu": "કેશવ કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01397", "en": "Collector Gunj", "hi": "कलेक्टर गंज", "gu": "કલેક્ટર ગંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01398", "en": "collector Gunj market", "hi": "कलेक्टर गंज मार्केट", "gu": "કલેક્ટર ગંજ માર્કેટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01399", "en": "Champa Agrawal High School", "hi": "चंपा अग्रवाल हाई स्कूल", "gu": "ચંપા અગ્રવાલ હાઈ સ્કૂલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01400", "en": "Abul Nabi Tomb", "hi": "अबुल नबी टॉम्ब", "gu": "અબુલ નબી ટૉમ્બ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01401", "en": "Chakratirtha Ghat", "hi": "चक्रतीर्थ घाट", "gu": "ચક્રતીર્થ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01402", "en": "Ambarish Tila", "hi": "अंबरीश टीला", "gu": "અંબરીશ ટીલા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01403", "en": "Bati Wali Kunj", "hi": "बाटी वाली कुंज", "gu": "બાટી વાલી કુંજ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01405", "en": "Jawahar Kunj", "hi": "जवाहर कुंज", "gu": "જવાહર કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01406", "en": "Residential", "hi": "रेज़िडेंशियल", "gu": "રેઝિડેંશિયલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01407", "en": "Haveli 2", "hi": "हवेली 2", "gu": "હવેલી 2", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01408", "en": "Hansa Rani Ghat", "hi": "हंसा रानी घाट", "gu": "હંસા રાની ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01409", "en": "Bal Deo Ghat", "hi": "बलदेव घाट", "gu": "બલદેવ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01410", "en": "Satsang Ghat", "hi": "सत्संग घाट", "gu": "સત્સંગ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01411", "en": "Gau Ghat", "hi": "गौ घाट", "gu": "ગૌ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01412", "en": "Shri Gopal Primary School", "hi": "श्री गोपाल प्राइमरी स्कूल", "gu": "શ્રી ગોપાલ પ્રાઇમરી સ્કૂલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01413", "en": "Daula Maula Mosque", "hi": "दौला मौला मस्जिद", "gu": "દૌલા મૌલા મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01414", "en": "Mahila Karagaar", "hi": "महिला कारागार", "gu": "મહિલા કારાગાર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01415", "en": "Raani Wala Mandir", "hi": "रानी वाला मंदिर", "gu": "રાની વાલા મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01416", "en": "Raani Ghat", "hi": "रानी घाट", "gu": "રાની ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01417", "en": "Swami Ghat", "hi": "स्वामी घाट", "gu": "સ્વામી ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01418", "en": "Punjabi Dharamshala", "hi": "पंजाबी धर्मशाला", "gu": "પંજાબી ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01419", "en": "Sant Ghat", "hi": "संत घाट", "gu": "સંત ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01420", "en": "Makhdun Sahib Masjid", "hi": "मख़दूम साहिब मस्जिद", "gu": "મખદૂમ સાહિબ મસ્જિદ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01421", "en": "Modi Bhawan", "hi": "मोदी भवन", "gu": "મોદી ભવન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01422", "en": "Hathras Wali Dharamshala", "hi": "हाथरस वाली धर्मशाला", "gu": "હાથરસ વાલી ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01423", "en": "Maheshwari Niwas", "hi": "माहेश्वरी निवास", "gu": "માહેશ્વરી નિવાસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01424", "en": "Sukh Sancharak Clock Tower", "hi": "सुख संचारक क्लॉक टावर", "gu": "સુખ સંચારક ક્લૉક ટાવર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01425", "en": "Shri Dauji Maharaj Temple", "hi": "श्री दाऊजी महाराज मंदिर", "gu": "શ્રી દાઊજી મહારાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01427", "en": "Jabalpur Wali Dharamshala", "hi": "जबलपुर वाली धर्मशाला", "gu": "જબલપુર વાલી ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01428", "en": "Shri Mathura Nath Ji Maharaj Temple", "hi": "श्री मथुरा नाथ जी महाराज मंदिर", "gu": "શ્રી મથુરા નાથ જી મહારાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01429", "en": "Thakur Shri Kishori Raman Ji Maharaj Temple", "hi": "ठाकुर श्री किशोरी रमण जी महाराज मंदिर", "gu": "ઠાકુર શ્રી કિશોરી રમણ જી મહારાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01430", "en": "Thakur Shri VIjay Govind Ji maharaj Temple", "hi": "ठाकुर श्री विजय गोविंद जी महाराज मंदिर", "gu": "ઠાકુર શ્રી વિજય ગોવિંદ જી મહારાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01431", "en": "Govardhan Nath Ji Maharaj Temple", "hi": "गोवर्धन नाथ जी महाराज मंदिर", "gu": "ગોવર્ધન નાથ જી મહારાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01432", "en": "Mohan Hotel", "hi": "मोहन होटल", "gu": "મોહન હોટલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01433", "en": "Ujagar Bhawan", "hi": "उजागर भवन", "gu": "ઉજાગર ભવન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01434", "en": "Sukh Sancharak Company", "hi": "सुख संचारक कंपनी", "gu": "સુખ સંચારક કંપની", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01435", "en": "Anant Niwas", "hi": "अनंत निवास", "gu": "અનંત નિવાસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01436", "en": "Radha Krishna Mandir", "hi": "राधा कृष्ण मंदिर", "gu": "રાધા કૃષ્ણ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01437", "en": "Laxmi Narayan Mandir", "hi": "लक्ष्मी नारायण मंदिर", "gu": "લક્ષ્મી નારાયણ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01438", "en": "Mangani Mata Mandir", "hi": "मंगनी माता मंदिर", "gu": "મંગની માતા મંદિર", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01439", "en": "Masjid", "hi": "मस्जिद", "gu": "મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01440", "en": "City Gate, Holi Gate,Tilak Dwar", "hi": "सिटी गेट, होली गेट,तिलक द्वार", "gu": "સિટી ગેટ, હોલી ગેટ,તિલક દ્વાર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01441", "en": "British Chauki", "hi": "ब्रिटिश चौकी", "gu": "બ્રિટિશ ચોકી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01442", "en": "Moghiba Morvi Dharamshala", "hi": "मोघीबा मोरवी धर्मशाला", "gu": "મોઘીબા મોરવી ધર્મશાળા", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01443", "en": "Kashi Bai Dharamshala", "hi": "काशी बाई धर्मशाला", "gu": "કાશી બાઈ ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01444", "en": "Talab wali Dharamshala", "hi": "तालाब वाली धर्मशाला", "gu": "તાલાબ વાલી ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01445", "en": "Lardha Kunj Dharamshala", "hi": "लारधा कुंज धर्मशाला", "gu": "લારધા કુંજ ધર્મશાળા", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01446", "en": "Kaloi wali Dharamshala", "hi": "कलोई वाली धर्मशाला", "gu": "કલોઈ વાલી ધર્મશાળા", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01447", "en": "Sati Samadhi/Burj", "hi": "सती समाधि/बुर्ज", "gu": "સતી સમાધિ/બુર્જ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01448", "en": "Suraj Ghat", "hi": "सूरज घाट", "gu": "સૂરજ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01449", "en": "Gudadiya Ghat", "hi": "गुदड़िया घाट", "gu": "ગુદડિયા ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01450", "en": "Askunda Ghat", "hi": "असकुंडा घाट", "gu": "અસકુંડા ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01451", "en": "Sakarkui Ghat", "hi": "सकरकुई घाट", "gu": "સકરકુઈ ઘાટ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01452", "en": "Manikarnika Ghat", "hi": "मणिकर्णिका घाट", "gu": "મણિકર્ણિકા ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01454", "en": "Raja Ghat", "hi": "राजा घाट", "gu": "રાજા ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01455", "en": "Shringar Ghat", "hi": "शृंगार घाट", "gu": "શૃંગાર ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01456", "en": "Prayag Ghat", "hi": "प्रयाग घाट", "gu": "પ્રયાગ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01457", "en": "Bhola Ghat", "hi": "भोला घाट", "gu": "ભોલા ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01458", "en": "Shyam Ghat", "hi": "श्याम घाट", "gu": "શ્યામ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01459", "en": "Gokaran Ghat", "hi": "गोकरण घाट", "gu": "ગોકરણ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01460", "en": "Ram Ghat", "hi": "राम घाट", "gu": "રામ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01461", "en": "Dauji Ghat", "hi": "दाऊजी घाट", "gu": "દાઊજી ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01462", "en": "Kankhal Ghat", "hi": "कनखल घाट", "gu": "કનખલ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01463", "en": "Checha Ghat", "hi": "चेचा घाट", "gu": "ચેચા ઘાટ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01464", "en": "Dandi Ghat", "hi": "दंडी घाट", "gu": "દંડી ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01465", "en": "Shri Ballabh Ghat", "hi": "श्री बल्लभ घाट", "gu": "શ્રી બલ્લભ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01466", "en": "Bangali Ghat", "hi": "बंगाली घाट", "gu": "બંગાલી ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01467", "en": "Railway Bridge", "hi": "रेलवे ब्रिज", "gu": "રેલવે બ્રિજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01468", "en": "Girdhari Lal Dharamshala", "hi": "गिरधारी लाल धर्मशाला", "gu": "ગિરધારી લાલ ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01469", "en": "Swami Narayan Mandir", "hi": "स्वामी नारायण मंदिर", "gu": "સ્વામી નારાયણ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01470", "en": "Mathura Nath Dwarka Nath Temple", "hi": "मथुरा नाथ द्वारका नाथ मंदिर", "gu": "મથુરા નાથ દ્વારકા નાથ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01471", "en": "Sir Dible Gateway", "hi": "सर डिबल गेटवे", "gu": "સર ડિબલ ગેટવે", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01472", "en": "Nand Qila-Old Fort (Mound)", "hi": "नंद क़िला-ओल्ड फोर्ट (माउंड)", "gu": "નંદ કિલા-ઓલ્ડ ફોર્ટ (માઉંડ)", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01473", "en": "Yogmaya Janmsthan Temple", "hi": "योगमाया जन्मस्थान मंदिर", "gu": "યોગમાયા જન્મસ્થાન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01474", "en": "Chaurasi Khambha Temple", "hi": "चौरासी खंभा मंदिर", "gu": "ચૌરાસી ખંભા મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01475", "en": "Teli Ki Masjid", "hi": "तेली की मस्जिद", "gu": "તેલી કી મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01477", "en": "Shri Kashird Harinaamdas Inter College", "hi": "श्री काशिर्द हरिनामदास इंटर कॉलेज", "gu": "શ્રી કાશિર્દ હરિનામદાસ ઇંટર કૉલેજ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01478", "en": "Chaudhary Ji Ki Haveli", "hi": "चौधरी जी की हवेली", "gu": "ચૌધરી જી કી હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01479", "en": "Imambara", "hi": "इमामबाड़ा", "gu": "ઇમામબાડા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01480", "en": "Banne Mia Ki Haveli", "hi": "बन्ने मियां की हवेली", "gu": "બન્ને મિયાં કી હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01481", "en": "Purani Tehsil Kothi", "hi": "पुरानी तहसील कोठी", "gu": "પુરાની તહસીલ કોઠી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01482", "en": "Jumma Masjid", "hi": "जुम्मा मस्जिद", "gu": "જુમ્મા મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01484", "en": "Old Jail", "hi": "ओल्ड जेल", "gu": "ઓલ્ડ જેલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01486", "en": "Old Court", "hi": "ओल्ड कोर्ट", "gu": "ઓલ્ડ કોર્ટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01487", "en": "Old Post Office", "hi": "ओल्ड पोस्ट ऑफिस", "gu": "ઓલ્ડ પોસ્ટ ઑફિસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01488", "en": "Bagichi and Sanskrit Vidhyalya", "hi": "बगीची और संस्कृत विद्यालय", "gu": "બગીચી અને સંસ્કૃત વિદ્યાલય", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01489", "en": "Brahmand Ghat", "hi": "ब्रह्मांड घाट", "gu": "બ્રહ્માંડ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01490", "en": "Raman Reti", "hi": "रमण रेती", "gu": "રમણ રેતી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01492", "en": "Bagichi and Pavilion", "hi": "बगीची और पवेलियन", "gu": "બગીચી અને પવેલિયન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01493", "en": "Gop Kuna and Hanuman Temple", "hi": "गोप कुना और हनुमान मंदिर", "gu": "ગોપ કુના અને હનુમાન મંદિર", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01494", "en": "Taaj Bibi Ka Makbara", "hi": "ताज बीबी का मकबरा", "gu": "તાજ બીબી કા મકબરા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01495", "en": "Ras Khan Samadhi", "hi": "रसखान समाधि", "gu": "રસખાન સમાધિ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01497", "en": "Rangili Chowk", "hi": "रंगीली चौक", "gu": "રંગીલી ચોક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01498", "en": "Government Seed House", "hi": "गवर्नमेंट सीड हाउस", "gu": "ગવર્નમેંટ સીડ હાઉસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01499", "en": "Seth Ramlal Sant Lal Saraf Dharamshala", "hi": "सेठ रामलाल संत लाल सराफ धर्मशाला", "gu": "સેઠ રામલાલ સંત લાલ સરાફ ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01500", "en": "Bantabaari ki Kunj", "hi": "बंटाबारी की कुंज", "gu": "બંટાબારી કી કુંજ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01501", "en": "Dharamshala", "hi": "धर्मशाला", "gu": "ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01502", "en": "Old Well", "hi": "ओल्ड वेल", "gu": "ઓલ્ડ વેલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01503", "en": "Bhure Ka Chowk", "hi": "भूरे का चौक", "gu": "ભૂરે કા ચોક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01504", "en": "Math Bilo", "hi": "मठ बिलो", "gu": "મઠ બિલો", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01505", "en": "Hathras wali Dharamshala", "hi": "हाथरस वाली धर्मशाला", "gu": "હાથરસ વાલી ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01506", "en": "Jaipur wali Dharamshala", "hi": "जयपुर वाली धर्मशाला", "gu": "જયપુર વાલી ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01507", "en": "Makhdum wali Chaupal", "hi": "मख़दूम वाली चौपाल", "gu": "મખદૂમ વાલી ચૌપાલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01508", "en": "Dohri Haveli", "hi": "दोहरी हवेली", "gu": "દોહરી હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01509", "en": "Bal Kishan Haveli", "hi": "बाल किशन हवेली", "gu": "બાલ કિશન હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01510", "en": "Dau Ji Chaupal", "hi": "दाऊ जी चौपाल", "gu": "દાઊ જી ચૌપાલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01511", "en": "Singha Pandit Haveli", "hi": "सिंघा पंडित हवेली", "gu": "સિંઘા પંડિત હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01512", "en": "Samaliya Bal Krishna Haveli", "hi": "सामलिया बाल कृष्ण हवेली", "gu": "સામલિયા બાલ કૃષ્ણ હવેલી", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01513", "en": "Kalu Seth Haveli", "hi": "कालू सेठ हवेली", "gu": "કાલૂ સેઠ હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01515", "en": "Shop", "hi": "शॉप", "gu": "શૉપ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01516", "en": "Madan Mohan Lal Ji Haveli", "hi": "मदन मोहन लाल जी हवेली", "gu": "મદન મોહન લાલ જી હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01518", "en": "Rupa Gaudiya Math", "hi": "रूप गौड़ीय मठ", "gu": "રૂપ ગૌડીય મઠ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01519", "en": "Mor Kuti", "hi": "मोर कुटी", "gu": "મોર કુટી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01520", "en": "Paavan Kund", "hi": "पावन कुंड", "gu": "પાવન કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01521", "en": "Moti Kund", "hi": "मोती कुंड", "gu": "મોતી કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01522", "en": "Mor Kund", "hi": "मोर कुंड", "gu": "મોર કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01523", "en": "Old Well", "hi": "ओल्ड वेल", "gu": "ઓલ્ડ વેલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01524", "en": "Jal Vihar Kund", "hi": "जल विहार कुंड", "gu": "જલ વિહાર કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01525", "en": "Kamal Kund", "hi": "कमल कुंड", "gu": "કમલ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01526", "en": "Nand Baba Ki Baghichi", "hi": "नंद बाबा की बगीची", "gu": "નંદ બાબા કી બગીચી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01527", "en": "Ter Kadam Kund", "hi": "टेर कदम कुंड", "gu": "ટેર કદમ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01528", "en": "Aasheshwar Kund", "hi": "आशेश्वर कुंड", "gu": "આશેશ્વર કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01529", "en": "Krishna Kund", "hi": "कृष्ण कुंड", "gu": "કૃષ્ણ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01530", "en": "Mohan Kund/Surya Kund", "hi": "मोहन कुंड/सूर्य कुंड", "gu": "મોહન કુંડ/સૂર્ય કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01531", "en": "Narayan Kund", "hi": "नारायण कुंड", "gu": "નારાયણ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01532", "en": "Lalita Kund", "hi": "ललिता कुंड", "gu": "લલિતા કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01533", "en": "Lalita Kunj", "hi": "ललिता कुंज", "gu": "લલિતા કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01534", "en": "Uddhav Kund", "hi": "उद्धव कुंड", "gu": "ઉદ્ધવ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01535", "en": "Nand Kund", "hi": "नंद कुंड", "gu": "નંદ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01536", "en": "Hao Bilao", "hi": "हाऊ बिलाऊ", "gu": "હાઊ બિલાઊ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01537", "en": "Yashoda Kund", "hi": "यशोदा कुंड", "gu": "યશોદા કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01538", "en": "Doretha Kund", "hi": "डोरेठा कुंड", "gu": "ડોરેઠા કુંડ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01539", "en": "Kajal Kund", "hi": "काजल कुंड", "gu": "કાજલ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01540", "en": "Gupt Kund", "hi": "गुप्त कुंड", "gu": "ગુપ્ત કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01542", "en": "Panihari Kund", "hi": "पनिहारी कुंड", "gu": "પનિહારી કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01543", "en": "Do Milan Kund", "hi": "दो मिलन कुंड", "gu": "દો મિલન કુંડ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01544", "en": "Puranmasi Kund", "hi": "पूरनमासी कुंड", "gu": "પૂરનમાસી કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01545", "en": "Khaira Lake", "hi": "खैरा लेक", "gu": "ખૈરા લેક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01546", "en": "Kokila Van Lake", "hi": "कोकिला वन लेक", "gu": "કોકિલા વન લેક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01547", "en": "Kokila Kund", "hi": "कोकिला कुंड", "gu": "કોકિલા કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01548", "en": "Ancient Mound of Sonkh", "hi": "एंशिएंट माउंड ऑफ सोंख", "gu": "એંશિએંટ માઉંડ ઑફ સોંખ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01549", "en": "Forest Officer Residence", "hi": "फॉरेस्ट ऑफिसर रेज़िडेंस", "gu": "ફૉરેસ્ટ ઑફિસર રેઝિડેંસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01550", "en": "Shri Rang Nath Ji Temple", "hi": "श्री रंग नाथ जी मंदिर", "gu": "શ્રી રંગ નાથ જી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01551", "en": "Rath of Shri Rang Nath Ji Temple", "hi": "रथ ऑफ श्री रंग नाथ जी मंदिर", "gu": "રથ ઑફ શ્રી રંગ નાથ જી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01552", "en": "Thakur Shri Radha Kant Temple", "hi": "ठाकुर श्री राधा कांत मंदिर", "gu": "ઠાકુર શ્રી રાધા કાંત મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01553", "en": "Shri Radha Kunj Kishori", "hi": "श्री राधा कुंज किशोरी", "gu": "શ્રી રાધા કુંજ કિશોરી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01554", "en": "Assam Mandir", "hi": "असम मंदिर", "gu": "અસમ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01556", "en": "Banihera Kunj", "hi": "बनिहेरा कुंज", "gu": "બનિહેરા કુંજ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01557", "en": "Shri Hanuman Garhi Temple", "hi": "श्री हनुमान गढ़ी मंदिर", "gu": "શ્રી હનુમાન ગઢી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01558", "en": "Shri Lal Babu Temple", "hi": "श्री लाल बाबू मंदिर", "gu": "શ્રી લાલ બાબુ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01559", "en": "Samadhi Shri Lal Babu Ji", "hi": "समाधि श्री लाल बाबू जी", "gu": "સમાધિ શ્રી લાલ બાબુ જી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01560", "en": "Gwalior Temple", "hi": "ग्वालियर मंदिर", "gu": "ગ્વાલિયર મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01561", "en": "Shri Ras Madhav Mandir", "hi": "श्री रास माधव मंदिर", "gu": "શ્રી રાસ માધવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01562", "en": "Prachin Mandir shri Gopeshwar Mahadev", "hi": "प्राचीन मंदिर श्री गोपेश्वर महादेव", "gu": "પ્રાચીન મંદિર શ્રી ગોપેશ્વર મહાદેવ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01563", "en": "Chhabbirani Kunj", "hi": "छब्बीरानी कुंज", "gu": "છબ્બીરાની કુંજ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01564", "en": "Vanshi Kunj", "hi": "वंशी कुंज", "gu": "વંશી કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01565", "en": "Mahaprabhu Ji Ki Baithak", "hi": "महाप्रभु जी की बैठक", "gu": "મહાપ્રભુ જી કી બૈઠક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01566", "en": "Banshivat Temple", "hi": "बंसीवट मंदिर", "gu": "બંસીવટ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01567", "en": "Ratlam Kunj", "hi": "रतलाम कुंज", "gu": "રતલામ કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01568", "en": "Yogeshwar shri Krishna Mandir", "hi": "योगेश्वर श्री कृष्ण मंदिर", "gu": "યોગેશ્વર શ્રી કૃષ્ણ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01569", "en": "Shiv Temple", "hi": "शिव मंदिर", "gu": "શિવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01570", "en": "Shri Bhagwat Bhawan", "hi": "श्री भागवत भवन", "gu": "શ્રી ભાગવત ભવન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01571", "en": "Shri Sudama Kutir", "hi": "श्री सुदामा कुटीर", "gu": "શ્રી સુદામા કુટીર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01572", "en": "Vishnu Swami Nirmohi Akhada", "hi": "विष्णु स्वामी निर्मोही अखाड़ा", "gu": "વિષ્ણુ સ્વામી નિર્મોહી અખાડા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01573", "en": "Sandha Mandir", "hi": "सांधा मंदिर", "gu": "સાંધા મંદિર", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01574", "en": "Kadamkhandi Dharamshala", "hi": "कदमखंडी धर्मशाला", "gu": "કદમખંડી ધર્મશાળા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01575", "en": "Kaanch Mandir", "hi": "कांच मंदिर", "gu": "કાંચ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01576", "en": "Bhiwani wala Mandir", "hi": "भिवानी वाला मंदिर", "gu": "ભિવાની વાલા મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01577", "en": "Tulsi Ram Darshan Sthal", "hi": "तुलसी राम दर्शन स्थल", "gu": "તુલસી રામ દર્શન સ્થલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01578", "en": "Goswami Tulsidas ji ki Bhajan Kuti", "hi": "गोस्वामी तुलसीदास जी की भजन कुटी", "gu": "ગોસ્વામી તુલસીદાસ જી કી ભજન કુટી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01579", "en": "Shri Saket Vaikunth, Shri Rambag Mandir", "hi": "श्री साकेत वैकुंठ, श्री रामबाग मंदिर", "gu": "શ્રી સાકેત વૈકુંઠ, શ્રી રામબાગ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01580", "en": "Radha Braj Mohan Mandir", "hi": "राधा ब्रज मोहन मंदिर", "gu": "રાધા બ્રજ મોહન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01581", "en": "Shri Pulin Vihari Mandir", "hi": "श्री पुलिन विहारी मंदिर", "gu": "શ્રી પુલિન વિહારી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01582", "en": "Shri Todari Math", "hi": "श्री टोडरी मठ", "gu": "શ્રી ટોડરી મઠ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01583", "en": "Odiya Baba Ashram", "hi": "उड़िया बाबा आश्रम", "gu": "ઉડિયા બાબા આશ્રમ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01584", "en": "Patna wali Kunj", "hi": "पटना वाली कुंज", "gu": "પટના વાલી કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01585", "en": "Rangji Mandir Wali Kunj", "hi": "रंगजी मंदिर वाली कुंज", "gu": "રંગજી મંદિર વાલી કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01586", "en": "Radha Gopinath Ji ki Kunj", "hi": "राधा गोपीनाथ जी की कुंज", "gu": "રાધા ગોપીનાથ જી કી કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01587", "en": "Shyam Digambar Akhada", "hi": "श्याम दिगंबर अखाड़ा", "gu": "શ્યામ દિગંબર અખાડા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01588", "en": "Gyan Gudri", "hi": "ज्ञान गुदड़ी", "gu": "જ્ઞાન ગુદડી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01589", "en": "Tekari Mandir", "hi": "टेकरी मंदिर", "gu": "ટેકરી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01590", "en": "Tekari Raj Ghat", "hi": "टेकरी राज घाट", "gu": "ટેકરી રાજ ઘાટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01591", "en": "Ayodhya Wali Kunj", "hi": "अयोध्या वाली कुंज", "gu": "અયોધ્યા વાલી કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01592", "en": "Chhattisgarh Wali Kunj", "hi": "छत्तीसगढ़ वाली कुंज", "gu": "છત્તીસગઢ વાલી કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01593", "en": "Raul Wali Dharamshala", "hi": "राउल वाली धर्मशाला", "gu": "રાઉલ વાલી ધર્મશાળા", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01594", "en": "Shri Singhpaur Hanuman Ji Temple", "hi": "श्री सिंहपौर हनुमान जी मंदिर", "gu": "શ્રી સિંહપૌર હનુમાન જી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01595", "en": "Shri Govind Dev Ji Maharaj Temple", "hi": "श्री गोविंद देव जी महाराज मंदिर", "gu": "શ્રી ગોવિંદ દેવ જી મહારાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01596", "en": "Maa Sharda Kutir", "hi": "माँ शारदा कुटीर", "gu": "માં શારદા કુટીર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01597", "en": "Kala Babu Kunj", "hi": "काला बाबू कुंज", "gu": "કાલા બાબુ કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01598", "en": "Ghota Kunj", "hi": "घोटा कुंज", "gu": "ઘોટા કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01599", "en": "Harivyas Ji Nirmani Akhada", "hi": "हरिव्यास जी निर्माणी अखाड़ा", "gu": "હરિવ્યાસ જી નિર્માણી અખાડા", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01600", "en": "Shri Gopinath Gaudiya Math", "hi": "श्री गोपीनाथ गौड़ीय मठ", "gu": "શ્રી ગોપીનાથ ગૌડીય મઠ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01601", "en": "Shyam Rai Mandir", "hi": "श्याम राय मंदिर", "gu": "શ્યામ રાય મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01602", "en": "Tat Baba Ashram", "hi": "तट बाबा आश्रम", "gu": "તટ બાબા આશ્રમ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01603", "en": "Champawat Wali Kunj", "hi": "चंपावत वाली कुंज", "gu": "ચંપાવત વાલી કુંજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01604", "en": "Shri Bhramacharya Ashram Mahavidhyalaya", "hi": "श्री ब्रह्मचर्य आश्रम महाविद्यालय", "gu": "શ્રી બ્રહ્મચર્ય આશ્રમ મહાવિદ્યાલય", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01605", "en": "Shri Jagannath Mandir", "hi": "श्री जगन्नाथ मंदिर", "gu": "શ્રી જગન્નાથ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01606", "en": "Tatiya sthan Ashram", "hi": "टटिया स्थान आश्रम", "gu": "ટટિયા સ્થાન આશ્રમ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01608", "en": "Raghu Ashram", "hi": "रघु आश्रम", "gu": "રઘુ આશ્રમ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01609", "en": "Sarveshwar haveli", "hi": "सर्वेश्वर हवेली", "gu": "સર્વેશ્વર હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01610", "en": "Shri Dauji Temple", "hi": "श्री दाऊजी मंदिर", "gu": "શ્રી દાઊજી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01611", "en": "Thakur Shri Haridev Temple", "hi": "ठाकुर श्री हरिदेव मंदिर", "gu": "ઠાકુર શ્રી હરિદેવ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01612", "en": "Shri Niwas Sanskrit Vidhyalaya", "hi": "श्री निवास संस्कृत विद्यालय", "gu": "શ્રી નિવાસ સંસ્કૃત વિદ્યાલય", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01613", "en": "Gurudev Bagichi", "hi": "गुरुदेव बगीची", "gu": "ગુરુદેવ બગીચી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01614", "en": "Shri Goda Haridev Divyadesh Mandir", "hi": "श्री गोदा हरिदेव दिव्यदेश मंदिर", "gu": "શ્રી ગોદા હરિદેવ દિવ્યદેશ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01615", "en": "Katyayani Peeth", "hi": "कात्यायनी पीठ", "gu": "કાત્યાયની પીઠ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01616", "en": "Bada Khatla Ashram", "hi": "बड़ा खटला आश्रम", "gu": "બડા ખટલા આશ્રમ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01617", "en": "Shri Shri Radha Kunj Kishori Jayati", "hi": "श्री श्री राधा कुंज किशोरी जयति", "gu": "શ્રી શ્રી રાધા કુંજ કિશોરી જયતિ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01618", "en": "Rangji Bagichi", "hi": "रंगजी बगीची", "gu": "રંગજી બગીચી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01619", "en": "Municipal Girls School", "hi": "म्युनिसिपल गर्ल्स स्कूल", "gu": "મ્યુનિસિપલ ગર્લ્સ સ્કૂલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01620", "en": "Narain Dass Clock Tower", "hi": "नारायण दास क्लॉक टावर", "gu": "નારાયણ દાસ ક્લૉક ટાવર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01621", "en": "Gore Dauji Maharaj Temple", "hi": "गोरे दाऊजी महाराज मंदिर", "gu": "ગોરે દાઊજી મહારાજ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01622", "en": "Venkateswara Temple", "hi": "वेंकटेश्वर मंदिर", "gu": "વેંકટેશ્વર મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01623", "en": "Lakshmi Narayan Mandir", "hi": "लक्ष्मी नारायण मंदिर", "gu": "લક્ષ્મી નારાયણ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01626", "en": "Jugal Kishore Mandir", "hi": "जुगल किशोर मंदिर", "gu": "જુગલ કિશોર મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01627", "en": "Nidhi Van", "hi": "निधि वन", "gu": "નિધિ વન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01630", "en": "Jugal Kishore Ji Mandir", "hi": "जुगल किशोर जी मंदिर", "gu": "જુગલ કિશોર જી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01631", "en": "Sita Ram Nidhi Mandir", "hi": "सीता राम निधि मंदिर", "gu": "સીતા રામ નિધિ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01632", "en": "Shri Lakhan Mohan Mandir", "hi": "श्री लखन मोहन मंदिर", "gu": "શ્રી લખન મોહન મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01633", "en": "Shri Sumer Bihari Temple", "hi": "श्री सुमेर बिहारी मंदिर", "gu": "શ્રી સુમેર બિહારી મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01634", "en": "Shahi Jama Masjid", "hi": "शाही जामा मस्जिद", "gu": "શાહી જામા મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01635", "en": "Copus Cristi Catholic Church", "hi": "कॉर्पस क्रिस्टी कैथोलिक चर्च", "gu": "કૉર્પસ ક્રિસ્ટી કૅથોલિક ચર્ચ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01636", "en": "CFC Hosp it al", "hi": "सीएफसी हॉस्पिटल", "gu": "સીએફસી હૉસ્પિટલ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01637", "en": "Gurudwara Gurunanak Tila", "hi": "गुरुद्वारा गुरुनानक टीला", "gu": "ગુરુદ્વારા ગુરુનાનક ટીલા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01638", "en": "Shri Jatav Oharamshala", "hi": "श्री जाटव धर्मशाला", "gu": "શ્રી જાટવ ધર્મશાળા", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01640", "en": "Gurukul Gateway", "hi": "गुरुकुल गेटवे", "gu": "ગુરુકુલ ગેટવે", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01641", "en": "Gurukul", "hi": "गुरुकुल", "gu": "ગુરુકુલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01643", "en": "Radha Baoli", "hi": "राधा बावली", "gu": "રાધા બાવલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01644", "en": "Adarsh Vidya Mandir- School", "hi": "आदर्श विद्या मंदिर- स्कूल", "gu": "આદર્શ વિદ્યા મંદિર- સ્કૂલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01645", "en": "Vraja Academy", "hi": "व्रज एकेडमी", "gu": "વ્રજ એકેડમી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01646", "en": "Tarash Haveli", "hi": "तराश हवेली", "gu": "તરાશ હવેલી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01647", "en": "Tarash Mandir", "hi": "तराश मंदिर", "gu": "તરાશ મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01648", "en": "Tarash Mandir Bagichi", "hi": "तराश मंदिर बगीची", "gu": "તરાશ મંદિર બગીચી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01649", "en": "Bihari Ji Ka Bagicha", "hi": "बिहारी जी का बगीचा", "gu": "બિહારી જી કા બગીચા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01650", "en": "Gopal Bagh Peeth", "hi": "गोपाल बाग पीठ", "gu": "ગોપાલ બાગ પીઠ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01651", "en": "Oawanal Kund", "hi": "दावानल कुंड", "gu": "દાવાનલ કુંડ", "spelling_corrected": true, "uncertain": true}
+{"id": "BRJ-01652", "en": "J. K. Mandir", "hi": "जे. के. मंदिर", "gu": "જે. કે. મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01653", "en": "Kaladhari Bagicha", "hi": "कलाधारी बगीचा", "gu": "કલાધારી બગીચા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01654", "en": "Moti Jheel Kund", "hi": "मोती झील कुंड", "gu": "મોતી ઝીલ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01656", "en": "Addha Chowki Bridge", "hi": "अड्डा चौकी ब्रिज", "gu": "અડ્ડા ચોકી બ્રિજ", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01657", "en": "Dwarkadhish Bagichi", "hi": "द्वारकाधीश बगीची", "gu": "દ્વારકાધીશ બગીચી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01658", "en": "Man Sarovar Lake", "hi": "मान सरोवर लेक", "gu": "માન સરોવર લેક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01664", "en": "Sacred Heart Church", "hi": "सेक्रेड हार्ट चर्च", "gu": "સેક્રેડ હાર્ટ ચર્ચ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01791", "en": "Chaurasi Khamba Mosque", "hi": "चौरासी खंभा मस्जिद", "gu": "ચૌરાસી ખંભા મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01792", "en": "Kirti Mandir, Barsana", "hi": "कीर्ति मंदिर, बरसाना", "gu": "કીર્તિ મંદિર, બરસાના", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01793", "en": "Shahi Eidgah Mosque", "hi": "शाही ईदगाह मस्जिद", "gu": "શાહી ઈદગાહ મસ્જિદ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01794", "en": "Sri Krishan ke paad and Gau Charan Chinha", "hi": "श्री कृष्ण के पाद और गौ चरण चिह्न", "gu": "શ્રી કૃષ્ણ કે પાદ અને ગૌ ચરણ ચિહ્ન", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01795", "en": "Temple of Kedar Nath and Tank", "hi": "केदार नाथ मंदिर और टैंक", "gu": "કેદાર નાથ મંદિર અને ટૈંક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01796", "en": "Bhojan Thalian and Do Katore", "hi": "भोजन थालियाँ और दो कटोरे", "gu": "ભોજન થાલિયાં અને દો કટોરે", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01797", "en": "Cave of Bhaumasur and Fislan Patti", "hi": "केव ऑफ भौमासुर और फिसलन पट्टी", "gu": "કેવ ઑફ ભૌમાસુર અને ફિસલન પટ્ટી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01798", "en": "Vrindavan Research Institute", "hi": "वृंदावन रिसर्च इंस्टिट्यूट", "gu": "વૃંદાવન રિસર્ચ ઇંસ્ટિટ્યૂટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01804", "en": "Rangeeli Mahal Barsana", "hi": "रंगीली महल बरसाना", "gu": "રંગીલી મહેલ બરસાના", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01805", "en": "Yavanarajya inscription", "hi": "यवनराज्य इंस्क्रिप्शन", "gu": "યવનરાજ્ય ઇંસ્ક્રિપ્શન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01809", "en": "Bārah Nadī", "hi": "बारह नदी", "gu": "બારહ નદી", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01810", "en": "Dhundar Nāla", "hi": "ढूंढर नाला", "gu": "ઢૂંઢર નાલા", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01811", "en": "Banmāli Kund", "hi": "बनमाली कुंड", "gu": "બનમાલી કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01812", "en": "Kishori Kund", "hi": "किशोरी कुंड", "gu": "કિશોરી કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01813", "en": "Krishna Kund", "hi": "कृष्ण कुंड", "gu": "કૃષ્ણ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01814", "en": "Pālar Jhil", "hi": "पालर झील", "gu": "પાલર ઝીલ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01815", "en": "Ratan Kund", "hi": "रतन कुंड", "gu": "રતન કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01816", "en": "Shyām Kund", "hi": "श्याम कुंड", "gu": "શ્યામ કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01817", "en": "Tāl Chandokha", "hi": "ताल चंदोखा", "gu": "તાલ ચંદોખા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01818", "en": "Tālkhīr Sāgar", "hi": "तालखीर सागर", "gu": "તાલખીર સાગર", "spelling_corrected": false, "uncertain": true}
+{"id": "BRJ-01819", "en": "Yashoda Kund", "hi": "यशोदा कुंड", "gu": "યશોદા કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01820", "en": "Kishori Kund", "hi": "किशोरी कुंड", "gu": "કિશોરી કુંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01821", "en": "Kītham Reservoir", "hi": "कीठम रिज़र्वॉयर", "gu": "કીઠમ રિઝર્વૉયર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01822", "en": "Bhutesvara Yakshis", "hi": "भूतेश्वर यक्षियाँ", "gu": "ભૂતેશ્વર યક્ષિયાં", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01826", "en": "Radha Ramana", "hi": "राधा रमण", "gu": "રાધા રમણ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01827", "en": "Kankali Tila tablet of Sodasa", "hi": "कंकाली टीला टैबलेट ऑफ शोडास", "gu": "કંકાલી ટીલા ટૈબલેટ ઑફ શોડાસ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01831", "en": "Pushtimarg Baithak", "hi": "पुष्टिमार्ग बैठक", "gu": "પુષ્ટિમાર્ગ બૈઠક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01858", "en": "Shri Krishna Janmabhoomi", "hi": "श्री कृष्ण जन्मभूमि", "gu": "શ્રી કૃષ્ણ જન્મભૂમિ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01859", "en": "Tiruvaaippadi", "hi": "तिरुवायप्पाडी", "gu": "તિરુવાયપ્પાડી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01862", "en": "Prachin Prasad", "hi": "प्राचीन प्रासाद", "gu": "પ્રાચીન પ્રાસાદ", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01864", "en": "Kameshwar Mahadev Ka Mandir", "hi": "कामेश्वर महादेव का मंदिर", "gu": "કામેશ્વર મહાદેવ કા મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01865", "en": "Cenotaphs of Holkar", "hi": "सेनोटाफ़्स ऑफ होलकर", "gu": "સેનોટાફ્સ ઑફ હોલકર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01866", "en": "Ancient Palace and Chhatta", "hi": "एंशिएंट पैलेस और छत्ता", "gu": "એંશિએંટ પૈલેસ અને છત્તા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01867", "en": "Ancient Palace, Bharatpur", "hi": "एंशिएंट पैलेस, भरतपुर", "gu": "એંશિએંટ પૈલેસ, ભરતપુર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01868", "en": "Akabar ke Kos Chinha", "hi": "अकबर के कोस चिह्न", "gu": "અકબર કે કોસ ચિહ્ન", "spelling_corrected": true, "uncertain": false}
+{"id": "BRJ-01869", "en": "Temple of Surya, Bharatpur", "hi": "सूर्य मंदिर, भरतपुर", "gu": "સૂર્ય મંદિર, ભરતપુર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01870", "en": "Lal  Darwaja", "hi": "लाल दरवाज़ा", "gu": "લાલ દરવાજા", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01871", "en": "Well of Dharamraj", "hi": "वेल ऑफ धर्मराज", "gu": "વેલ ઑફ ધર્મરાજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01872", "en": "Chhatris of Govardhan", "hi": "गोवर्धन की छतरियाँ", "gu": "ગોવર્ધન કી છતરિયાં", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01873", "en": "Tomb of Raskhan", "hi": "टॉम्ब ऑफ रसखान", "gu": "ટૉમ્બ ઑફ રસખાન", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01874", "en": "Kaccha Bag", "hi": "कच्चा बाग", "gu": "કચ્ચા બાગ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01875", "en": "Chaurasi Khamba temple", "hi": "चौरासी खंभा मंदिर", "gu": "ચૌરાસી ખંભા મંદિર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01876", "en": "Ancient site", "hi": "एंशिएंट साइट", "gu": "એંશિએંટ સાઇટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01877", "en": "Pillar with Sanskrit inscription dated samvat 1666 in the flanking tower at the Bhanakaur tank", "hi": "पिलर विद संस्कृत इंस्क्रिप्शन डेटेड संवत 1666 इन द फ्लैंकिंग टावर एट द भानाकौर टैंक", "gu": "પિલર વિદ સંસ્કૃત ઇંસ્ક્રિપ્શન ડેટેડ સંવત 1666 ઇન દ ફ્લૈંકિંગ ટાવર એટ દ ભાનાકૌર ટૈંક", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01878", "en": "Mound (Barse ka Tila)", "hi": "माउंड (बरसे का टीला)", "gu": "માઉંડ (બરસે કા ટીલા)", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01879", "en": "Kos Minar, Mile 19 Furlong 1", "hi": "कोस मीनार, माइल 19 फ़र्लांग 1", "gu": "કોસ મીનાર, માઇલ 19 ફર્લાંગ 1", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01880", "en": "Kos Minar, Mile 24 Furlong 3", "hi": "कोस मीनार, माइल 24 फ़र्लांग 3", "gu": "કોસ મીનાર, માઇલ 24 ફર્લાંગ 3", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01881", "en": "Kos Minar, Mile 26 Furlong 7", "hi": "कोस मीनार, माइल 26 फ़र्लांग 7", "gu": "કોસ મીનાર, માઇલ 26 ફર્લાંગ 7", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01882", "en": "Kos Minar, Mile 29 Furlong 4", "hi": "कोस मीनार, माइल 29 फ़र्लांग 4", "gu": "કોસ મીનાર, માઇલ 29 ફર્લાંગ 4", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01883", "en": "Kos Minar", "hi": "कोस मीनार", "gu": "કોસ મીનાર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01884", "en": "Mound", "hi": "माउंड", "gu": "માઉંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01885", "en": "Fortified Sarai with all its walls and gateways", "hi": "फोर्टिफ़ाइड सराय विद ऑल इट्स वॉल्स और गेटवेज़", "gu": "ફોર્ટિફાઇડ સરાય વિદ ઑલ ઇટ્સ વૉલ્સ અને ગેટવેઝ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01886", "en": "Small mound locally known as Chavar", "hi": "स्मॉल माउंड लोकली नोन ऐज़ चवर", "gu": "સ્મૉલ માઉંડ લોકલી નોન ઐઝ ચવર", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01887", "en": "Girdharpur mound", "hi": "गिरधरपुर माउंड", "gu": "ગિરધરપુર માઉંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01888", "en": "Kankali Tila, Jain and Chaubara Mound", "hi": "कंकाली टीला, जैन और चौबारा माउंड", "gu": "કંકાલી ટીલા, જૈન અને ચૌબારા માઉંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01889", "en": "Palikhera Mound", "hi": "पालीखेड़ा माउंड", "gu": "પાલીખેડા માઉંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01890", "en": "Site of ancient Pokhar (Pushkarini)", "hi": "साइट ऑफ एंशिएंट पोखर (पुष्करिणी)", "gu": "સાઇટ ઑફ એંશિએંટ પોખર (પુષ્કરિણી)", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01891", "en": "Kos Minar, Mile 3, Furlong 5.175 from the boundary", "hi": "कोस मीनार, माइल 3, फ़र्लांग 5.175 फ्रॉम द बाउंड्री", "gu": "કોસ મીનાર, માઇલ 3, ફર્લાંગ 5.175 ફ્રૉમ દ બાઉંડ્રી", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01892", "en": "Kos Minar, Mile 11, Furlong 5 (west of Chamah village)", "hi": "कोस मीनार, माइल 11, फ़र्लांग 5 (वेस्ट ऑफ चमाह विलेज)", "gu": "કોસ મીનાર, માઇલ 11, ફર્લાંગ 5 (વેસ્ટ ઑફ ચમાહ વિલેજ)", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01893", "en": "Kos Minar, opposite to mile 13, Furlong 1 from road", "hi": "कोस मीनार, ऑपोज़िट टू माइल 13, फ़र्लांग 1 फ्रॉम रोड", "gu": "કોસ મીનાર, ઑપોઝિટ ટૂ માઇલ 13, ફર્લાંગ 1 ફ્રૉમ રોડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01894", "en": "Kos Minar, Mile 116, 400 yards from road", "hi": "कोस मीनार, माइल 116, 400 यार्ड्स फ्रॉम रोड", "gu": "કોસ મીનાર, માઇલ 116, 400 યાર્ડ્સ ફ્રૉમ રોડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01895", "en": "Kos Minar in the beginning of Dig road", "hi": "कोस मीनार इन द बिगिनिंग ऑफ डीग रोड", "gu": "કોસ મીનાર ઇન દ બિગિનિંગ ઑફ ડીગ રોડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01896", "en": "Ancient Site", "hi": "एंशिएंट साइट", "gu": "એંશિએંટ સાઇટ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01897", "en": "Extensive site containing a high mound apparently a fort with ramparts and corner turrets", "hi": "एक्सटेंसिव साइट कंटेनिंग अ हाई माउंड अपैरेंटली अ फोर्ट विद रैम्पार्ट्स और कॉर्नर टरेट्स", "gu": "એક્સટેંસિવ સાઇટ કંટેનિંગ અ હાઈ માઉંડ અપૈરેંટલી અ ફોર્ટ વિદ રૈમ્પાર્ટ્સ અને કૉર્નર ટરેટ્સ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01898", "en": "Mound", "hi": "माउंड", "gu": "માઉંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01899", "en": "Ancient Mound", "hi": "एंशिएंट माउंड", "gu": "એંશિએંટ માઉંડ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01900", "en": "Ancient Mound (Hathi Tila ) near Kishori Raman college", "hi": "एंशिएंट माउंड (हाथी टीला ) नियर किशोरी रमण कॉलेज", "gu": "એંશિએંટ માઉંડ (હાથી ટીલા ) નિયર કિશોરી રમણ કૉલેજ", "spelling_corrected": false, "uncertain": false}
+{"id": "BRJ-01901", "en": "Jal Mahal", "hi": "जल महल", "gu": "જલ મહેલ", "spelling_corrected": false, "uncertain": false}

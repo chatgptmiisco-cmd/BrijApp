@@ -1,0 +1,88 @@
+place_printed,settlement,district,state,category,source_id,page,already_known,compared_to
+Hathras fort (remains),Hathras,Hathras,Uttar Pradesh,monument,gaz_aligarh_1909,pp. 245-246,no,"Hathras fort not in KB; DOC-0217/0218 are Hathras Raj houses in Vrindavan, not this."
+old temple within Hathras fort,Hathras,Hathras,Uttar Pradesh,temple,gaz_aligarh_1909,p. 246,no,No match in KB or master list.
+Hathras tank with masonry steps,Hathras,Hathras,Uttar Pradesh,kund,gaz_aligarh_1909,p. 246,no,No match.
+"Hathras fairs (Kanslila, Sawan, Chait)",Hathras,Hathras,Uttar Pradesh,fair,gaz_aligarh_1909,pp. 64-65,no,Hathras city fairs not in KB.
+"Phul Dol festival, Hathras tahsil",Hathras tahsil,Hathras,Uttar Pradesh,fair,gaz_aligarh_1909,pp. 64-65,no,"General statement, no specific site."
+"Barhad, temple of Raghunathji",Barhad (near Sikandra Rao),Hathras,Uttar Pradesh,temple,gaz_aligarh_1909,p. 65,maybe,DOC-0025 Raghunatha dasa Gosvami bhajana-kuti (Radha Kund) is a different Raghunath.
+Sasni,Sasni,Hathras,Uttar Pradesh,town,gaz_aligarh_1909,p. 285,no,No Sasni entry in KB/master.
+Sasni fort (ruins),Sasni,Hathras,Uttar Pradesh,monument,gaz_aligarh_1909,pp. 285-286,no,No match.
+Sasni fort siege 1802-03,Sasni,Hathras,Uttar Pradesh,monument,gaz_aligarh_1909,pp. 286-287,no,See Sasni fort.
+"Porah, tomb of Saiyid Ibrahim",Porah,Hathras,Uttar Pradesh,tomb,gaz_aligarh_1909,p. 284,no,No match.
+"Porah, Hindu temple and masonry tank",Porah,Hathras,Uttar Pradesh,temple,gaz_aligarh_1909,p. 284,no,No match.
+Pipalgaon (temple of Dwarka Dhis at Muttra),Pipalgaon,Hathras,Uttar Pradesh,village,gaz_aligarh_1909,p. 284,maybe,"BRJ-00640 Dwarikadeesh Temple, Mathura is the likely recipient temple; link not stated by source."
+Mominabad and Hashimpur (endowed to Brindaban temples),Hathras pargana,Hathras,Uttar Pradesh,village,gaz_aligarh_1909,p. 90,maybe,Brindaban temples exist in KB but beneficiary temples are not named.
+Lalgarhi (granted to a Hathras temple),Lalgarhi,Aligarh,Uttar Pradesh,village,gaz_aligarh_1909,p. 90,no,No match.
+Barwana fort (ruins),Barwana,Hathras,Uttar Pradesh,monument,gaz_aligarh_1909,pp. 225-226,no,No match.
+Lakhnau,Lakhnau,Hathras,Uttar Pradesh,village,gaz_aligarh_1909,p. 249,no,No match.
+Iglas (Gangadhar Pandit grant),Iglas,Aligarh,Uttar Pradesh,village,gaz_aligarh_1909,p. 264,no,No match.
+"Achhnera fairs (Devi, Kanslila, Phul-dol)",Achhnera,Agra,Uttar Pradesh,fair,gaz_agra_1905,p. 187,no,No Achhnera fair in KB (DOC-0225 is only a railway).
+Achhnera (name and origin),Achhnera,Agra,Uttar Pradesh,town,gaz_agra_1905,pp. 187-188,no,No match.
+Achhnera stone fort (remains),Achhnera,Agra,Uttar Pradesh,monument,gaz_agra_1905,pp. 187-188,no,No match.
+Batesar,Batesar,Agra,Uttar Pradesh,village,gaz_agra_1905,p. 236,no,No Bateshwar entry in KB or master list.
+Batesar (etymology and Surajpur),Batesar,Agra,Uttar Pradesh,village,gaz_agra_1905,p. 236,no,
+Purana Khera and Aundha Khora (Batesar),Batesar,Agra,Uttar Pradesh,archaeological site,gaz_agra_1905,p. 236,no,
+Batesar Nath temple,Batesar,Agra,Uttar Pradesh,temple,gaz_agra_1905,p. 236,no,
+"Nikunj Bihari temple, Batesar",Batesar,Agra,Uttar Pradesh,temple,gaz_agra_1905,p. 236,no,
+Bhadawar fort and palace at Batesar (ruins),Batesar,Agra,Uttar Pradesh,fort,gaz_agra_1905,p. 236,no,
+Batesar fair (Kartik),Batesar,Agra,Uttar Pradesh,fair,gaz_agra_1905,pp. 236-237,no,
+Kachaura,Kachaura,Agra,Uttar Pradesh,village,gaz_agra_1905,p. 298,no,
+Pinahat fort and tank,Pinahat,Agra,Uttar Pradesh,fort,gaz_agra_1905,p. 319,no,
+Pinahat temples and fairs,Pinahat,Agra,Uttar Pradesh,temple,gaz_agra_1905,p. 319,no,
+Parna mud fort,Parna,Agra,Uttar Pradesh,fort,gaz_agra_1905,p. 318,no,
+Naugawan (Bhadawar palace),Naugawan,Agra,Uttar Pradesh,palace,gaz_agra_1905,p. 317,no,
+"Jami Masjid and sarai, Fatehabad",Fatehabad,Agra,Uttar Pradesh,mosque,gaz_agra_1905,pp. 242-243,no,No Fatehabad entry in KB.
+Fatehabad tank (silted),Fatehabad,Agra,Uttar Pradesh,tank,gaz_agra_1905,p. 243,no,
+Shamsabad,Shamsabad,Agra,Uttar Pradesh,village,gaz_agra_1905,pp. 323-325,no,
+Kolara Kalan Devi fair,Kolara Kalan,Agra,Uttar Pradesh,fair,gaz_agra_1905,p. 314,no,
+Kiraoli fairs,Kiraoli,Agra,Uttar Pradesh,fair,gaz_agra_1905,p. 308,no,
+Dura (Phul-dol and Salono fairs),Dura,Agra,Uttar Pradesh,village,gaz_agra_1905,p. 242,no,
+Runkuta bathing ghats and Parasram temple,Runkuta,Agra,Uttar Pradesh,temple,gaz_agra_1905,p. 321,maybe,BRJ-00662 Soor Sarovar Bird WLS (Agra) is nearby but is not the Parasram temple; no Runkuta ghat in KB.
+"dargah of Sarwar Sultan, Runkuta",Runkuta,Agra,Uttar Pradesh,dargah,gaz_agra_1905,p. 321,no,
+Runkuta sarai,Runkuta,Agra,Uttar Pradesh,sarai,gaz_agra_1905,p. 321,no,
+"Kailas temple, Swami village (Sikandra)",Swami (near Sikandra),Agra,Uttar Pradesh,temple,gaz_agra_1905,p. 325,maybe,"DOC-0311 Kailas and Mahal hills is the Mathura Kailas tila, a different place; Agra Kailas not in KB."
+"Akbar's tomb, Sikandra",Sikandra,Agra,Uttar Pradesh,tomb,gaz_agra_1905,pp. 326-327,no,"No Sikandra entry in KB (BRJ-01494 Taaj Bibi Ka Makbara is Mathura, unrelated)."
+"Sikandar Lodi's baradari, Sikandra (tomb of Mariam Zamani)",Sikandra,Agra,Uttar Pradesh,tomb,gaz_agra_1905,p. 326,no,
+"Kanch Mahal, Sikandra",Sikandra,Agra,Uttar Pradesh,monument,gaz_agra_1905,p. 329,no,
+"stone horse and Guru-ka-tal, Sikandra",Sikandra,Agra,Uttar Pradesh,tank,gaz_agra_1905,p. 330,no,
+"tomb of Sadiq Khan, Sikandra",Sikandra,Agra,Uttar Pradesh,tomb,gaz_agra_1905,p. 330,no,
+Sheikh Salim Chishti and the founding of Fatehpur Sikri,Fatehpur Sikri,Agra,Uttar Pradesh,town,gaz_agra_1905,pp. 249-250,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+"Akbar's city walls and gates, Fatehpur Sikri",Fatehpur Sikri,Agra,Uttar Pradesh,fort,gaz_agra_1905,p. 251,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+"low whitewashed tombs near Agra gate, Fatehpur Sikri",Fatehpur Sikri,Agra,Uttar Pradesh,tomb,gaz_agra_1905,p. 252,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+"Diwan-i-khas, Fatehpur Sikri",Fatehpur Sikri,Agra,Uttar Pradesh,monument,gaz_agra_1905,p. 255,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+"astrologer's seat, Fatehpur Sikri",Fatehpur Sikri,Agra,Uttar Pradesh,monument,gaz_agra_1905,p. 255,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+"Panch Mahal, Fatehpur Sikri",Fatehpur Sikri,Agra,Uttar Pradesh,monument,gaz_agra_1905,p. 259,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+"Mariam's house (Sonahra Makan), Fatehpur Sikri",Fatehpur Sikri,Agra,Uttar Pradesh,monument,gaz_agra_1905,pp. 259-260,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+"Jodh Bai palace, Fatehpur Sikri",Fatehpur Sikri,Agra,Uttar Pradesh,palace,gaz_agra_1905,pp. 260-262,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+"Magina Masjid, Fatehpur Sikri",Fatehpur Sikri,Agra,Uttar Pradesh,mosque,gaz_agra_1905,p. 263,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+"Jami Masjid and tomb of Sheikh Salim Chishti, Fatehpur Sikri",Fatehpur Sikri,Agra,Uttar Pradesh,mosque,gaz_agra_1905,p. 265,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+"Buland Darwaza, Fatehpur Sikri",Fatehpur Sikri,Agra,Uttar Pradesh,gate,gaz_agra_1905,p. 267,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+Buland Darwaza baoli and Badshahi Darwaza,Fatehpur Sikri,Agra,Uttar Pradesh,baoli,gaz_agra_1905,p. 268,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+"tomb of Sheikh Salim Chishti, Fatehpur Sikri",Fatehpur Sikri,Agra,Uttar Pradesh,tomb,gaz_agra_1905,p. 269,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+"tomb of Islam Khan and infant tomb, Fatehpur Sikri",Fatehpur Sikri,Agra,Uttar Pradesh,tomb,gaz_agra_1905,p. 269,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+"stone-cutters' mosque and Salim's cave, Fatehpur Sikri",Fatehpur Sikri,Agra,Uttar Pradesh,mosque,gaz_agra_1905,p. 271,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+"Akbar lake and dam, Fatehpur Sikri",Fatehpur Sikri,Agra,Uttar Pradesh,lake,gaz_agra_1905,p. 272,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+"tomb of Musa and other tombs, Fatehpur Sikri",Fatehpur Sikri,Agra,Uttar Pradesh,tomb,gaz_agra_1905,p. 272,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+"Idgah and cemetery, Fatehpur Sikri",Fatehpur Sikri,Agra,Uttar Pradesh,mosque,gaz_agra_1905,p. 273,no,"No Fatehpur Sikri monument in KB or master list (only DOC-1117 Sikri bund, Laswari Nadi, in Bharatpur)."
+"Soron (Burhganga bank, pilgrim town)",Soron,Kasganj,Uttar Pradesh,town,gaz_etah_1911,p. 223,no,No Soron entry in KB or master list.
+"Garhia Ghat and Burhganga pool, Soron",Soron,Kasganj,Uttar Pradesh,ghat,gaz_etah_1911,pp. 223-224,no,
+"Burhganga pool and eighteen ghats, Soron",Soron,Kasganj,Uttar Pradesh,ghat,gaz_etah_1911,p. 224,no,
+Soron (Sukara-kshetra),Soron,Kasganj,Uttar Pradesh,town,gaz_etah_1911,p. 226,no,
+Soron hila (fort mound),Soron,Kasganj,Uttar Pradesh,mound,gaz_etah_1911,p. 226,no,
+"Varahaji temple, Soron",Soron,Kasganj,Uttar Pradesh,temple,gaz_etah_1911,p. 226,no,
+"Sita Ramji temple, Soron",Soron,Kasganj,Uttar Pradesh,temple,gaz_etah_1911,p. 226,no,
+pilgrim inscriptions at Soron temple,Soron,Kasganj,Uttar Pradesh,inscription,gaz_etah_1911,pp. 226-227,no,
+Jalesar fort mound,Jalesar,Etah,Uttar Pradesh,fort,gaz_etah_1911,p. 175,no,No Jalesar entry in KB.
+"Saiyid Ibrahim dargah and urs, Jalesar",Jalesar,Etah,Uttar Pradesh,dargah,gaz_etah_1911,pp. 175-176,no,
+"Bara Miyan shrine and Saturday fair, Jalesar",Jalesar,Etah,Uttar Pradesh,dargah,gaz_etah_1911,pp. 175-176,no,
+Awa fort (Awagarh),Awa,Etah,Uttar Pradesh,fort,gaz_etah_1911,p. 153,maybe,DOC-0367 Dharmshala Raja Awa (Mathura) belongs to the same ruling family.
+"tomb of Saiyid Shah Barkatullah and mosque, Marehra",Marehra,Etah,Uttar Pradesh,tomb,gaz_etah_1911,pp. 188-189,no,No Marehra entry in KB.
+ruined shrines of Marehra,Marehra,Etah,Uttar Pradesh,tomb,gaz_etah_1911,p. 189,no,
+Dankaur (Drona Charj),Dankaur,Bulandshahr,Uttar Pradesh,town,gaz_bulandshahr_1922,pp. 227-228,no,No Dankaur entry in KB or master list; Braj link is not stated.
+"Drona Charj tank, Dankaur",Dankaur,Bulandshahr,Uttar Pradesh,tank,gaz_bulandshahr_1922,p. 227,no,
+Bulandshahr (Baran) antiquity,Bulandshahr,Bulandshahr,Uttar Pradesh,town,gaz_bulandshahr_1922,pp. 206-207,no,Braj link is not stated; Baran listed in the request as Braj-linked.
+"Rameswar temple ghat, Bulandshahr",Bulandshahr,Bulandshahr,Uttar Pradesh,ghat,gaz_bulandshahr_1922,p. 205,no,
+"Idgah, Jami Masjid and tombs of Bulandshahr",Bulandshahr,Bulandshahr,Uttar Pradesh,mosque,gaz_bulandshahr_1922,p. 207,no,
+Ahar town (Mahadeo temple and fairs),Ahar,Bulandshahr,Uttar Pradesh,temple,gaz_bulandshahr_1922,p. 170,no,Braj link not stated; Krishna-Rukmini tradition below.
+"Ambika Debi temple, Muhammadpur (near Ahar)",Muhammadpur,Bulandshahr,Uttar Pradesh,temple,gaz_bulandshahr_1922,p. 170,no,Likely Rukmini-haran tradition site; no match in KB.
+Ahar (Janamejaya snake sacrifice tradition),Ahar,Bulandshahr,Uttar Pradesh,town,gaz_bulandshahr_1922,p. 170,no,

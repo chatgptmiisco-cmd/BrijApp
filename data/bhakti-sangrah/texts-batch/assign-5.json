@@ -1,0 +1,242 @@
+[
+ {
+  "id": "navarna-mantra",
+  "title": {
+   "en": "Navarna Mantra",
+   "hi": "नवार्ण मंत्र",
+   "gu": "નવાર્ણ મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "durga",
+  "traditionalSource": "Devi Mahatmya tradition"
+ },
+ {
+  "id": "ya-devi-sarva-bhuteshu",
+  "title": {
+   "en": "Ya Devi Sarva Bhuteshu",
+   "hi": "या देवी सर्वभूतेषु",
+   "gu": "યા દેવી સર્વભૂતેષુ",
+   "hinglish": null
+  },
+  "category": "stotra",
+  "deity": "durga",
+  "traditionalSource": "Devi Mahatmya (Durga Saptashati) ch. 5"
+ },
+ {
+  "id": "mahishasura-mardini-stotram",
+  "title": {
+   "en": "Mahishasura Mardini Stotram (Ayigiri Nandini)",
+   "hi": "महिषासुरमर्दिनी स्तोत्रम्",
+   "gu": "મહિષાસુરમર્દિની સ્તોત્રમ્",
+   "hinglish": null
+  },
+  "category": "stotra",
+  "deity": "durga",
+  "traditionalSource": "Traditional (authorship disputed)"
+ },
+ {
+  "id": "lakshmi-aarti",
+  "title": {
+   "en": "Lakshmi Aarti (Om Jai Lakshmi Mata)",
+   "hi": "लक्ष्मी आरती",
+   "gu": "લક્ષ્મી આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "lakshmi",
+  "traditionalSource": "Traditional aarti"
+ },
+ {
+  "id": "saraswati-vandana",
+  "title": {
+   "en": "Saraswati Vandana (Ya Kundendu Tusharahara)",
+   "hi": "सरस्वती वंदना",
+   "gu": "સરસ્વતી વંદના",
+   "hinglish": null
+  },
+  "category": "stotra",
+  "deity": "saraswati",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "saraswati-mantra",
+  "title": {
+   "en": "Saraswati Mantra",
+   "hi": "सरस्वती मंत्र",
+   "gu": "સરસ્વતી મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "saraswati",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "lakshmi-mantra",
+  "title": {
+   "en": "Lakshmi Beej Mantra",
+   "hi": "लक्ष्मी बीज मंत्र",
+   "gu": "લક્ષ્મી બીજ મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "lakshmi",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "durga-saptashati-kavacham",
+  "title": {
+   "en": "Devi Kavacham",
+   "hi": "देवी कवच",
+   "gu": "દેવી કવચ",
+   "hinglish": null
+  },
+  "category": "stotra",
+  "deity": "durga",
+  "traditionalSource": "Markandeya Purana (Devi Mahatmya)"
+ },
+ {
+  "id": "kali-chalisa",
+  "title": {
+   "en": "Kali Chalisa",
+   "hi": "काली चालीसा",
+   "gu": "કાળી ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "kali",
+  "traditionalSource": "Traditional chalisa"
+ },
+ {
+  "id": "kali-mantra",
+  "title": {
+   "en": "Kali Mantra",
+   "hi": "काली मंत्र",
+   "gu": "કાળી મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "kali",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "santoshi-mata-aarti",
+  "title": {
+   "en": "Santoshi Mata Aarti",
+   "hi": "संतोषी माता आरती",
+   "gu": "સંતોષી માતા આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "durga",
+  "traditionalSource": "Traditional aarti"
+ },
+ {
+  "id": "ambe-maa-aarti",
+  "title": {
+   "en": "Ambe Maa Aarti (Gujarati)",
+   "hi": "अंबे माँ की आरती (गुजराती)",
+   "gu": "અંબે માની આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "durga",
+  "traditionalSource": "Traditional Gujarati aarti"
+ },
+ {
+  "id": "gayatri-chalisa",
+  "title": {
+   "en": "Gayatri Chalisa",
+   "hi": "गायत्री चालीसा",
+   "gu": "ગાયત્રી ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "gayatri",
+  "traditionalSource": "Traditional chalisa"
+ },
+ {
+  "id": "gayatri-aarti",
+  "title": {
+   "en": "Gayatri Aarti",
+   "hi": "गायत्री आरती",
+   "gu": "ગાયત્રી આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "gayatri",
+  "traditionalSource": "Traditional aarti"
+ },
+ {
+  "id": "om-gan-ganapataye-namah",
+  "title": {
+   "en": "Om Gan Ganapataye Namah",
+   "hi": "ॐ गं गणपतये नमः",
+   "gu": "ૐ ગં ગણપતયે નમઃ",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "ganesha",
+  "traditionalSource": "Ganapati Upanishad tradition"
+ },
+ {
+  "id": "vakratunda-mahakaya",
+  "title": {
+   "en": "Vakratunda Mahakaya",
+   "hi": "वक्रतुण्ड महाकाय",
+   "gu": "વક્રતુંડ મહાકાય",
+   "hinglish": null
+  },
+  "category": "shlokas",
+  "deity": "ganesha",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "ganesh-aarti",
+  "title": {
+   "en": "Ganesh Aarti (Jai Ganesh Deva)",
+   "hi": "गणेश आरती",
+   "gu": "ગણેશ આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "ganesha",
+  "traditionalSource": "Traditional aarti"
+ },
+ {
+  "id": "ganesh-chalisa",
+  "title": {
+   "en": "Ganesh Chalisa",
+   "hi": "गणेश चालीसा",
+   "gu": "ગણેશ ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "ganesha",
+  "traditionalSource": "Traditional chalisa"
+ },
+ {
+  "id": "surya-mantra",
+  "title": {
+   "en": "Surya Mantra",
+   "hi": "सूर्य मंत्र",
+   "gu": "સૂર્ય મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "surya",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "surya-aarti",
+  "title": {
+   "en": "Surya Dev Aarti (Om Jai Surya Bhagwan)",
+   "hi": "सूर्य देव आरती",
+   "gu": "સૂર્ય દેવ આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "surya",
+  "traditionalSource": "Traditional aarti"
+ }
+]

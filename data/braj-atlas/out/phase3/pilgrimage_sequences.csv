@@ -1,0 +1,428 @@
+﻿seq_id,ordinal,day,name_printed,qualifier_printed,name_ascii,kind_guess,match_class,match_status,matched_id,matched_name,lat,lon,state_derived,district_derived,method,n_alternatives,notes,name_match_quality,source
+S01_vallabhacarya_vs1550,1,,Madhuvana,Krsn akunda,Madhuvana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,2,,Tālavana,,Talavana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,3,,Kamoda/Kumudavana,,Kamoda/Kumudavana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,4,,Bahulāvana,,Bahulavana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,5,,Rādhākunda- Krsnakunda,,Radhakunda,kund,candidate,ambiguous_candidates,,,,,,,,3,BRJ-00262; BRJ-00598; BRJ-00609,,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,5,,Rādhākunda- Krsnakunda,,Krsnakunda,kund,candidate,ambiguous_candidates,,,,,,,,7,BRJ-00618; BRJ-00682; BRJ-00693; BRJ-00828; BRJ-01054; BRJ-01529; BRJ-01813,,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,6,,Mānasī Gagā,,Manasi Gaga,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,7,,Parsauli,,Parsauli,place,settlement,matched_osm_settlement,osm_pbf:node/6173815338,Parsauli,27.8789526,77.694025,Uttar Pradesh,Mathura,skeleton_equal+similar:Parsauli; unique OSM settlement by name,1,,exact,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,8,,Anyor,,Anyor,place,settlement,ambiguous_settlements,,,,,,,,2,2 same-name OSM settlements; adjacency did not isolate one,,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,9,,Govindakunda,,Govindakunda,kund,candidate,ambiguous_candidates,,,,,,,,2,BRJ-00594; BRJ-01639,,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,10,,Sundara śilā,,Sundara sila,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,11,,Girirāja,,Giriraja,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,12,,Kāmavana,Surabhi/ Śrīkunda,Kamavana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,13,,Gahvaravana,Barsana,Gahvaravana,van,candidate,matched_existing_candidate,BRJ-00988,Gahvar Van,27.6426139,77.3669,Uttar Pradesh,Mathura,name_equal_same_category:Gahvaravana; unique candidate by name,2,,variant(r=0.90),Gupta 2018 p.293
+S01_vallabhacarya_vs1550,14,,Samketavana,,Samketavana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,15,,Nandgaon,,Nandgaon,place,settlement,matched_osm_settlement,osm_pbf:node/3429749321,Nandgaon,27.7109688,77.3856842,Uttar Pradesh,Mathura,skeleton_equal+similar:Nandgaon; unique OSM settlement by name,1,,exact,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,16,,Kokilāvana,,Kokilavana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,17,,Bhāndīravana,,Bhandiravana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,18,,Mānasarovara,,Manasarovara,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.293
+S01_vallabhacarya_vs1550,19,,Gokula,,Gokula,place,settlement,matched_osm_settlement,osm_pbf:node/2377766084,Gokul,27.439072,77.7203733,Uttar Pradesh,Mathura,skeleton_equal+similar:Gokula; unique OSM settlement by name,1,,variant(r=0.91),Gupta 2018 p.293
+S01_vallabhacarya_vs1550,20,,Mathura,final stop: 'completed his yatra reaching at Mathura',Mathura,place,settlement,matched_osm_settlement,osm_pbf:node/568283868,Mathura,27.4955539,77.6855554,Uttar Pradesh,Mathura,skeleton_equal+similar:Mathura; unique OSM settlement by name,1,,exact,Gupta 2018 p.293
+S03_vitthalanatha_yatra2,1,Bhādon (Bhādrapada) Krsna 12,Gokula,,Gokula,place,settlement,matched_osm_settlement,osm_pbf:node/2377766084,Gokul,27.439072,77.7203733,Uttar Pradesh,Mathura,skeleton_equal+similar:Gokula; unique OSM settlement by name,1,,variant(r=0.91),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,2,Bhādon Krsna 13,Viśrāma Ghāta,,Visrama Ghata,ghat,candidate,ambiguous_candidates,,,,,,,,2,BRJ-00268; BRJ-01453,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,3,Bhādon Krsna 13,Janmabhūmi,,Janmabhumi,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,4,Bhādon Krsna 13,Bhūteśvara,,Bhutesvara,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,5,Bhādon Krsna 13,Madhuvana,Maholi,Madhuvana,van,settlement,matched_osm_settlement,osm_pbf:node/6290752965,Maholi,27.4642612,77.6488888,Uttar Pradesh,Mathura,van_qualifier_is_modern_village:Maholi; unique OSM settlement by name,1,,exact,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,6,Bhādon Krsna 13,Tālavana,Tarsi,Talavana,van,settlement,matched_osm_settlement,osm_pbf:node/6290752906,Tarsi,27.4288804,77.6383102,Uttar Pradesh,Mathura,van_qualifier_is_modern_village:Tarsi; unique OSM settlement by name,1,,exact,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,7,Bhādon Krsna 13,Kumudavana,Mukundpur,Kumudavana,van,settlement,matched_osm_settlement,osm_pbf:node/6327277694,Mukandpur,27.4537129,77.6306819,Uttar Pradesh,Mathura,van_qualifier_is_modern_village:Mukundpur; unique OSM settlement by name,1,,variant(r=0.89),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,8,Bhādon Krsna 14,Śāmtanu Kunda,Satoha,Samtanu Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,9,Bhādon Krsna 14,Gandharva Kund a,Ganeshra,Gandharva Kunda,kund,candidate,matched_existing_candidate,BRJ-01286,Gandhrav Kund,27.4664917,77.4395944,Uttar Pradesh,Mathura,name_equal_same_category:Gandharva Kunda; unique candidate by name,1,,variant(r=0.85),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,10,Bhādon Krsna 14,Bahulāvana,Bati,Bahulavana,van,settlement,matched_osm_settlement,osm_pbf:node/6283571490,Bati,27.5385468,77.6026583,Uttar Pradesh,Mathura,van_qualifier_is_modern_village:Bati; unique OSM settlement by name,1,,exact,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,11,Bhādon Krsna 14,Aratha,Artistapura,Aratha,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,12,Bhādon Krsna 14,Radha Kunda,,Radha Kunda,kund,candidate,ambiguous_candidates,,,,,,,,3,BRJ-00262; BRJ-00598; BRJ-00609,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,13,Bhādon Krsna 14,Krsna Kunda,,Krsna Kunda,kund,candidate,ambiguous_candidates,,,,,,,,7,BRJ-00618; BRJ-00682; BRJ-00693; BRJ-00828; BRJ-01054; BRJ-01529; BRJ-01813,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,14,Bhādon Krsna 14,Śyāma vata,,Syama vata,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,15,Bhādon Krsna 14,Kusuma Sarovara,,Kusuma Sarovara,kund,candidate,matched_existing_candidate,BRJ-01303,Kusum Sarovar,27.5120889,77.4783444,Uttar Pradesh,Mathura,name_equal_same_category:Kusuma Sarovara; unique candidate by name,1,,variant(r=0.92),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,16,Bhādon Krsna 14,Nārada Kunda,,Narada Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,17,Bhādon Krsna 14,Śrīnāthajī,Govardhana,Srinathaji,place,settlement,matched_osm_settlement,osm_pbf:node/2275304393,Govardhan,27.497349,77.4611872,Uttar Pradesh,Mathura,skeleton_equal+similar:Govardhana; unique OSM settlement by name,1,,variant(r=0.95),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,18,Bhādon Krsna 15,Haradevajī,,Haradevaji,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,19,Bhādon Krsna 15,Cakratīrtha,,Cakratirtha,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,20,Bhādon Krsna 15,Mānasī Gagā,,Manasi Gaga,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,21,Bhādon Krsna 15,Brahmakunda,,Brahmakunda,kund,candidate,ambiguous_candidates,,,,,,,,2,BRJ-00686; BRJ-01207,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,22,Bhādon Krsna 15,Dānī Keśorāya,,Dani Kesoraya,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,23,Bhādon Krsna 15,Sa�karsana,,Sakarsana,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,24,Bhādon Krsna 15,Govinda Kunda,,Govinda Kunda,kund,candidate,ambiguous_candidates,,,,,,,,2,BRJ-00594; BRJ-01639,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,25,Bhādon Krsna 15,Gandharva Kunda,,Gandharva Kunda,kund,candidate,matched_existing_candidate,BRJ-01286,Gandhrav Kund,27.4664917,77.4395944,Uttar Pradesh,Mathura,name_equal_same_category:Gandharva Kunda; unique candidate by name,1,,variant(r=0.85),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,26,Bhādon Krsna 15,Govindarāya,,Govindaraya,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,27,Bhādon Krsna 15,Apsarā Kunda,,Apsara Kunda,kund,candidate,matched_existing_candidate,BRJ-01289,Apsara Kund,27.4592417,77.4299333,Rajasthan,Deeg,name_equal_same_category:Apsara Kunda; unique candidate by name,1,,variant(r=0.95),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,28,Bhādon Krsna 15,Rudra Kunda,,Rudra Kunda,kund,candidate,matched_existing_candidate,BRJ-01294,Rudra Kund,27.4746611,77.4409917,Uttar Pradesh,Mathura,name_equal_same_category:Rudra Kunda; unique candidate by name,1,,variant(r=0.95),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,29,Bhādon Krsna 15,Gantholi,,Gantholi,place,settlement,matched_osm_settlement,osm_pbf:node/6300927348,Gantholi,27.4864969,77.4265337,Uttar Pradesh,Mathura,skeleton_equal+similar:Gantholi; unique OSM settlement by name,1,,exact,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,30,Bhādon Sudi (Sukla) 1,Ādi Badrī,,Adi Badri,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,31,Bhādon Sudi (Sukla) 1,Hindolā,,Hindola,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,32,Bhādon Sudi (Sukla) 1,Indrauli,,Indrauli,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,33,Bhādon Sudi (Sukla) 1,Indra Kunda,,Indra Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,34,Bhādon Sudi (Sukla) 1,Kāmavana,,Kamavana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,35,Bhādon Sudi (Sukla) 1,Dharmakund a,,Dharmakunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,36,Bhādon Sudi 2,Dharmakunda,,Dharmakunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,37,Bhādon Sudi 2,Kaman,,Kaman,place,settlement,matched_osm_settlement,osm_pbf:node/1838401830,Kaman,27.6526038,77.2696401,Rajasthan,Deeg,skeleton_equal+similar:Kaman; unique OSM settlement by name,1,,exact,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,38,Bhādon Sudi 2,Vimalakunda,,Vimalakunda,kund,candidate,matched_existing_candidate,BRJ-00806,Vimal Kund,27.6421983,77.2750211,Rajasthan,Deeg,name_equal_same_category:Vimalakunda; unique candidate by name,1,,variant(r=0.90),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,39,Bhādon Sudi 2,Kāmanākunda,,Kamanakunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,40,Bhādon Sudi 2,Mahodadhi,,Mahodadhi,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,41,Bhādon Sudi 2,Ratnākara,,Ratnakara,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,42,Bhādon Sudi 2,Kalirava,,Kalirava,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,43,Bhādon Sudi 2,Ānkha-miconī,,Ankha-miconi,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,44,Bhādon Sudi 2,Andhakūpa vata,,Andhakupa vata,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,45,Bhādon Sudi 2,Surabhi guphā,,Surabhi gupha,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,46,Bhādon Sudi 2,Khisalinī Śilā,,Khisalini Sila,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,47,Bhādon Sudi 2,Thāra-katorī cinh,,Thara-katori cinh,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,48,Bhādon Sudi 2,Caurāsī Kunda,,Caurasi Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,49,Bhādon Sudi 2,Nandgaon,,Nandgaon,place,settlement,matched_osm_settlement,osm_pbf:node/3429749321,Nandgaon,27.7109688,77.3856842,Uttar Pradesh,Mathura,skeleton_equal+similar:Nandgaon; unique OSM settlement by name,1,,exact,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,50,Bhādon Sudi 3,Sunehra,,Sunehra,place,settlement,matched_osm_settlement,osm_pbf:node/6306118477,Sunhera,27.6491493,77.3356175,Rajasthan,Deeg,skeleton_equal+similar:Sunehra; unique OSM settlement by name,1,,variant(r=0.86),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,51,Bhādon Sudi 3,Dehakunda had darśana of Baladeva-Revatī,,Dehakunda had darsana of Baladeva-Revati,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,52,Bhādon Sudi 3,Sankrī-khorī,,Sankri-khori,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,53,Bhādon Sudi 3,Chiksauli,,Chiksauli,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,54,Bhādon Sudi 3,Bhanupur,,Bhanupur,place,settlement,matched_osm_settlement,osm_pbf:node/9682853823,Bhanpur,27.424537,77.1354164,Rajasthan,Deeg,skeleton_equal+similar:Bhanupur; unique OSM settlement by name,1,,variant(r=0.93),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,55,Bhādon Sudi 3,Mangarh,,Mangarh,place,settlement,rejected_prefix_variant,,,,,,,,1,rejected on review: one-letter prefix variant of OSM 'Mangarhi',,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,56,Bhādon Sudi 3,Dangarh,,Dangarh,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,57,Bhādon Sudi 3,Danaghati,,Danaghati,ghat,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,58,Bhādon Sudi 3,Ratanakunda,,Ratanakunda,kund,candidate,ambiguous_candidates,,,,,,,,3,BRJ-01042; BRJ-01302; BRJ-01815,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,59,Bhādon Sudi 3,Naubari,,Naubari,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,60,Bhādon Sudi 3,Chaubari,,Chaubari,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,61,Bhādon Sudi 3,Piri Pokhar,,Piri Pokhar,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,62,Bhādon Sudi 3,Sanket,,Sanket,place,settlement,matched_osm_settlement,osm_pbf:node/6301195540,Sanket,27.6796898,77.3821163,Uttar Pradesh,Mathura,skeleton_equal+similar:Sanket; unique OSM settlement by name,1,,exact,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,63,Bhādon Sudi 3,Rāsa-cauntarā,,Rasa-cauntara,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,64,Bhādon Sudi 3,Vidhula Kunda,,Vidhula Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,65,Bhādon Sudi 3,Madhuvana Kunda,,Madhuvana Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,66,Bhādon Sudi 3,Jasodī Kunda,,Jasodi Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,67,Bhādon Sudi 3,Lalit Kunda,,Lalit Kunda,kund,candidate,ambiguous_candidates,,,,,,,,2,BRJ-00608; BRJ-01532,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,68,Bhādon Sudi 3,Brijbari,,Brijbari,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,69,Bhādon Sudi 3,Chachāhirī Kunda,,Chachahiri Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,70,Bhādon Sudi 3,Dāmodara,,Damodara,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,71,Bhādon Sudi 3,Gopeśvara,,Gopesvara,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,72,Bhādon Sudi 3,Akrūra-sthāna,,Akrura-sthana,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,73,Bhādon Sudi 3,Uddhava-kyārī,,Uddhava-kyari,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,74,Bhādon Sudi 3,Madhusūdana Kunda,,Madhusudana Kunda,kund,candidate,matched_existing_candidate,BRJ-00808,Madhusudana Kund,27.7070417,77.3836639,Uttar Pradesh,Mathura,name_equal_same_category:Madhusudana Kunda; unique candidate by name,1,,variant(r=0.97),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,75,Bhādon Sudi 3,Kadambakhandī,,Kadambakhandi,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,76,Bhādon Sudi 3,Mānasarovara,,Manasarovara,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,77,Bhādon Sudi 3,Khidaravana,,Khidaravana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,78,Bhādon Sudi 4,Pisora,Pisaya,Pisora,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,79,Bhādon Sudi 4,Karahla,,Karahla,place,settlement,matched_osm_settlement,osm_pbf:node/6304593116,Karhela,27.6486741,77.4307179,Uttar Pradesh,Mathura,skeleton_equal+similar:Karahla; unique OSM settlement by name,1,,variant(r=0.86),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,80,Bhādon Sudi 4,Anjnokh,,Anjnokh,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,81,Bhādon Sudi 4,Mahrana,,Mahrana,place,settlement,matched_osm_settlement,osm_pbf:node/6306119477,Mahrana,27.7190929,77.3157692,Uttar Pradesh,Mathura,skeleton_equal+similar:Mahrana; unique OSM settlement by name,1,,exact,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,82,Bhādon Sudi 4,Murwari Tal,,Murwari Tal,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,83,Bhādon Sudi 4,Vilāsavata,,Vilasavata,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,84,Bhādon Sudi 4,Bathain,,Bathain,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,85,Bhādon Sudi 4,Balabhadra Kunda,,Balabhadra Kunda,kund,candidate,matched_existing_candidate,BRJ-01366,Balbhadra Kund,27.4986278,77.6668056,Uttar Pradesh,Mathura,name_equal_same_category:Balabhadra Kunda; unique candidate by name,1,,variant(r=0.93),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,86,Bhādon Sudi 4,Carana Pahādī,,Carana Pahadi,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,87,Bhādon Sudi 4,Śakhachūda killing spot,,Sakhachuda killing spot,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,88,Bhādon Sudi 4,Bacchavana,,Bacchavana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,89,Bhādon Sudi 5,Rasoli,,Rasoli,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,90,Bhādon Sudi 5,Vatavrksa,,Vatavrksa,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,91,Bhādon Sudi 5,Nandaghāta,,Nandaghata,ghat,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,92,Bhādon Sudi 5,Ramaghata,via Khidaravana; spot of Pralambasura vadha and Yamuna extraction,Ramaghata,ghat,candidate,matched_existing_candidate,BRJ-01460,Ram Ghat,27.5028639,77.688475,Uttar Pradesh,Mathura,name_equal_same_category:Ramaghata; unique candidate by name,1,,variant(r=0.88),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,93,Bhādon Sudi 5,Kātyāyanī devī,,Katyayani devi,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,94,Bhādon Sudi 5,Cīraghāta,,Ciraghata,ghat,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,95,Bhādon Sudi 5,Nandaghāta,,Nandaghata,ghat,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,96,Bhādon Sudi 5,Bhadravana,,Bhadravana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,97,Bhādon Sudi 5,Madhusūdana Kunda,,Madhusudana Kunda,kund,candidate,matched_existing_candidate,BRJ-00808,Madhusudana Kund,27.7070417,77.3836639,Uttar Pradesh,Mathura,name_equal_same_category:Madhusudana Kunda; unique candidate by name,1,,variant(r=0.97),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,98,Bhādon Sudi 5,Bhāndīravana,,Bhandiravana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,99,Bhādon Sudi 5,Khijali village,may be Bijauli,Khijali village,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,100,Bhādon Sudi 5,Bhāndīrakūpa,,Bhandirakupa,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,101,Bhādon Sudi 5,Aksayavata,,Aksayavata,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,102,Bhādon Sudi 5,Belavana,,Belavana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,103,Bhādon Sudi 6,Mānasarovara,,Manasarovara,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,104,Bhādon Sudi 6,Manika śilā,,Manika sila,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,105,Bhādon Sudi 6,Piprauli,,Piprauli,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,106,Bhādon Sudi 6,Lohavana,,Lohavana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,107,Bhādon Sudi 6,Brahmānda ghāta,,Brahmanda ghata,ghat,candidate,matched_existing_candidate,BRJ-01489,Brahmand Ghat,27.4168194,77.744775,Uttar Pradesh,Mathura,name_equal_same_category:Brahmanda ghata; unique candidate by name,1,,variant(r=0.92),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,108,Bhādon Sudi 6,Yamalārjuna līlā sthala,,Yamalarjuna lila sthala,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,109,Bhādon Sudi 6,Mathurānatha,,Mathuranatha,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,110,Bhādon Sudi 6,Nandakūpa,,Nandakupa,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,111,Bhādon Sudi 6,temples of Śyāmā and Rohinī,,temples of Syama and Rohini,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,112,Bhādon Sudi 6,Saptasamudrī kūpa,,Saptasamudri kupa,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,113,Bhādon Sudi 6,Uttaraghāta,,Uttaraghata,ghat,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,114,Bhādon Sudi 6,Gokula,,Gokula,place,settlement,matched_osm_settlement,osm_pbf:node/2377766084,Gokul,27.439072,77.7203733,Uttar Pradesh,Mathura,skeleton_equal+similar:Gokula; unique OSM settlement by name,1,,variant(r=0.91),Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,115,Bhādon Sudi 6,Mathurā,,Mathura,place,settlement,matched_osm_settlement,osm_pbf:node/568283868,Mathura,27.4955539,77.6855554,Uttar Pradesh,Mathura,skeleton_equal+similar:Mathura; unique OSM settlement by name,1,,exact,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,116,Bhādon Sudi 7,Daśāśvamedha ghāta,,Dasasvamedha ghata,ghat,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,117,Bhādon Sudi 7,Akrūra sthala,,Akrura sthala,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,118,Bhādon Sudi 7,Kālidaha,,Kalidaha,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,119,Bhādon Sudi 7,Niskandha,,Niskandha,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,120,Bhādon Sudi 7,Madana Mohana,,Madana Mohana,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,121,Bhādon Sudi 7,Cīraghāta,,Ciraghata,ghat,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,122,Bhādon Sudi 7,Vamś īvata,,Vamsivata,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,123,Bhādon Sudi 7,Dharmakund a,,Dharmakunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,124,Bhādon Sudi 7,Venukūpa,,Venukupa,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S03_vitthalanatha_yatra2,125,Bhādon Sudi 7,Govindadeva,,Govindadeva,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 pp.293-294 (after Jagatananda)
+S04_outer_parikrama_sites,1,,Mathura,,Mathura,place,settlement,matched_osm_settlement,osm_pbf:node/568283868,Mathura,27.4955539,77.6855554,Uttar Pradesh,Mathura,skeleton_equal+similar:Mathura; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,2,,Bad,,Bad,place,settlement,matched_osm_settlement,osm_pbf:node/6283358904,Bad,27.4106714,77.6924586,Uttar Pradesh,Mathura,skeleton_equal+similar:Bad; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,3,,Dhangaon,,Dhangaon,place,settlement,matched_osm_settlement,osm_pbf:node/6295535994,Dhangaon,27.4130049,77.6472044,Uttar Pradesh,Mathura,skeleton_equal+similar:Dhangaon; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,4,,Tarsi,,Tarsi,place,settlement,matched_osm_settlement,osm_pbf:node/6290752906,Tarsi,27.4288804,77.6383102,Uttar Pradesh,Mathura,skeleton_equal+similar:Tarsi; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,5,,Nagari,Umri,Nagari,place,settlement,matched_adjacency,osm_pbf:node/6296235471,Umari,27.4021564,77.6071858,Uttar Pradesh,Mathura,skeleton_equal+similar:Umri; adjacency (<= 25 km from a resolved stop within 3 positions); 5 same-name settlements existed,5,,variant(r=0.89),Gupta 2018 p.295
+S04_outer_parikrama_sites,6,,Kumudvan,,Kumudvan,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,7,,Sonkh,,Sonkh,place,settlement,ambiguous_settlements,,,,,,,,3,3 same-name OSM settlements; adjacency did not isolate one,,Gupta 2018 p.295
+S04_outer_parikrama_sites,8,,Bachhgaon,,Bachhgaon,place,settlement,matched_osm_settlement,osm_pbf:node/6347357460,Bachgaon,27.3977128,77.4694008,Uttar Pradesh,Mathura,skeleton_equal+similar:Bachhgaon; unique OSM settlement by name,1,,variant(r=0.94),Gupta 2018 p.295
+S04_outer_parikrama_sites,9,,Konthra,,Konthra,place,settlement,matched_osm_settlement,osm_pbf:node/6347655623,Konthra,27.4310325,77.4278211,Uttar Pradesh,Mathura,skeleton_equal+similar:Konthra; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,10,,Samai,,Samai,place,settlement,matched_osm_settlement,osm_pbf:node/6347655621,Samai,27.4390788,77.3999905,Rajasthan,Deeg,skeleton_equal+similar:Samai; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,11,,Bahej,,Bahej,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,12,,Kuchawati,,Kuchawati,place,settlement,matched_osm_settlement,osm_pbf:node/6352007793,Kuchawati,27.432918,77.3240196,Rajasthan,Deeg,skeleton_equal+similar:Kuchawati; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,13,,Dig,,Dig,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,14,,Didawali,,Didawali,place,settlement,ambiguous_settlements,,,,,,,,2,2 same-name OSM settlements; adjacency did not isolate one,,Gupta 2018 p.295
+S04_outer_parikrama_sites,15,,Tankoli,,Tankoli,place,settlement,matched_osm_settlement,osm_pbf:node/6352004367,Tankoli,27.5204321,77.2913718,Rajasthan,Deeg,skeleton_equal+similar:Tankoli; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,16,,Khoh,south-west,Khoh,place,settlement,matched_osm_settlement,osm_pbf:node/6344853568,Khoh,27.5285384,77.2511065,Rajasthan,Deeg,skeleton_equal+similar:Khoh; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,17,,Adibadri,,Adibadri,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,18,,Alipur Brahman,,Alipur Brahman,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,19,,Barolidhau,,Barolidhau,place,settlement,matched_osm_settlement,osm_pbf:node/6347655272,Barauli Dhau,27.581291,77.2143066,Rajasthan,Deeg,skeleton_equal+similar:Barolidhau; unique OSM settlement by name,1,,variant(r=0.86),Gupta 2018 p.295
+S04_outer_parikrama_sites,20,,Khuntpuri,,Khuntpuri,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,21,,Kedarnath,,Kedarnath,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,22,,Badali,,Badali,place,settlement,matched_osm_settlement,osm_pbf:node/8357475007,Badli,27.627032,77.2029126,Rajasthan,Deeg,skeleton_equal+similar:Badali; unique OSM settlement by name,1,,variant(r=0.91),Gupta 2018 p.295
+S04_outer_parikrama_sites,23,,Luhesar,,Luhesar,place,settlement,matched_osm_settlement,osm_pbf:node/6353061303,Luhesar,27.6416031,77.2150791,Rajasthan,Deeg,skeleton_equal+similar:Luhesar; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,24,,Agarawali,,Agarawali,place,settlement,matched_osm_settlement,osm_pbf:node/8357475003,Agrawali,27.6461651,77.2385216,Rajasthan,Deeg,skeleton_equal+similar:Agarawali; unique OSM settlement by name,1,,variant(r=0.94),Gupta 2018 p.295
+S04_outer_parikrama_sites,25,,Kalawata,,Kalawata,place,settlement,matched_osm_settlement,osm_pbf:node/6353061304,Kalawata,27.6732194,77.2616529,Rajasthan,Deeg,skeleton_equal+similar:Kalawata; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,26,,Bhojanthali,,Bhojanthali,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,27,,Nandera,,Nandera,place,settlement,matched_osm_settlement,osm_pbf:node/6353241718,Nandera,27.7011457,77.2704399,Rajasthan,Deeg,skeleton_equal+similar:Nandera; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,28,,Unchera,,Unchera,place,settlement,matched_osm_settlement,osm_pbf:node/8357474987,Unchera,27.7382763,77.2610092,Rajasthan,Deeg,skeleton_equal+similar:Unchera; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,29,,Parehi,,Parehi,place,settlement,matched_osm_settlement,osm_pbf:node/8357474969,Parehi,27.7476768,77.2559881,Rajasthan,Deeg,skeleton_equal+similar:Parehi; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,30,,Pai,,Pai,place,settlement,matched_osm_settlement,osm_pbf:node/6308051320,Pai,27.7639502,77.2345733,Rajasthan,Deeg,skeleton_equal+similar:Pai; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,31,,Jurahra,,Jurahra,place,settlement,matched_osm_settlement,osm_pbf:node/1895915664,Jurhara,27.7812391,77.2067689,Rajasthan,Deeg,skeleton_equal+similar:Jurahra; unique OSM settlement by name,1,,variant(r=0.86),Gupta 2018 p.295
+S04_outer_parikrama_sites,32,,Wikati,,Wikati,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,33,,Jakhokar,,Jakhokar,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,34,,Nehrida,,Nehrida,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,35,,Suhira,,Suhira,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,36,,Punahana,north-west,Punahana,place,settlement,matched_osm_settlement,osm_pbf:node/3206744399,Punhana,27.8637502,77.2051612,Haryana,Nuh,skeleton_equal+similar:Punahana; unique OSM settlement by name,1,,variant(r=0.93),Gupta 2018 p.295
+S04_outer_parikrama_sites,37,,Maryaka,,Maryaka,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,38,,Andhop,,Andhop,place,settlement,matched_osm_settlement,osm_pbf:node/6368675771,Andhop,27.9034935,77.2715663,Haryana,Palwal,skeleton_equal+similar:Andhop; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,39,,Saundhad,,Saundhad,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,40,,Lohina,,Lohina,place,settlement,matched_osm_settlement,osm_pbf:node/6365360758,Lohina,27.9475164,77.311263,Haryana,Palwal,skeleton_equal+similar:Lohina; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,41,,Banchari,,Banchari,place,settlement,matched_osm_settlement,osm_pbf:node/6364534187,Banchari,27.9345124,77.3514318,Haryana,Palwal,skeleton_equal+similar:Banchari; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,42,,Moroli,,Moroli,place,settlement,matched_osm_settlement,osm_pbf:node/6359401715,Moroli,27.4056425,77.219038,Rajasthan,Deeg,skeleton_equal+similar:Moroli; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,43,,Palri,,Palri,place,settlement,matched_adjacency,osm_pbf:node/6365972453,Palri,27.979527,77.3897231,Haryana,Palwal,skeleton_equal+similar:Palri; adjacency (<= 25 km from a resolved stop within 3 positions); 2 same-name settlements existed,2,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,44,,Khambi,,Khambi,place,settlement,matched_osm_settlement,osm_pbf:node/6365614825,Khambi,27.967266,77.4143886,Haryana,Palwal,skeleton_equal+similar:Khambi; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,45,,Likhi,,Likhi,place,settlement,matched_osm_settlement,osm_pbf:node/6366086053,Likhi,27.9677587,77.4643206,Haryana,Palwal,skeleton_equal+similar:Likhi; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,46,,Hasanpur,,Hasanpur,place,settlement,ambiguous_settlements,,,,,,,,3,3 same-name OSM settlements; adjacency did not isolate one,,Gupta 2018 p.295
+S04_outer_parikrama_sites,47,,Marav,,Marav,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,48,,Khajpur,,Khajpur,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,49,,Managarhi,,Managarhi,place,settlement,matched_osm_settlement,osm_pbf:node/8665171400,Mangarhi,27.8414136,77.9074264,Uttar Pradesh,Aligarh,skeleton_equal+similar:Managarhi; unique OSM settlement by name,1,,variant(r=0.94),Gupta 2018 p.295
+S04_outer_parikrama_sites,50,,Awakhera,,Awakhera,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,51,,Kaneka,,Kaneka,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,52,,Seupatti,,Seupatti,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,53,,Bajna,north-east,Bajna,place,settlement,ambiguous_settlements,,,,,,,,2,2 same-name OSM settlements; adjacency did not isolate one,,Gupta 2018 p.295
+S04_outer_parikrama_sites,54,,Lalpur,,Lalpur,place,settlement,ambiguous_settlements,,,,,,,,5,5 same-name OSM settlements; adjacency did not isolate one,,Gupta 2018 p.295
+S04_outer_parikrama_sites,55,,Shall,,Shall,place,settlement,matched_osm_settlement,osm_pbf:node/6173815331,Shall,27.8865772,77.7209329,Uttar Pradesh,Mathura,skeleton_equal+similar:Shall; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,56,,Jarailiya,,Jarailiya,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,57,,Sikandarpur,,Sikandarpur,place,settlement,matched_osm_settlement,osm_pbf:node/6173815290,Sikanderpur,27.8102694,77.7462959,Uttar Pradesh,Mathura,skeleton_equal+similar:Sikandarpur; unique OSM settlement by name,1,,variant(r=0.91),Gupta 2018 p.295
+S04_outer_parikrama_sites,58,,Tehra,,Tehra,place,settlement,matched_osm_settlement,osm_pbf:node/8735841379,Tehra,27.9038006,77.9099032,Uttar Pradesh,Aligarh,skeleton_equal+similar:Tehra; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,59,,Bijau,,Bijau,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,60,,Rajagarhi,,Rajagarhi,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,61,,Karahri,,Karahri,place,settlement,matched_osm_settlement,osm_pbf:node/6173815119,Karahari,27.7296916,77.7765083,Uttar Pradesh,Mathura,skeleton_equal+similar:Karahri; unique OSM settlement by name,1,,variant(r=0.93),Gupta 2018 p.295
+S04_outer_parikrama_sites,62,,Dadisara,,Dadisara,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,63,,Tentigaon,,Tentigaon,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,64,,Eroli,,Eroli,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,65,,Harnaul,,Harnaul,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,66,,Nasiti,,Nasiti,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,67,,Jawra,,Jawra,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,68,,Arua,,Arua,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,69,,Kasera,,Kasera,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,70,,Kukrari,,Kukrari,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,71,,Raya,,Raya,place,settlement,matched_osm_settlement,osm_pbf:node/245760219,Raya,27.5575987,77.7916007,Uttar Pradesh,Mathura,skeleton_equal+similar:Raya; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,72,,Saras,,Saras,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,73,,Itauli,,Itauli,place,settlement,matched_osm_settlement,osm_pbf:node/6173925628,Itauli,27.5099082,77.8051757,Uttar Pradesh,Mathura,skeleton_equal+similar:Itauli; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,74,,Bandi,,Bandi,place,settlement,matched_osm_settlement,osm_pbf:node/6173925638,Bandi,27.446915,77.8058195,Uttar Pradesh,Mathura,skeleton_equal+similar:Bandi; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,75,,Baldev,south-east,Baldev,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S04_outer_parikrama_sites,76,,Khirari,,Khirari,place,settlement,matched_osm_settlement,osm_pbf:node/6173814877,Khirari,27.522316,77.7997255,Uttar Pradesh,Mathura,skeleton_equal+similar:Khirari; unique OSM settlement by name,1,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,77,,Jhandipur,,Jhandipur,place,settlement,matched_adjacency,osm_pbf:node/6173924216,Jhandipur,27.3580467,77.7474975,Uttar Pradesh,Mathura,skeleton_equal+similar:Jhandipur; adjacency (<= 25 km from a resolved stop within 3 positions); 2 same-name settlements existed,2,,exact,Gupta 2018 p.295
+S04_outer_parikrama_sites,78,,Shahpur,,Shahpur,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.295
+S05_inner_parikrama_gaudiya_vallabha,1,,Mathura,,Mathura,place,settlement,matched_osm_settlement,osm_pbf:node/568283868,Mathura,27.4955539,77.6855554,Uttar Pradesh,Mathura,skeleton_equal+similar:Mathura; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,2,,Madhuvana,Maholi,Madhuvana,van,settlement,matched_osm_settlement,osm_pbf:node/6290752965,Maholi,27.4642612,77.6488888,Uttar Pradesh,Mathura,van_qualifier_is_modern_village:Maholi; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,3,,Tālavana,Tarsi,Talavana,van,settlement,matched_osm_settlement,osm_pbf:node/6290752906,Tarsi,27.4288804,77.6383102,Uttar Pradesh,Mathura,van_qualifier_is_modern_village:Tarsi; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,4,,Mukundpur,,Mukundpur,place,settlement,matched_osm_settlement,osm_pbf:node/6327277694,Mukandpur,27.4537129,77.6306819,Uttar Pradesh,Mathura,skeleton_equal+similar:Mukundpur; unique OSM settlement by name,1,,variant(r=0.89),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,5,,Kumudavana,,Kumudavana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,6,,Śāmtanu Kunda,Satoha,Samtanu Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,7,,Gandheśvara,Ganeshra,Gandhesvara,place,settlement,matched_osm_settlement,osm_pbf:node/6297549950,Ganesara,27.5115163,77.629931,Uttar Pradesh,Mathura,skeleton_equal+similar:Ganeshra; unique OSM settlement by name,1,,variant(r=0.88),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,8,,Bahulāvana,Bati,Bahulavana,van,settlement,matched_osm_settlement,osm_pbf:node/6283571490,Bati,27.5385468,77.6026583,Uttar Pradesh,Mathura,van_qualifier_is_modern_village:Bati; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,9,,Ral,,Ral,place,settlement,matched_osm_settlement,osm_pbf:node/617991462,Ral,27.5574554,77.561441,Uttar Pradesh,Mathura,skeleton_equal+similar:Ral; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,10,,Maghera,,Maghera,place,settlement,matched_osm_settlement,osm_pbf:node/6349660875,Maghera,27.5671399,77.5904274,Uttar Pradesh,Mathura,skeleton_equal+similar:Maghera; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,11,,Jaint,,Jaint,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,12,,Garuda Govinda,Chhatikara,Garuda Govinda,place,settlement,matched_osm_settlement,osm_pbf:node/617987466,Chhatikara,27.5609785,77.624707,Uttar Pradesh,Mathura,skeleton_equal+similar:Chhatikara; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,13,,Mora,,Mora,place,settlement,matched_osm_settlement,osm_pbf:node/6298068678,Mora,27.5169115,77.5870585,Uttar Pradesh,Mathura,skeleton_equal+similar:Mora; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,14,,Datiya,,Datiya,place,settlement,matched_osm_settlement,osm_pbf:node/6297549406,Datiya,27.506511,77.6005232,Uttar Pradesh,Mathura,skeleton_equal+similar:Datiya; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,15,,Aring,,Aring,place,settlement,matched_osm_settlement,osm_pbf:node/245759628,Aring,27.4840031,77.5282434,Uttar Pradesh,Mathura,skeleton_equal+similar:Aring; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,16,,Mādhurī Kunda,,Madhuri Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,17,,Jakhangaon,,Jakhangaon,place,settlement,matched_osm_settlement,osm_pbf:node/6298069634,Jikhangaon,27.5150561,77.5374376,Uttar Pradesh,Mathura,skeleton_equal+similar:Jakhangaon; unique OSM settlement by name,1,,variant(r=0.90),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,18,,Tosh,,Tosh,place,settlement,rejected_prefix_variant,,,,,,,,1,rejected on review: one-letter prefix variant of OSM 'Tos',,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,19,,Jansuti,,Jansuti,place,settlement,matched_osm_settlement,osm_pbf:node/6327725498,Junsuti,27.4638043,77.5721454,Uttar Pradesh,Mathura,skeleton_equal+similar:Jansuti; unique OSM settlement by name,1,,variant(r=0.86),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,20,,Basonti,,Basonti,place,settlement,matched_osm_settlement,osm_pbf:node/6349660017,Basonti,27.5308598,77.5174069,Uttar Pradesh,Mathura,skeleton_equal+similar:Basonti; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,21,,Mukhrai,,Mukhrai,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,22,,Rādhā Kunda,,Radha Kunda,kund,candidate,ambiguous_candidates,,,,,,,,3,BRJ-00262; BRJ-00598; BRJ-00609,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,23,,Śyāma Kunda,,Syama Kunda,kund,candidate,ambiguous_candidates,,,,,,,,2,BRJ-00611; BRJ-01816,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,24,,Kusuma Sarovara,,Kusuma Sarovara,kund,candidate,matched_existing_candidate,BRJ-01303,Kusum Sarovar,27.5120889,77.4783444,Uttar Pradesh,Mathura,name_equal_same_category:Kusuma Sarovara; unique candidate by name,1,,variant(r=0.92),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,25,,Nārada Kunda,,Narada Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,26,,Gvāla Puskarinī,,Gvala Puskarini,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,27,,Yugala Kunda,,Yugala Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,28,,Killola Kunda,,Killola Kunda,kund,candidate,matched_existing_candidate,BRJ-00926,Kilol Kund,27.4846417,77.524975,Uttar Pradesh,Mathura,name_equal_same_category:Killola Kunda; unique candidate by name,1,,variant(r=0.86),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,29,,Mānasī Gagā,,Manasi Gaga,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,30,,Govardhan,,Govardhan,place,settlement,matched_osm_settlement,osm_pbf:node/2275304393,Govardhan,27.497349,77.4611872,Uttar Pradesh,Mathura,skeleton_equal+similar:Govardhan; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,31,,Indradhvajavedi,,Indradhvajavedi,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,32,,Jamunavata,,Jamunavata,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,33,,Parsauli,,Parsauli,place,settlement,matched_osm_settlement,osm_pbf:node/6173815338,Parsauli,27.8789526,77.694025,Uttar Pradesh,Mathura,skeleton_equal+similar:Parsauli; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,34,,Paintha,,Paintha,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,35,,Sonkh,,Sonkh,place,settlement,matched_adjacency,osm_pbf:node/1838398001,Sonkh,27.393451,77.4941247,Uttar Pradesh,Mathura,skeleton_equal+similar:Sonkh; adjacency (<= 25 km from a resolved stop within 3 positions); 3 same-name settlements existed,3,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,36,,Bachhgaon,,Bachhgaon,place,settlement,matched_osm_settlement,osm_pbf:node/6347357460,Bachgaon,27.3977128,77.4694008,Uttar Pradesh,Mathura,skeleton_equal+similar:Bachhgaon; unique OSM settlement by name,1,,variant(r=0.94),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,37,,Anyor,,Anyor,place,settlement,ambiguous_settlements,,,,,,,,2,2 same-name OSM settlements; adjacency did not isolate one,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,38,,Gaurī Kunda,,Gauri Kunda,kund,candidate,matched_existing_candidate,BRJ-01282,Gauri Kund,27.4680694,77.4471028,Uttar Pradesh,Mathura,name_equal_same_category:Gauri Kunda; unique candidate by name,1,,variant(r=0.95),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,39,,Samkarsana Kunda,,Samkarsana Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,40,,Govinda Kunda,,Govinda Kunda,kund,candidate,ambiguous_candidates,,,,,,,,2,BRJ-00594; BRJ-01639,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,41,,Navala Kunda,,Navala Kunda,kund,candidate,matched_existing_candidate,BRJ-01288,Naval Kund,27.4588972,77.4304361,Rajasthan,Deeg,name_equal_same_category:Navala Kunda; unique candidate by name,1,,variant(r=0.90),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,42,,Apsarā Kunda,,Apsara Kunda,kund,candidate,matched_existing_candidate,BRJ-01289,Apsara Kund,27.4592417,77.4299333,Rajasthan,Deeg,name_equal_same_category:Apsara Kunda; unique candidate by name,1,,variant(r=0.95),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,43,,Śakra Kund a,,Sakra Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,44,,Punchhri,,Punchhri,place,settlement,matched_osm_settlement,osm_pbf:node/6352539809,Punchhari,27.4567737,77.4303129,Rajasthan,Deeg,skeleton_equal+similar:Punchhri; unique OSM settlement by name,1,,variant(r=0.94),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,45,,Śyāmadhāka,,Syamadhaka,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,46,,Rāghava Pandit’s cave,,Raghava Pandit’s cave,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,47,,Surabhi Kunda,,Surabhi Kunda,kund,candidate,matched_existing_candidate,BRJ-00605,Surbhi Kund,27.467125,77.4362861,Uttar Pradesh,Mathura,name_equal_same_category:Surabhi Kunda; unique candidate by name,1,,variant(r=0.91),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,48,,Airāvata Kunda,,Airavata Kunda,kund,candidate,matched_existing_candidate,BRJ-01291,Airavat Kund,27.4702389,77.4386778,Uttar Pradesh,Mathura,name_equal_same_category:Airavata Kunda; unique candidate by name,1,,variant(r=0.92),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,49,,Harajī Kunda,,Haraji Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,50,,Jatipura,,Jatipura,place,settlement,matched_osm_settlement,osm_pbf:node/6300927392,Jatipura,27.4745467,77.4418813,Uttar Pradesh,Mathura,skeleton_equal+similar:Jatipura; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,51,,Bilachu Kunda,,Bilachu Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,52,,Cakreśvara Mahadeva,,Cakresvara Mahadeva,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,53,,Sakhitara,,Sakhitara,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,54,,Nimgaon,,Nimgaon,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,55,,Padar,,Padar,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,56,,Kunjera,,Kunjera,place,settlement,matched_osm_settlement,osm_pbf:node/6298068679,Kunjera,27.5516933,77.4779892,Uttar Pradesh,Mathura,skeleton_equal+similar:Kunjera; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,57,,Pali,,Pali,place,settlement,matched_osm_settlement,osm_pbf:node/6350463383,Pali,27.5672921,77.4590206,Uttar Pradesh,Mathura,skeleton_equal+similar:Pali; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,58,,Dehrawali,,Dehrawali,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,59,,Mana,,Mana,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,60,,Sahara,,Sahara,place,settlement,matched_osm_settlement,osm_pbf:node/6303756241,Sahar,27.6294149,77.4794534,Uttar Pradesh,Mathura,skeleton_equal+similar:Sahara; unique OSM settlement by name,1,,variant(r=0.91),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,61,,Surya Kunda,,Surya Kunda,kund,candidate,matched_existing_candidate,BRJ-00525,Surya Kund,27.584093,77.4922011,Uttar Pradesh,Mathura,name_equal_same_category:Surya Kunda; unique candidate by name,1,,variant(r=0.95),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,62,,Pelkhu,,Pelkhu,place,settlement,matched_osm_settlement,osm_pbf:node/6298068579,Pelkhu,27.5850568,77.5113773,Uttar Pradesh,Mathura,skeleton_equal+similar:Pelkhu; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,63,,Bhadar,,Bhadar,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,64,,Kaunai,,Kaunai,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,65,,Jāvaka Kunda,,Javaka Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,66,,Gulāla Kunda,,Gulala Kunda,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,67,,Gantholi,,Gantholi,place,settlement,matched_osm_settlement,osm_pbf:node/6300927348,Gantholi,27.4864969,77.4265337,Uttar Pradesh,Mathura,skeleton_equal+similar:Gantholi; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,68,,Behaj,,Behaj,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,69,,Devsaras,,Devsaras,place,settlement,matched_osm_settlement,osm_pbf:node/6301196715,Devseras,27.5219735,77.3978233,Uttar Pradesh,Mathura,skeleton_equal+similar:Devsaras; unique OSM settlement by name,1,,variant(r=0.88),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,70,,Mundsarar,,Mundsarar,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,71,,Parmadra,,Parmadra,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,72,,Dig,,Dig,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,73,,Badrīnārāyana,,Badrinarayana,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,74,,Gohana,,Gohana,place,settlement,matched_osm_settlement,osm_pbf:node/6344853569,Gohana,27.5348366,77.2855138,Rajasthan,Deeg,skeleton_equal+similar:Gohana; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,75,,Khoh,,Khoh,place,settlement,matched_osm_settlement,osm_pbf:node/6344853568,Khoh,27.5285384,77.2511065,Rajasthan,Deeg,skeleton_equal+similar:Khoh; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,76,,Alipur,,Alipur,place,settlement,matched_adjacency,osm_pbf:node/6287239821,Alipur,27.5397835,77.2142529,Rajasthan,Deeg,skeleton_equal+similar:Alipur; adjacency (<= 25 km from a resolved stop within 3 positions); 2 same-name settlements existed,2,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,77,,Ādi Badrī,,Adi Badri,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,78,,Pashopa,,Pashopa,place,settlement,matched_osm_settlement,osm_pbf:node/6347655407,Pasopa,27.5669497,77.2231579,Rajasthan,Deeg,skeleton_equal+similar:Pashopa; unique OSM settlement by name,1,,variant(r=0.92),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,79,,Kedāranātha,,Kedaranatha,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,80,,Bilonda,,Bilonda,place,settlement,matched_osm_settlement,osm_pbf:node/6347655273,Bilond,27.6150828,77.2153044,Rajasthan,Deeg,skeleton_equal+similar:Bilonda; unique OSM settlement by name,1,,variant(r=0.92),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,81,,Charana Pahari,,Charana Pahari,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,82,,Bhojan Thali,,Bhojan Thali,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,83,,Kāmyavana,Kaman,Kamyavana,van,settlement,matched_osm_settlement,osm_pbf:node/1838401830,Kaman,27.6526038,77.2696401,Rajasthan,Deeg,van_qualifier_is_modern_village:Kaman; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,84,,Bajhera,,Bajhera,place,settlement,matched_adjacency,osm_pbf:node/6353063347,Bajhera,27.649976,77.3184729,Rajasthan,Deeg,skeleton_equal+similar:Bajhera; adjacency (<= 25 km from a resolved stop within 3 positions); 3 same-name settlements existed,3,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,85,,Sunahra,,Sunahra,place,settlement,matched_osm_settlement,osm_pbf:node/6306118477,Sunhera,27.6491493,77.3356175,Rajasthan,Deeg,skeleton_equal+similar:Sunahra; unique OSM settlement by name,1,,variant(r=0.86),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,86,,Kadambakhandi,,Kadambakhandi,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,87,,Unchagaon,,Unchagaon,place,settlement,matched_osm_settlement,osm_pbf:node/6304113494,Unchagaon,27.6643335,77.3657976,Uttar Pradesh,Mathura,skeleton_equal+similar:Unchagaon; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,88,,Sakhīgiri Parvata,,Sakhigiri Parvata,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,89,,Barsana,,Barsana,place,settlement,matched_osm_settlement,osm_pbf:node/245761113,Barsana,27.6481353,77.3764667,Uttar Pradesh,Mathura,skeleton_equal+similar:Barsana; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,90,,Gahavara vana,,Gahavara vana,van,candidate,matched_existing_candidate,BRJ-00988,Gahvar Van,27.6426139,77.3669,Uttar Pradesh,Mathura,name_equal_same_category:Gahavara vana; unique candidate by name,1,,variant(r=0.86),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,91,,Dabhala,,Dabhala,place,settlement,matched_osm_settlement,osm_pbf:node/6304593393,Dabhala,27.629684,77.3557448,Uttar Pradesh,Mathura,skeleton_equal+similar:Dabhala; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,92,,Rasoli,,Rasoli,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,93,,Prema Sarovara,,Prema Sarovara,kund,candidate,matched_existing_candidate,BRJ-00782,Prem Sarovar,27.6656167,77.3799722,Uttar Pradesh,Mathura,name_equal_same_category:Prema Sarovara; unique candidate by name,1,,variant(r=0.92),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,94,,Sanket,,Sanket,place,settlement,matched_osm_settlement,osm_pbf:node/6301195540,Sanket,27.6796898,77.3821163,Uttar Pradesh,Mathura,skeleton_equal+similar:Sanket; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,95,,Rithaura,,Rithaura,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,96,,Mehrana,,Mehrana,place,settlement,matched_osm_settlement,osm_pbf:node/6306119477,Mahrana,27.7190929,77.3157692,Uttar Pradesh,Mathura,skeleton_equal+similar:Mehrana; unique OSM settlement by name,1,,variant(r=0.86),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,97,,Satvas,,Satvas,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,98,,Nandera,,Nandera,place,settlement,matched_osm_settlement,osm_pbf:node/6353241718,Nandera,27.7011457,77.2704399,Rajasthan,Deeg,skeleton_equal+similar:Nandera; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,99,,Bhojana Thali,,Bhojana Thali,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,100,,Nunera,,Nunera,place,settlement,matched_adjacency,osm_pbf:node/6308051300,Naunera,27.7808477,77.2943973,Rajasthan,Deeg,skeleton_equal+similar:Nunera; adjacency (<= 25 km from a resolved stop within 3 positions); 2 same-name settlements existed,2,,variant(r=0.92),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,101,,Śrngāravata,Singar,Srngaravata,van,settlement,matched_osm_settlement,osm_pbf:node/6309308790,Singar,27.8684063,77.2515463,Haryana,Nuh,van_qualifier_is_modern_village:Singar; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,102,,Bichhor,,Bichhor,place,settlement,matched_osm_settlement,osm_pbf:node/6309045714,Bichhor,27.8455841,77.3075723,Haryana,Nuh,skeleton_equal+similar:Bichhor; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,103,,Banchari,,Banchari,place,settlement,matched_osm_settlement,osm_pbf:node/6364534187,Banchari,27.9345124,77.3514318,Haryana,Palwal,skeleton_equal+similar:Banchari; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,104,,Hodal,,Hodal,place,settlement,ambiguous_settlements,,,,,,,,2,2 same-name OSM settlements; adjacency did not isolate one,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,105,,Dahgaon,,Dahgaon,place,settlement,matched_osm_settlement,osm_pbf:node/6301407422,Dahgaon,27.8330802,77.3743056,Uttar Pradesh,Mathura,skeleton_equal+similar:Dahgaon; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,106,,Lalpur,,Lalpur,place,settlement,ambiguous_settlements,,,,,,,,5,5 same-name OSM settlements; adjacency did not isolate one,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,107,,Kamar,,Kamar,place,settlement,matched_osm_settlement,osm_pbf:node/6281737379,Kamar,27.8137805,77.3406172,Uttar Pradesh,Mathura,skeleton_equal+similar:Kamar; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,108,,Hulwana,,Hulwana,place,settlement,matched_osm_settlement,osm_pbf:node/6301408159,Hulwana,27.7914973,77.355144,Uttar Pradesh,Mathura,skeleton_equal+similar:Hulwana; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,109,,Sancholi,,Sancholi,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,110,,Gindoh,,Gindoh,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,111,,Nandgaon,,Nandgaon,place,settlement,matched_osm_settlement,osm_pbf:node/3429749321,Nandgaon,27.7109688,77.3856842,Uttar Pradesh,Mathura,skeleton_equal+similar:Nandgaon; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,112,,Kadamba Ter,,Kadamba Ter,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,113,,Jab,,Jab,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,114,,Dhamsinga,,Dhamsinga,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,115,,Kosi,,Kosi,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,116,,Paigaon,,Paigaon,place,settlement,matched_osm_settlement,osm_pbf:node/6286163492,Paigaon,27.7818348,77.5269126,Uttar Pradesh,Mathura,skeleton_equal+similar:Paigaon; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,117,,Chhata,,Chhata,place,settlement,matched_osm_settlement,osm_pbf:node/245761454,Chhata,27.7226148,77.501663,Uttar Pradesh,Mathura,skeleton_equal+similar:Chhata; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,118,,Semri,,Semri,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,119,,Nari,,Nari,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,120,,Sankhi,,Sankhi,place,settlement,matched_osm_settlement,osm_pbf:node/6303755545,Sankhi,27.655354,77.4927531,Uttar Pradesh,Mathura,skeleton_equal+similar:Sankhi; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,121,,Arbai,,Arbai,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,122,,Ranbari,,Ranbari,place,settlement,matched_osm_settlement,osm_pbf:node/6303756792,Ranwari,27.690429,77.500561,Uttar Pradesh,Mathura,skeleton_equal+similar:Ranbari; unique OSM settlement by name,1,,variant(r=0.86),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,123,,Bhadawal,,Bhadawal,place,settlement,matched_osm_settlement,osm_pbf:node/6309123952,Bhadawal,27.7177632,77.4703932,Uttar Pradesh,Mathura,skeleton_equal+similar:Bhadawal; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,124,,Khanpur,,Khanpur,place,settlement,matched_adjacency,osm_pbf:node/8355934359,Khanpur,27.5766123,77.2373843,Rajasthan,Deeg,skeleton_equal+similar:Khanpur; adjacency (<= 25 km from a resolved stop within 3 positions); 2 same-name settlements existed,2,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,125,,Umraya,,Umraya,place,settlement,matched_osm_settlement,osm_pbf:node/6303756793,Umraya,27.6735452,77.4773384,Uttar Pradesh,Mathura,skeleton_equal+similar:Umraya; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,126,,Rahera,,Rahera,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,127,,Kamai,,Kamai,place,settlement,matched_osm_settlement,osm_pbf:node/6301197692,Kamai,27.6324025,77.4273062,Uttar Pradesh,Mathura,skeleton_equal+similar:Kamai; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,128,,Karahla,,Karahla,place,settlement,matched_osm_settlement,osm_pbf:node/6304593116,Karhela,27.6486741,77.4307179,Uttar Pradesh,Mathura,skeleton_equal+similar:Karahla; unique OSM settlement by name,1,,variant(r=0.86),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,129,,Pisaya,,Pisaya,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,130,,Ludhauli,,Ludhauli,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,131,,Anjnokh,,Anjnokh,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,132,,Khayra,,Khayra,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,133,,Bijwari,,Bijwari,place,settlement,matched_osm_settlement,osm_pbf:node/6306616795,Bijwari,27.6973412,77.4169743,Uttar Pradesh,Mathura,skeleton_equal+similar:Bijwari; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,134,,Kokilāvana,,Kokilavana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,135,,Chhoti Bathain,,Chhoti Bathain,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,136,,Badi Bathain,,Badi Bathain,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,137,,Charana Pahari,,Charana Pahari,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,138,,Rasauli,,Rasauli,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,139,,Kotvan,,Kotvan,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,140,,Khambi,,Khambi,place,settlement,matched_osm_settlement,osm_pbf:node/6365614825,Khambi,27.967266,77.4143886,Haryana,Palwal,skeleton_equal+similar:Khambi; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,141,,Seshsayi,,Seshsayi,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,142,,Rupanagara,,Rupanagara,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,143,,Majhoi,,Majhoi,place,settlement,matched_osm_settlement,osm_pbf:node/6316181045,Majhoi,27.8620135,77.5633049,Uttar Pradesh,Mathura,skeleton_equal+similar:Majhoi; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,144,,Ramapura,Barha,Ramapura,place,settlement,matched_adjacency,osm_pbf:node/6296235470,Rampur,27.4066331,77.6113915,Uttar Pradesh,Mathura,skeleton_equal+similar:Ramapura; adjacency (<= 25 km from a resolved stop within 3 positions); 2 same-name settlements existed,2,,variant(r=0.86),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,145,,Ujhiani,,Ujhiani,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,146,,Khelanavana,,Khelanavana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,147,,Rma Ghāta,,Rma Ghata,ghat,candidate,matched_existing_candidate,BRJ-01460,Ram Ghat,27.5028639,77.688475,Uttar Pradesh,Mathura,name_equal_same_category:Rma Ghata; unique candidate by name,1,,variant(r=0.80),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,148,,Kajroth,,Kajroth,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,149,,Aksaya vata,,Aksaya vata,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,150,,Gopi Ghāta,,Gopi Ghata,ghat,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,151,,Cīraghāta,,Ciraghata,ghat,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,152,,Nandaghāta,,Nandaghata,ghat,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,153,,Bhogaon,,Bhogaon,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,154,,Jaitpur,,Jaitpur,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,155,,Hajara,,Hajara,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,156,,Barahra,,Barahra,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,157,,Bajna,,Bajna,place,settlement,ambiguous_settlements,,,,,,,,2,2 same-name OSM settlements; adjacency did not isolate one,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,158,,Jonai,,Jonai,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,159,,Sakraya,,Sakraya,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,160,,Atas,,Atas,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,161,,Deviatas,,Deviatas,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,162,,Parkham,,Parkham,place,settlement,matched_adjacency,osm_pbf:node/6283986838,Parkham,27.6316801,77.6208543,Uttar Pradesh,Mathura,skeleton_equal+similar:Parkham; adjacency (<= 25 km from a resolved stop within 3 positions); 2 same-name settlements existed,2,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,163,,Chaumuha,,Chaumuha,place,settlement,matched_osm_settlement,osm_pbf:node/6283987132,Chaumuha,27.6221935,77.5821018,Uttar Pradesh,Mathura,skeleton_equal+similar:Chaumuha; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,164,,Ajhai,,Ajhai,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,165,,Sihana,,Sihana,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,166,,Pelhora,,Pelhora,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,167,,Pasauli,,Pasauli,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,168,,Barauli,,Barauli,place,settlement,matched_osm_settlement,osm_pbf:node/6173925589,Barauli,27.3425707,77.8762865,Uttar Pradesh,Mathura,skeleton_equal+similar:Barauli; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,169,,Tarauli,,Tarauli,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,170,,Ahuri,,Ahuri,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,171,,Sehi,,Sehi,place,settlement,ambiguous_settlements,,,,,,,,2,2 same-name OSM settlements; adjacency did not isolate one,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,172,,Mai,,Mai,place,settlement,matched_osm_settlement,osm_pbf:node/12282391457,Mai,27.3600706,77.9749947,Uttar Pradesh,Hathras,skeleton_equal+similar:Mai; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,173,,Basai,,Basai,place,settlement,ambiguous_settlements,,,,,,,,2,2 same-name OSM settlements; adjacency did not isolate one,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,174,,Bhadravana,,Bhadravana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,175,,Bhāndīravana,,Bhandiravana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,176,,Manth,,Manth,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,177,,Belavana,,Belavana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,178,,Mānasarovara-Rādhārānī temple,near Barnoli ki dhai,Manasarovara-Radharani temple,kund,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,179,,Aira,,Aira,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,180,,Panigaon,,Panigaon,place,settlement,matched_osm_settlement,osm_pbf:node/6173815087,Panigaon,27.5636399,77.7234649,Uttar Pradesh,Mathura,skeleton_equal+similar:Panigaon; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,181,,Lohavana,,Lohavana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,182,,Rawal,,Rawal,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,183,,Gadhui,,Gadhui,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,184,,Ayara Khera,,Ayara Khera,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,185,,Raya,,Raya,place,settlement,matched_osm_settlement,osm_pbf:node/245760219,Raya,27.5575987,77.7916007,Uttar Pradesh,Mathura,skeleton_equal+similar:Raya; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,186,,Sonkh- khera,,Sonkh- khera,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,187,,Pachawar,,Pachawar,place,settlement,matched_adjacency,osm_pbf:node/6173925635,Pachawar,27.4670409,77.8406238,Uttar Pradesh,Mathura,skeleton_equal+similar:Pachawar; adjacency (<= 25 km from a resolved stop within 3 positions); 2 same-name settlements existed,2,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,188,,Khirari,,Khirari,place,settlement,matched_osm_settlement,osm_pbf:node/6173814877,Khirari,27.522316,77.7997255,Uttar Pradesh,Mathura,skeleton_equal+similar:Khirari; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,189,,Jagdishpura,,Jagdishpura,place,settlement,matched_osm_settlement,osm_pbf:node/6284180399,Jagdishpur,27.4496951,77.7859926,Uttar Pradesh,Mathura,skeleton_equal+similar:Jagdishpura; unique OSM settlement by name,1,,variant(r=0.95),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,190,,Karab,,Karab,place,settlement,matched_osm_settlement,osm_pbf:node/6173925632,Karab,27.4836035,77.7981805,Uttar Pradesh,Mathura,skeleton_equal+similar:Karab; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,191,,Sihora,,Sihora,place,settlement,matched_osm_settlement,osm_pbf:node/6173925621,Sihora,27.4986504,77.7646208,Uttar Pradesh,Mathura,skeleton_equal+similar:Sihora; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,192,,Bandi,,Bandi,place,settlement,matched_osm_settlement,osm_pbf:node/6173925638,Bandi,27.446915,77.8058195,Uttar Pradesh,Mathura,skeleton_equal+similar:Bandi; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,193,,Dauji,,Dauji,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,194,,Hathaura,,Hathaura,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,195,,Brahmānd a Ghāta,,Brahmand a Ghata,ghat,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,196,,Cintāharana Ghāta,,Cintaharana Ghata,ghat,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,197,,Mahāvana,,Mahavana,van,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,198,,Gokula,,Gokula,place,settlement,matched_osm_settlement,osm_pbf:node/2377766084,Gokul,27.439072,77.7203733,Uttar Pradesh,Mathura,skeleton_equal+similar:Gokula; unique OSM settlement by name,1,,variant(r=0.91),Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,199,,Koyla,,Koyla,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,200,,Barha,,Barha,place,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,201,,Aurangabad,,Aurangabad,place,settlement,ambiguous_settlements,,,,,,,,2,2 same-name OSM settlements; adjacency did not isolate one,,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,202,,Mathura,,Mathura,place,settlement,matched_osm_settlement,osm_pbf:node/568283868,Mathura,27.4955539,77.6855554,Uttar Pradesh,Mathura,skeleton_equal+similar:Mathura; unique OSM settlement by name,1,,exact,Gupta 2018 p.296
+S05_inner_parikrama_gaudiya_vallabha,203,,Akrūra Ghāta and Vrindavan,,Akrura Ghata and Vrindavan,ghat,none,unmatched_no_coordinates,,,,,,,,0,,,Gupta 2018 p.296

@@ -1,0 +1,4897 @@
+[
+{
+"id": "BRJ-00001",
+"en": "samshan ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-00002",
+"en": "Bhaktiedanta Swami Goshala",
+"category": "gaushala"
+},
+{
+"id": "BRJ-00005",
+"en": "Tulsi Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00008",
+"en": "Masjid Bhagmal Ki Baithak",
+"category": "baithak"
+},
+{
+"id": "BRJ-00011",
+"en": "Shamshan Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-00012",
+"en": "Rupa Gosvami Bhadjan Kutir",
+"category": "ashram_math"
+},
+{
+"id": "BRJ-00013",
+"en": "Ghats",
+"category": "ghat"
+},
+{
+"id": "BRJ-00015",
+"en": "နယူးဒေလီမြန်မာကျောင်း",
+"category": "temple"
+},
+{
+"id": "BRJ-00027",
+"en": "shri hanuman mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00029",
+"en": "narsi garden",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00030",
+"en": "park 2",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00031",
+"en": "hanuman temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00032",
+"en": "sikh temple",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00033",
+"en": "friends park",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00035",
+"en": "radhika dham park",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00036",
+"en": "trees park",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00050",
+"en": "NATURAL",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00052",
+"en": "Surya Narayan Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00053",
+"en": "Colorful Gate",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00054",
+"en": "Yellow Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00058",
+"en": "Gurudwara Sri Guru Singh Sabha",
+"category": "temple"
+},
+{
+"id": "BRJ-00059",
+"en": "Panch Mukhi Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00060",
+"en": "Sachin Laur shaurya Sthal",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00061",
+"en": "Samadhi",
+"category": "samadhi"
+},
+{
+"id": "BRJ-00064",
+"en": "Shri Prachin Hanuman Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00065",
+"en": "Baba Jai Guru Dev Shanti Sthal",
+"category": "temple"
+},
+{
+"id": "BRJ-00067",
+"en": "Shiv Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00068",
+"en": "Devi Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00071",
+"en": "DEVI MAA TEMPLE",
+"category": "temple"
+},
+{
+"id": "BRJ-00077",
+"en": "Radha Nagar Gurudwara",
+"category": "temple"
+},
+{
+"id": "BRJ-00078",
+"en": "Hanuman Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00080",
+"en": "Bhuteshwar Mahadev Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00082",
+"en": "Punjabi Park",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00086",
+"en": "Amarnath Vidya Asharam Play Ground",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00087",
+"en": "Banmal Asharam",
+"category": "temple"
+},
+{
+"id": "BRJ-00089",
+"en": "Kankali Park",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00090",
+"en": "Radha Krishna Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00095",
+"en": "Jaigurudev Asharam",
+"category": "temple"
+},
+{
+"id": "BRJ-00096",
+"en": "Baldev Puri Park",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00102",
+"en": "Shree Ladli Jee Maharaj Barsana",
+"category": "temple"
+},
+{
+"id": "BRJ-00104",
+"en": "Mharo Pyaro Barsana",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00108",
+"en": "Sri chintamani kunj",
+"category": "temple"
+},
+{
+"id": "BRJ-00109",
+"en": "Sant Vriddh Ashram",
+"category": "ashram_math"
+},
+{
+"id": "BRJ-00112",
+"en": "Dakshin Mukhi Hanuman Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00117",
+"en": "Masjid Eidgah",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00118",
+"en": "Makkah Masjid",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00119",
+"en": "Masjid Aqsa, Ghaghwari",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00120",
+"en": "Masjid Badhiya Wali. Ghaghwari",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00121",
+"en": "Masjid Noor, Ghaghwari",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00122",
+"en": "Masjid Abubakar",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00123",
+"en": "Masjid",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00125",
+"en": "Masjid Raziya",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00126",
+"en": "Masjid Tibara Wali",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00127",
+"en": "Masjid Bus Stand",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00128",
+"en": "Masjid Ali",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00129",
+"en": "Masjid Dargah",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00130",
+"en": "Masjid Meenar Wali",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00131",
+"en": "Madina Mewat Masjid",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00132",
+"en": "Masjid",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00135",
+"en": "Masjid Naumi",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00137",
+"en": "Masjid Dondri",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00140",
+"en": "Eidgah",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00141",
+"en": "Shivji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00142",
+"en": "Masjid Khadri Baas",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00143",
+"en": "Masjid Chhallawas",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00144",
+"en": "Masjid Kheravas",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00146",
+"en": "Masjid Meel Madarsa",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00147",
+"en": "Masjid Bus Stand, Jhantli",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00148",
+"en": "Masjid, Peepal Khera",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00149",
+"en": "Masjid, Piproli",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00150",
+"en": "Masjid salma",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00153",
+"en": "Temple of Hanuman Ji",
+"category": "temple"
+},
+{
+"id": "BRJ-00164",
+"en": "Vrindavan Ras Mahima",
+"category": "temple"
+},
+{
+"id": "BRJ-00166",
+"en": "Masjid",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00167",
+"en": "Masjid Madarsa Faruque",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00189",
+"en": "Hanuman Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00204",
+"en": "Green Zone",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00212",
+"en": "Munger Raj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00223",
+"en": "Sri Sri Anu Giriraj Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00225",
+"en": "Sri Radha Shyamsundar Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00226",
+"en": "Sri Radha Gopinath Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00227",
+"en": "Sri Sri Radha Govinda Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00228",
+"en": "Sri Caitanya Mahaprabhu's Sitting Place",
+"category": "temple"
+},
+{
+"id": "BRJ-00229",
+"en": "Mohana Kund",
+"category": "temple"
+},
+{
+"id": "BRJ-00230",
+"en": "Vrinda Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00231",
+"en": "Murari Gupta Jagannath Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00232",
+"en": "Pilot Baba Ashram",
+"category": "ashram_math"
+},
+{
+"id": "BRJ-00235",
+"en": "Ramananda Ashram",
+"category": "ashram_math"
+},
+{
+"id": "BRJ-00237",
+"en": "Phalen temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00239",
+"en": "Bhandirvat",
+"category": "temple"
+},
+{
+"id": "BRJ-00240",
+"en": "Belvan",
+"category": "temple"
+},
+{
+"id": "BRJ-00241",
+"en": "Druva tila",
+"category": "temple"
+},
+{
+"id": "BRJ-00242",
+"en": "Krishna-Balaram Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00243",
+"en": "Pagal Baba temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00262",
+"en": "radha kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00264",
+"en": "Keshi Ghat",
+"category": "temple"
+},
+{
+"id": "BRJ-00268",
+"en": "Vishram Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-00273",
+"en": "4 R(S)",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00339",
+"en": "Ашрам Гаутамы риши",
+"category": "temple"
+},
+{
+"id": "BRJ-00340",
+"en": "Дерево Кришна-Баларама",
+"category": "forest_grove"
+},
+{
+"id": "BRJ-00342",
+"en": "Кришна-Баларам мандир",
+"category": "temple"
+},
+{
+"id": "BRJ-00343",
+"en": "Тарас мандир",
+"category": "temple"
+},
+{
+"id": "BRJ-00344",
+"en": "Khram Katyayani",
+"category": "temple"
+},
+{
+"id": "BRJ-00345",
+"en": "храм Ашта-сакхи",
+"category": "temple"
+},
+{
+"id": "BRJ-00390",
+"en": "Сурья гхат",
+"category": "temple"
+},
+{
+"id": "BRJ-00392",
+"en": "Pani-ghat",
+"category": "temple"
+},
+{
+"id": "BRJ-00393",
+"en": "Акрура-гхат",
+"category": "temple"
+},
+{
+"id": "BRJ-00394",
+"en": "Храм Батхаран Бихари",
+"category": "temple"
+},
+{
+"id": "BRJ-00395",
+"en": "Вараха-гхат",
+"category": "temple"
+},
+{
+"id": "BRJ-00396",
+"en": "Мохана тер-гхат",
+"category": "temple"
+},
+{
+"id": "BRJ-00397",
+"en": "Храм Калия Мардана",
+"category": "temple"
+},
+{
+"id": "BRJ-00399",
+"en": "Samadhi Bilvamangala",
+"category": "samadhi"
+},
+{
+"id": "BRJ-00400",
+"en": "Khram Amiya Nimai",
+"category": "temple"
+},
+{
+"id": "BRJ-00406",
+"en": "Храм Гопишвары Махадевы",
+"category": "temple"
+},
+{
+"id": "BRJ-00407",
+"en": "Храм Радха Гопала",
+"category": "temple"
+},
+{
+"id": "BRJ-00408",
+"en": "Храм Югалы Кишора",
+"category": "temple"
+},
+{
+"id": "BRJ-00412",
+"en": "Югала-гхат",
+"category": "temple"
+},
+{
+"id": "BRJ-00419",
+"en": "Джару Мандала",
+"category": "temple"
+},
+{
+"id": "BRJ-00420",
+"en": "Шрингара ват",
+"category": "temple"
+},
+{
+"id": "BRJ-00422",
+"en": "Храм Вамши Гопала и Гададхарв Дант самадхи",
+"category": "temple"
+},
+{
+"id": "BRJ-00424",
+"en": "Чир-гхат",
+"category": "temple"
+},
+{
+"id": "BRJ-00427",
+"en": "Khram Sona Gaurangi",
+"category": "temple"
+},
+{
+"id": "BRJ-00497",
+"en": "Gaur Das residence Man Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00498",
+"en": "Ramesh baba residence",
+"category": "temple"
+},
+{
+"id": "BRJ-00500",
+"en": "Durga Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00501",
+"en": "shri banke bihari g temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00510",
+"en": "arya kanya gurukul",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00512",
+"en": "LAMORVAN MANDIR",
+"category": "temple"
+},
+{
+"id": "BRJ-00518",
+"en": "Shantanukund",
+"category": "kund"
+},
+{
+"id": "BRJ-00525",
+"en": "Surya Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00528",
+"en": "Chhappad(Pond), Banjiriyabas",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00529",
+"en": "Shiv mandir (sidh baba mandir)",
+"category": "temple"
+},
+{
+"id": "BRJ-00530",
+"en": "BKGS Main park",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00531",
+"en": "Chamunda Maa temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00533",
+"en": "Main Pond",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00534",
+"en": "BKGS park 2",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00535",
+"en": "Sati Maa Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00536",
+"en": "Shiv Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00538",
+"en": "YAKSHA POND",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00539",
+"en": "SATI POND",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00540",
+"en": "SATI MAIN POND",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00541",
+"en": "JMALPUR POND",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00543",
+"en": "BIJARA kI POKHAR",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00544",
+"en": "Shiv mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00548",
+"en": "NINAD GROUND",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00550",
+"en": "Choki Thok Johad",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00551",
+"en": "Guhuli Johad",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00553",
+"en": "Ghaghwari Johad",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00554",
+"en": "Chhajjuvas Johad",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00555",
+"en": "Chhachhiya Johad",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00556",
+"en": "Raimaliya Johad",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00557",
+"en": "Kothi",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00559",
+"en": "Chaitanya Vihar Park 3",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00560",
+"en": "Chaitanya Vihar Park 1",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00561",
+"en": "Chaitanya Vihar Park 4",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00562",
+"en": "Chaitanya Vihar Park 5",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00563",
+"en": "Chaitanya Vihar Park 2",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00565",
+"en": "Maa Jagdamba Usha Devi Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00567",
+"en": "Kuti Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00568",
+"en": "Triangle Community Park",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00569",
+"en": "MSP School Park",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00570",
+"en": "Square Community Park",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00571",
+"en": "Shahi Mosque Eidgah",
+"category": "other_place_of_worship"
+},
+{
+"id": "BRJ-00573",
+"en": "Deeg Fort",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00574",
+"en": "Jal Mahal Pond",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00575",
+"en": "Gopal Sagar",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00576",
+"en": "Shri Krishna Garbh Gruha",
+"category": "temple"
+},
+{
+"id": "BRJ-00579",
+"en": "Shrila Prabhupada's samadhi",
+"category": "samadhi"
+},
+{
+"id": "BRJ-00581",
+"en": "Temple Kitchen",
+"category": "temple"
+},
+{
+"id": "BRJ-00583",
+"en": "Old Kaliya Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00584",
+"en": "Sripad Prabodhananda Sarasvati Samadhi",
+"category": "samadhi"
+},
+{
+"id": "BRJ-00586",
+"en": "Kaliya Ghata",
+"category": "temple"
+},
+{
+"id": "BRJ-00590",
+"en": "Shri Radha Damodar Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00591",
+"en": "Sri Gopal Bhatta Samadhi Mandir",
+"category": "samadhi"
+},
+{
+"id": "BRJ-00593",
+"en": "Sri Giriraja Govardhan (Govardhan Parvat)",
+"category": "temple"
+},
+{
+"id": "BRJ-00594",
+"en": "Govind Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00595",
+"en": "Harideva Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00596",
+"en": "Madhavendra Puri Bhadjan Kutir",
+"category": "ashram_math"
+},
+{
+"id": "BRJ-00597",
+"en": "Nrisimha Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00598",
+"en": "Radha Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00599",
+"en": "Sankarshan Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00601",
+"en": "Sanatana Goswami Bhajan Kutir",
+"category": "ashram_math"
+},
+{
+"id": "BRJ-00602",
+"en": "Aerovat Kunda",
+"category": "kund"
+},
+{
+"id": "BRJ-00603",
+"en": "Shri Giriraj Ji Mukharvind Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00604",
+"en": "Radha Uddhava Bihari Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00605",
+"en": "Surbhi Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00606",
+"en": "Uddhav Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00608",
+"en": "Lalita Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00609",
+"en": "Radha Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00610",
+"en": "Samadhi Raghunath das goswami",
+"category": "samadhi"
+},
+{
+"id": "BRJ-00611",
+"en": "Shyam Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00613",
+"en": "Ашешвара Махадев Мандир",
+"category": "temple"
+},
+{
+"id": "BRJ-00614",
+"en": "Ter Kadamb",
+"category": "temple"
+},
+{
+"id": "BRJ-00616",
+"en": "Pawan Sarowar",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00617",
+"en": "Nandababa Bhavan Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00618",
+"en": "Krishna Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00621",
+"en": "Kushal Bihari Jaipur mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00622",
+"en": "Temple Daan Bihari Ji",
+"category": "temple"
+},
+{
+"id": "BRJ-00626",
+"en": "Rangeeli Mahal",
+"category": "temple"
+},
+{
+"id": "BRJ-00633",
+"en": "Mor Kuti",
+"category": "temple"
+},
+{
+"id": "BRJ-00634",
+"en": "Стопа Кришны",
+"category": "temple"
+},
+{
+"id": "BRJ-00636",
+"en": "Mohana Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00637",
+"en": "Дахани кунда",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00638",
+"en": "Bhanokhar Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00642",
+"en": "keetham park",
+"category": "forest_grove"
+},
+{
+"id": "BRJ-00643",
+"en": "Baba Jai Guru Dev Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00661",
+"en": "Umrari Talav",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00662",
+"en": "Soor Sarovar Bird WLS",
+"category": "forest_grove"
+},
+{
+"id": "BRJ-00667",
+"en": "Mansarovara",
+"category": "temple"
+},
+{
+"id": "BRJ-00669",
+"en": "BKGS Main park",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00673",
+"en": "Chandra Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00674",
+"en": "Sūraj Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00681",
+"en": "Devraha Baba Ashram",
+"category": "ashram_math"
+},
+{
+"id": "BRJ-00682",
+"en": "Krishnakund",
+"category": "kund"
+},
+{
+"id": "BRJ-00683",
+"en": "Rābar Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00686",
+"en": "Brahma Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00690",
+"en": "Sri Dauji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00691",
+"en": "Kans Qila",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00693",
+"en": "Krishnakund",
+"category": "kund"
+},
+{
+"id": "BRJ-00699",
+"en": "Shantanu Bihari Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00707",
+"en": "Gokul temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00710",
+"en": "Chintaharan Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00715",
+"en": "Padmakund",
+"category": "kund"
+},
+{
+"id": "BRJ-00716",
+"en": "ajay thakur pond",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00723",
+"en": "Kokilakund",
+"category": "kund"
+},
+{
+"id": "BRJ-00724",
+"en": "shanidev pond junsuti",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00725",
+"en": "mahadev lake junsuti",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00726",
+"en": "pond junsuti",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00746",
+"en": "Vihvala Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00749",
+"en": "Kokilaban",
+"category": "temple"
+},
+{
+"id": "BRJ-00782",
+"en": "Prem Sarovar",
+"category": "kund"
+},
+{
+"id": "BRJ-00791",
+"en": "Daan-Ghati",
+"category": "temple"
+},
+{
+"id": "BRJ-00793",
+"en": "Sri Sri Radha Banabihari Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00795",
+"en": "Shrinathji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00796",
+"en": "Charan Pahari",
+"category": "temple"
+},
+{
+"id": "BRJ-00805",
+"en": "Yashoda Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00806",
+"en": "Vimal Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00807",
+"en": "Charan Pahari Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00808",
+"en": "Madhusudana Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00810",
+"en": "Vrinda kund",
+"category": "temple"
+},
+{
+"id": "BRJ-00811",
+"en": "Padarganga Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00812",
+"en": "Kishorikund",
+"category": "kund"
+},
+{
+"id": "BRJ-00813",
+"en": "Gaun Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00814",
+"en": "Chīr Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00828",
+"en": "Krishnakund",
+"category": "kund"
+},
+{
+"id": "BRJ-00855",
+"en": "Храм Лал Бабу",
+"category": "temple"
+},
+{
+"id": "BRJ-00892",
+"en": "Jaipur Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00905",
+"en": "Бхаджан кутир Санатаны Госвами",
+"category": "temple"
+},
+{
+"id": "BRJ-00906",
+"en": "Адвайта ват",
+"category": "temple"
+},
+{
+"id": "BRJ-00907",
+"en": "Akshaya Patra Temple, Vrindavan",
+"category": "temple"
+},
+{
+"id": "BRJ-00908",
+"en": "KC GROUND",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00911",
+"en": "Dussehra Ground sehnoli",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00914",
+"en": "pokhar",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-00918",
+"en": "Govinda Kund",
+"category": "temple"
+},
+{
+"id": "BRJ-00919",
+"en": "Shri Govind Dev Ji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00920",
+"en": "Rangaji Bhag Garden",
+"category": "garden_park"
+},
+{
+"id": "BRJ-00921",
+"en": "Motuhil Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00922",
+"en": "Davanala Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00923",
+"en": "Ganga Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00924",
+"en": "Adeeng Fort",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00926",
+"en": "Kilol Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00927",
+"en": "Poos Mela Ground",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00928",
+"en": "Reda Taal",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00930",
+"en": "Jagannath Baba ki chhatri-Complex",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00931",
+"en": "Shri Banke Bihari Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00932",
+"en": "Bagichi Wali Chhatri",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00933",
+"en": "Dauji Ka Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00934",
+"en": "Purana Dauji Ka Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00935",
+"en": "Pracheen Shakshi Gopal Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00936",
+"en": "Sabzi Mandi",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00937",
+"en": "Nadiya Gateway",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00938",
+"en": "Narsingha Gateway",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00939",
+"en": "Haldar Vidyapeeth",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00940",
+"en": "Old Well",
+"category": "well_baoli"
+},
+{
+"id": "BRJ-00941",
+"en": "Girraj Ji Ka Madir",
+"category": "temple"
+},
+{
+"id": "BRJ-00942",
+"en": "Ksheer Sagar Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00943",
+"en": "Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00944",
+"en": "Old Hanuman Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00945",
+"en": "Hardev ji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00946",
+"en": "Badri Bhawan",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00947",
+"en": "Modi Book Shop",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00948",
+"en": "Hathras Wali Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00949",
+"en": "Purohit House-Pandit Bankelal Bariwale",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00950",
+"en": "Revti Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00951",
+"en": "Sri Balbhadra Gaushala",
+"category": "gaushala"
+},
+{
+"id": "BRJ-00952",
+"en": "Shiv Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00953",
+"en": "Old Well",
+"category": "well_baoli"
+},
+{
+"id": "BRJ-00954",
+"en": "Baithaka",
+"category": "baithak"
+},
+{
+"id": "BRJ-00955",
+"en": "Krishna Balram Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00956",
+"en": "Radha Krishna Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00957",
+"en": "Old Post Office",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00958",
+"en": "Shankarlal Mishra Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00959",
+"en": "Shyamsunder Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00961",
+"en": "Darkhasi Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00962",
+"en": "Nagu Well and Chowk",
+"category": "well_baoli"
+},
+{
+"id": "BRJ-00963",
+"en": "Datia Wali Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00964",
+"en": "Old Post Office-2",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00965",
+"en": "Fatehgunj Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00966",
+"en": "Holika Chowk Wali Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00967",
+"en": "Holika Chowk",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00968",
+"en": "Dilli Wali Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00970",
+"en": "Purohit House",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00971",
+"en": "Old Well",
+"category": "well_baoli"
+},
+{
+"id": "BRJ-00972",
+"en": "Kedarnath Brajwasi Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00973",
+"en": "Bagichi Wali Dharamshala",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00974",
+"en": "Shiv Mandir Wala Kuan",
+"category": "temple"
+},
+{
+"id": "BRJ-00975",
+"en": "Shiv Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00976",
+"en": "Bandi Annadi Temple and Kund",
+"category": "temple"
+},
+{
+"id": "BRJ-00977",
+"en": "Pracheen Sitla Mata Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00978",
+"en": "Sankri Khor Chowk",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00979",
+"en": "Ramleela Maidan",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00980",
+"en": "Ram Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00981",
+"en": "Shri Ji Ki Chattri",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00982",
+"en": "Thakur Ji Ki Chattri",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-00983",
+"en": "Vilasgarh",
+"category": "temple"
+},
+{
+"id": "BRJ-00984",
+"en": "Chaupal",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00986",
+"en": "Jal Vihar Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00987",
+"en": "Dohani Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-00988",
+"en": "Gahvar Van",
+"category": "forest_grove"
+},
+{
+"id": "BRJ-00989",
+"en": "Gahvar Chowk",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-00990",
+"en": "Gopal Kuti",
+"category": "temple"
+},
+{
+"id": "BRJ-00991",
+"en": "Shri Guruvar Siddheshwar Samadhi",
+"category": "samadhi"
+},
+{
+"id": "BRJ-00992",
+"en": "Maan Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00993",
+"en": "Mahaprabhu Ji Ki Baithak",
+"category": "temple"
+},
+{
+"id": "BRJ-00994",
+"en": "Shiv Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-00995",
+"en": "Daangarh",
+"category": "temple"
+},
+{
+"id": "BRJ-00996",
+"en": "Daangarh Baoli",
+"category": "well_baoli"
+},
+{
+"id": "BRJ-00997",
+"en": "Jaipur Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-00999",
+"en": "Lakha Banjara Mahal",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01000",
+"en": "Pracheen Mahibhan Ji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01001",
+"en": "Poddar Bhawan",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01002",
+"en": "Poddar Baghicha",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01003",
+"en": "Sudama Chowk",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01004",
+"en": "Shri Ashtasakhi Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01005",
+"en": "Vrishbhanu Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01006",
+"en": "Lalita Mohan Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01007",
+"en": "Kuan Chowk",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01008",
+"en": "Phool Gali Darwaza",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01009",
+"en": "Lala Balkrishna Das Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01010",
+"en": "Barkhandi Baba Ki Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01011",
+"en": "Rangili Chowk",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01012",
+"en": "Chaupal",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01013",
+"en": "Hathras Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01014",
+"en": "Tantia Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01015",
+"en": "Shri Radha Gopal Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01016",
+"en": "Kaanch Mahal",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01017",
+"en": "Bhumiya Baba Chowk",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01018",
+"en": "Katara Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01019",
+"en": "Darwaza-1",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01020",
+"en": "Darwaza-2",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01021",
+"en": "Darwaza-3",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01022",
+"en": "Saat Chowk Wali Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01023",
+"en": "Prathmik Vidhyalya",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01025",
+"en": "Girdhar Gopal Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01026",
+"en": "Barsana Baoli",
+"category": "well_baoli"
+},
+{
+"id": "BRJ-01027",
+"en": "Pavilion",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01028",
+"en": "Vrishbhanu Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01029",
+"en": "Jal Mahal",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01030",
+"en": "Pillar with Sanskrit inscription",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01032",
+"en": "Kirti Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01035",
+"en": "Chhatri-3 (Temple)",
+"category": "temple"
+},
+{
+"id": "BRJ-01037",
+"en": "Chaturbhurji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01038",
+"en": "Chhatriya Dharamshala",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01039",
+"en": "Calcutta wali Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01040",
+"en": "Radha Bagh",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01041",
+"en": "Tungvidya Sakhi Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01042",
+"en": "Ratan Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01043",
+"en": "Rang Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01044",
+"en": "Lalita-vivaha Mandapa",
+"category": "temple"
+},
+{
+"id": "BRJ-01045",
+"en": "Narayan Bhatt Samadhi",
+"category": "samadhi"
+},
+{
+"id": "BRJ-01046",
+"en": "Lalita Sakhi Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01047",
+"en": "Deha Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01048",
+"en": "Badraula Tila",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01049",
+"en": "Shri Radha Govind Ji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01050",
+"en": "Hemraj Ki Chattri",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01051",
+"en": "Devalaya",
+"category": "temple"
+},
+{
+"id": "BRJ-01052",
+"en": "Sudama Kuti Premsrovar",
+"category": "temple"
+},
+{
+"id": "BRJ-01053",
+"en": "Shri Thakur Radha Govind Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01054",
+"en": "Krishna Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01055",
+"en": "Mahaprabhu Ji Ki Baithak",
+"category": "temple"
+},
+{
+"id": "BRJ-01056",
+"en": "Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01057",
+"en": "Sanket Vihar",
+"category": "temple"
+},
+{
+"id": "BRJ-01058",
+"en": "Sanket Vihari Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01059",
+"en": "Chandrauli Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01060",
+"en": "Sri Ghamand Dev Charya Ras Mandal",
+"category": "temple"
+},
+{
+"id": "BRJ-01061",
+"en": "Kankana Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01062",
+"en": "Ramesh Pandit Ki Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01063",
+"en": "Shyamlal Pandit Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01064",
+"en": "Karhala Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01066",
+"en": "Karhala Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01067",
+"en": "Sarai Shahi",
+"category": "temple"
+},
+{
+"id": "BRJ-01068",
+"en": "Shiv Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01069",
+"en": "Tehsil wali Masjid",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01070",
+"en": "Masjid wala Kuan",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01071",
+"en": "Old Tehsil",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01072",
+"en": "Old Post Office",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01073",
+"en": "Old Jail",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01074",
+"en": "Jeewan Bhawan",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01075",
+"en": "Makhan Ganj",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01076",
+"en": "Birbal Bhawan",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01077",
+"en": "Gadar Bohre Ki Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01078",
+"en": "Old Well",
+"category": "well_baoli"
+},
+{
+"id": "BRJ-01080",
+"en": "Kanna Wala Chowk",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01081",
+"en": "Karan Singh Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01083",
+"en": "Ram Chandra Bohre ki Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01084",
+"en": "Chaupal",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01085",
+"en": "Sri Radha Lal Bhawan",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01086",
+"en": "Suraj Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01087",
+"en": "Chandra Sarovar",
+"category": "kund"
+},
+{
+"id": "BRJ-01088",
+"en": "Bhrama Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01089",
+"en": "Kamal Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01090",
+"en": "Unkown Tomb",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01091",
+"en": "Mazar",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01093",
+"en": "Ruined Structure",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01095",
+"en": "Badd Wali Masjid",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01096",
+"en": "Idgah",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01097",
+"en": "Ruined Structure",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01099",
+"en": "Potra Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01100",
+"en": "Gokul School",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01101",
+"en": "Moti Wali Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01103",
+"en": "Nand Dwar",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01104",
+"en": "Shri Ratan Moti Sanskrit Mahavidhyalya",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01105",
+"en": "Kanya Poorv Madhyamik Vidyalaya",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01106",
+"en": "Gateway of Kaka Ji Ka Nohra",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01107",
+"en": "Shri Bhagwan Bajan Ashram",
+"category": "temple"
+},
+{
+"id": "BRJ-01108",
+"en": "Shri Ballabhdas Karsandas Natha Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01109",
+"en": "Kuan Wali Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01112",
+"en": "Shri Baldau Ji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01116",
+"en": "Shop Godown",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01118",
+"en": "Balram Rewati Bhawan",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01119",
+"en": "Darshaneshwar Mahadev Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01123",
+"en": "Acharya Ji Ki Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01124",
+"en": "Laxmi Niwas",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01125",
+"en": "Raas Chohatra",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01126",
+"en": "House Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01127",
+"en": "Shri Balram Dev ji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01128",
+"en": "Baraiya Bhawan- Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01130",
+"en": "Krishna Dwar",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01131",
+"en": "Shri Gopal Lal Ji Ka Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01132",
+"en": "Hathras Wali Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01133",
+"en": "Narsingh Bhawan",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01134",
+"en": "Navijan Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01135",
+"en": "Nand Chowk",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01136",
+"en": "Shri Govardhan Nath Ji Ka Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01137",
+"en": "Chandrma Dwar or Baldev Dwar",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01138",
+"en": "Temple House",
+"category": "temple"
+},
+{
+"id": "BRJ-01140",
+"en": "Shri Nand Yashodha Bhawan",
+"category": "temple"
+},
+{
+"id": "BRJ-01141",
+"en": "Baikunth Dwar",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01142",
+"en": "Shri Gopal Lal Maharaj Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01143",
+"en": "Post Office",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01144",
+"en": "Sri Raja Thakur Temple Pradhan Peeth",
+"category": "temple"
+},
+{
+"id": "BRJ-01147",
+"en": "Baans Darwaza",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01148",
+"en": "Gaushala",
+"category": "gaushala"
+},
+{
+"id": "BRJ-01149",
+"en": "Putna Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01150",
+"en": "Sri Vijay Hanuman Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01151",
+"en": "Srimad Vallabh Gaushala",
+"category": "gaushala"
+},
+{
+"id": "BRJ-01152",
+"en": "Kamal Kund Bagichi",
+"category": "kund"
+},
+{
+"id": "BRJ-01153",
+"en": "Kamal Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01154",
+"en": "Mor Wali Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01155",
+"en": "Yogmaya Janmsthan Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01156",
+"en": "Mandir Shri Nand Qila, Nand Bhawan",
+"category": "temple"
+},
+{
+"id": "BRJ-01157",
+"en": "Shri Mahaprabhu Ji Ki Badi Baithak",
+"category": "temple"
+},
+{
+"id": "BRJ-01158",
+"en": "Haveli Sri Chinta Mani Madhav",
+"category": "temple"
+},
+{
+"id": "BRJ-01159",
+"en": "Shri Vitthalnath Temple & Shri Rai Prabhu Ki Baithak",
+"category": "temple"
+},
+{
+"id": "BRJ-01160",
+"en": "Raman Niwas",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01161",
+"en": "Raman Niwas-Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01162",
+"en": "Ramleela Ground",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01163",
+"en": "Gopal Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01164",
+"en": "Gop Taliya",
+"category": "kund"
+},
+{
+"id": "BRJ-01166",
+"en": "Shri Siddh Naath Baba Temple-Chhatri",
+"category": "temple"
+},
+{
+"id": "BRJ-01167",
+"en": "Shri Radha Vallabh Maharaj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01168",
+"en": "Radharaman Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01171",
+"en": "Lal Pathar",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01172",
+"en": "Gateway to Chakleshwar Mahadev",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01173",
+"en": "Chakleshwar Mahadev Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01175",
+"en": "Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01179",
+"en": "Pancha Tirtha Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01180",
+"en": "Chhatri Bharatpur Maharaj-1",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01181",
+"en": "Chhatri Bharatpur Maharaj-2",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01184",
+"en": "Shri Girraj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01185",
+"en": "Chhatri Sheela Ganga",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01186",
+"en": "Ashta Sakhi Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01189",
+"en": "Shri Laxmi Narayan Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01190",
+"en": "Shri Kishori Shyam Ji Maharaj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01191",
+"en": "Mansi Ganga Shiksha Peeth Kanya Vidhyalya",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01192",
+"en": "Ghudsaal",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01193",
+"en": "Dilliwali Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01194",
+"en": "Khas Mahal",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01195",
+"en": "Shri Girraj Ji Maharaj Mukharvind Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01196",
+"en": "Gau Ghat Bridge",
+"category": "ghat"
+},
+{
+"id": "BRJ-01197",
+"en": "Shri Madhav Sanskrit Maha-Vidhyalya",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01198",
+"en": "Hodal Niwas",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01201",
+"en": "Shri Radha Krishna Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01202",
+"en": "Anand Bhawan Pustakalaya",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01203",
+"en": "Harideva Temple Gateway",
+"category": "temple"
+},
+{
+"id": "BRJ-01204",
+"en": "Harideva Temple Chowk",
+"category": "temple"
+},
+{
+"id": "BRJ-01206",
+"en": "Maa Mansa Devi Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01207",
+"en": "Brahma Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01208",
+"en": "Dharamshala and Chattris",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01209",
+"en": "Bakalat Bhawan",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01210",
+"en": "Prahlad Bhawan",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01212",
+"en": "Gangeshwar Mahadev Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01213",
+"en": "Hansiya Rani Mahal (Ruins)",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01214",
+"en": "Well and Chowk",
+"category": "well_baoli"
+},
+{
+"id": "BRJ-01215",
+"en": "Aqueducts",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01216",
+"en": "Hari Babu Sarvdayi Ki Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01217",
+"en": "Harish Chandra Ji Ka Bada",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01218",
+"en": "Tripoliya Gateway",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01221",
+"en": "Bahadur Singh Ki Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01222",
+"en": "Mandi Darwaza",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01223",
+"en": "Laxman Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01224",
+"en": "Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01225",
+"en": "Lala Ji Shop",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01226",
+"en": "Thakur Dauji Maharaj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01228",
+"en": "Sita Ram Mandir (Akhada)",
+"category": "temple"
+},
+{
+"id": "BRJ-01229",
+"en": "Badan Singh Mahal Gateway",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01230",
+"en": "Badan Singh Mahal",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01231",
+"en": "Badan Singh Mahal- Bagichi",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01232",
+"en": "Badan Singh Mahal-Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01233",
+"en": "Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01236",
+"en": "Vishwakarma Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01237",
+"en": "Panchpujari Ki Chhatri",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01238",
+"en": "Bagichi",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01239",
+"en": "Baradari",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01240",
+"en": "Manasi Ganga",
+"category": "ghat"
+},
+{
+"id": "BRJ-01241",
+"en": "Purohit Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01242",
+"en": "Gau Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01243",
+"en": "Sajay vandan ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01244",
+"en": "Mansa Devi Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01245",
+"en": "Chidiya Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01246",
+"en": "Aarti Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01247",
+"en": "Vaikunth Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01248",
+"en": "Lal Bahadur Shastri Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01249",
+"en": "Gangeshwar Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01250",
+"en": "Mohan Ji Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01251",
+"en": "Gau Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01252",
+"en": "Jhar Phir Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01253",
+"en": "Suraj Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01254",
+"en": "Mahal Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01255",
+"en": "Sai Gokul Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01256",
+"en": "Bengali Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01257",
+"en": "Sidh baba Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01258",
+"en": "Chetanya prabhu Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01259",
+"en": "Chakaleshwar Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01260",
+"en": "Mapurn Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01261",
+"en": "Manas Das Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01262",
+"en": "Chhatri Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01263",
+"en": "Giraj Ji Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01264",
+"en": "Ganjan Ashram",
+"category": "ashram_math"
+},
+{
+"id": "BRJ-01265",
+"en": "Ginni Sadan",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01267",
+"en": "Gopal Ji Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01268",
+"en": "Nandram Narayan Das Gwalior Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01269",
+"en": "Giriraj Ashram",
+"category": "ashram_math"
+},
+{
+"id": "BRJ-01270",
+"en": "Kishor Orphan House",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01271",
+"en": "Shri Laxmi Narayan Ji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01274",
+"en": "Shri Giriraj Ji Maharaj Danghati Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01275",
+"en": "Shri Murari Kunj Saraswati Vidhya Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01276",
+"en": "Ruggimal Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01277",
+"en": "Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01278",
+"en": "Thakur Ji Ki Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01279",
+"en": "Marwadi Temple- Sitaram and Satyanarayan Maharaj",
+"category": "temple"
+},
+{
+"id": "BRJ-01280",
+"en": "Thakuran Ki Badi Haveli-Gateway",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01282",
+"en": "Gauri Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01283",
+"en": "Srinath Ji Prakat Sthali",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01284",
+"en": "Madan Mohan Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01285",
+"en": "Radha Govind Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01286",
+"en": "Gandhrav Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01287",
+"en": "Narsingh Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01288",
+"en": "Naval Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01289",
+"en": "Apsara Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01290",
+"en": "Shri Luk Luk Dauji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01291",
+"en": "Airavat Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01292",
+"en": "Hariju/ Harji Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01293",
+"en": "Giriraj Bagh and Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01294",
+"en": "Rudra Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01295",
+"en": "Moti Mahal",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01296",
+"en": "Narayan Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01297",
+"en": "Darwaza",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01298",
+"en": "Shri Gokulnathji Ji Ki Baithak",
+"category": "baithak"
+},
+{
+"id": "BRJ-01299",
+"en": "Shri Giriraj ji dandavt Shila",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01300",
+"en": "Old Shrinathji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01301",
+"en": "Gwal Pokhra Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01302",
+"en": "Ratna Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01304",
+"en": "Chhatri Kusum Sarovar",
+"category": "kund"
+},
+{
+"id": "BRJ-01305",
+"en": "Kusum Van",
+"category": "forest_grove"
+},
+{
+"id": "BRJ-01306",
+"en": "Shri Uddhav Bihari Ji Ka Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01308",
+"en": "Gwalior Mandir / Radha Kant Jugal Swaroop Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01309",
+"en": "Shri Peeth Govardhan Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01310",
+"en": "Sri Sri Krishna Chaitanya Mahaprabhu Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01311",
+"en": "Giriraj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01312",
+"en": "Malyaharini/ Malihari Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01313",
+"en": "Radha Krishna Pracheen Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01314",
+"en": "Manipuri Maharaj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01315",
+"en": "Radha Damodar Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01316",
+"en": "Radha Raman Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01317",
+"en": "Radha Govinda PracheenTemple",
+"category": "temple"
+},
+{
+"id": "BRJ-01319",
+"en": "Radha Govinda Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01320",
+"en": "Ashta Sakhi Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01321",
+"en": "Chandra Sarovar",
+"category": "kund"
+},
+{
+"id": "BRJ-01322",
+"en": "Jal Mahal",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01323",
+"en": "Mahakavi Surdas Vidyalaya",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01325",
+"en": "Sur Kuti",
+"category": "temple"
+},
+{
+"id": "BRJ-01326",
+"en": "Sur Samadhi",
+"category": "temple"
+},
+{
+"id": "BRJ-01327",
+"en": "Baoli",
+"category": "well_baoli"
+},
+{
+"id": "BRJ-01328",
+"en": "Vallabhanikunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01330",
+"en": "Janki Vallabh Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01331",
+"en": "Narayan Sarovar",
+"category": "kund"
+},
+{
+"id": "BRJ-01332",
+"en": "Radha Raman Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01333",
+"en": "Chatarburj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01334",
+"en": "Kheer Sagar",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01335",
+"en": "Sarai",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01336",
+"en": "Mahan",
+"category": "temple"
+},
+{
+"id": "BRJ-01337",
+"en": "Bazaar Complex",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01339",
+"en": "Indarganj",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01340",
+"en": "Ratnakar Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01341",
+"en": "Gomti Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01342",
+"en": "Bridge",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01344",
+"en": "Ancient site containing Fragments of Images",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01345",
+"en": "kota excavation site",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01346",
+"en": "Babur ki Baoli",
+"category": "well_baoli"
+},
+{
+"id": "BRJ-01347",
+"en": "Azamabad Serai",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01348",
+"en": "Azamabad Sarai Masjid",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01349",
+"en": "Jain Mandir Bagheechi",
+"category": "temple"
+},
+{
+"id": "BRJ-01350",
+"en": "Chaurasi Digambar Jain temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01351",
+"en": "Gurunanak Baghichi Gurudwara",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01352",
+"en": "Patang Wali Baghichi",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01353",
+"en": "Christ Church",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01354",
+"en": "Sacred Heart Catholic Church",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01355",
+"en": "jain musseum",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01356",
+"en": "Central Methodist",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01357",
+"en": "Navgrah Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01358",
+"en": "Rangeshwar Mahadev Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01360",
+"en": "Old Post Office",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01361",
+"en": "Gurudwara Shri Guru Teg Bahadur Sahib",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01362",
+"en": "Naag Tila",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01363",
+"en": "Dhruv Tila",
+"category": "temple"
+},
+{
+"id": "BRJ-01364",
+"en": "Shiv taal",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01366",
+"en": "Balbhadra Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01367",
+"en": "Bhuteshwar Akhada",
+"category": "temple"
+},
+{
+"id": "BRJ-01368",
+"en": "Mandir Shri Dauji Bhuteshwar",
+"category": "temple"
+},
+{
+"id": "BRJ-01369",
+"en": "Badrinath Ji Ka Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01370",
+"en": "Sayyed Baba Kabiruddin Dargah",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01371",
+"en": "Potra Kund/Patit Pawan Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01372",
+"en": "Krishna Janam Bhoomi",
+"category": "temple"
+},
+{
+"id": "BRJ-01373",
+"en": "Meena Masjid",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01374",
+"en": "Janam Bhoomi Railway Station",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01375",
+"en": "Shahi Masjid",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01376",
+"en": "Potra Kund Baoli",
+"category": "kund"
+},
+{
+"id": "BRJ-01377",
+"en": "Mathuranath Mahadev Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01378",
+"en": "Karachi Wali Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01379",
+"en": "Katra Ghee",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01380",
+"en": "Shri Ganga Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01381",
+"en": "Mathuranath temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01382",
+"en": "Thakur Shri Dauji Maharaj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01383",
+"en": "Jama Masjid",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01384",
+"en": "Shri Thakur Radha Krishna Maharaj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01385",
+"en": "Thakur Kishori Raman Ji Maharaj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01386",
+"en": "Gandhi Park",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01387",
+"en": "Noorani Masjid",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01388",
+"en": "Shri Jain Shwetamber Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01389",
+"en": "Shri Chandra Prabhu Digamber Jain Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01390",
+"en": "Thakur Shri Ram Chandra Ji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01391",
+"en": "Kishori Raman Gunj",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01392",
+"en": "Jawahar Primary Model School",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01393",
+"en": "Kishori Raman Balika and Shilp Vidhyalya",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01394",
+"en": "Kala Mahal",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01395",
+"en": "Shri Satyanarayan ji Maharaj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01396",
+"en": "Keshav Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01397",
+"en": "Collector Gunj",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01398",
+"en": "collector Gunj market",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01399",
+"en": "Champa Agrawal High School",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01400",
+"en": "Abul Nabi Tomb",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01401",
+"en": "Chakratirtha Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01402",
+"en": "Ambarish Tila",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01403",
+"en": "Bati Wali Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01405",
+"en": "Jawahar Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01406",
+"en": "Residential",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01407",
+"en": "Haveli 2",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01408",
+"en": "Hansa Rani Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01409",
+"en": "Bal Deo Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01410",
+"en": "Satsang Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01411",
+"en": "Gau Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01412",
+"en": "Shri Gopal Primary School",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01413",
+"en": "Daula Maula Mosque",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01414",
+"en": "Mahila Karagaar",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01415",
+"en": "Raani Wala Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01416",
+"en": "Raani Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01417",
+"en": "Swami Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01418",
+"en": "Punjabi Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01419",
+"en": "Sant Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01420",
+"en": "Makhdun Sahib Masjid",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01421",
+"en": "Modi Bhawan",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01422",
+"en": "Hathras Wali Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01423",
+"en": "Maheshwari Niwas",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01424",
+"en": "Sukh Sancharak Clock Tower",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01425",
+"en": "Shri Dauji Maharaj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01427",
+"en": "Jabalpur Wali Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01428",
+"en": "Shri Mathura Nath Ji Maharaj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01429",
+"en": "Thakur Shri Kishori Raman Ji Maharaj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01430",
+"en": "Thakur Shri VIjay Govind Ji maharaj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01431",
+"en": "Govardhan Nath Ji Maharaj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01432",
+"en": "Mohan Hotel",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01433",
+"en": "Ujagar Bhawan",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01434",
+"en": "Sukh Sancharak Company",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01435",
+"en": "Anant Niwas",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01436",
+"en": "Radha Krishna Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01437",
+"en": "Laxmi Narayan Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01438",
+"en": "Mangani Mata Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01439",
+"en": "Masjid",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01440",
+"en": "City Gate, Holi Gate,Tilak Dwar",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01441",
+"en": "British Chauki",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01442",
+"en": "Moghiba Morvi Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01443",
+"en": "Kashi Bai Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01444",
+"en": "Talab wali Dharamshala",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-01445",
+"en": "Lardha Kunj Dharamshala",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01446",
+"en": "Kaloi wali Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01447",
+"en": "Sati Samadhi/Burj",
+"category": "samadhi"
+},
+{
+"id": "BRJ-01448",
+"en": "Suraj Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01449",
+"en": "Gudadiya Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01450",
+"en": "Askunda Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01451",
+"en": "Sakarkui Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01452",
+"en": "Manikarnika Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01454",
+"en": "Raja Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01455",
+"en": "Shringar Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01456",
+"en": "Prayag Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01457",
+"en": "Bhola Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01458",
+"en": "Shyam Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01459",
+"en": "Gokaran Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01460",
+"en": "Ram Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01461",
+"en": "Dauji Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01462",
+"en": "Kankhal Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01463",
+"en": "Checha Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01464",
+"en": "Dandi Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01465",
+"en": "Shri Ballabh Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01466",
+"en": "Bangali Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01467",
+"en": "Railway Bridge",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01468",
+"en": "Girdhari Lal Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01469",
+"en": "Swami Narayan Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01470",
+"en": "Mathura Nath Dwarka Nath Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01471",
+"en": "Sir Dible Gateway",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01472",
+"en": "Nand Qila-Old Fort (Mound)",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01473",
+"en": "Yogmaya Janmsthan Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01474",
+"en": "Chaurasi Khambha Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01475",
+"en": "Teli Ki Masjid",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01477",
+"en": "Shri Kashird Harinaamdas Inter College",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01478",
+"en": "Chaudhary Ji Ki Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01479",
+"en": "Imambara",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01480",
+"en": "Banne Mia Ki Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01481",
+"en": "Purani Tehsil Kothi",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01482",
+"en": "Jumma Masjid",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01484",
+"en": "Old Jail",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01486",
+"en": "Old Court",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01487",
+"en": "Old Post Office",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01488",
+"en": "Bagichi and Sanskrit Vidhyalya",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01489",
+"en": "Brahmand Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01490",
+"en": "Raman Reti",
+"category": "ghat"
+},
+{
+"id": "BRJ-01492",
+"en": "Bagichi and Pavilion",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01493",
+"en": "Gop Kuna and Hanuman Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01494",
+"en": "Taaj Bibi Ka Makbara",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01495",
+"en": "Ras Khan Samadhi",
+"category": "samadhi"
+},
+{
+"id": "BRJ-01497",
+"en": "Rangili Chowk",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01498",
+"en": "Government Seed House",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01499",
+"en": "Seth Ramlal Sant Lal Saraf Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01500",
+"en": "Bantabaari ki Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01501",
+"en": "Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01502",
+"en": "Old Well",
+"category": "well_baoli"
+},
+{
+"id": "BRJ-01503",
+"en": "Bhure Ka Chowk",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01504",
+"en": "Math Bilo",
+"category": "temple"
+},
+{
+"id": "BRJ-01505",
+"en": "Hathras wali Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01506",
+"en": "Jaipur wali Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01507",
+"en": "Makhdum wali Chaupal",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01508",
+"en": "Dohri Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01509",
+"en": "Bal Kishan Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01510",
+"en": "Dau Ji Chaupal",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01511",
+"en": "Singha Pandit Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01512",
+"en": "Samaliya Bal Krishna Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01513",
+"en": "Kalu Seth Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01515",
+"en": "Shop",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01516",
+"en": "Madan Mohan Lal Ji Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01518",
+"en": "Rupa Gaudiya Math",
+"category": "temple"
+},
+{
+"id": "BRJ-01519",
+"en": "Mor Kuti",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01520",
+"en": "Paavan Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01521",
+"en": "Moti Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01522",
+"en": "Mor Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01523",
+"en": "Old Well",
+"category": "well_baoli"
+},
+{
+"id": "BRJ-01524",
+"en": "Jal Vihar Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01525",
+"en": "Kamal Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01526",
+"en": "Nand Baba Ki Baghichi",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01527",
+"en": "Ter Kadam Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01528",
+"en": "Aasheshwar Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01529",
+"en": "Krishna Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01530",
+"en": "Mohan Kund/Surya Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01531",
+"en": "Narayan Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01532",
+"en": "Lalita Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01533",
+"en": "Lalita Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01534",
+"en": "Uddhav Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01535",
+"en": "Nand Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01536",
+"en": "Hao Bilao",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01537",
+"en": "Yashoda Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01538",
+"en": "Doretha Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01539",
+"en": "Kajal Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01540",
+"en": "Gupt Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01542",
+"en": "Panihari Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01543",
+"en": "Do Milan Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01544",
+"en": "Puranmasi Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01545",
+"en": "Khaira Lake",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01546",
+"en": "Kokila Van Lake",
+"category": "forest_grove"
+},
+{
+"id": "BRJ-01547",
+"en": "Kokila Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01548",
+"en": "Ancient Mound of Sonkh",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01549",
+"en": "Forest Officer Residence",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01550",
+"en": "Shri Rang Nath Ji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01551",
+"en": "Rath of Shri Rang Nath Ji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01552",
+"en": "Thakur Shri Radha Kant Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01553",
+"en": "Shri Radha Kunj Kishori",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01554",
+"en": "Assam Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01556",
+"en": "Banihera Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01557",
+"en": "Shri Hanuman Garhi Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01558",
+"en": "Shri Lal Babu Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01559",
+"en": "Samadhi Shri Lal Babu Ji",
+"category": "samadhi"
+},
+{
+"id": "BRJ-01560",
+"en": "Gwalior Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01561",
+"en": "Shri Ras Madhav Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01562",
+"en": "Prachin Mandir shri Gopeshwar Mahadev",
+"category": "temple"
+},
+{
+"id": "BRJ-01563",
+"en": "Chhabbirani Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01564",
+"en": "Vanshi Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01565",
+"en": "Mahaprabhu Ji Ki Baithak",
+"category": "temple"
+},
+{
+"id": "BRJ-01566",
+"en": "Banshivat Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01567",
+"en": "Ratlam Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01568",
+"en": "Yogeshwar shri Krishna Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01569",
+"en": "Shiv Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01570",
+"en": "Shri Bhagwat Bhawan",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01571",
+"en": "Shri Sudama Kutir",
+"category": "ashram_math"
+},
+{
+"id": "BRJ-01572",
+"en": "Vishnu Swami Nirmohi Akhada",
+"category": "temple"
+},
+{
+"id": "BRJ-01573",
+"en": "Sandha Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01574",
+"en": "Kadamkhandi Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01575",
+"en": "Kaanch Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01576",
+"en": "Bhiwani wala Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01577",
+"en": "Tulsi Ram Darshan Sthal",
+"category": "temple"
+},
+{
+"id": "BRJ-01578",
+"en": "Goswami Tulsidas ji ki Bhajan Kuti",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01579",
+"en": "Shri Saket Vaikunth, Shri Rambag Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01580",
+"en": "Radha Braj Mohan Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01581",
+"en": "Shri Pulin Vihari Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01582",
+"en": "Shri Todari Math",
+"category": "temple"
+},
+{
+"id": "BRJ-01583",
+"en": "Odiya Baba Ashram",
+"category": "ashram_math"
+},
+{
+"id": "BRJ-01584",
+"en": "Patna wali Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01585",
+"en": "Rangji Mandir Wali Kunj",
+"category": "temple"
+},
+{
+"id": "BRJ-01586",
+"en": "Radha Gopinath Ji ki Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01587",
+"en": "Shyam Digambar Akhada",
+"category": "temple"
+},
+{
+"id": "BRJ-01588",
+"en": "Gyan Gudri",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01589",
+"en": "Tekari Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01590",
+"en": "Tekari Raj Ghat",
+"category": "ghat"
+},
+{
+"id": "BRJ-01591",
+"en": "Ayodhya Wali Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01592",
+"en": "Chhattisgarh Wali Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01593",
+"en": "Raul Wali Dharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01594",
+"en": "Shri Singhpaur Hanuman Ji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01595",
+"en": "Shri Govind Dev Ji Maharaj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01596",
+"en": "Maa Sharda Kutir",
+"category": "ashram_math"
+},
+{
+"id": "BRJ-01597",
+"en": "Kala Babu Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01598",
+"en": "Ghota Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01599",
+"en": "Harivyas Ji Nirmani Akhada",
+"category": "temple"
+},
+{
+"id": "BRJ-01600",
+"en": "Shri Gopinath Gaudiya Math",
+"category": "temple"
+},
+{
+"id": "BRJ-01601",
+"en": "Shyam Rai Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01602",
+"en": "Tat Baba Ashram",
+"category": "ashram_math"
+},
+{
+"id": "BRJ-01603",
+"en": "Champawat Wali Kunj",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01604",
+"en": "Shri Bhramacharya Ashram Mahavidhyalaya",
+"category": "ashram_math"
+},
+{
+"id": "BRJ-01605",
+"en": "Shri Jagannath Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01606",
+"en": "Tatiya sthan Ashram",
+"category": "temple"
+},
+{
+"id": "BRJ-01608",
+"en": "Raghu Ashram",
+"category": "ashram_math"
+},
+{
+"id": "BRJ-01609",
+"en": "Sarveshwar haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01610",
+"en": "Shri Dauji Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01611",
+"en": "Thakur Shri Haridev Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01612",
+"en": "Shri Niwas Sanskrit Vidhyalaya",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01613",
+"en": "Gurudev Bagichi",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01614",
+"en": "Shri Goda Haridev Divyadesh Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01615",
+"en": "Katyayani Peeth",
+"category": "temple"
+},
+{
+"id": "BRJ-01616",
+"en": "Bada Khatla Ashram",
+"category": "temple"
+},
+{
+"id": "BRJ-01617",
+"en": "Shri Shri Radha Kunj Kishori Jayati",
+"category": "temple"
+},
+{
+"id": "BRJ-01618",
+"en": "Rangji Bagichi",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01619",
+"en": "Municipal Girls School",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01620",
+"en": "Narain Dass Clock Tower",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01621",
+"en": "Gore Dauji Maharaj Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01622",
+"en": "Venkateswara Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01623",
+"en": "Lakshmi Narayan Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01626",
+"en": "Jugal Kishore Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01627",
+"en": "Nidhi Van",
+"category": "forest_grove"
+},
+{
+"id": "BRJ-01630",
+"en": "Jugal Kishore Ji Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01631",
+"en": "Sita Ram Nidhi Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01632",
+"en": "Shri Lakhan Mohan Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01633",
+"en": "Shri Sumer Bihari Temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01634",
+"en": "Shahi Jama Masjid",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01635",
+"en": "Copus Cristi Catholic Church",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01636",
+"en": "CFC Hosp it al",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01637",
+"en": "Gurudwara Gurunanak Tila",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01638",
+"en": "Shri Jatav Oharamshala",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01640",
+"en": "Gurukul Gateway",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01641",
+"en": "Gurukul",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01643",
+"en": "Radha Baoli",
+"category": "well_baoli"
+},
+{
+"id": "BRJ-01644",
+"en": "Adarsh Vidya Mandir- School",
+"category": "temple"
+},
+{
+"id": "BRJ-01645",
+"en": "Vraja Academy",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01646",
+"en": "Tarash Haveli",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01647",
+"en": "Tarash Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01648",
+"en": "Tarash Mandir Bagichi",
+"category": "temple"
+},
+{
+"id": "BRJ-01649",
+"en": "Bihari Ji Ka Bagicha",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01650",
+"en": "Gopal Bagh Peeth",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01651",
+"en": "Oawanal Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01652",
+"en": "J. K. Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01653",
+"en": "Kaladhari Bagicha",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01654",
+"en": "Moti Jheel Kund",
+"category": "kund"
+},
+{
+"id": "BRJ-01656",
+"en": "Addha Chowki Bridge",
+"category": "other_heritage"
+},
+{
+"id": "BRJ-01657",
+"en": "Dwarkadhish Bagichi",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01658",
+"en": "Man Sarovar Lake",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-01664",
+"en": "Sacred Heart Church",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01791",
+"en": "Chaurasi Khamba Mosque",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01792",
+"en": "Kirti Mandir, Barsana",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01793",
+"en": "Shahi Eidgah Mosque",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01794",
+"en": "Sri Krishan ke paad and Gau Charan Chinha",
+"category": "temple"
+},
+{
+"id": "BRJ-01795",
+"en": "Temple of Kedar Nath and Tank",
+"category": "temple"
+},
+{
+"id": "BRJ-01796",
+"en": "Bhojan Thalian and Do Katore",
+"category": "temple"
+},
+{
+"id": "BRJ-01797",
+"en": "Cave of Bhaumasur and Fislan Patti",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01798",
+"en": "Vrindavan Research Institute",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01804",
+"en": "Rangeeli Mahal Barsana",
+"category": "temple"
+},
+{
+"id": "BRJ-01805",
+"en": "Yavanarajya inscription",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01809",
+"en": "Bārah Nadī",
+"category": "river_canal"
+},
+{
+"id": "BRJ-01810",
+"en": "Dhundar Nāla",
+"category": "river_canal"
+},
+{
+"id": "BRJ-01811",
+"en": "Banmāli Kund",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-01812",
+"en": "Kishori Kund",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-01813",
+"en": "Krishna Kund",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-01814",
+"en": "Pālar Jhil",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-01815",
+"en": "Ratan Kund",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-01816",
+"en": "Shyām Kund",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-01817",
+"en": "Tāl Chandokha",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-01818",
+"en": "Tālkhīr Sāgar",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-01819",
+"en": "Yashoda Kund",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-01820",
+"en": "Kishori Kund",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-01821",
+"en": "Kītham Reservoir",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-01822",
+"en": "Bhutesvara Yakshis",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01826",
+"en": "Radha Ramana",
+"category": "temple"
+},
+{
+"id": "BRJ-01827",
+"en": "Kankali Tila tablet of Sodasa",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01831",
+"en": "Pushtimarg Baithak",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01858",
+"en": "Shri Krishna Janmabhoomi",
+"category": "temple"
+},
+{
+"id": "BRJ-01859",
+"en": "Tiruvaaippadi",
+"category": "temple"
+},
+{
+"id": "BRJ-01862",
+"en": "Prachin Prasad",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01864",
+"en": "Kameshwar Mahadev Ka Mandir",
+"category": "temple"
+},
+{
+"id": "BRJ-01865",
+"en": "Cenotaphs of Holkar",
+"category": "samadhi"
+},
+{
+"id": "BRJ-01866",
+"en": "Ancient Palace and Chhatta",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01867",
+"en": "Ancient Palace, Bharatpur",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01868",
+"en": "Akabar ke Kos Chinha",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01869",
+"en": "Temple of Surya, Bharatpur",
+"category": "temple"
+},
+{
+"id": "BRJ-01870",
+"en": "Lal  Darwaja",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01871",
+"en": "Well of Dharamraj",
+"category": "kund"
+},
+{
+"id": "BRJ-01872",
+"en": "Chhatris of Govardhan",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01873",
+"en": "Tomb of Raskhan",
+"category": "samadhi"
+},
+{
+"id": "BRJ-01874",
+"en": "Kaccha Bag",
+"category": "forest_grove"
+},
+{
+"id": "BRJ-01875",
+"en": "Chaurasi Khamba temple",
+"category": "temple"
+},
+{
+"id": "BRJ-01876",
+"en": "Ancient site",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01877",
+"en": "Pillar with Sanskrit inscription dated samvat 1666 in the flanking tower at the Bhanakaur tank",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01878",
+"en": "Mound (Barse ka Tila)",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01879",
+"en": "Kos Minar, Mile 19 Furlong 1",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01880",
+"en": "Kos Minar, Mile 24 Furlong 3",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01881",
+"en": "Kos Minar, Mile 26 Furlong 7",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01882",
+"en": "Kos Minar, Mile 29 Furlong 4",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01883",
+"en": "Kos Minar",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01884",
+"en": "Mound",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01885",
+"en": "Fortified Sarai with all its walls and gateways",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01886",
+"en": "Small mound locally known as Chavar",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01887",
+"en": "Girdharpur mound",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01888",
+"en": "Kankali Tila, Jain and Chaubara Mound",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01889",
+"en": "Palikhera Mound",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01890",
+"en": "Site of ancient Pokhar (Pushkarini)",
+"category": "pond_lake"
+},
+{
+"id": "BRJ-01891",
+"en": "Kos Minar, Mile 3, Furlong 5.175 from the boundary",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01892",
+"en": "Kos Minar, Mile 11, Furlong 5 (west of Chamah village)",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01893",
+"en": "Kos Minar, opposite to mile 13, Furlong 1 from road",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01894",
+"en": "Kos Minar, Mile 116, 400 yards from road",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01895",
+"en": "Kos Minar in the beginning of Dig road",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01896",
+"en": "Ancient Site",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01897",
+"en": "Extensive site containing a high mound apparently a fort with ramparts and corner turrets",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01898",
+"en": "Mound",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01899",
+"en": "Ancient Mound",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01900",
+"en": "Ancient Mound (Hathi Tila ) near Kishori Raman college",
+"category": "heritage_structure"
+},
+{
+"id": "BRJ-01901",
+"en": "Jal Mahal",
+"category": "heritage_structure"
+}
+]

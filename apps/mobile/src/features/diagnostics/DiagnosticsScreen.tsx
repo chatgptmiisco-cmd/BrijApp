@@ -36,7 +36,7 @@ export function DiagnosticsScreen() {
   const checks = useFoundationChecks();
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title="Diagnostics" back />
+      <AppHeader title="Diagnostics" />
       <ListGroup title="Build">
         <View style={styles.cell}>
           <AppText variant="small" color="textSecondary">

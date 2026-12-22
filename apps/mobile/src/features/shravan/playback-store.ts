@@ -1,3 +1,4 @@
+import { track } from '@/core/analytics/analytics-runtime';
 import { randomUUID } from 'expo-crypto';
 import { create } from 'zustand';
 import { identityRepository } from '@/core/identity/identity-repository';
@@ -39,6 +40,7 @@ async function save(completed: boolean): Promise<void> {
   const s = session;
   session = null;
   if (!s) return;
+  if (!s.sample) track('story_complete', { story_id: s.storyId, seconds: Math.round((nowMs() - s.startedMs) / 1000), finished: completed });
   try {
     const owner = await identityRepository.ensureActiveOwner();
     const { db } = await getDatabase();
@@ -74,6 +76,7 @@ export const usePlaybackStore = create<PlaybackState>()((set) => ({
     }
     const startedMs = nowMs();
     session = { id: randomUUID(), startedAt: new Date().toISOString(), storyId, title, region, lang, startedMs, sample };
+    if (!sample) track('story_play', { story_id: storyId });
     set({ current: { storyId, title, region, lang, startedMs, sample } });
     const end = (completed: boolean) => {
       // ignore callbacks of a story that was already replaced

@@ -1,0 +1,125 @@
+{
+ "note": "Acquisition approach per initial-20 composition (owner list 2026-12-10). Planning only: nothing here is approved; no contributor contacted. The approach is chosen per composition, not one TTS model for all.",
+ "items": [
+  {
+   "rank": 1,
+   "composition": "Gayatri Mantra",
+   "approach": "traditional-performer + verified-open",
+   "reason": "Vedic svara matters; CC0 Rameshvar candidate (authority unverified); processed samples exist. AI not suitable."
+  },
+  {
+   "rank": 2,
+   "composition": "Mahamrityunjaya Mantra",
+   "approach": "traditional-performer",
+   "reason": "Vedic; only copyleft (Free Art) open recording found. AI not suitable."
+  },
+  {
+   "rank": 3,
+   "composition": "Radhe Radhe Naam Jaap",
+   "approach": "ai-generated (primary), human+music (alt)",
+   "reason": "Short repeated Hindi name; Tiny-TTS/Kokoro samples exist, await listening."
+  },
+  {
+   "rank": 4,
+   "composition": "Hare Krishna Mahamantra",
+   "approach": "verified-open (PD candidate) / ai-generated short unit",
+   "reason": "Inventory has a PD candidate; uploader chain unverified. Kirtan melody ideally human."
+  },
+  {
+   "rank": 5,
+   "composition": "Om Namah Shivaya",
+   "approach": "ai-generated unit / human+music",
+   "reason": "Existing CC BY-SA candidate (share-alike obligations); AI samples exist."
+  },
+  {
+   "rank": 6,
+   "composition": "Shri Ram Naam Jaap",
+   "approach": "ai-generated",
+   "reason": "Short repeated name; same pipeline as Radhe Radhe; no sample yet."
+  },
+  {
+   "rank": 7,
+   "composition": "Hanuman Chalisa",
+   "approach": "human-recording-with-music",
+   "reason": "40 verses; rhythm/devotional pace matter; fallback AI plain recitation only after reviewer approves."
+  },
+  {
+   "rank": 8,
+   "composition": "Om Chanting",
+   "approach": "verified-open (CC0 Titodutta candidate) / human+music",
+   "reason": "Sustained Om is better human; CC0 clip in inventory (authority unverified)."
+  },
+  {
+   "rank": 9,
+   "composition": "Om Jai Jagdish Hare",
+   "approach": "human-recording-with-music",
+   "reason": "Melodic aarti; AI speech cannot sing."
+  },
+  {
+   "rank": 10,
+   "composition": "Aarti Kunj Bihari Ki",
+   "approach": "human-recording-with-music",
+   "reason": "Melodic aarti; Braj devotional."
+  },
+  {
+   "rank": 11,
+   "composition": "Vakratunda Mahakaya",
+   "approach": "human-recording (Sanskrit reviewer) / ai after review",
+   "reason": "Sanskrit shloka; pronunciation review needed either way."
+  },
+  {
+   "rank": 12,
+   "composition": "Guru Brahma Guru Vishnu",
+   "approach": "human-recording",
+   "reason": "Sanskrit; existing Guru Stotram candidate is on HOLD."
+  },
+  {
+   "rank": 13,
+   "composition": "Saraswati Vandana",
+   "approach": "human-recording-with-music",
+   "reason": "Sanskrit, melodic."
+  },
+  {
+   "rank": 14,
+   "composition": "Shiv Tandav Stotram",
+   "approach": "traditional-performer",
+   "reason": "Complex metre; AI speech not suitable."
+  },
+  {
+   "rank": 15,
+   "composition": "Madhurashtakam",
+   "approach": "human-recording-with-music",
+   "reason": "Sanskrit ashtakam, melodic."
+  },
+  {
+   "rank": 16,
+   "composition": "Radha Kripa Kataksha",
+   "approach": "human-recording-with-music",
+   "reason": "Long Sanskrit stotra, melodic."
+  },
+  {
+   "rank": 17,
+   "composition": "Shri Krishna Sharanam Mama",
+   "approach": "ai-generated unit / human",
+   "reason": "Short repeated mantra."
+  },
+  {
+   "rank": 18,
+   "composition": "Asato Ma Sadgamaya",
+   "approach": "traditional-performer / verified-open",
+   "reason": "Vedic (Brihadaranyaka); svara matters."
+  },
+  {
+   "rank": 19,
+   "composition": "Sarve Bhavantu Sukhinah",
+   "approach": "human-recording / ai after review",
+   "reason": "Short Sanskrit shloka."
+  },
+  {
+   "rank": 20,
+   "composition": "Shanti Path",
+   "approach": "traditional-performer",
+   "reason": "Vedic shanti mantras."
+  }
+ ]
+}

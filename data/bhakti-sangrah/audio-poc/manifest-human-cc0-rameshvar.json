@@ -1,0 +1,100 @@
+{
+ "engineKey": "human-cc0-rameshvar",
+ "items": [
+  {
+   "id": "gayatri-mantra/human-cc0-rameshvar/human/voice-only_processed",
+   "compositionId": "gayatri-mantra",
+   "kind": "human-processed",
+   "engine": "Human recording (Wikimedia Commons CC0 Gayatri, Rameshvar) + local processing chain",
+   "voiceType": "human",
+   "variant": "voice-only_processed",
+   "path": "gayatri-mantra/human-cc0-rameshvar/human/voice-only_processed.mp3",
+   "bytes": 262731,
+   "sha256": "193400ab19999bdab3627d5d021af844fb6079c6e55f637363394f4b7eefd3ec",
+   "format": "MP3 96 kbps mono 44.1 kHz",
+   "params": {
+    "chain": "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.1,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.3,areverse,highpass=f=70,afftdn=nr=10:nf=-40,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=1:g=1.5"
+   },
+   "licence": "CC0 (uploader authority NOT verified); unpublished",
+   "note": "Human recitation; processed only. Rights chain and pronunciation review still required.",
+   "status": {
+    "audioGenerated": false,
+    "licenceVerified": false,
+    "textVerified": false,
+    "pronunciationReviewed": false,
+    "qualityReviewed": false,
+    "playbackTestedDevice": false,
+    "approvedForProduction": false,
+    "rejected": false
+   },
+   "durationSec": 21.83,
+   "lufs": -16.6,
+   "truePeakDb": -1.88,
+   "lra": 3.5
+  },
+  {
+   "id": "gayatri-mantra/human-cc0-rameshvar/human/musical_processed",
+   "compositionId": "gayatri-mantra",
+   "kind": "human-processed",
+   "engine": "Human recording (Wikimedia Commons CC0 Gayatri, Rameshvar) + local processing chain",
+   "voiceType": "human",
+   "variant": "musical_processed",
+   "path": "gayatri-mantra/human-cc0-rameshvar/human/musical_processed.mp3",
+   "bytes": 334829,
+   "sha256": "241fd22239634d532f75ef26b4a4a605a875accb287d66610467eeda42439a50",
+   "format": "MP3 96 kbps mono 44.1 kHz",
+   "params": {
+    "tanpuraSaHz": 138.6,
+    "accompaniment": "procedural tanpura + manjira + harmonium-like reed pad + faint room tone + one bell, reverb 14%; no flute/real temple ambience (no licensed assets)"
+   },
+   "licence": "CC0 (uploader authority NOT verified); unpublished",
+   "note": "Human recitation; processed only. Rights chain and pronunciation review still required.",
+   "status": {
+    "audioGenerated": false,
+    "licenceVerified": false,
+    "textVerified": false,
+    "pronunciationReviewed": false,
+    "qualityReviewed": false,
+    "playbackTestedDevice": false,
+    "approvedForProduction": false,
+    "rejected": false
+   },
+   "durationSec": 27.83,
+   "lufs": -16.91,
+   "truePeakDb": -1.89,
+   "lra": 4.9
+  },
+  {
+   "id": "gayatri-mantra/human-cc0-rameshvar/human/jaap-loop-seamless",
+   "compositionId": "gayatri-mantra",
+   "kind": "human-processed",
+   "engine": "Human recording (Wikimedia Commons CC0 Gayatri, Rameshvar) + local processing chain",
+   "voiceType": "human",
+   "variant": "jaap-loop-seamless",
+   "path": "gayatri-mantra/human-cc0-rameshvar/human/jaap-loop-seamless.mp3",
+   "bytes": 258656,
+   "sha256": "de3a1601b29c52db78ca59cd2c9dde74b6fbdf7408395841152ed8748d5ba0d7",
+   "format": "MP3 96 kbps mono 44.1 kHz",
+   "params": {
+    "crossfadeSec": 0.35,
+    "note": "tail crossfaded into head; repeat gaplessly"
+   },
+   "licence": "CC0 (uploader authority NOT verified); unpublished",
+   "note": "Human recitation; processed only. Rights chain and pronunciation review still required.",
+   "status": {
+    "audioGenerated": false,
+    "licenceVerified": false,
+    "textVerified": false,
+    "pronunciationReviewed": false,
+    "qualityReviewed": false,
+    "playbackTestedDevice": false,
+    "approvedForProduction": false,
+    "rejected": false
+   },
+   "durationSec": 21.48,
+   "lufs": -16.48,
+   "truePeakDb": -1.9,
+   "lra": 3.4
+  }
+ ]
+}

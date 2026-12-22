@@ -2,19 +2,28 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ConfigErrorScreen } from '@/components/ConfigErrorScreen';
+import { AnalyticsBridge } from '@/core/analytics/AnalyticsBridge';
+import { HeartbeatBridge } from '@/core/heartbeat/HeartbeatBridge';
+import { PushBridge } from '@/core/push/PushBridge';
 import { ToastProvider } from '@/components/Toast';
 import { envResult } from '@/core/config/env';
+import { UpdateBanner } from '@/core/updates/UpdateBanner';
 import '@/core/location/location-task'; // registers the background task at module scope
+import { presenceService } from '@/core/presence/presence-service';
 import { createLogger } from '@/core/telemetry/logger';
+import { bhajanEngine, localEngine } from '@/features/bhajan/bhajan-runtime';
 import { yatraRecorder } from '@/features/yatra/yatra-recorder';
 import '@/i18n';
 import { useConsentStore } from '@/stores/consent-store';
 import { useIdentityStore } from '@/stores/identity-store';
 import { useSankalpStore } from '@/stores/sankalp-store';
 import { useServerFlagsStore } from '@/stores/server-flags-store';
+import { startCloudSyncLoop } from '@/core/sync/cloud-sync';
+import { accountSession } from '@/core/auth/account-session';
 import { useYatraStore } from '@/stores/yatra-store';
 import { usePreferencesStore } from '@/stores/preferences-store';
 import { useAppFonts } from '@/theme/fonts';
@@ -46,11 +55,26 @@ function AppRoot() {
     // Order matters: preferences open the database (and run migrations); identity needs it next.
     void (async () => {
       await usePreferencesStore.getState().hydrate();
+      await accountSession.reconcileAtStart();
       await useIdentityStore.getState().hydrate();
       // Server kill switches; a failure keeps cached or local values (never fails open).
       void useServerFlagsStore.getState().refresh();
     })();
   }, []);
+
+  // Save to the signed-in person's account: once an account owner is active, and keep going.
+  const ownerKind = useIdentityStore((s) => s.kind);
+  useEffect(() => {
+    if (ownerKind !== 'account' || !ownerId) return undefined;
+    // Mera Bhajan: pick unfinished song requests back up after a restart (a no-op when there are none).
+    void bhajanEngine.resume(ownerId);
+    return startCloudSyncLoop();
+  }, [ownerKind, ownerId]);
+
+  // Mera Bhajan on the phone needs no account: a song interrupted by an app restart starts again from the untouched recording.
+  useEffect(() => {
+    if (ownerId) void localEngine.resume(ownerId);
+  }, [ownerId]);
 
   // Consent belongs to the active owner; reload whenever the owner changes.
   useEffect(() => {
@@ -61,9 +85,23 @@ function AppRoot() {
       void yatraRecorder
         .recover()
         .catch((error: unknown) => log.error('journey recovery failed', error))
-        .finally(() => void useYatraStore.getState().refresh());
+        .finally(() => {
+          void useYatraStore.getState().refresh();
+          // After the journey check (which stops an orphaned task), bring always-on location back if
+          // the person switched it on.
+          void presenceService.ensure();
+        });
     }
   }, [ownerId]);
+
+  // Coming back to the app: if always-on location is on but something stopped it, restart it.
+  useEffect(() => {
+    if (ownerKind !== 'account') return undefined;
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void presenceService.ensure();
+    });
+    return () => sub.remove();
+  }, [ownerKind, ownerId]);
 
   useEffect(() => {
     if (fonts.error) log.error('font loading failed; using system fonts', fonts.error);
@@ -84,6 +122,10 @@ function AppRoot() {
           <ToastProvider>
             <ThemedStatusBar />
             <RootStack />
+            <PushBridge />
+            <HeartbeatBridge />
+            <AnalyticsBridge />
+            <UpdateBanner />
           </ToastProvider>
         </ThemeProvider>
       </SafeAreaProvider>
@@ -125,7 +167,12 @@ function RootStack() {
         <Stack.Screen name="sankalp" />
         <Stack.Screen name="journey" />
         <Stack.Screen name="seva" />
+        <Stack.Screen name="bhajan" />
         <Stack.Screen name="settings" />
+        <Stack.Screen name="nearby" />
+        <Stack.Screen name="brij-towns" />
+        <Stack.Screen name="town" />
+        <Stack.Screen name="temple" />
       </Stack.Protected>
     </Stack>
   );

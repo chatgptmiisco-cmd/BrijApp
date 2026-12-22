@@ -8,6 +8,10 @@ interface MalaRingProps {
   size: number;
   /** Beads chanted in the current round, 0..107. */
   done: number;
+  /** Colour of the chanted beads (a name's own colour); the theme's primary when not given. */
+  litColor?: string;
+  /** A finished mala: every bead gold. */
+  gold?: boolean;
 }
 
 /**
@@ -15,7 +19,7 @@ interface MalaRingProps {
  * remaining beads are quiet, the current bead is ringed, and the larger gold bead at the top is the
  * head (sumeru) bead where each round begins. Purely a picture of the count: it carries no state.
  */
-export function MalaRing({ size, done }: MalaRingProps) {
+export function MalaRing({ size, done, litColor, gold: finished = false }: MalaRingProps) {
   const { colors, isDark } = useTheme();
   const gold = isDark ? '#D3B678' : '#C9A45C';
   const centre = size / 2;
@@ -30,10 +34,12 @@ export function MalaRing({ size, done }: MalaRingProps) {
     [centre, radius],
   );
 
+  const lit = litColor ?? colors.primary;
   const current = Math.min(done, MALA_BEADS - 1);
   return (
     <Svg width={size} height={size} accessible={false} importantForAccessibility="no-hide-descendants">
       {beads.map(({ i, x, y }) => {
+        if (finished) return <Circle key={i} cx={x} cy={y} r={3.4} fill="#E0B454" />;
         const chanted = i < done;
         const isCurrent = i === current;
         return (
@@ -42,13 +48,13 @@ export function MalaRing({ size, done }: MalaRingProps) {
             cx={x}
             cy={y}
             r={isCurrent ? 4.6 : chanted ? 3.2 : 2.3}
-            fill={chanted || isCurrent ? colors.primary : colors.accent}
+            fill={chanted || isCurrent ? lit : colors.accent}
             opacity={chanted || isCurrent ? 1 : 0.5}
           />
         );
       })}
       <Circle cx={centre} cy={centre - radius - 9} r={5.5} fill={gold} />
-      <Circle cx={beads[current]?.x ?? centre} cy={beads[current]?.y ?? centre} r={7} fill="none" stroke={gold} strokeWidth={1.6} />
+      {finished ? null : <Circle cx={beads[current]?.x ?? centre} cy={beads[current]?.y ?? centre} r={7} fill="none" stroke={gold} strokeWidth={1.6} />}
     </Svg>
   );
 }

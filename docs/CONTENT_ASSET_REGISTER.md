@@ -29,3 +29,7 @@ The OFL text should ship in an in-app "open-source licences" screen before publi
 None exists. All stories, transcripts, narrations, place coordinates and trigger radii must be
 rights-cleared and human-reviewed before publication (spec §23.3). Development fixtures will be
 labelled **synthetic** and must never be presented as authentic Braj data.
+
+## Bhakti Sangrah audio (Phase 1, 2026-12-10)
+
+Nothing is bundled or cleared. Candidates, evidence and rejections are in `data/bhakti-sangrah/audio-inventory.json` and `data/bhakti-sangrah/_archive/docs/BHAKTI_SANGRAH_PHASE1.md` (archived). Status of every item: **Not cleared** (pronunciation review, rights-chain confirmation and device tests pending).

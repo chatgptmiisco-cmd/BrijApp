@@ -37,7 +37,8 @@ export function defaultPreferences(deviceLocale: Locale): Preferences {
   return {
     themeChoice: 'vrindavan',
     language: deviceLocale,
-    audioLanguage: 'app',
+    // Stories are narrated in Hindi unless the listener picks another language (or 'app' to follow the interface language).
+    audioLanguage: 'hi',
     onboardingCompleted: false,
     hapticsEnabled: true,
     textScale: 'default',

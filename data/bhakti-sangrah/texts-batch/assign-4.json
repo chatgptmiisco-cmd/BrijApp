@@ -1,0 +1,242 @@
+[
+ {
+  "id": "sita-ram-naam-jaap",
+  "title": {
+   "en": "Sita Ram Naam Jaap",
+   "hi": "सीताराम नाम जाप",
+   "gu": "સીતારામ નામ જાપ",
+   "hinglish": null
+  },
+  "category": "naam_jaap",
+  "deity": "sita",
+  "traditionalSource": "Naam tradition"
+ },
+ {
+  "id": "shri-ramchandra-kripalu",
+  "title": {
+   "en": "Shri Ram Chandra Kripalu Bhajman",
+   "hi": "श्री रामचन्द्र कृपालु भजमन",
+   "gu": "શ્રી રામચંદ્ર કૃપાલુ ભજમન",
+   "hinglish": null
+  },
+  "category": "bhajan",
+  "deity": "ram",
+  "traditionalSource": "Tulsidas, Vinay Patrika"
+ },
+ {
+  "id": "raghupati-raghav-raja-ram",
+  "title": {
+   "en": "Raghupati Raghav Raja Ram",
+   "hi": "रघुपति राघव राजा राम",
+   "gu": "રઘુપતિ રાઘવ રાજા રામ",
+   "hinglish": null
+  },
+  "category": "bhajan",
+  "deity": "ram",
+  "traditionalSource": "Traditional (Lakshmanacharya attribution to be verified)"
+ },
+ {
+  "id": "hanuman-chalisa",
+  "title": {
+   "en": "Hanuman Chalisa",
+   "hi": "हनुमान चालीसा",
+   "gu": "હનુમાન ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "hanuman",
+  "traditionalSource": "Tulsidas"
+ },
+ {
+  "id": "bajrang-baan",
+  "title": {
+   "en": "Bajrang Baan",
+   "hi": "बजरंग बाण",
+   "gu": "બજરંગ બાણ",
+   "hinglish": null
+  },
+  "category": "stotra",
+  "deity": "hanuman",
+  "traditionalSource": "Traditionally ascribed to Tulsidas (disputed)"
+ },
+ {
+  "id": "hanuman-ashtak",
+  "title": {
+   "en": "Sankat Mochan Hanuman Ashtak",
+   "hi": "संकट मोचन हनुमान अष्टक",
+   "gu": "સંકટ મોચન હનુમાન અષ્ટક",
+   "hinglish": null
+  },
+  "category": "ashtakam",
+  "deity": "hanuman",
+  "traditionalSource": "Ascribed to Tulsidas"
+ },
+ {
+  "id": "hanuman-aarti",
+  "title": {
+   "en": "Hanuman Aarti (Aarti Kije Hanuman Lala Ki)",
+   "hi": "हनुमान आरती",
+   "gu": "હનુમાન આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "hanuman",
+  "traditionalSource": "Traditional aarti"
+ },
+ {
+  "id": "jai-hanuman-naam-jaap",
+  "title": {
+   "en": "Jai Shri Hanuman Naam Jaap",
+   "hi": "जय श्री हनुमान नाम जाप",
+   "gu": "જય શ્રી હનુમાન નામ જાપ",
+   "hinglish": null
+  },
+  "category": "naam_jaap",
+  "deity": "hanuman",
+  "traditionalSource": "Naam tradition"
+ },
+ {
+  "id": "hanuman-gayatri",
+  "title": {
+   "en": "Hanuman Gayatri Mantra",
+   "hi": "हनुमान गायत्री मंत्र",
+   "gu": "હનુમાન ગાયત્રી મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "hanuman",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "sundarkand-path",
+  "title": {
+   "en": "Sundarkand (selected)",
+   "hi": "सुंदरकांड",
+   "gu": "સુંદરકાંડ",
+   "hinglish": null
+  },
+  "category": "shlokas",
+  "deity": "hanuman",
+  "traditionalSource": "Tulsidas, Ramcharitmanas (full) or Valmiki Ramayana"
+ },
+ {
+  "id": "ram-aarti-aarti-shri-ramayan-ji",
+  "title": {
+   "en": "Aarti Shri Ramayan Ji Ki",
+   "hi": "आरती श्री रामायण जी की",
+   "gu": "આરતી શ્રી રામાયણજીની",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "ram",
+  "traditionalSource": "Traditional aarti"
+ },
+ {
+  "id": "sita-chalisa",
+  "title": {
+   "en": "Sita Chalisa",
+   "hi": "सीता चालीसा",
+   "gu": "સીતા ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "sita",
+  "traditionalSource": "Traditional chalisa"
+ },
+ {
+  "id": "ram-gayatri",
+  "title": {
+   "en": "Ram Gayatri Mantra",
+   "hi": "राम गायत्री मंत्र",
+   "gu": "રામ ગાયત્રી મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "ram",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "om-namo-bhagavate-vasudevaya",
+  "title": {
+   "en": "Om Namo Bhagavate Vasudevaya",
+   "hi": "ॐ नमो भगवते वासुदेवाय",
+   "gu": "ૐ નમો ભગવતે વાસુદેવાય",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "vishnu",
+  "traditionalSource": "Dvadashakshara mantra, Bhagavata Purana"
+ },
+ {
+  "id": "om-namo-narayanaya",
+  "title": {
+   "en": "Om Namo Narayanaya",
+   "hi": "ॐ नमो नारायणाय",
+   "gu": "ૐ નમો નારાયણાય",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "vishnu",
+  "traditionalSource": "Ashtakshara mantra (Narayana Upanishad)"
+ },
+ {
+  "id": "om-jai-jagdish-hare",
+  "title": {
+   "en": "Om Jai Jagdish Hare",
+   "hi": "ॐ जय जगदीश हरे",
+   "gu": "ૐ જય જગદીશ હરે",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "vishnu",
+  "traditionalSource": "Text attributed to Shardha Ram Phillauri (to be verified)"
+ },
+ {
+  "id": "vishnu-stuti-shuklambaradharam",
+  "title": {
+   "en": "Shuklambaradharam Vishnum",
+   "hi": "शुक्लाम्बरधरं विष्णुं",
+   "gu": "શુક્લામ્બરધરં વિષ્ણું",
+   "hinglish": null
+  },
+  "category": "shlokas",
+  "deity": "vishnu",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "vishnu-chalisa",
+  "title": {
+   "en": "Vishnu Chalisa",
+   "hi": "विष्णु चालीसा",
+   "gu": "વિષ્ણુ ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "vishnu",
+  "traditionalSource": "Traditional chalisa"
+ },
+ {
+  "id": "ekadashi-aarti",
+  "title": {
+   "en": "Ekadashi Mata Aarti",
+   "hi": "एकादशी माता आरती",
+   "gu": "એકાદશી માતા આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "vishnu",
+  "traditionalSource": "Traditional aarti"
+ },
+ {
+  "id": "durga-aarti",
+  "title": {
+   "en": "Durga Aarti (Jai Ambe Gauri)",
+   "hi": "दुर्गा आरती जय अम्बे गौरी",
+   "gu": "દુર્ગા આરતી જય અંબે ગૌરી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "durga",
+  "traditionalSource": "Traditional aarti"
+ }
+]

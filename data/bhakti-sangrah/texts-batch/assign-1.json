@@ -1,0 +1,242 @@
+[
+ {
+  "id": "radha-naam-jaap",
+  "title": {
+   "en": "Radha Naam Jaap",
+   "hi": "राधा नाम जाप",
+   "gu": "રાધા નામ જાપ",
+   "hinglish": null
+  },
+  "category": "naam_jaap",
+  "deity": "radha",
+  "traditionalSource": "Naam sankirtan"
+ },
+ {
+  "id": "jai-shri-radhe",
+  "title": {
+   "en": "Jai Shri Radhe",
+   "hi": "जय श्री राधे",
+   "gu": "જય શ્રી રાધે",
+   "hinglish": null
+  },
+  "category": "naam_jaap",
+  "deity": "radha",
+  "traditionalSource": "Naam sankirtan"
+ },
+ {
+  "id": "radhe-krishna-naam-jaap",
+  "title": {
+   "en": "Radhe Krishna Naam Jaap",
+   "hi": "राधे कृष्ण नाम जाप",
+   "gu": "રાધે કૃષ્ણ નામ જાપ",
+   "hinglish": null
+  },
+  "category": "naam_jaap",
+  "deity": "radha",
+  "traditionalSource": "Naam sankirtan"
+ },
+ {
+  "id": "shri-krishna-sharanam-mama",
+  "title": {
+   "en": "Shri Krishna Sharanam Mama",
+   "hi": "श्री कृष्ण शरणं मम",
+   "gu": "શ્રી કૃષ્ણ શરણં મમ",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "krishna",
+  "traditionalSource": "Ashtakshara mantra tradition (Pushtimarg)"
+ },
+ {
+  "id": "radha-kripa-kataksha-stotra",
+  "title": {
+   "en": "Radha Kripa Kataksha Stotra",
+   "hi": "राधा कृपा कटाक्ष स्तोत्र",
+   "gu": "રાધા કૃપા કટાક્ષ સ્તોત્ર",
+   "hinglish": null
+  },
+  "category": "stotra",
+  "deity": "radha",
+  "traditionalSource": "Traditionally from the Urdhvamnaya Tantra"
+ },
+ {
+  "id": "krishna-kripa-kataksha-stotra",
+  "title": {
+   "en": "Shri Krishna Kripa Kataksha Stotra",
+   "hi": "श्री कृष्ण कृपा कटाक्ष स्तोत्र",
+   "gu": "શ્રી કૃષ્ણ કૃપા કટાક્ષ સ્તોત્ર",
+   "hinglish": null
+  },
+  "category": "stotra",
+  "deity": "krishna",
+  "traditionalSource": "Attributed to Adi Shankaracharya"
+ },
+ {
+  "id": "aarti-kunj-bihari-ki",
+  "title": {
+   "en": "Aarti Kunj Bihari Ki",
+   "hi": "आरती कुंज बिहारी की",
+   "gu": "આરતી કુંજ બિહારીની",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "krishna",
+  "traditionalSource": "Traditional aarti"
+ },
+ {
+  "id": "banke-bihari-aarti",
+  "title": {
+   "en": "Banke Bihari Aarti",
+   "hi": "बांके बिहारी आरती",
+   "gu": "બાંકે બિહારી આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "banke_bihari",
+  "traditionalSource": "Traditional aarti"
+ },
+ {
+  "id": "yamunashtakam",
+  "title": {
+   "en": "Yamunashtakam",
+   "hi": "यमुनाष्टकम्",
+   "gu": "યમુનાષ્ટકમ્",
+   "hinglish": null
+  },
+  "category": "ashtakam",
+  "deity": "yamuna",
+  "traditionalSource": "Vallabhacharya"
+ },
+ {
+  "id": "yamuna-aarti",
+  "title": {
+   "en": "Yamuna Aarti",
+   "hi": "यमुना आरती",
+   "gu": "યમુના આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "yamuna",
+  "traditionalSource": "Traditional aarti"
+ },
+ {
+  "id": "govardhan-aarti",
+  "title": {
+   "en": "Govardhan Aarti",
+   "hi": "गोवर्धन आरती",
+   "gu": "ગોવર્ધન આરતી",
+   "hinglish": null
+  },
+  "category": "aarti",
+  "deity": "govardhan",
+  "traditionalSource": "Traditional aarti (Giriraj Dharan)"
+ },
+ {
+  "id": "govind-damodar-madhaveti",
+  "title": {
+   "en": "Govind Damodar Madhaveti",
+   "hi": "गोविन्द दामोदर माधवेति",
+   "gu": "ગોવિંદ દામોદર માધવેતિ",
+   "hinglish": null
+  },
+  "category": "stotra",
+  "deity": "krishna",
+  "traditionalSource": "Govinda Damodara Stotram, attributed to Bilvamangala Thakura"
+ },
+ {
+  "id": "damodarashtakam",
+  "title": {
+   "en": "Damodarashtakam",
+   "hi": "दामोदराष्टकम्",
+   "gu": "દામોદરાષ્ટકમ્",
+   "hinglish": null
+  },
+  "category": "ashtakam",
+  "deity": "krishna",
+  "traditionalSource": "Padma Purana (Kartika Mahatmya)"
+ },
+ {
+  "id": "radhashtakam",
+  "title": {
+   "en": "Radhashtakam",
+   "hi": "राधाष्टकम्",
+   "gu": "રાધાષ્ટકમ્",
+   "hinglish": null
+  },
+  "category": "ashtakam",
+  "deity": "radha",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "govardhanashtakam",
+  "title": {
+   "en": "Govardhanashtakam",
+   "hi": "गोवर्धनाष्टकम्",
+   "gu": "ગોવર્ધનાષ્ટકમ્",
+   "hinglish": null
+  },
+  "category": "ashtakam",
+  "deity": "govardhan",
+  "traditionalSource": "Traditional"
+ },
+ {
+  "id": "shri-radha-chalisa",
+  "title": {
+   "en": "Shri Radha Chalisa",
+   "hi": "श्री राधा चालीसा",
+   "gu": "શ્રી રાધા ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "radha",
+  "traditionalSource": "Traditional chalisa"
+ },
+ {
+  "id": "shri-krishna-chalisa",
+  "title": {
+   "en": "Shri Krishna Chalisa",
+   "hi": "श्री कृष्ण चालीसा",
+   "gu": "શ્રી કૃષ્ણ ચાલીસા",
+   "hinglish": null
+  },
+  "category": "chalisa",
+  "deity": "krishna",
+  "traditionalSource": "Traditional chalisa"
+ },
+ {
+  "id": "gopi-geet",
+  "title": {
+   "en": "Gopi Geet",
+   "hi": "गोपी गीत",
+   "gu": "ગોપી ગીત",
+   "hinglish": null
+  },
+  "category": "shlokas",
+  "deity": "krishna",
+  "traditionalSource": "Bhagavata Purana 10.31"
+ },
+ {
+  "id": "venu-geet",
+  "title": {
+   "en": "Venu Geet",
+   "hi": "वेणु गीत",
+   "gu": "વેણુ ગીત",
+   "hinglish": null
+  },
+  "category": "shlokas",
+  "deity": "krishna",
+  "traditionalSource": "Bhagavata Purana 10.21"
+ },
+ {
+  "id": "gita-dhyanam",
+  "title": {
+   "en": "Gita Dhyanam",
+   "hi": "गीता ध्यानम्",
+   "gu": "ગીતા ધ્યાનમ્",
+   "hinglish": null
+  },
+  "category": "shlokas",
+  "deity": "krishna",
+  "traditionalSource": "Traditional invocation preceding the Bhagavad Gita"
+ }
+]

@@ -1,0 +1,311 @@
+﻿a,b,a_name,b_name,a_cat,b_cat,distance_m,name_similarity,decision,basis
+upbtvp_bdp:BDP_Bdo_007,upbtvp_bdp:BDP_Bdo_008,Dauji Ka Mandir,Purana Dauji Ka Mandir,temple,temple,34.4,0.571,needs_human,one name has extra token(s) ['purana']
+upbtvp_bdp:BDP_Bdo_014,upbtvp_bdp:BDP_Bdo_027,Old Well,Old Well,well_baoli,well_baoli,76.1,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Bdo_017,upbtvp_bdp:BDP_Bdo_022,Dharamshala,Hathras Wali Dharamshala,other_heritage,other_heritage,127.6,0.632,needs_human,"one name has extra token(s) ['hathras', 'wali']"
+upbtvp_bdp:BDP_Bdo_032,upbtvp_bdp:BDP_Bdo_034,Shankarlal Mishra Haveli,Haveli,heritage_structure,heritage_structure,92.2,0.4,needs_human,"one name has extra token(s) ['mishra', 'shankarlal']"
+upbtvp_bdp:BDP_Bdo_033,upbtvp_bdp:BDP_Bdo_034,Shyamsunder Haveli,Haveli,heritage_structure,heritage_structure,18.4,0.5,needs_human,one name has extra token(s) ['shyamsunder']
+upbtvp_bdp:BDP_Bdo_034,upbtvp_bdp:BDP_Bdo_035,Haveli,Darkhasi Haveli,heritage_structure,heritage_structure,59.9,0.6,needs_human,one name has extra token(s) ['darkhasi']
+upbtvp_bdp:BDP_Bdo_034,upbtvp_bdp:BDP_Bdo_039,Haveli,Fatehgunj Haveli,heritage_structure,heritage_structure,114.8,0.5,needs_human,one name has extra token(s) ['fatehgunj']
+upbtvp_bdp:BDP_Bdo_034,upbtvp_bdp:BDP_Bdo_037,Haveli,Datia Wali Haveli,heritage_structure,heritage_structure,97.2,0.6,needs_human,"one name has extra token(s) ['datia', 'wali']"
+upbtvp_bdp:BDP_Bdo_040,upbtvp_bdp:BDP_Bdo_041,Holika Chowk Wali Haveli,Holika Chowk,heritage_structure,other_heritage,31.3,0.706,needs_human,"one name has extra token(s) ['haveli', 'wali']"
+upbtvp_bdp:BDP_Bdo_048,upbtvp_bdp:BDP_Bdo_049,Shiv Mandir Wala Kuan,Shiv Mandir,temple,temple,10.6,0.5,needs_human,"one name has extra token(s) ['kuan', 'wala']"
+upbtvp_bdp:BDP_Brsn_005,upbtvp_bdp:BDP_Brsn_006,Shri Ji Ki Chattri,Thakur Ji Ki Chattri,heritage_structure,heritage_structure,30.7,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Brsn_025,wikidata:Q106946645,Shri Radha Rani Temple,Śrī Rādhā Rānī Temple,temple,temple,47.9,1.0,auto_link,all distinctive tokens match; 48 m; different sources
+upbtvp_bdp:BDP_Brsn_046,upbtvp_bdp:BDP_Brsn_047,Darwaza-1,Darwaza-2,heritage_structure,heritage_structure,90.7,1.0,reject_distinct,conflicting distinctive tokens ['1'] vs ['2']
+upbtvp_bdp:BDP_Brsn_047,upbtvp_bdp:BDP_Brsn_048,Darwaza-2,Darwaza-3,heritage_structure,heritage_structure,84.9,1.0,reject_distinct,conflicting distinctive tokens ['2'] vs ['3']
+upbtvp_bdp:BDP_Brsn_057,wikidata:Q97816098,Pillar with Sanskrit inscription,Pillar with Sanskrit inscription dated samvat 1666 in the flanking tower at the Bhanakaur tank,other_heritage,heritage_structure,125.9,0.588,needs_human,"one name has extra token(s) ['1666', 'at', 'bhanakaur', 'dated', 'flanking', 'in', 'samvat', 'tank', 'tower']"
+upbtvp_bdp:BDP_Brsn_060,upbtvp_bdp:BDP_Brsn_061,Chhatri-1,Chhatri-2,heritage_structure,heritage_structure,14.3,1.0,reject_distinct,conflicting distinctive tokens ['1'] vs ['2']
+upbtvp_bdp:BDP_Brsn_060,upbtvp_bdp:BDP_Brsn_062,Chhatri-1,Chhatri-3 (Temple),heritage_structure,temple,53.7,1.0,reject_distinct,conflicting distinctive tokens ['1'] vs ['3']
+upbtvp_bdp:BDP_Brsn_060,upbtvp_bdp:BDP_Brsn_063,Chhatri-1,Chhatri-4,heritage_structure,heritage_structure,58.9,1.0,reject_distinct,conflicting distinctive tokens ['1'] vs ['4']
+upbtvp_bdp:BDP_Brsn_061,upbtvp_bdp:BDP_Brsn_062,Chhatri-2,Chhatri-3 (Temple),heritage_structure,temple,64.1,1.0,reject_distinct,conflicting distinctive tokens ['2'] vs ['3']
+upbtvp_bdp:BDP_Brsn_061,upbtvp_bdp:BDP_Brsn_063,Chhatri-2,Chhatri-4,heritage_structure,heritage_structure,62.5,1.0,reject_distinct,conflicting distinctive tokens ['2'] vs ['4']
+upbtvp_bdp:BDP_Brsn_062,upbtvp_bdp:BDP_Brsn_063,Chhatri-3 (Temple),Chhatri-4,temple,heritage_structure,33.6,1.0,reject_distinct,conflicting distinctive tokens ['3'] vs ['4']
+upbtvp_bdp:BDP_Brsn_086,upbtvp_bdp:BDP_Brsn_087,Sanket Vihar,Sanket Vihari Mandir,temple,temple,128.2,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Brsn_094,upbtvp_bdp:BDP_Brsn_096,Karhala Kund,Karhala Kund,kund,kund,104.1,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Chta_003,upbtvp_bdp:BDP_Chta_005,Tehsil wali Masjid,Old Tehsil,other_heritage,other_heritage,47.1,0.615,needs_human,"one name has extra token(s) ['mosque', 'wali']"
+upbtvp_bdp:BDP_Chta_013,upbtvp_bdp:BDP_Chta_014,Haveli,Kanna Wala Chowk,heritage_structure,other_heritage,117.8,0.4,needs_human,"one name has extra token(s) ['chowk', 'kanna']"
+upbtvp_bdp:BDP_Chta_013,upbtvp_bdp:BDP_Chta_015,Haveli,Karan Singh Haveli,heritage_structure,heritage_structure,92.6,0.462,needs_human,"one name has extra token(s) ['karan', 'singh']"
+upbtvp_bdp:BDP_Chta_021,wikidata:Q33237916,Chandra Kund,Chandar Kund,kund,pond_lake,22.8,1.0,auto_link,all distinctive tokens match; 23 m; different sources
+upbtvp_bdp:BDP_Gok_003,upbtvp_bdp:BDP_Gok_004,Moti Wali Dharamshala,Haveli,other_heritage,heritage_structure,118.2,0.308,needs_human,"one name has extra token(s) ['dharamshala', 'moti']"
+upbtvp_bdp:BDP_Gok_004,upbtvp_bdp:BDP_Gok_012,Haveli,Haveli,heritage_structure,heritage_structure,58.0,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_004,upbtvp_bdp:BDP_Gok_017,Haveli,Haveli,heritage_structure,heritage_structure,122.9,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_004,upbtvp_bdp:BDP_Gok_011,Haveli,Kuan Wali Haveli,heritage_structure,heritage_structure,128.6,0.6,needs_human,"one name has extra token(s) ['kuan', 'wali']"
+upbtvp_bdp:BDP_Gok_007,upbtvp_bdp:BDP_Gok_015,Kanya Poorv Madhyamik Vidyalaya,Makan,other_heritage,other_heritage,62.3,0.25,needs_human,"one name has extra token(s) ['madhyamik', 'poorv', 'vidyalaya']"
+upbtvp_bdp:BDP_Gok_007,upbtvp_bdp:BDP_Gok_024,Kanya Poorv Madhyamik Vidyalaya,Makan,other_heritage,other_heritage,127.4,0.25,needs_human,"one name has extra token(s) ['madhyamik', 'poorv', 'vidyalaya']"
+upbtvp_bdp:BDP_Gok_011,upbtvp_bdp:BDP_Gok_012,Kuan Wali Haveli,Haveli,heritage_structure,heritage_structure,110.0,0.6,needs_human,"one name has extra token(s) ['haveli', 'kuan']"
+upbtvp_bdp:BDP_Gok_011,upbtvp_bdp:BDP_Gok_015,Kuan Wali Haveli,Makan,heritage_structure,other_heritage,118.0,0.4,needs_human,"one name has extra token(s) ['haveli', 'wali']"
+upbtvp_bdp:BDP_Gok_011,upbtvp_bdp:BDP_Gok_017,Kuan Wali Haveli,Haveli,heritage_structure,heritage_structure,119.3,0.6,needs_human,"one name has extra token(s) ['haveli', 'kuan']"
+upbtvp_bdp:BDP_Gok_012,upbtvp_bdp:BDP_Gok_017,Haveli,Haveli,heritage_structure,heritage_structure,65.0,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_012,upbtvp_bdp:BDP_Gok_022,Haveli,Haveli,heritage_structure,heritage_structure,100.7,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_012,upbtvp_bdp:BDP_Gok_025,Haveli,Acharya Ji Ki Haveli,heritage_structure,heritage_structure,114.9,0.667,needs_human,one name has extra token(s) ['acharya']
+upbtvp_bdp:BDP_Gok_012,upbtvp_bdp:BDP_Gok_031,Haveli,Haveli,heritage_structure,heritage_structure,147.5,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_013,upbtvp_bdp:BDP_Gok_016,Shop House,Shop House,other_heritage,other_heritage,28.2,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_013,upbtvp_bdp:BDP_Gok_019,Shop House,Shop House,other_heritage,other_heritage,45.4,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_013,upbtvp_bdp:BDP_Gok_023,Shop House,Shop House,other_heritage,other_heritage,76.3,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_013,upbtvp_bdp:BDP_Gok_028,Shop House,House Temple,other_heritage,temple,108.8,0.667,needs_human,one name has extra token(s) ['shop']
+upbtvp_bdp:BDP_Gok_015,upbtvp_bdp:BDP_Gok_024,Makan,Makan,other_heritage,other_heritage,68.2,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_016,upbtvp_bdp:BDP_Gok_019,Shop House,Shop House,other_heritage,other_heritage,17.9,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_016,upbtvp_bdp:BDP_Gok_023,Shop House,Shop House,other_heritage,other_heritage,48.1,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_016,upbtvp_bdp:BDP_Gok_028,Shop House,House Temple,other_heritage,temple,81.0,0.667,needs_human,one name has extra token(s) ['shop']
+upbtvp_bdp:BDP_Gok_017,upbtvp_bdp:BDP_Gok_034,Haveli,Hathras Wali Dharamshala,heritage_structure,other_heritage,131.6,0.375,needs_human,"one name has extra token(s) ['dharamshala', 'hathras']"
+upbtvp_bdp:BDP_Gok_017,upbtvp_bdp:BDP_Gok_022,Haveli,Haveli,heritage_structure,heritage_structure,45.8,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_017,upbtvp_bdp:BDP_Gok_025,Haveli,Acharya Ji Ki Haveli,heritage_structure,heritage_structure,50.4,0.667,needs_human,one name has extra token(s) ['acharya']
+upbtvp_bdp:BDP_Gok_017,upbtvp_bdp:BDP_Gok_031,Haveli,Haveli,heritage_structure,heritage_structure,94.6,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_019,upbtvp_bdp:BDP_Gok_023,Shop House,Shop House,other_heritage,other_heritage,32.0,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_019,upbtvp_bdp:BDP_Gok_028,Shop House,House Temple,other_heritage,temple,63.4,0.667,needs_human,one name has extra token(s) ['shop']
+upbtvp_bdp:BDP_Gok_020,upbtvp_bdp:BDP_Gok_029,Balram Rewati Bhawan,Shri Balram Dev ji Temple,other_heritage,temple,81.7,0.533,needs_human,"one name has extra token(s) ['bhawan', 'rewati']"
+upbtvp_bdp:BDP_Gok_022,upbtvp_bdp:BDP_Gok_034,Haveli,Hathras Wali Dharamshala,heritage_structure,other_heritage,87.0,0.375,needs_human,"one name has extra token(s) ['dharamshala', 'hathras']"
+upbtvp_bdp:BDP_Gok_022,upbtvp_bdp:BDP_Gok_041,Haveli,Haveli,heritage_structure,heritage_structure,145.8,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_022,upbtvp_bdp:BDP_Gok_025,Haveli,Acharya Ji Ki Haveli,heritage_structure,heritage_structure,32.8,0.667,needs_human,one name has extra token(s) ['acharya']
+upbtvp_bdp:BDP_Gok_022,upbtvp_bdp:BDP_Gok_031,Haveli,Haveli,heritage_structure,heritage_structure,49.1,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_023,upbtvp_bdp:BDP_Gok_040,Shop House,Temple House,other_heritage,temple,135.7,0.667,needs_human,one name has extra token(s) ['shop']
+upbtvp_bdp:BDP_Gok_023,upbtvp_bdp:BDP_Gok_028,Shop House,House Temple,other_heritage,temple,35.3,0.667,needs_human,one name has extra token(s) ['shop']
+upbtvp_bdp:BDP_Gok_025,upbtvp_bdp:BDP_Gok_041,Acharya Ji Ki Haveli,Haveli,heritage_structure,heritage_structure,135.0,0.667,needs_human,one name has extra token(s) ['acharya']
+upbtvp_bdp:BDP_Gok_025,upbtvp_bdp:BDP_Gok_031,Acharya Ji Ki Haveli,Haveli,heritage_structure,heritage_structure,60.9,0.667,needs_human,one name has extra token(s) ['acharya']
+upbtvp_bdp:BDP_Gok_028,upbtvp_bdp:BDP_Gok_040,House Temple,Temple House,temple,temple,100.6,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_031,upbtvp_bdp:BDP_Gok_034,Haveli,Hathras Wali Dharamshala,heritage_structure,other_heritage,46.9,0.375,needs_human,"one name has extra token(s) ['dharamshala', 'hathras']"
+upbtvp_bdp:BDP_Gok_031,upbtvp_bdp:BDP_Gok_041,Haveli,Haveli,heritage_structure,heritage_structure,105.8,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_034,upbtvp_bdp:BDP_Gok_041,Hathras Wali Dharamshala,Haveli,other_heritage,heritage_structure,117.5,0.375,needs_human,"one name has extra token(s) ['dharamshala', 'hathras']"
+upbtvp_bdp:BDP_Gok_041,upbtvp_bdp:BDP_Gok_067,Haveli,Haveli Sri Chinta Mani Madhav,heritage_structure,temple,144.1,0.4,needs_human,"one name has extra token(s) ['chinta', 'madhav', 'mani']"
+upbtvp_bdp:BDP_Gok_047,upbtvp_bdp:BDP_Gok_048,Haveli,Haveli,heritage_structure,heritage_structure,63.5,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gok_047,upbtvp_bdp:BDP_Gok_067,Haveli,Haveli Sri Chinta Mani Madhav,heritage_structure,temple,74.9,0.4,needs_human,"one name has extra token(s) ['chinta', 'madhav', 'mani']"
+upbtvp_bdp:BDP_Gok_048,upbtvp_bdp:BDP_Gok_067,Haveli,Haveli Sri Chinta Mani Madhav,heritage_structure,temple,116.9,0.4,needs_human,"one name has extra token(s) ['chinta', 'madhav', 'mani']"
+upbtvp_bdp:BDP_Gok_056,upbtvp_bdp:BDP_Gok_057,Kamal Kund Bagichi,Kamal Kund,kund,kund,87.8,0.8,reject_distinct,different object type: extra token(s) ['bagichi']
+upbtvp_bdp:BDP_Gok_069,upbtvp_bdp:BDP_Gok_070,Raman Niwas,Raman Niwas-Temple,other_heritage,temple,43.4,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_001,upbtvp_bdp:BDP_Gvdn_002,Chhatri,Shri Siddh Naath Baba Temple-Chhatri,heritage_structure,temple,31.7,0.429,needs_human,"one name has extra token(s) ['baba', 'naath', 'siddh']"
+upbtvp_bdp:BDP_Gvdn_001,upbtvp_bdp:BDP_Gvdn_005,Chhatri,Chhatri,heritage_structure,heritage_structure,125.5,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_001,upbtvp_bdp:BDP_Gvdn_006,Chhatri,Chhatri,heritage_structure,heritage_structure,142.6,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_002,upbtvp_bdp:BDP_Gvdn_005,Shri Siddh Naath Baba Temple-Chhatri,Chhatri,temple,heritage_structure,114.2,0.429,needs_human,"one name has extra token(s) ['baba', 'naath', 'siddh']"
+upbtvp_bdp:BDP_Gvdn_002,upbtvp_bdp:BDP_Gvdn_006,Shri Siddh Naath Baba Temple-Chhatri,Chhatri,temple,heritage_structure,133.3,0.429,needs_human,"one name has extra token(s) ['baba', 'naath', 'siddh']"
+upbtvp_bdp:BDP_Gvdn_005,upbtvp_bdp:BDP_Gvdn_010,Chhatri,Chhatri,heritage_structure,heritage_structure,118.7,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_005,upbtvp_bdp:BDP_Gvdn_012,Chhatri,Chhatri,heritage_structure,heritage_structure,74.0,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_005,upbtvp_bdp:BDP_Gvdn_014,Chhatri,Chhatri,heritage_structure,heritage_structure,115.4,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_005,upbtvp_bdp:BDP_Gvdn_006,Chhatri,Chhatri,heritage_structure,heritage_structure,20.2,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_005,upbtvp_bdp:BDP_Gvdn_017,Chhatri,Chhatri Bharatpur Maharaj-2,heritage_structure,heritage_structure,145.0,0.5,needs_human,"one name has extra token(s) ['2', 'bharatpur']"
+upbtvp_bdp:BDP_Gvdn_006,upbtvp_bdp:BDP_Gvdn_010,Chhatri,Chhatri,heritage_structure,heritage_structure,122.5,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_006,upbtvp_bdp:BDP_Gvdn_012,Chhatri,Chhatri,heritage_structure,heritage_structure,62.3,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_006,upbtvp_bdp:BDP_Gvdn_014,Chhatri,Chhatri,heritage_structure,heritage_structure,95.8,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_006,upbtvp_bdp:BDP_Gvdn_017,Chhatri,Chhatri Bharatpur Maharaj-2,heritage_structure,heritage_structure,130.1,0.5,needs_human,"one name has extra token(s) ['2', 'bharatpur']"
+upbtvp_bdp:BDP_Gvdn_006,wikidata:Q97124508,Chhatri,Chhatris of Govardhan,heritage_structure,heritage_structure,138.2,0.462,needs_human,one name has extra token(s) ['govardhan']
+upbtvp_bdp:BDP_Gvdn_008,upbtvp_bdp:BDP_Gvdn_009,Gateway to Chakleshwar Mahadev,Chakleshwar Mahadev Temple,heritage_structure,temple,72.1,0.833,needs_human,"one name has extra token(s) ['gateway', 'to']"
+upbtvp_bdp:BDP_Gvdn_010,upbtvp_bdp:BDP_Gvdn_012,Chhatri,Chhatri,heritage_structure,heritage_structure,88.4,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_010,upbtvp_bdp:BDP_Gvdn_045,Chhatri,Dharamshala and Chattris,heritage_structure,heritage_structure,148.0,0.375,needs_human,"one name has extra token(s) ['and', 'dharamshala']"
+upbtvp_bdp:BDP_Gvdn_010,upbtvp_bdp:BDP_Gvdn_048,Chhatri,Chhatri,heritage_structure,heritage_structure,135.6,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_011,upbtvp_bdp:BDP_Gvdn_070,Kunj,Kunj,heritage_structure,heritage_structure,149.7,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_012,upbtvp_bdp:BDP_Gvdn_045,Chhatri,Dharamshala and Chattris,heritage_structure,heritage_structure,138.1,0.375,needs_human,"one name has extra token(s) ['and', 'dharamshala']"
+upbtvp_bdp:BDP_Gvdn_012,upbtvp_bdp:BDP_Gvdn_014,Chhatri,Chhatri,heritage_structure,heritage_structure,69.7,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_012,wikidata:Q97124508,Chhatri,Chhatris of Govardhan,heritage_structure,heritage_structure,143.1,0.462,needs_human,one name has extra token(s) ['govardhan']
+upbtvp_bdp:BDP_Gvdn_014,upbtvp_bdp:BDP_Gvdn_045,Chhatri,Dharamshala and Chattris,heritage_structure,heritage_structure,145.2,0.375,needs_human,"one name has extra token(s) ['and', 'dharamshala']"
+upbtvp_bdp:BDP_Gvdn_014,upbtvp_bdp:BDP_Gvdn_016,Chhatri,Chhatri Bharatpur Maharaj-1,heritage_structure,heritage_structure,88.3,0.5,needs_human,"one name has extra token(s) ['1', 'bharatpur']"
+upbtvp_bdp:BDP_Gvdn_014,upbtvp_bdp:BDP_Gvdn_017,Chhatri,Chhatri Bharatpur Maharaj-2,heritage_structure,heritage_structure,117.9,0.5,needs_human,"one name has extra token(s) ['2', 'bharatpur']"
+upbtvp_bdp:BDP_Gvdn_014,wikidata:Q97124508,Chhatri,Chhatris of Govardhan,heritage_structure,heritage_structure,81.2,0.462,needs_human,one name has extra token(s) ['govardhan']
+upbtvp_bdp:BDP_Gvdn_016,upbtvp_bdp:BDP_Gvdn_017,Chhatri Bharatpur Maharaj-1,Chhatri Bharatpur Maharaj-2,heritage_structure,heritage_structure,76.2,1.0,reject_distinct,conflicting distinctive tokens ['1'] vs ['2']
+upbtvp_bdp:BDP_Gvdn_018,upbtvp_bdp:BDP_Gvdn_019,Unknown Twin Chattri-1,Unknown Twin Chattri-2,heritage_structure,heritage_structure,10.6,1.0,reject_distinct,conflicting distinctive tokens ['1'] vs ['2']
+upbtvp_bdp:BDP_Gvdn_023,upbtvp_bdp:BDP_Gvdn_024,Chhatri,Chhatri,heritage_structure,heritage_structure,73.8,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_027,upbtvp_bdp:BDP_Gvdn_035,Mansi Ganga Shiksha Peeth Kanya Vidhyalya,Makan,other_heritage,other_heritage,115.3,0.286,needs_human,"one name has extra token(s) ['ganga', 'mansi', 'peeth', 'shiksha', 'vidhyalya']"
+upbtvp_bdp:BDP_Gvdn_027,upbtvp_bdp:BDP_Gvdn_036,Mansi Ganga Shiksha Peeth Kanya Vidhyalya,Makan,other_heritage,other_heritage,122.3,0.286,needs_human,"one name has extra token(s) ['ganga', 'mansi', 'peeth', 'shiksha', 'vidhyalya']"
+upbtvp_bdp:BDP_Gvdn_032,upbtvp_bdp:BDP_Gvdn_077b,Gau Ghat Bridge,Gau Ghat,ghat,ghat,11.5,0.667,needs_human,one name has extra token(s) ['bridge']
+upbtvp_bdp:BDP_Gvdn_035,upbtvp_bdp:BDP_Gvdn_036,Makan,Makan,other_heritage,other_heritage,17.8,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_039,upbtvp_bdp:BDP_Gvdn_040,Harideva Temple Gateway,Harideva Temple,temple,temple,39.6,0.727,needs_human,one name has extra token(s) ['gateway']
+upbtvp_bdp:BDP_Gvdn_040,upbtvp_bdp:BDP_Gvdn_041,Harideva Temple,Harideva Temple Chowk,temple,temple,26.6,0.727,needs_human,one name has extra token(s) ['chowk']
+upbtvp_bdp:BDP_Gvdn_042,upbtvp_bdp:BDP_Gvdn_080,Haveli,Haveli,heritage_structure,heritage_structure,108.6,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_042,upbtvp_bdp:BDP_Gvdn_082,Haveli,Nandram Narayan Das Gwalior Haveli,heritage_structure,heritage_structure,146.8,0.3,needs_human,"one name has extra token(s) ['das', 'gwalior', 'nandram', 'narayan']"
+upbtvp_bdp:BDP_Gvdn_045,upbtvp_bdp:BDP_Gvdn_048,Dharamshala and Chattris,Chhatri,heritage_structure,heritage_structure,115.4,0.375,needs_human,"one name has extra token(s) ['and', 'dharamshala']"
+upbtvp_bdp:BDP_Gvdn_048,upbtvp_bdp:BDP_Gvdn_057,Chhatri,Chhatri,heritage_structure,heritage_structure,75.3,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_053,upbtvp_bdp:BDP_Gvdn_092,Hari Babu Sarvdayi Ki Haveli,Thakur Ji Ki Haveli,heritage_structure,heritage_structure,127.8,0.429,needs_human,"one name has extra token(s) ['babu', 'hari', 'sarvdayi']"
+upbtvp_bdp:BDP_Gvdn_053,upbtvp_bdp:BDP_Gvdn_056,Hari Babu Sarvdayi Ki Haveli,Haveli,heritage_structure,heritage_structure,99.2,0.429,needs_human,"one name has extra token(s) ['babu', 'hari', 'sarvdayi']"
+upbtvp_bdp:BDP_Gvdn_058,upbtvp_bdp:BDP_Gvdn_061,Bahadur Singh Ki Kunj,Kunj,heritage_structure,heritage_structure,44.5,0.429,needs_human,"one name has extra token(s) ['bahadur', 'singh']"
+upbtvp_bdp:BDP_Gvdn_066,upbtvp_bdp:BDP_Gvdn_067,Badan Singh Mahal Gateway,Badan Singh Mahal,heritage_structure,heritage_structure,36.3,0.87,needs_human,one name has extra token(s) ['gateway']
+upbtvp_bdp:BDP_Gvdn_066,upbtvp_bdp:BDP_Gvdn_068,Badan Singh Mahal Gateway,Badan Singh Mahal- Bagichi,heritage_structure,heritage_structure,59.4,0.846,reject_distinct,conflicting distinctive tokens ['gateway'] vs ['bagichi']
+upbtvp_bdp:BDP_Gvdn_067,upbtvp_bdp:BDP_Gvdn_068,Badan Singh Mahal,Badan Singh Mahal- Bagichi,heritage_structure,heritage_structure,23.2,0.87,reject_distinct,different object type: extra token(s) ['bagichi']
+upbtvp_bdp:BDP_Gvdn_069,upbtvp_bdp:BDP_Gvdn_072,Badan Singh Mahal-Kund,Kund,kund,kund,74.7,0.375,needs_human,"one name has extra token(s) ['badan', 'mahal', 'singh']"
+upbtvp_bdp:BDP_Gvdn_071,upbtvp_bdp:BDP_Gvdn_074,Chhatri,Panchpujari Ki Chhatri,heritage_structure,heritage_structure,134.7,0.5,needs_human,one name has extra token(s) ['panchpujari']
+upbtvp_bdp:BDP_Gvdn_077,wikidata:Q110153234,Manasi Ganga,Mansi Ganga,ghat,pond_lake,10.4,1.0,auto_link,all distinctive tokens match; 10 m; different sources
+upbtvp_bdp:BDP_Gvdn_077b,upbtvp_bdp:BDP_Gvdn_077w,Gau Ghat,Giraj Ji Ghat,ghat,ghat,29.6,0.8,reject_distinct,conflicting distinctive tokens ['gau'] vs ['giraj']
+upbtvp_bdp:BDP_Gvdn_077d,upbtvp_bdp:BDP_Gvdn_077u,Mansa Devi Ghat,Manas Das Ghat,ghat,ghat,122.1,0.857,needs_human,one name has extra token(s) ['das']
+upbtvp_bdp:BDP_Gvdn_077j,upbtvp_bdp:BDP_Gvdn_077n,Mohan Ji Ghat,Mahal Ghat,ghat,ghat,102.3,0.833,reject_distinct,conflicting distinctive tokens ['mohan'] vs ['mahal']
+upbtvp_bdp:BDP_Gvdn_080,upbtvp_bdp:BDP_Gvdn_082,Haveli,Nandram Narayan Das Gwalior Haveli,heritage_structure,heritage_structure,41.1,0.3,needs_human,"one name has extra token(s) ['das', 'gwalior', 'nandram', 'narayan']"
+upbtvp_bdp:BDP_Gvdn_086,upbtvp_bdp:BDP_Gvdn_087,Chhatri,Chhatri,heritage_structure,heritage_structure,31.4,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_089,upbtvp_bdp:BDP_Gvdn_091,Shri Murari Kunj Saraswati Vidhya Mandir,Kunj,temple,heritage_structure,102.2,0.353,needs_human,"one name has extra token(s) ['murari', 'saraswati', 'vidhya']"
+upbtvp_bdp:BDP_Gvdn_118,upbtvp_bdp:BDP_Gvdn_119,Shrinathji Temple,Old Shrinathji Temple,temple,temple,85.5,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Gvdn_122a,upbtvp_bdp:BDP_Gvdn_122b,Kusum Sarovar,Chhatri Kusum Sarovar,kund,kund,72.8,0.824,reject_distinct,different object type: extra token(s) ['chhatri']
+upbtvp_bdp:BDP_Gvdn_122a,wikidata:Q1122351,Kusum Sarovar,,kund,pond_lake,32.7,,needs_human,unnamed feature next to named record (proximity only)
+upbtvp_bdp:BDP_Gvdn_122a,wikidata:Q28173263,Kusum Sarovar,Kusum Sarovar,kund,pond_lake,67.4,1.0,auto_link,all distinctive tokens match; 67 m; different sources
+upbtvp_bdp:BDP_Gvdn_122b,wikidata:Q28173263,Chhatri Kusum Sarovar,Kusum Sarovar,kund,pond_lake,5.5,0.824,reject_distinct,different object type: extra token(s) ['chhatri']
+upbtvp_bdp:BDP_Gvdn_144,upbtvp_bdp:BDP_Gvdn_145e,Haveli,Haveli,heritage_structure,heritage_structure,64.1,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Kosi_001,wikidata:Q97816214,Sarai,Fortified Sarai with all its walls and gateways,other_heritage,heritage_structure,90.0,0.148,needs_human,"one name has extra token(s) ['all', 'and', 'fortified', 'gateways', 'its', 'walls', 'with']"
+upbtvp_bdp:BDP_Mthr_003,upbtvp_bdp:BDP_Mthr_004,Azamabad Serai,Azamabad Sarai Masjid,other_heritage,other_heritage,41.3,0.824,needs_human,one name has extra token(s) ['mosque']
+upbtvp_bdp:BDP_Mthr_010,wikidata:Q106571399,Sacred Heart Catholic Church,Sacred Heart Church,other_heritage,heritage_structure,4.4,0.8,needs_human,one name has extra token(s) ['catholic']
+upbtvp_bdp:BDP_Mthr_029,wikidata:Q7503807,Krishna Janam Bhoomi,Shri Krishna Janmabhoomi,temple,temple,75.4,1.0,reject_distinct,"conflicting distinctive tokens ['janam', 'bhoomi'] vs ['janmabhoomi']"
+upbtvp_bdp:BDP_Mthr_040,wikidata:Q6127162,Jama Masjid,Jama Mosque,other_heritage,heritage_structure,4.6,1.0,auto_link,all distinctive tokens match; 5 m; different sources
+upbtvp_bdp:BDP_Mthr_054a,upbtvp_bdp:BDP_Mthr_054b,Collector Gunj,collector Gunj market,other_heritage,other_heritage,48.4,0.8,needs_human,one name has extra token(s) ['market']
+upbtvp_bdp:BDP_Mthr_067,wikidata:Q97124420,Kans Qila,Kans Quila,heritage_structure,heritage_structure,19.9,1.0,auto_link,all distinctive tokens match; 20 m; different sources
+upbtvp_bdp:BDP_Mthr_114,upbtvp_bdp:BDP_Mthr_116,Shyam Ghat,Ram Ghat,ghat,ghat,87.2,0.8,reject_distinct,conflicting distinctive tokens ['shyam'] vs ['ram']
+upbtvp_bdp:BDP_Ndgn_012,upbtvp_bdp:BDP_Ndgn_021,Dohri Haveli,Haveli,heritage_structure,heritage_structure,130.5,0.667,needs_human,one name has extra token(s) ['dohri']
+upbtvp_bdp:BDP_Ndgn_014,upbtvp_bdp:BDP_Ndgn_018,Bal Kishan Haveli,Samaliya Bal Krishna Haveli,heritage_structure,heritage_structure,130.6,0.8,needs_human,one name has extra token(s) ['samaliya']
+upbtvp_bdp:BDP_Ndgn_014,upbtvp_bdp:BDP_Ndgn_021,Bal Kishan Haveli,Haveli,heritage_structure,heritage_structure,99.8,0.545,needs_human,"one name has extra token(s) ['bal', 'kishan']"
+upbtvp_bdp:BDP_Ndgn_014,upbtvp_bdp:BDP_Ndgn_025,Bal Kishan Haveli,Haveli,heritage_structure,heritage_structure,135.0,0.545,needs_human,"one name has extra token(s) ['bal', 'kishan']"
+upbtvp_bdp:BDP_Ndgn_018,upbtvp_bdp:BDP_Ndgn_021,Samaliya Bal Krishna Haveli,Haveli,heritage_structure,heritage_structure,131.1,0.4,needs_human,"one name has extra token(s) ['bal', 'krishna', 'samaliya']"
+upbtvp_bdp:BDP_Ndgn_018,upbtvp_bdp:BDP_Ndgn_025,Samaliya Bal Krishna Haveli,Haveli,heritage_structure,heritage_structure,121.9,0.4,needs_human,"one name has extra token(s) ['bal', 'krishna', 'samaliya']"
+upbtvp_bdp:BDP_Ndgn_020,upbtvp_bdp:BDP_Ndgn_021,Kalu Seth Haveli,Haveli,heritage_structure,heritage_structure,35.3,0.545,needs_human,"one name has extra token(s) ['kalu', 'seth']"
+upbtvp_bdp:BDP_Ndgn_020,upbtvp_bdp:BDP_Ndgn_025,Kalu Seth Haveli,Haveli,heritage_structure,heritage_structure,50.3,0.545,needs_human,"one name has extra token(s) ['kalu', 'seth']"
+upbtvp_bdp:BDP_Ndgn_021,upbtvp_bdp:BDP_Ndgn_024,Haveli,Madan Mohan Lal Ji Haveli,heritage_structure,heritage_structure,95.6,0.429,needs_human,"one name has extra token(s) ['lal', 'madan', 'mohan']"
+upbtvp_bdp:BDP_Ndgn_021,upbtvp_bdp:BDP_Ndgn_025,Haveli,Haveli,heritage_structure,heritage_structure,44.2,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Ndgn_024,upbtvp_bdp:BDP_Ndgn_025,Madan Mohan Lal Ji Haveli,Haveli,heritage_structure,heritage_structure,83.5,0.429,needs_human,"one name has extra token(s) ['lal', 'madan', 'mohan']"
+upbtvp_bdp:BDP_Ndgn_039,wikidata:Q33227055,Aasheshwar Kund,Asheshwar Kund,kund,pond_lake,17.5,1.0,auto_link,all distinctive tokens match; 18 m; different sources
+upbtvp_bdp:BDP_Ndgn_049,wikidata:Q33286859,Madhusudana Kund,Madsūdan Kund,kund,pond_lake,20.7,0.941,auto_link,all distinctive tokens match; 21 m; different sources
+upbtvp_bdp:BDP_Vdvn_045,upbtvp_bdp:BDP_Vdvn_046,Shri Govind Dev Ji Temple,Shri Govind Dev Ji Maharaj Temple,temple,temple,74.9,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Vdvn_045,wikidata:Q97816101,Shri Govind Dev Ji Temple,Govind Dev Temple,temple,temple,7.7,1.0,auto_link,all distinctive tokens match; 8 m; different sources
+upbtvp_bdp:BDP_Vdvn_046,wikidata:Q97816101,Shri Govind Dev Ji Maharaj Temple,Govind Dev Temple,temple,temple,75.9,1.0,needs_human,all distinctive tokens match; 76 m; different sources | but linking would put two records of one source in one place (transitive chain blocked)
+upbtvp_bdp:BDP_Vdvn_110,upbtvp_bdp:BDP_Vdvn_220,Jugal Kishore Mandir,Jugal Kishore Ji Mandir,temple,temple,39.8,1.0,reject_distinct,same source lists them as separate records
+upbtvp_bdp:BDP_Vdvn_110,wikidata:Q97816103,Jugal Kishore Mandir,Temple of Jugal Kishore,temple,temple,10.4,1.0,auto_link,all distinctive tokens match; 10 m; different sources
+upbtvp_bdp:BDP_Vdvn_152,wikidata:Q4500896,Shri Radha Damodar Mandir,"Radha Damodar Temple, Vrindavan",temple,temple,10.0,0.7,needs_human,one name has extra token(s) ['vrindavan']
+upbtvp_bdp:BDP_Vdvn_211,wikidata:Q3630572,Shri Banke Bihari Mandir,Banke Bihari Temple,temple,temple,12.5,1.0,auto_link,all distinctive tokens match; 12 m; different sources
+upbtvp_bdp:BDP_Vdvn_220,wikidata:Q97816103,Jugal Kishore Ji Mandir,Temple of Jugal Kishore,temple,temple,33.9,1.0,needs_human,all distinctive tokens match; 34 m; different sources | but linking would put two records of one source in one place (transitive chain blocked)
+osm_pbf:node/10855775811,wikidata:Q111068107,Oyo Prakash Farms,OYO 9490 Prakash Farm,lodging,lodging,16.7,0.941,needs_human,one name has extra token(s) ['9490']
+osm_pbf:node/10856092407,wikidata:Q111064681,Hotel Dezire,OYO 75016 Hotel Dezire,lodging,lodging,30.7,0.923,needs_human,"one name has extra token(s) ['75016', 'oyo']"
+osm_pbf:node/10904656770,osm_pbf:node/10904656785,shri hanuman mandir,hanuman temple,temple,temple,98.7,1.0,reject_distinct,same source lists them as separate records
+osm_pbf:node/11698541192,wikidata:Q111068118,MUKUND VIHAR,OYO 70459 Mukund Vihar Inn,lodging,lodging,15.7,0.824,needs_human,"one name has extra token(s) ['70459', 'inn', 'oyo']"
+osm_pbf:node/11754683438,upbtvp_bdp:BDP_Vdvn_225,,Shahi Jama Masjid,other_place_of_worship,other_heritage,13.3,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/12595651182,upbtvp_bdp:BDP_Mthr_026,Shri Bhuteshwar Mahadev Temple,Bhuteshwar Mahadev Temple,temple,temple,1.5,1.0,auto_link,all distinctive tokens match; 2 m; different sources
+osm_pbf:node/13015320166,osm_pbf:node/13086603064,Masjid Eidgah,Eidgah,other_place_of_worship,other_place_of_worship,84.1,0.727,needs_human,one name has extra token(s) ['mosque']
+osm_pbf:node/2564422078,upbtvp_bdp:BDP_Vdvn_230,Munger Raj Mandir,Munger Raj Temple,temple,temple,45.5,1.0,auto_link,all distinctive tokens match; 46 m; different sources
+osm_pbf:node/4569639794,upbtvp_bdp:BDP_Vdvn_156,Sri Radha Shyamsundar Mandir,Sri Sri Radha Shyam Sundar Mandir,temple,temple,10.6,1.0,needs_human,one name has extra token(s) ['shyam']
+osm_pbf:node/4569639794,osm_pbf:node/4648837990,Sri Radha Shyamsundar Mandir,Sri Radha Shyamsundar Temple,temple,temple,20.3,1.0,auto_link,OSM node/outline of one object (<=30 m)
+osm_pbf:node/4569657293,osm_pbf:node/4648837991,Sri Sri Radha Govinda Mandir,Sri Sri Radha Govinda Mandir,temple,temple,15.5,1.0,auto_link,OSM node/outline of one object (<=30 m)
+osm_pbf:node/4648692292,upbtvp_bdp:BDP_Vdvn_053,Vrinda Kunj,Vrinda Kunj,temple,heritage_structure,19.6,1.0,auto_link,all distinctive tokens match; 20 m; different sources
+osm_pbf:node/4648837990,upbtvp_bdp:BDP_Vdvn_156,Sri Radha Shyamsundar Temple,Sri Sri Radha Shyam Sundar Mandir,temple,temple,10.0,1.0,needs_human,one name has extra token(s) ['shyam']
+osm_pbf:node/5453980521,upbtvp_bdp:BDP_Vdvn_028,,Goswami Tulsidas ji ki Bhajan Kuti,temple,other_heritage,32.9,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/5453980521,upbtvp_bdp:BDP_Vdvn_030,,Radha Braj Mohan Mandir,temple,temple,9.5,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/5453980521,upbtvp_bdp:BDP_Vdvn_031,,Shri Pulin Vihari Mandir,temple,temple,29.0,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/5453980521,upbtvp_bdp:BDP_Vdvn_032,,Shri Todari Math,temple,temple,39.2,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/5468509025,wikidata:Q107008453,Bhandirvat,"Radha Krishna Vivah Sthali, Bhandirvan",temple,temple,60.0,0.429,needs_human,"one name has extra token(s) ['krishna', 'radha', 'sthali', 'vivah']"
+osm_pbf:node/5808897855,osm_pbf:way/334202001,Krishna-Balaram Temple,श्री श्री कृष्ण-बलराम मंदिर,temple,temple,62.5,0.8,needs_human,one name has extra token(s) ['mamdira']
+osm_pbf:node/6094947292,upbtvp_bdp:BDP_Vdvn_246,Pagal Baba temple,Shri Pagal Baba Mandir,temple,temple,127.9,1.0,needs_human,names equal but 128 m apart
+osm_pbf:node/6300927450,upbtvp_bdp:BDP_Gvdn_111,radha kund,Rudra Kund,kund,kund,22.1,0.833,reject_distinct,conflicting distinctive tokens ['radha'] vs ['rudra']
+osm_pbf:node/6362356581,upbtvp_bdp:BDP_Mthr_109,Vishram Ghat,Vishram Ghat,ghat,ghat,131.7,1.0,needs_human,names equal but 132 m apart
+osm_pbf:node/7020390443,osm_pbf:node/7066505783,Vipin Nursing Home,Deep Nursing Home,health,health,124.5,0.842,reject_distinct,conflicting distinctive tokens ['vipin'] vs ['deep']
+osm_pbf:node/7030517849,osm_pbf:node/7156989071,"CHC, Lodha",PHC Lodha,health,health,16.4,0.889,reject_distinct,conflicting distinctive tokens ['chc'] vs ['phc']
+osm_pbf:node/7171760301,wikidata:Q4500831,,"ISKCON Temple, Vrindavan",temple,temple,3.8,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7178115902,osm_pbf:node/7188358316,District Women Hospital Mahura,District Male Hospital Mathura,health,health,147.9,0.882,reject_distinct,conflicting distinctive tokens ['women'] vs ['male']
+osm_pbf:node/7247396549,osm_pbf:way/335527344,Radha-Ramana,Sri Radha Raman Mandir,temple,temple,35.0,1.0,reject_distinct,same source lists them as separate records
+osm_pbf:node/7247396549,upbtvp_bdp:BDP_Vdvn_120,Radha-Ramana,Shri Radha Raman Mandir,temple,temple,12.4,1.0,auto_link,all distinctive tokens match; 12 m; different sources
+osm_pbf:node/7287918954,upbtvp_bdp:BDP_Vdvn_004,Khram Amiya Nimai,Assam Mandir,temple,temple,80.8,0.2,needs_human,"one name has extra token(s) ['khram', 'nimai']"
+osm_pbf:node/7287918954,wikidata:Q4159734,Khram Amiya Nimai,,temple,temple,13.8,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7287986412,upbtvp_bdp:BDP_Vdvn_039,,Tekari Mandir,temple,temple,7.8,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7288005900,upbtvp_bdp:BDP_Vdvn_029,,"Shri Saket Vaikunth, Shri Rambag Mandir",temple,temple,14.7,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7288011437,upbtvp_bdp:BDP_Vdvn_036,,Radha Gopinath Ji ki Kunj,temple,heritage_structure,25.1,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7288011437,upbtvp_bdp:BDP_Vdvn_032,,Shri Todari Math,temple,temple,34.6,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7288011437,upbtvp_bdp:BDP_Vdvn_033,,Odiya Baba Ashram,temple,ashram_math,31.6,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7288011437,upbtvp_bdp:BDP_Vdvn_034,,Patna wali Kunj,temple,heritage_structure,37.6,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7288011437,upbtvp_bdp:BDP_Vdvn_035,,Rangji Mandir Wali Kunj,temple,temple,22.4,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7288011437,upbtvp_bdp:BDP_Vdvn_038,,Gyan Gudri,temple,other_heritage,14.2,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7288032404,upbtvp_bdp:BDP_Vdvn_030,,Radha Braj Mohan Mandir,temple,temple,6.6,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7288032404,upbtvp_bdp:BDP_Vdvn_031,,Shri Pulin Vihari Mandir,temple,temple,14.9,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7288032404,upbtvp_bdp:BDP_Vdvn_032,,Shri Todari Math,temple,temple,23.9,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7288032404,upbtvp_bdp:BDP_Vdvn_038,,Gyan Gudri,temple,other_heritage,37.3,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7288064334,upbtvp_bdp:BDP_Vdvn_049,,Ghota Kunj,temple,heritage_structure,26.4,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7288072404,upbtvp_bdp:BDP_Vdvn_016,,Banshivat Temple,temple,temple,30.0,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7292385205,upbtvp_bdp:BDP_Vdvn_152,,Shri Radha Damodar Mandir,temple,temple,33.4,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7292385205,wikidata:Q4500896,,"Radha Damodar Temple, Vrindavan",temple,temple,34.0,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/7292385205,wikidata:Q4500897,,Radha Ramana,temple,temple,37.1,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:node/8511957819,upbtvp_bdp:BDP_Brsn_017,Gaur Das residence Man Mandir,Maan Mandir,temple,temple,40.7,0.308,needs_human,"one name has extra token(s) ['das', 'gaur', 'residence']"
+osm_pbf:way/1232208334,upbtvp_bdp:BDP_Vdvn_011,,Shri Ras Madhav Mandir,temple,temple,31.0,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/1232208334,upbtvp_bdp:BDP_Vdvn_013,,Chhabbirani Kunj,temple,heritage_structure,25.3,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/1232208334,upbtvp_bdp:BDP_Vdvn_012,,Prachin Mandir shri Gopeshwar Mahadev,temple,temple,6.5,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/1232208334,upbtvp_bdp:BDP_Vdvn_014,,Vanshi Kunj,temple,heritage_structure,11.9,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/1360347798,osm_pbf:way/1360347806,BKGS Main park,BKGS park 2,garden_park,garden_park,84.1,0.875,reject_distinct,conflicting distinctive tokens ['main'] vs ['2']
+osm_pbf:way/1360347798,osm_pbf:way/670978267,BKGS Main park,BKGS Main park,garden_park,garden_park,146.9,1.0,reject_distinct,same source lists them as separate records
+osm_pbf:way/1360378893,osm_pbf:way/1360378894,SATI POND,SATI MAIN POND,pond_lake,pond_lake,136.6,0.833,needs_human,one name has extra token(s) ['main']
+osm_pbf:way/1423887891,osm_pbf:way/1423887893,Chaitanya Vihar Park 3,Chaitanya Vihar Park 4,garden_park,garden_park,62.4,1.0,reject_distinct,conflicting distinctive tokens ['3'] vs ['4']
+osm_pbf:way/1423887891,osm_pbf:way/1423887894,Chaitanya Vihar Park 3,Chaitanya Vihar Park 5,garden_park,garden_park,123.5,1.0,reject_distinct,conflicting distinctive tokens ['3'] vs ['5']
+osm_pbf:way/1423887891,osm_pbf:way/1423887892,Chaitanya Vihar Park 3,Chaitanya Vihar Park 1,garden_park,garden_park,149.0,1.0,reject_distinct,conflicting distinctive tokens ['3'] vs ['1']
+osm_pbf:way/1423887892,osm_pbf:way/1423887895,Chaitanya Vihar Park 1,Chaitanya Vihar Park 2,garden_park,garden_park,54.0,1.0,reject_distinct,conflicting distinctive tokens ['1'] vs ['2']
+osm_pbf:way/1423887893,osm_pbf:way/1423887894,Chaitanya Vihar Park 4,Chaitanya Vihar Park 5,garden_park,garden_park,61.9,1.0,reject_distinct,conflicting distinctive tokens ['4'] vs ['5']
+osm_pbf:way/169830344,upbtvp_bdp:BDP_Mthr_032,Shahi Mosque Eidgah,Shahi Masjid,other_place_of_worship,other_heritage,34.5,0.714,needs_human,one name has extra token(s) ['eidgah']
+osm_pbf:way/334202009,wikidata:Q4500831,ISKCON Vrindavan,"ISKCON Temple, Vrindavan",temple,temple,50.0,1.0,auto_link,all distinctive tokens match; 50 m; different sources
+osm_pbf:way/334671983,wikidata:Q4500833,मदन मोहन मंदिर,Madan Mohan Temple,temple,temple,42.4,0.75,needs_human,one name has extra token(s) ['mamdira']
+osm_pbf:way/334671987,wikidata:Q4500833,,Madan Mohan Temple,temple,temple,20.1,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/334674939,upbtvp_bdp:BDP_Vdvn_152,Sri Radha Damodara Mandir,Shri Radha Damodar Mandir,temple,temple,19.9,1.0,auto_link,all distinctive tokens match; 20 m; different sources
+osm_pbf:way/334674939,wikidata:Q4500896,Sri Radha Damodara Mandir,"Radha Damodar Temple, Vrindavan",temple,temple,23.8,0.7,needs_human,one name has extra token(s) ['vrindavan']
+osm_pbf:way/335527344,upbtvp_bdp:BDP_Vdvn_120,Sri Radha Raman Mandir,Shri Radha Raman Mandir,temple,temple,47.0,1.0,needs_human,all distinctive tokens match; 47 m; different sources | blocked: a member of one side was judged distinct from a member of the other (cannot-link)
+osm_pbf:way/335565193,upbtvp_bdp:BDP_Gvdn_100,Govinda Kunda,Govind Kund,kund,kund,48.5,1.0,auto_link,all distinctive tokens match; 48 m; different sources
+osm_pbf:way/335565194,upbtvp_bdp:BDP_Gvdn_039,Harideva Mandir,Harideva Temple Gateway,temple,temple,23.8,0.727,needs_human,one name has extra token(s) ['gateway']
+osm_pbf:way/335565194,upbtvp_bdp:BDP_Gvdn_040,Harideva Mandir,Harideva Temple,temple,temple,15.9,1.0,auto_link,all distinctive tokens match; 16 m; different sources
+osm_pbf:way/335565194,upbtvp_bdp:BDP_Gvdn_041,Harideva Mandir,Harideva Temple Chowk,temple,temple,11.3,0.727,needs_human,one name has extra token(s) ['chowk']
+osm_pbf:way/335565198,upbtvp_bdp:BDP_Gvdn_096,Shankarshan Kund,Sankarshan Kund,kund,kund,53.6,1.0,auto_link,all distinctive tokens match; 54 m; different sources
+osm_pbf:way/335568944,upbtvp_bdp:BDP_Gvdn_108,Aerovat Kunda,Airavat Kund,kund,kund,77.0,0.857,reject_distinct,conflicting distinctive tokens ['aerovat'] vs ['airavat']
+osm_pbf:way/335568945,upbtvp_bdp:BDP_Gvdn_117,GIRIRAJJI MUKHARVIND,Shri Giriraj Ji Mukharvind Temple,temple,temple,20.8,1.0,auto_link,all distinctive tokens match; 21 m; different sources
+osm_pbf:way/335568946,upbtvp_bdp:BDP_Gvdn_123b,Radha Uddhava Bihari Temple,Shri Uddhav Bihari Ji Ka Temple,temple,temple,9.1,0.824,needs_human,one name has extra token(s) ['radha']
+osm_pbf:way/335568947,upbtvp_bdp:BDP_Gvdn_107,Surabhi Kunda,Surbhi Kund,kund,kund,18.0,1.0,auto_link,all distinctive tokens match; 18 m; different sources
+osm_pbf:way/335568948,upbtvp_bdp:BDP_Gvdn_123a,Uddhava Kund,Uddhav Kund,kund,kund,7.8,1.0,auto_link,all distinctive tokens match; 8 m; different sources
+osm_pbf:way/335568949,upbtvp_bdp:BDP_Gvdn_127,,Sri Sri Krishna Chaitanya Mahaprabhu Temple,temple,temple,8.6,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/335571300,upbtvp_bdp:BDP_Gvdn_136,Lalita Kunda,Lalita Kund,kund,kund,11.6,1.0,auto_link,all distinctive tokens match; 12 m; different sources
+osm_pbf:way/335571302,upbtvp_bdp:BDP_Gvdn_140,Radha Kund,Radha Kund,kund,kund,28.2,1.0,auto_link,all distinctive tokens match; 28 m; different sources
+osm_pbf:way/335571305,upbtvp_bdp:BDP_Gvdn_139,Shyama Kunda,Shyam Kund,kund,kund,30.9,1.0,auto_link,all distinctive tokens match; 31 m; different sources
+osm_pbf:way/335857965,osm_pbf:way/335857966,Nandababa Bhavan Temple,Nandababa Bhavan Temple,temple,temple,23.1,1.0,auto_link,OSM node/outline of one object (<=30 m)
+osm_pbf:way/335864806,upbtvp_bdp:BDP_Brsn_014,Krishna Kund,Krishna Kund,kund,kund,13.1,1.0,auto_link,all distinctive tokens match; 13 m; different sources
+osm_pbf:way/335864807,upbtvp_bdp:BDP_Brsn_017,श्री मान मंदिर गह्वरवन बरसाना,Maan Mandir,temple,temple,12.4,0.222,needs_human,"one name has extra token(s) ['barasana', 'gahvaravana', 'mamdira']"
+osm_pbf:way/335864827,upbtvp_bdp:BDP_Brsn_017,,Maan Mandir,temple,temple,12.5,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/335865572,upbtvp_bdp:BDP_Brsn_023,Kushal Bihari Jaipur mandir,Jaipur Mandir,temple,temple,56.8,0.5,needs_human,"one name has extra token(s) ['bihari', 'kushal']"
+osm_pbf:way/335867072,upbtvp_bdp:BDP_Brsn_025,Shree Ji Radha Rani Mandir,Shri Radha Rani Temple,temple,temple,43.6,1.0,auto_link,all distinctive tokens match; 44 m; different sources
+osm_pbf:way/335867072,wikidata:Q106946645,Shree Ji Radha Rani Mandir,Śrī Rādhā Rānī Temple,temple,temple,51.0,1.0,auto_link,all distinctive tokens match; 51 m; different sources
+osm_pbf:way/335881623,upbtvp_bdp:BDP_Brsn_020,Mor kutir,Mor Kuti,ashram_math,temple,14.4,0.889,auto_link,all distinctive tokens match; 14 m; different sources
+osm_pbf:way/430065069,upbtvp_bdp:BDP_Brsn_029,Prija Kund,Priya Kund,kund,kund,17.4,0.909,auto_link,all distinctive tokens match; 17 m; different sources
+osm_pbf:way/491803653,osm_pbf:way/673573044,Prem Mandir,Prem Mandir,temple,temple,66.0,1.0,reject_distinct,same source lists them as separate records
+osm_pbf:way/491803653,wikidata:Q16609019,Prem Mandir,Prem Mandir,temple,temple,15.2,1.0,auto_link,all distinctive tokens match; 15 m; different sources
+osm_pbf:way/491875572,wikidata:Q24932536,Dwarikadeesh Temple,Dwarkadheesh temple,temple,temple,13.0,0.923,auto_link,all distinctive tokens match; 13 m; different sources
+osm_pbf:way/671261133,upbtvp_bdp:BDP_Chta_021,Chandar Kund,Chandra Kund,kund,kund,110.8,1.0,needs_human,names equal but 111 m apart
+osm_pbf:way/671261133,wikidata:Q33237916,Chandar Kund,Chandar Kund,kund,pond_lake,91.4,1.0,auto_link,all distinctive tokens match; 91 m; different sources
+osm_pbf:way/671261134,wikidata:Q33314587,Suraj Kund,Sūraj Kund,kund,pond_lake,81.1,1.0,auto_link,all distinctive tokens match; 81 m; different sources
+osm_pbf:way/671384255,upbtvp_bdp:BDP_Bdo_008,,Purana Dauji Ka Mandir,temple,temple,13.6,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/671384255,upbtvp_bdp:BDP_Bdo_013,,Haldar Vidyapeeth,temple,other_heritage,20.6,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/671384255,upbtvp_bdp:BDP_Bdo_021,,Modi Book Shop,temple,other_heritage,29.6,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/671541231,wikidata:Q49317291,Krishnakund,,kund,pond_lake,37.4,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/671554116,wikidata:Q34920361,Rabar Kund,Rābar Kund,kund,pond_lake,32.9,1.0,auto_link,all distinctive tokens match; 33 m; different sources
+osm_pbf:way/671678179,upbtvp_bdp:BDP_Vdvn_006,Brahma Kund,Brahma Kund,kund,kund,5.9,1.0,auto_link,all distinctive tokens match; 6 m; different sources
+osm_pbf:way/671782859,upbtvp_bdp:BDP_Mthr_067,Kans Qila,Kans Qila,heritage_structure,heritage_structure,44.8,1.0,auto_link,all distinctive tokens match; 45 m; different sources
+osm_pbf:way/671782859,wikidata:Q97124420,Kans Qila,Kans Quila,heritage_structure,heritage_structure,62.8,1.0,auto_link,all distinctive tokens match; 63 m; different sources
+osm_pbf:way/672271046,upbtvp_bdp:BDP_Mvn_003,,Nand Qila-Old Fort (Mound),temple,heritage_structure,30.1,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/672271046,upbtvp_bdp:BDP_Mvn_004,,Yogmaya Janmsthan Temple,temple,temple,14.5,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/672474750,upbtvp_bdp:BDP_Adng_003,Kokilakund,Kilol Kund,kund,kund,44.6,0.833,reject_distinct,"no shared distinctive token (['kokilakund'] vs ['kilol', 'kund'])"
+osm_pbf:way/672874170,upbtvp_bdp:BDP_Brsn_088,Vihval Kund,Vihvala Kund,kund,kund,34.0,1.0,auto_link,all distinctive tokens match; 34 m; different sources
+osm_pbf:way/672874275,upbtvp_bdp:BDP_Brsn_090,,Sri Ghamand Dev Charya Ras Mandal,temple,temple,21.0,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/672984768,upbtvp_bdp:BDP_Vdvn_246,,Shri Pagal Baba Mandir,temple,temple,20.6,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/673172968,upbtvp_bdp:BDP_Brsn_074,,Lalita Sakhi Mandir,temple,temple,31.5,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/673228309,upbtvp_bdp:BDP_Brsn_077,Prem Sarovar,Prem Sarovar,pond_lake,kund,30.8,1.0,auto_link,all distinctive tokens match; 31 m; different sources
+osm_pbf:way/673228310,upbtvp_bdp:BDP_Brsn_081,,Sudama Kuti Premsrovar,temple,temple,7.4,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/673234629,upbtvp_bdp:BDP_Brsn_084,,Mahaprabhu Ji Ki Baithak,temple,temple,31.8,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/673234633,upbtvp_bdp:BDP_Brsn_087,,Sanket Vihari Mandir,temple,temple,32.2,,needs_human,unnamed feature next to named record (proximity only)
+osm_pbf:way/673308052,wikidata:Q5207371,Dan Ghati Temple,Daan-Ghati,temple,temple,40.0,1.0,auto_link,all distinctive tokens match; 40 m; different sources
+osm_pbf:way/673321449,upbtvp_bdp:BDP_Gvdn_118,Shrinathji Mandir,Shrinathji Temple,temple,temple,42.8,1.0,auto_link,all distinctive tokens match; 43 m; different sources
+osm_pbf:way/673321449,upbtvp_bdp:BDP_Gvdn_119,Shrinathji Mandir,Old Shrinathji Temple,temple,temple,122.1,1.0,needs_human,names equal but 122 m apart
+osm_pbf:way/673386634,wikidata:Q33321929,Yashoda Kund,Yashoda Kund,kund,pond_lake,40.5,1.0,auto_link,all distinctive tokens match; 41 m; different sources
+osm_pbf:way/673431811,upbtvp_bdp:BDP_Ndgn_049,Madhusudan Kund,Madhusudana Kund,kund,kund,39.3,1.0,auto_link,all distinctive tokens match; 39 m; different sources
+osm_pbf:way/673431811,wikidata:Q33286859,Madhusudan Kund,Madsūdan Kund,kund,pond_lake,39.6,0.941,auto_link,all distinctive tokens match; 40 m; different sources
+osm_pbf:way/673441156,wikidata:Q33267171,Kishorikund,Kishori Kund,kund,pond_lake,46.7,1.0,reject_distinct,"no shared distinctive token (['kishorikund'] vs ['kishori', 'kund'])"
+osm_pbf:way/673441157,wikidata:Q33254753,Gaun Kund,Gaun Kund,kund,pond_lake,31.7,1.0,auto_link,all distinctive tokens match; 32 m; different sources
+osm_pbf:way/673441159,wikidata:Q33238906,Chir Kund,Chīr Kund,kund,pond_lake,23.6,1.0,auto_link,all distinctive tokens match; 24 m; different sources
+osm_pbf:way/673573044,wikidata:Q16609019,Prem Mandir,Prem Mandir,temple,temple,79.7,1.0,needs_human,all distinctive tokens match; 80 m; different sources | blocked: a member of one side was judged distinct from a member of the other (cannot-link)
+osm_pbf:way/679447890,upbtvp_bdp:BDP_Vdvn_235,Jaipur Mandir,Jaipur Mandir,temple,temple,22.9,1.0,auto_link,all distinctive tokens match; 23 m; different sources
+osm_pbf:way/99427138,upbtvp_bdp:BDP_Vdvn_046,Govind Dev Temple,Shri Govind Dev Ji Maharaj Temple,temple,temple,61.2,1.0,needs_human,all distinctive tokens match; 61 m; different sources | but linking would put two records of one source in one place (transitive chain blocked)
+osm_pbf:way/99427138,upbtvp_bdp:BDP_Vdvn_045,Govind Dev Temple,Shri Govind Dev Ji Temple,temple,temple,14.0,1.0,auto_link,all distinctive tokens match; 14 m; different sources
+osm_pbf:way/99427138,wikidata:Q97816101,Govind Dev Temple,Govind Dev Temple,temple,temple,17.6,1.0,auto_link,all distinctive tokens match; 18 m; different sources
+osm_pbf:way/99430983,upbtvp_bdp:BDP_Vdvn_245,Motuhil Kund,Moti Jheel Kund,kund,kund,4.8,0.933,reject_distinct,"conflicting distinctive tokens ['motuhil'] vs ['moti', 'jheel']"
+osm_pbf:way/99430992,upbtvp_bdp:BDP_Vdvn_242,Davanala Kund,Oawanal Kund,kund,kund,16.9,0.857,reject_distinct,conflicting distinctive tokens ['davanala'] vs ['oawanal']
+osm:node/6353777286,upbtvp_bdp:BDP_Brsn_029,प्रिया कुण्ड,Priya Kund,kund,kund,26.7,1.0,auto_link,all distinctive tokens match; 27 m; different sources
+osm:node/6353777286,osm_pbf:way/430065069,प्रिया कुण्ड,Prija Kund,kund,kund,25.1,0.909,auto_link,all distinctive tokens match; 25 m; different sources
+osm:node/8454558501,osm_pbf:node/6266052167,Radhakund,Radhakund,transport,transport,13.3,1.0,auto_link,all distinctive tokens match; 13 m; different sources
+osm:way/335855975,osm_pbf:way/335855978,Rupa Gosvami Bhadjan Kutir,,ashram_math,temple,16.7,,needs_human,unnamed feature next to named record (proximity only)
+osm:way/758407169,upbtvp_bdp:BDP_Mthr_116,Ghats,Ram Ghat,ghat,ghat,44.9,0.667,needs_human,one name has extra token(s) ['ram']
+osm:way/758407169,upbtvp_bdp:BDP_Mthr_117,Ghats,Dauji Ghat,ghat,ghat,26.9,0.667,needs_human,one name has extra token(s) ['dauji']
+osm:way/758407169,upbtvp_bdp:BDP_Mthr_118,Ghats,Kankhal Ghat,ghat,ghat,10.2,0.545,needs_human,one name has extra token(s) ['kankhal']
+osm:way/758407169,upbtvp_bdp:BDP_Mthr_119,Ghats,Checha Ghat,ghat,ghat,25.4,0.667,needs_human,one name has extra token(s) ['checha']
+osm:way/758407169,upbtvp_bdp:BDP_Mthr_120,Ghats,Dandi Ghat,ghat,ghat,47.3,0.6,needs_human,one name has extra token(s) ['dandi']
+osm:way/758407169,upbtvp_bdp:BDP_Mthr_121,Ghats,Shri Ballabh Ghat,ghat,ghat,69.9,0.545,needs_human,one name has extra token(s) ['ballabh']
+osm:way/758407169,upbtvp_bdp:BDP_Mthr_122,Ghats,Bangali Ghat,ghat,ghat,112.3,0.545,needs_human,one name has extra token(s) ['bangali']
+osm:way/758407169,upbtvp_bdp:BDP_Mthr_114,Ghats,Shyam Ghat,ghat,ghat,131.7,0.667,needs_human,one name has extra token(s) ['shyam']
+osm:way/758407169,upbtvp_bdp:BDP_Mthr_115,Ghats,Gokaran Ghat,ghat,ghat,85.5,0.545,needs_human,one name has extra token(s) ['gokaran']
+wikidata:Q111068091,wikidata:Q111068142,OYO 84604 Krishna Resort,OYO 82492 Shri Krishna Resort,lodging,lodging,23.9,1.0,reject_distinct,conflicting distinctive tokens ['84604'] vs ['82492']
+wikidata:Q111068117,wikidata:Q111068137,OYO 76118 Ganesh Guest House,SPOT ON 61933 Ganesh Guest House,lodging,lodging,8.7,0.818,reject_distinct,"conflicting distinctive tokens ['oyo', '76118'] vs ['spot', 'on', '61933']"
+wikidata:Q126203357,wikidata:Q97459612,Chaurasi Khamba Mosque,Chaurasi Khamba temple,heritage_structure,temple,11.5,0.8,needs_human,one name has extra token(s) ['mosque']

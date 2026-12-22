@@ -1,0 +1,317 @@
+{
+ "generated_at": "2026-12-09T14:22:25Z",
+ "scope": "provisional_bbox_v0",
+ "scope_note": "provisional bbox only; NOT an authoritative Braj boundary. No independently established inventory exists to measure coverage against.",
+ "raw_records": 11079,
+ "raw_by_source": {
+  "upbtvp_bdp": 881,
+  "osm_pbf": 5804,
+  "osm": 3045,
+  "wikidata": 1189,
+  "braj_foundation_public": 10,
+  "traditional_docs": 150
+ },
+ "unique_candidates": 1901,
+ "public_ready_candidates": 1172,
+ "candidates_with_coordinates": 1901,
+ "documented_places_without_coordinates": 270,
+ "named_temples": 349,
+ "unnamed_religious_structures": 192,
+ "kunds": 115,
+ "kunds_by_source_combination": {
+  "osm+upbtvp_bdp": 12,
+  "osm": 19,
+  "osm+upbtvp_bdp+wikidata": 2,
+  "osm+wikidata": 5,
+  "upbtvp_bdp": 74,
+  "upbtvp_bdp+wikidata": 2,
+  "wikidata": 1
+ },
+ "candidates_by_category": {
+  "temple": 537,
+  "heritage_structure": 226,
+  "health": 220,
+  "other_heritage": 204,
+  "lodging": 168,
+  "kund": 115,
+  "garden_park": 93,
+  "transport": 69,
+  "ghat": 60,
+  "pond_lake": 51,
+  "other_place_of_worship": 35,
+  "drinking_water": 26,
+  "ashram_math": 16,
+  "samadhi": 15,
+  "well_baoli": 15,
+  "parking": 14,
+  "toilet": 10,
+  "police": 9,
+  "forest_grove": 8,
+  "gaushala": 4,
+  "baithak": 3,
+  "river_canal": 2,
+  "shrine": 1
+ },
+ "candidates_by_group": {
+  "water": 243,
+  "seva": 4,
+  "amenity": 128,
+  "sacred_built": 1037,
+  "lodging": 168,
+  "health": 220,
+  "ecology": 101
+ },
+ "verification_levels": {
+  "imported": 1130,
+  "cross_source_corroborated": 42,
+  "source_documented": 729
+ },
+ "field_verified": 0,
+ "published": 0,
+ "awaiting_manual_review_candidates": 217,
+ "candidates_by_state_district_derived": {
+  "Uttar Pradesh / Mathura": 1605,
+  "Rajasthan / Deeg": 155,
+  "Uttar Pradesh / Aligarh": 51,
+  "Haryana / Palwal": 32,
+  "Haryana / Nuh": 18,
+  "Uttar Pradesh / Agra": 14,
+  "Uttar Pradesh / Hathras": 12,
+  "Rajasthan / Alwar": 9,
+  "Rajasthan / Bharatpur": 5
+ },
+ "candidates_by_stated_settlement": {
+  "(not stated)": 1139,
+  "Govardhan": 180,
+  "Mathura": 127,
+  "Vrindavan": 116,
+  "Barsana": 96,
+  "Gokul": 66,
+  "Nandgaon": 52,
+  "Baldeo": 50,
+  "Mahavan": 27,
+  "Chhata": 21,
+  "Dautana": 9,
+  "Kosi Kalan": 9,
+  "Adeeng": 3,
+  "Chaumuha": 3,
+  "Sonkh": 2,
+  "Mant": 1
+ },
+ "census_village_inventory": {
+  "total_records": 9391,
+  "match_status": {
+   "no_osm_match": 8028,
+   "unique_name_match_unverified": 1051,
+   "ambiguous_name_match": 312
+  },
+  "by_district_2011": {
+   "Haryana / Faridabad": {
+    "villages": 149,
+    "towns": 3,
+    "no_osm_match": 152
+   },
+   "Haryana / Gurgaon": {
+    "villages": 242,
+    "towns": 9,
+    "no_osm_match": 251
+   },
+   "Haryana / Mewat": {
+    "villages": 439,
+    "towns": 8,
+    "no_osm_match": 424,
+    "unique_name_match_unverified": 23
+   },
+   "Haryana / Palwal": {
+    "villages": 280,
+    "towns": 6,
+    "no_osm_match": 243,
+    "unique_name_match_unverified": 40,
+    "ambiguous_name_match": 3
+   },
+   "Rajasthan / Alwar": {
+    "villages": 2054,
+    "towns": 16,
+    "no_osm_match": 2012,
+    "unique_name_match_unverified": 51,
+    "ambiguous_name_match": 7
+   },
+   "Rajasthan / Bharatpur": {
+    "villages": 1524,
+    "towns": 10,
+    "unique_name_match_unverified": 492,
+    "ambiguous_name_match": 188,
+    "no_osm_match": 854
+   },
+   "Rajasthan / Karauli": {
+    "villages": 888,
+    "towns": 4,
+    "no_osm_match": 892
+   },
+   "Uttar Pradesh / Agra": {
+    "villages": 929,
+    "towns": 27,
+    "no_osm_match": 956
+   },
+   "Uttar Pradesh / Aligarh": {
+    "villages": 1199,
+    "towns": 24,
+    "no_osm_match": 908,
+    "unique_name_match_unverified": 223,
+    "ambiguous_name_match": 92
+   },
+   "Uttar Pradesh / Mahamaya Nagar": {
+    "villages": 669,
+    "towns": 12,
+    "no_osm_match": 672,
+    "unique_name_match_unverified": 9
+   },
+   "Uttar Pradesh / Mathura": {
+    "villages": 874,
+    "towns": 25,
+    "unique_name_match_unverified": 213,
+    "no_osm_match": 664,
+    "ambiguous_name_match": 22
+   }
+  },
+  "in_documented_braj_district": 2483,
+  "with_braj_name_association(name_match_only)": 54
+ },
+ "traditional_inventory_rows_by_group_and_has_coords": {
+  "84kos_UP_route_map_labels_DAI_deck | coords=False": 31,
+  "84kos_stops_UPBTVP_2022_gallery | coords=False": 45,
+  "baithaks_in_UPBTVP_BDP | coords=True": 2,
+  "ghats_in_UPBTVP_BDP | coords=False": 6,
+  "ghats_in_UPBTVP_BDP | coords=True": 56,
+  "kunds_in_UPBTVP_BDP | coords=True": 90,
+  "major_places_on_parikramas_Mathura_NIC | coords=False": 51,
+  "padav_sthal_named_in_deck | coords=False": 2,
+  "parikrama_routes_Mathura_NIC | coords=False": 9,
+  "restoration_projects_Braj_Foundation_public_page | coords=False": 10,
+  "samadhis_in_UPBTVP_BDP | coords=False": 1,
+  "samadhis_in_UPBTVP_BDP | coords=True": 7,
+  "twelve_vans (secondary tradition source) | coords=False": 12,
+  "vans_groves_in_UPBTVP_BDP | coords=True": 4
+ },
+ "per_source": {
+  "braj_foundation_public": {
+   "raw_records": 10,
+   "valid_coordinates": 0,
+   "dispositions": {
+    "missing_coordinates": 10
+   },
+   "licence_tier": "restricted (copyright reserved; facts only)",
+   "candidates_containing_source": 0
+  },
+  "osm": {
+   "raw_records": 3045,
+   "valid_coordinates": 3044,
+   "dispositions": {
+    "repeated_source_record": 3030,
+    "retained_as_canonical_candidate": 12,
+    "linked_to_existing_candidate": 1,
+    "settlement_layer": 1,
+    "route_layer": 1
+   },
+   "licence_tier": "public_with_conditions (ODbL share-alike + attribution)",
+   "candidates_containing_source": 923
+  },
+  "osm_pbf": {
+   "raw_records": 5804,
+   "valid_coordinates": 5804,
+   "dispositions": {
+    "settlement_layer": 2207,
+    "retained_as_canonical_candidate": 884,
+    "unsupported_category": 147,
+    "linked_to_existing_candidate": 31,
+    "unnamed_geographic_feature": 2535
+   },
+   "licence_tier": "public_with_conditions (ODbL share-alike + attribution)",
+   "candidates_containing_source": 923
+  },
+  "traditional_docs": {
+   "raw_records": 150,
+   "valid_coordinates": 0,
+   "dispositions": {
+    "missing_coordinates": 141,
+    "route_layer": 9
+   },
+   "licence_tier": "restricted_permission_pending",
+   "candidates_containing_source": 0
+  },
+  "upbtvp_bdp": {
+   "raw_records": 881,
+   "valid_coordinates": 762,
+   "dispositions": {
+    "retained_as_canonical_candidate": 762,
+    "invalid_coordinates": 119
+   },
+   "licence_tier": "restricted_permission_pending",
+   "candidates_containing_source": 762
+  },
+  "wikidata": {
+   "raw_records": 1189,
+   "valid_coordinates": 1189,
+   "dispositions": {
+    "retained_as_canonical_candidate": 243,
+    "settlement_layer": 80,
+    "linked_to_existing_candidate": 20,
+    "unsupported_category": 846
+   },
+   "licence_tier": "public (CC0)",
+   "candidates_containing_source": 263
+  },
+  "census2011": {
+   "raw_records": 9391,
+   "valid_coordinates": 0,
+   "note": "Census has no coordinates",
+   "licence_tier": "permission_pending (confirm Census terms)"
+  }
+ },
+ "duplicates": {
+  "decisions": {
+   "reject_distinct": 3307,
+   "needs_human": 166,
+   "auto_link": 57
+  },
+  "auto_links_final": 57
+ },
+ "reconciliation": {
+  "phase2_total_raw_records": 11079,
+  "phase2_by_source": {
+   "upbtvp_bdp": 881,
+   "osm_pbf": 5804,
+   "osm": 3045,
+   "wikidata": 1189,
+   "braj_foundation_public": 10,
+   "traditional_docs": 150
+  },
+  "phase2_by_disposition": {
+   "retained_as_canonical_candidate": 1901,
+   "invalid_coordinates": 119,
+   "settlement_layer": 2288,
+   "unsupported_category": 993,
+   "linked_to_existing_candidate": 52,
+   "unnamed_geographic_feature": 2535,
+   "repeated_source_record": 3030,
+   "route_layer": 10,
+   "missing_coordinates": 151
+  },
+  "phase2_unique_candidates": 1901,
+  "phase1_universe_raw_records": 5125,
+  "phase1_universe_by_disposition_under_phase2_rules": {
+   "retained_as_canonical_candidate": 1816,
+   "invalid_coordinates": 119,
+   "settlement_layer": 2244,
+   "unsupported_category": 880,
+   "linked_to_existing_candidate": 53,
+   "route_layer": 1,
+   "unnamed_geographic_feature": 2,
+   "missing_coordinates": 10
+  },
+  "phase1_universe_unique_candidates_under_phase2_rules": 1816,
+  "phase1_reported_candidates_originally": 1810,
+  "note_overpass_tile_elements": "Overpass tiles returned 3,092 elements; 47 were the same element returned by overlapping tiles and are collapsed in the 3,045 staged records ('repeated source record' at tile level).",
+  "sums_reconcile": true
+ }
+}

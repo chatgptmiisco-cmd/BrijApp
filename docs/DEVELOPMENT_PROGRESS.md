@@ -697,3 +697,70 @@ and licences, brand icon/splash, and the owner's confirmation of palette role ma
 - The floating blue gear icon in the screenshots is NOT drawn by app code (no app component is positioned in that corner); it matches the Expo development client tools button, which exists only in development builds.
 - Checks: tsc clean, lint clean, 240 tests pass (new: story-view, passport-progress, parivar-view, seva-view, campaign type, estimate), expo export android OK.
 - NOT DONE in this round (the same brief also covers them): Explore, Yatra setup and recording layout, journey history and details, Sankalp dashboard and Naam Jap, Home, Profile. Also not done: native date picker for manual journeys, route thumbnails, expand-map control, a real offline-cache layer. NOT RUN: any screen on a device, side-by-side comparison with the mockups, language/theme/large-text checks of the new screens.
+
+## Premium devotional UI transformation, round 1 (2026-11-30): foundations only, NOT visually verified
+- Done: reference analysis with Pillow-measured colours (docs/design/UI_REFERENCE_ANALYSIS.md), asset manifest, artwork generation prompts, design-system note, visual comparison report (which records that NO comparison was possible).
+- Done in code: serif display typography (Cormorant Garamond, Noto Serif Devanagari, Noto Serif Gujarati, SIL OFL, one semibold weight each, ~1 MB) through AppText display prop, applied to screen titles, section headers, the Home wordmark and greeting; time-of-day greeting row on Home (local clock only, 4 languages, tested); typed artwork registry (theme/artwork-keys.ts tested, theme/artwork.ts) and ArtThumb support for real images with vector fallback; passport region cards use the registry. No theme token was changed.
+- NOT done and why: rich Radha-Krishna / temple / region artwork (no image generation available; prompts provided; files must come from the owner or a licensed source); side-by-side screenshots (no device or emulator access); Home tile artwork, gold hero CTA, hero blend; Explore re-layout; Yatra, history, Sankalp, Profile polish; reference features outside the approved scope (playlist, favourites, shuffle, seek, speed, sleep timer, locked regions, member counts, campaign progress, completed seva) were deliberately not built.
+- Checks: tsc clean, lint clean, 242 tests pass, expo export android OK. The new fonts add about 1 MB to the bundle; a new development build is not required for fonts (JS assets).
+
+## Premium UI transformation, round 2 (2026-11-30): layout work, NOT visually verified
+- Artwork system: docs/design/asset-manifest.json (23 slots with path, size, ratio, format, transparency, max size, usage, focal point, text-safe area), slot list and mappers (theme/artwork-keys.ts), generated loader (theme/artwork.generated.ts via `npm run artwork:sync`), and a test that keeps the JSON and the slot list identical. Dropping a file at its path and running the sync enables it with no layout change.
+- Shared components: DevotionalHero (maroon and light variants, image fading into the ground, vector fallback), image support in ArtThumb, MediaRow, ActionTile and ImmersiveCard.
+- Screens changed: Explore rebuilt (hero, search, category row, region chips, sacred places, stories; content only in dev/preview builds; no routes, distances or map because there are no surveyed routes or reviewed coordinates); Shravan featured card uses DevotionalHero and story artwork; Passport cover is a DevotionalHero followed by a stats strip with real counts (places visited of total, saved journeys, completion %) and stamps that can show an image; Parivar and Seva heroes use DevotionalHero; Home tiles accept the tile artwork slots.
+- Theme: Vrindavan primary is now #8C1F30 and background #FDF6EF (measured from the references); the design-token contrast tests pass; other themes untouched. The native splash and notification colours still use the old values until a native rebuild.
+- Checks: tsc clean, lint clean, 243 tests pass, expo export android OK. NOT done: visual comparison (needs screenshots from your phone).
+- NOT implemented yet from the brief: gold hero button and tile painting on Home beyond the slots, Yatra and journey history layout, Sankalp and Naam Jap layout, Profile and preferences layout, bell icon, map-based place browsing (needs reviewed coordinates).
+
+## Bhakti Sangrah, Phase 1 (2026-12-10): research and design only
+- Added `data/bhakti-sangrah/` (146-entry draft catalogue, audio inventory), `data/bhakti-sangrah/_archive/docs/BHAKTI_SANGRAH_PHASE1.md` (archived), and a PROPOSED (not applied) migration in `supabase/proposed/`. No app code, no migration, no dependency changed; Naam Jap and Mera Bhajan untouched.
+- 0 audio items approved. 4 files checksum-verified only. Device playback: NOT RUN. Blockers and owner decisions: see section 6 of the report.
+
+## Bhakti Sangrah, Phase 1B (2026-12-10)
+- Added dev-only POC `apps/mobile/src/features/bhakti/` (mounted in Diagnostics; `tsc` clean, eslint clean, 319/319 tests incl. 4 new; Naam Jap and Mera Bhajan untouched; no dependency added). NOT run on any device.
+- Added `data/bhakti-sangrah/audio-pipeline/`, `audio-poc/` (35 eSpeak samples, local comparison player), reports `data/bhakti-sangrah/_archive/docs/BHAKTI_SANGRAH_PHASE1B.md` (archived) and `docs/bhakti-sangrah/`. 0 audio approved. Indic Parler-TTS blocked on Hugging Face terms.
+
+## Bhakti Sangrah Phase 1C (2026-12-10) — archived: data/bhakti-sangrah/_archive/docs/BHAKTI_SANGRAH_PHASE1C.md
+Emulator-only playback POC evidence (tap/auto counting verified); advanced AI audio NOT yet generated (needs owner actions); physical-device/iOS tests NOT RUN. tsc/eslint clean, 319/319 tests pass.
+Phase 1C update (2026-12-10): Tiny-TTS executed under approval (40 MP3, machine QC pass, human review pending); human-voice processing route built (`human_to_devotional.py`); more emulator playback tests (pause/seek/offline/background PASS; interruption NOT RUN). No AVD data deleted (ownership uncertain). Kokoro and Indic Parler blocked on owner actions.
+Phase 1C update 2 (2026-12-10): Kokoro-82M executed (40 MP3, machine QC pass, no listening review); human pipeline gained harmonium pad/room tone/single-rep/loop; licence evidence for CC0/CC BY-SA recordings recorded; AVD cleanup table prepared (nothing deleted); POC labels + burst report added; remaining emulator tests (interruption, recovery, speed, transitions) NOT RUN.
+
+## Bhakti Sangrah — Supabase catalogue + gallery (2026-12-10, simplified scope)
+- Migration `supabase/migrations/20261212000000_bhakti_sangrah.sql` (additive): `bhakti_categories`, `bhakti_deities`, `bhakti_compositions`, `bhakti_audio_variants`, `bhakti_preview_keys`, function `bhakti_preview_ok()`, buckets `bhakti-audio-drafts` (private), `bhakti-audio-public`, `bhakti-artwork`. Publish gates are database constraints/trigger. Validated on PGlite (`supabase/tests/bhakti_sangrah_validation.sql`); **NOT applied to the Supabase project** (see data/bhakti-sangrah/supabase-import/README in docs/BHAKTI_SANGRAH_IMPORT_REPORT.md).
+- App: `features/bhakti/` (bhakti-logic + 6 unit tests, bhakti-api, gallery + detail screens), routes `app/bhakti/`, Home row (development/preview builds only), strings in en/hi/gu/hinglish. tsc, eslint, 341 tests pass. Not run on a device against live data.
+- Pending (owner list): AI model research, advanced generation, emulator/device tests, Automatic Jaap, Naam Jap integration, offline downloads, playlists, sleep timer, advanced player, background/lock-screen tests, admin portal, R2, infra optimisation, emulator cleanup, production deployment.
+
+## 2026-12-10 — Bhakti Sangrah Supabase integration applied
+Migration `20261212000000` applied to the BrijApp project; 146 compositions, 93 audio rows imported and 93 draft files uploaded to the private bucket `bhakti-audio-drafts`. Nothing is published. POC player and repetition counter archived to `data/bhakti-sangrah/_archive/`. Verified by SQL and REST; device/emulator checks NOT RUN. Details: `docs/BHAKTI_SANGRAH_IMPORT_REPORT.md`.
+
+### Mera Bhajan Mode A on device: long recordings, recovery, key preview (2026-12-11)
+Implemented, verification pending: streaming memory reductions, in-stage cancel, file-based Android audio path, job restart recovery with crash-loop guard, optional key preview. Tested locally: 81 to 83 engine checks, 335 app tests, tsc clean. Compiled: Kotlin and arm64 native. NOT RUN: any real device. Details in docs/MERA_BHAJAN_MODE_A_ON_DEVICE.md section 9.
+
+## 2026-12-11 — Bhakti Sangrah content collection
+63/146 compositions now have draft prayer text (+IAST transliteration), 33 have original unreviewed meanings (en/hi/gu), 99 use 16 shared deity artworks, 4 more compositions have CC0/PD draft recordings (9 unique with audio). Nothing published. Migration `20261213000000` (artwork credit columns) applied. Blockers: `data/bhakti-sangrah/content-blockers.json`. Details: `docs/BHAKTI_SANGRAH_IMPORT_REPORT.md`.
+
+## 2026-12-11 — Bhakti Sangrah content round 2
+Texts 63→88 of 146 (all with IAST transliteration and original unreviewed hi/en/gu meanings), artwork 99→124 compositions (22 deity images), audio unchanged at 9 unique compositions (no recording passed the rights checks). Sources and blockers: `docs/BHAKTI_SANGRAH_IMPORT_REPORT.md`, `data/bhakti-sangrah/content-blockers.json`. Nothing published.
+
+## 2026-12-11 — Bhakti Sangrah closure
+147 unique compositions: 88 complete texts + 13 naam units (101 with IAST transliteration and original unreviewed hi/en/gu meanings), 9 with audio (97 private draft files), 125 with artwork (22 shared deity images). Duplicates merged (aliases in tags, archive in `data/bhakti-sangrah/_archive/`). Nothing published. Handover: `docs/BHAKTI_SANGRAH_IMPORT_REPORT.md`; status per composition: `data/bhakti-sangrah/content-status.json`; audio list for owner: `data/bhakti-sangrah/audio-pending-for-owner.md`.
+
+## Google sign-in (Firebase client IDs + Supabase Auth) — 2026-12-15
+
+Implemented, unit-tested (7 tests), typechecked; NOT tested on a device. Native Google Sign-In -> ID token -> Supabase `signInWithIdToken`. Needs owner setup (Firebase SHA-1s, Supabase Google provider with nonce check skipped, `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`/`..._IOS_CLIENT_ID`) and a new native build; app version bumped to 1.1.0. See docs/GOOGLE_SIGN_IN_SETUP.md.
+
+## Email + password sign-in — 2026-12-15
+
+Implemented, unit-tested (6 tests; suite 383 pass), typechecked; NOT tested against live Supabase or a device. Login, sign-up (Email tab) and forgot password (6-digit emailed code, new screen). JS only: no new native build. Needs Supabase Reset Password template with {{ .Token }}. See docs/EMAIL_PASSWORD_SETUP.md.
+
+## Push notifications (Android first) — 2026-12-17
+
+Implemented and unit-tested (app 14 + send function 8 tests; suite 400 pass), typechecked; NOT deployed, NOT tested on a phone. Opt-in in Settings > Notifications, tokens in public.push_tokens (migration 20261217000000), send-push Edge Function, in-app tap routing. Needs: migration applied, GOOGLE_SERVICES_JSON EAS file variable, FCM V1 key per package in EAS, function deployed + PUSH_SEND_SECRET, new native build. iPhone push and categories/quiet hours not built. See docs/PUSH_NOTIFICATIONS_SETUP.md.
+
+## App heartbeat — 2026-12-17
+
+Implemented and unit-tested (12 tests), typechecked; NOT applied (migration 20261219000000), send-push NOT redeployed, NOT tested on a phone. Runs automatically for every install (owner decision, no consent toggle); Privacy screen text updated in 4 languages. See docs/APP_HEARTBEAT.md.
+
+## Festival themes — 2026-12-17
+
+Implemented, unit-tested (design-tokens 10 tests incl. WCAG contrast for all 14 themes; app suite 417 pass), typechecked; NOT seen on a phone. 10 festival themes, an automatic "Festival themes" choice driven by a date-window list, manual pick anytime, i18n in 4 languages. Built-in windows cover 2027 only; admin-supplied windows and new palettes not built. See docs/FESTIVAL_THEMES.md.

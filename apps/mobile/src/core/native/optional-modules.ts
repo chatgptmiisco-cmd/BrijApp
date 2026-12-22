@@ -48,13 +48,31 @@ export const optionalModules = {
   fileSystem: guarded(() => require('expo-file-system') as typeof import('expo-file-system')),
   sharing: guarded(() => require('expo-sharing') as typeof import('expo-sharing')),
   audio: guarded(() => require('expo-audio') as typeof import('expo-audio')),
+  documentPicker: guarded(
+    () => require('expo-document-picker') as typeof import('expo-document-picker'),
+  ),
   camera: guarded(() => require('expo-camera') as typeof import('expo-camera')),
+  updates: guarded(() => {
+    // Probe first: a build without the updates native half cannot check for updates and just carries on.
+    if (!requireOptionalNativeModule('ExpoUpdates')) throw new Error('expo-updates is not in this build');
+    return require('expo-updates') as typeof import('expo-updates');
+  }),
+  clipboard: guarded(() => {
+    // Probe first: a build made before expo-clipboard was added has no native half, and the Bhakti prayer page then falls back to Share.
+    if (!requireOptionalNativeModule('ExpoClipboard')) throw new Error('expo-clipboard is not in this build');
+    return require('expo-clipboard') as typeof import('expo-clipboard');
+  }),
   speech: guarded(() => {
     // Probe first: requiring the JS of a module whose native half is missing logs a red error in dev builds.
     if (!requireOptionalNativeModule('ExpoSpeech')) throw new Error('expo-speech is not in this build');
     return require('expo-speech') as typeof import('expo-speech');
   }),
   viewShot: guarded(() => require('react-native-view-shot') as ViewShotModule),
+  /** The on-device music engine for Mera Bhajan "My own voice" (modules/expo-bhajan-engine). */
+  bhajanEngine: guarded(() => {
+    if (!requireOptionalNativeModule('ExpoBhajanEngine')) throw new Error('the bhajan engine is not in this build');
+    return require('../../../modules/expo-bhajan-engine') as typeof import('../../../modules/expo-bhajan-engine');
+  }),
 };
 /* eslint-enable @typescript-eslint/no-require-imports */
 

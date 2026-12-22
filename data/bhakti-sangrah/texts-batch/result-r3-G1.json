@@ -1,0 +1,182 @@
+{
+ "items": [
+  {
+   "licenceClass": "public_domain",
+   "completeness": "complete",
+   "meaningKind": "general",
+   "script": "devanagari",
+   "id": "radhashtakam-rupa-goswami",
+   "newComposition": {
+    "id": "radhashtakam-rupa-goswami",
+    "title": {
+     "en": "Shri Radhashtakam (Rupa Goswami)",
+     "hi": "श्री राधाष्टकम् (रूप गोस्वामी)",
+     "gu": "શ્રી રાધાષ્ટકમ્ (રૂપ ગોસ્વામી)"
+    },
+    "category": "ashtakam",
+    "deity": "radha",
+    "traditionalSource": "Stava-mala (Stavamala) of Rupa Goswami, 'Shri Radhashtakam' (8 verses + phalashruti verse), Gaudiya Vaishnava",
+    "author": "Shri Rupa Goswami (c.1489-1564)"
+   },
+   "textOriginal": "दिशि दिशि रचयन्तीं सञ्चरन्नेत्रलक्ष्मी-\nविलसितखुरलीभिः खञ्जरीटस्य खेलाम् ।\nहृदयमधुपमल्लीं बल्लवाधीशसूनो-\nरखिलगुणगभीरां राधिकामर्चयामि ॥ १ ॥\n\nपितुरिह वृषभानोरन्ववायप्रशस्तिं\nजगति किल समस्ते सुष्ठु विस्तारयन्तीम् ।\nव्रजनृपतिकुमारं खेलयन्तीं सखीभिः\nसुरभिणि निजकुण्डे राधिकामर्चयामि ॥ २ ॥\n\nशरदुपचितराकाकौमुदीनाथकीर्ति-\nप्रकरदमनदीक्षादक्षिणस्मेरवक्त्राम् ।\nनटदघभिदपाङ्गोत्तुङ्गितानङ्गरङ्गां\nकलितरुचितरङ्गां राधिकामर्चयामि ॥ ३ ॥\n\nविविधकुसुमवृन्दोत्फुल्लधम्मिल्लधाटी-\nविघटितमदघूर्णत्केकिपिच्छप्रशस्तिम् ।\nमधुरिपुमुखबिम्बोद्गीर्णताम्बूलराग-\nस्फुरदमलकपोलां राधिकामर्चयामि ॥ ४ ॥\n\nअमलिनललितान्तःस्नेहसिक्तान्तरङ्गा-\nमखिलविधविशाखासख्यविख्यातशीलाम् ।\nस्फुरदघभिदनर्घप्रेममाणिक्यपेटीं\nधृतमधुरविनोदां राधिकामर्चयामि ॥ ५ ॥\n\nअतुलमहसि वृन्दारण्यराज्येऽभिषिक्तां\nनिखिलसमयभर्तुः कार्तिकस्याधिदेवीम् ।\nअपरिमितमुकुन्दप्रेयसीवृन्दमुख्यां\nजगदघहरकीर्तिं राधिकामर्चयामि ॥ ६ ॥\n\nहरिपदनखकोटीपृष्ठपर्यन्तसीमा-\nतटमपि कलयन्तीं प्राणकोटेरभीष्टाम् ।\nप्रमुदितमदिराक्षीवृन्दवैदग्ध्यदीक्षा-\nगुरुमतिगुरुकीर्तिं राधिकामर्चयामि ॥ ७ ॥\n\nअमलकनकपट्टोद्घृष्टकाश्मीरगौरीं\nमधुरिमलहरीभिः संपरीतां किशोरीम् ।\nहरिभुजपरिरब्धां लब्धरोमाञ्चपालिं\nस्फुरदरुणदुकूलां राधिकामर्चयामि ॥ ८ ॥\n\nतदमलमधुरिम्णां काममाधाररूपं\nपरिपठति वरिष्ठं सुष्ठु राधाष्टकं यः ।\nअहिमकिरणपुत्रीकूलकल्याणचन्द्रः\nस्फुटमखिलमभीष्टं तस्य तुष्टस्तनोति ॥ ९ ॥",
+   "traditionalSource": "Stava-mala (compiled stotras of Rupa Goswami), item 'Shri Radhashtakam' (opening 'dishi dishi rachayantim sancharan-netra-lakshmi-...'); verses 1-8 are the ashtaka, verse 9 is the printed phalashruti; refrain 'radhikam archayami'",
+   "author": "Shri Rupa Goswami, Gaudiya Vaishnava acharya of Vrindavan (c.1489-1564)",
+   "editionTitle": "Kavyamala 84: Stavamala of Shri Rupadeva with the commentary of Shri Jivadeva (Jiva Goswami), edited by Kedarnath & Bhavadatta/Kashinath Shastri",
+   "publisher": "Nirnaya Sagara Press, Bombay (Kavyamala series no. 84)",
+   "publicationYear": "1903",
+   "pageRef": "printed pp.69-72 (archive.org leaves n82-n85)",
+   "sourceUrl": "https://archive.org/details/stavamala00rupauoft (page images https://archive.org/download/stavamala00rupauoft/page/n82.jpg to n85.jpg)",
+   "sourceSite": "archive.org item stavamala00rupauoft (University of Toronto scan)",
+   "rightsBasis": "Rupa Goswami died c.1564; 1903 Bombay print; archive.org scan. Only the verse text was copied, not Jiva Goswami's commentary or editorial matter.",
+   "variant": "Text as printed in Kavyamala 84 with Jiva's commentary (metre Malini). 9th verse is the phalashruti. Raghunatha Dasa's and Krishnadas Kaviraj's Radhikashtakams are different compositions and were not merged.",
+   "verification": "ocr_proofread_against_scan_by_AI_not_human",
+   "meaning": {
+    "en": "Eight verses of praise to Shri Radha, each ending 'I worship Radhika'. They describe her glances, her fame as the daughter of Vrishabhanu, her beauty and sweetness, her close friendship with Vishakha, her place in Vrindavan and her love for Shri Krishna. The ninth verse says that whoever reads this ashtakam with devotion pleases Krishna, and Krishna grants his wishes.",
+    "hi": "यह श्री राधा की स्तुति के आठ श्लोक हैं, जिनमें हर श्लोक का अंत 'मैं राधिका की अर्चना करता हूँ' से होता है। इनमें उनके नेत्रों की शोभा, वृषभानु की पुत्री के रूप में उनकी कीर्ति, उनका सौंदर्य और माधुर्य, विशाखा से उनकी मित्रता, वृन्दावन में उनका स्थान और श्रीकृष्ण के प्रति उनका प्रेम वर्णित है। नौवें श्लोक में कहा गया है कि जो इस अष्टक का श्रद्धा से पाठ करता है, उससे श्रीकृष्ण प्रसन्न होते हैं।",
+    "gu": "આ શ્રી રાધાની સ્તુતિના આઠ શ્લોક છે, જેમાં દરેક શ્લોકનો અંત 'હું રાધિકાની અર્ચના કરું છું' થી થાય છે. તેમાં તેમના નેત્રોની શોભા, વૃષભાનુની પુત્રી તરીકેની કીર્તિ, તેમનું સૌંદર્ય અને માધુર્ય, વિશાખા સાથેની મિત્રતા, વૃંદાવનમાં તેમનું સ્થાન અને શ્રીકૃષ્ણ પ્રત્યેનો પ્રેમ વર્ણવ્યો છે. નવમા શ્લોકમાં કહ્યું છે કે જે આ અષ્ટકનો શ્રદ્ધાથી પાઠ કરે તેના પર શ્રીકૃષ્ણ પ્રસન્ન થાય છે."
+   },
+   "notes": "Printed page images n82-n85 viewed and compared line by line with OCR; only the verse lines copied. Verse numbers 1-8 are the ashtaka, verse 9 is the printed phalashruti. Attribution 'Shri Rupadeva-virachita' is the printed title page's. Printed 'dishi dishi ... khelam' etc. as in scan."
+  },
+  {
+   "licenceClass": "public_domain",
+   "completeness": "complete",
+   "meaningKind": "general",
+   "script": "bengali",
+   "id": "radhashtakam-raghunatha-dasa-goswami",
+   "newComposition": {
+    "id": "radhashtakam-raghunatha-dasa-goswami",
+    "title": {
+     "en": "Shri Radhashtakam (Raghunatha Dasa Goswami)",
+     "hi": "श्री राधाष्टकम् (रघुनाथ दास गोस्वामी)",
+     "gu": "શ્રી રાધાષ્ટકમ્ (રઘુનાથ દાસ ગોસ્વામી)"
+    },
+    "category": "ashtakam",
+    "deity": "radha",
+    "traditionalSource": "Stavavali of Raghunatha Dasa Goswami, item no.14 'Shri Shri Radhikashtakam' (refrain 'snapayati nija-dasye radhika mam kada nu')",
+    "author": "Shri Raghunatha Dasa Goswami (c.1494-1586)"
+   },
+   "textOriginal": "রসবলিত-মৃগাক্ষী-মৌলিমাণিক্যলক্ষ্মীঃ\nপ্রমুদিত-মুরবৈরি-প্রেমবাপী-মরালী ।\nব্রজবর-বৃষভানোঃ পুণ্যগীর্ব্বাণবল্লী\nস্নপয়তি নিজদাস্যে রাধিকা মাং কদা নু ॥ ১ ॥\n\nস্ফুরদরুণ-দুকূলদ্যোতিতোদ্যন্নিতম্ব-\nস্থলমভি বরকাঞ্চী-লাস্যমুল্লাসয়ন্তী ।\nকুচকলস-বিলাস-স্ফীতমুক্তাসরশ্রীঃ\nস্নপয়তি নিজদাস্যে রাধিকা মাং কদা নু ॥ ২ ॥\n\nসরসিজবর-গর্ভাখর্ব্বকান্তিঃ সমুদ্যৎ-\nতরুণিম-ঘনসারাশ্লিষ্টকৈশোরসীধুঃ ।\nদরবিকসিত-হাসস্যন্দি-বিম্বাধরাগ্রা\nস্নপয়তি নিজদাস্যে রাধিকা মাং কদা নু ॥ ৩ ॥\n\nঅতি-চটুলতরং তং কাননান্তর্ম্মিলন্তং\nব্রজনৃপতিকুমারং বীক্ষ্য শঙ্কাকুলাক্ষী ।\nমধুরমৃদুবচোভিঃ সংস্তুতা নেত্রভঙ্গ্যা\nস্নপয়তি নিজদাস্যে রাধিকা মাং কদা নু ॥ ৪ ॥\n\nব্রজকুলমহিলানাং প্রাণভূতাখিলানাং\nপশুপপতিগৃহিণ্যাঃ কৃষ্ণবৎ প্রেমপাত্রম্ ।\nসুললিত-ললিতান্তঃ-স্নেহ-ফুল্লান্তরাত্মা\nস্নপয়তি নিজদাস্যে রাধিকা মাং কদা নু ॥ ৫ ॥\n\nনিরবধি সবিশাখা শাখি-যূথ-প্রসূনৈঃ\nস্রজমিহ রচয়ন্তী বৈজয়ন্তীং বনান্তে ।\nঅঘবিজয়ি-বরোরঃ-প্রেয়সী শ্রেয়সী সা\nস্নপয়তি নিজদাস্যে রাধিকা মাং কদা নু ॥ ৬ ॥\n\nপ্রকটিত-নিজবাসং স্নিগ্ধবেণু-প্রণাদৈ-\nর্দ্রুতগতি হরিমারাৎ প্রাপ্য কুঞ্জে স্মিতাক্ষী ।\nশ্রবণকুহরকণ্ডূং তন্বতী নম্রবক্ত্রা\nস্নপয়তি নিজদাস্যে রাধিকা মাং কদা নু ॥ ৭ ॥\n\nঅমলকমলরাজিস্পর্শি-বাত-প্রশীতে\nনিজ-সরসি নিদাঘে সায়মুল্লাসিনীয়ম্ ।\nপরিজনগণযুক্তা ক্রীড়য়ন্তী বকারিং\nস্নপয়তি নিজদাস্যে রাধিকা মাং কদা নু ॥ ৮ ॥\n\nপঠতি বিমলচেতা মৃষ্ট-রাধাষ্টকং যঃ\nপরিহৃত-নিখিলাশা-সন্ততিঃ কাতরঃ সন্ ।\nপশুপপতিকুমারঃ কামমামোদিতস্তং\nনিজজনগণমধ্যে রাধিকায়াস্তনোতি ॥ ৯ ॥",
+   "textDevanagariTransliteration": "रसवलित-मृगाक्षी-मौलिमाणिक्यलक्ष्मीः\nप्रमुदित-मुरवैरि-प्रेमवापी-मराली ।\nव्रजवर-वृषभानोः पुण्यगीर्व्वाणवल्ली\nस्नपयति निजदास्ये राधिका मां कदा नु ॥ १ ॥\n\nस्फुरदरुण-दुकूलद्योतितोद्यन्नितम्ब-\nस्थलमभि वरकाञ्ची-लास्यमुल्लासयन्ती ।\nकुचकलस-विलास-स्फीतमुक्तासरश्रीः\nस्नपयति निजदास्ये राधिका मां कदा नु ॥ २ ॥\n\nसरसिजवर-गर्भाखर्व्वकान्तिः समुद्यत्-\nतरुणिम-घनसाराश्लिष्टकैशोरसीधुः ।\nदरविकसित-हासस्यन्दि-विम्वाधराग्रा\nस्नपयति निजदास्ये राधिका मां कदा नु ॥ ३ ॥\n\nअति-चटुलतरं तं काननान्तर्म्मिलन्तं\nव्रजनृपतिकुमारं वीक्ष्य शङ्काकुलाक्षी ।\nमधुरमृदुवचोभिः संस्तुता नेत्रभङ्ग्या\nस्नपयति निजदास्ये राधिका मां कदा नु ॥ ४ ॥\n\nव्रजकुलमहिलानां प्राणभूताखिलानां\nपशुपपतिगृहिण्याः कृष्णवत् प्रेमपात्रम् ।\nसुललित-ललितान्तः-स्नेह-फुल्लान्तरात्मा\nस्नपयति निजदास्ये राधिका मां कदा नु ॥ ५ ॥\n\nनिरवधि सविशाखा शाखि-यूथ-प्रसूनैः\nस्रजमिह रचयन्ती वैजयन्तीं वनान्ते ।\nअघविजयि-वरोरः-प्रेयसी श्रेयसी सा\nस्नपयति निजदास्ये राधिका मां कदा नु ॥ ६ ॥\n\nप्रकटित-निजवासं स्निग्धवेणु-प्रणादै-\nर्द्रुतगति हरिमारात् प्राप्य कुञ्जे स्मिताक्षी ।\nश्रवणकुहरकण्डूं तन्वती नम्रवक्त्रा\nस्नपयति निजदास्ये राधिका मां कदा नु ॥ ७ ॥\n\nअमलकमलराजिस्पर्शि-वात-प्रशीते\nनिज-सरसि निदाघे सायमुल्लासिनीयम् ।\nपरिजनगणयुक्ता क्रीडयन्ती वकारिं\nस्नपयति निजदास्ये राधिका मां कदा नु ॥ ८ ॥\n\nपठति विमलचेता मृष्ट-राधाष्टकं यः\nपरिहृत-निखिलाशा-सन्ततिः कातरः सन् ।\nपशुपपतिकुमारः काममामोदितस्तं\nनिजजनगणमध्ये राधिकायास्तनोति ॥ ९ ॥",
+   "traditionalSource": "Stavavali of Raghunatha Dasa Goswami, no.14 'Shri Shri Radhikashtakam' (also called Radhashtakam in its phalashruti); opening 'rasa-valita-mrigakshi-mauli-manikya-lakshmih'; refrain 'snapayati nija-dasye radhika mam kada nu'",
+   "author": "Shri Raghunatha Dasa Goswami, Gaudiya Vaishnava saint of Radha-kunda (c.1494-1586)",
+   "editionTitle": "Shri Shri Stavavali by Raghunatha Dasa Goswami, ed. Puridasa (Sanskrit in Bengali script)",
+   "publisher": "Mymensingh (printed by/for Shachinath Roy Chaudhury), per archive.org record",
+   "publicationYear": "1948",
+   "pageRef": "printed pp.38-39 (archive.org leaves n47-n48)",
+   "sourceUrl": "https://archive.org/details/icks_shri-shri-stavavali-by-raghunatha-dasa-goswami-edited-by-puridasa-sanskrit- (page images .../page/n47.jpg and n48.jpg)",
+   "sourceSite": "archive.org (eGangotri scan, marked CC0 / Public Domain)",
+   "rightsBasis": "Raghunatha Dasa died c.1586; this is only the verse text of a 1948 scan marked CC0 on archive.org; no commentary or editorial notes were copied.",
+   "variant": "Printed in Bengali script. The textOriginal field keeps the Bengali script exactly; textDevanagariTransliteration is a purely mechanical letter-for-letter script conversion (not a new edition). The edition's footnotes give variants (e.g. v3 'garbharthavva...' (ga), v4 'sanstavaneva bhangya' (ga), v5 'salalitalalitantah-sneha' (kha), v6 'aghavijaya-' (ka)); the main reading was followed. Verse 9 is the phalashruti. (Transliteration maps Bengali ba-glyph to va; except bimba.)",
+   "verification": "ocr_proofread_against_scan_by_AI_not_human",
+   "meaning": {
+    "en": "Each verse describes Shri Radhika, her beauty, her love for Krishna and her friends, and ends with the prayer 'When will Radhika bathe me in the nectar of her service?'. It is a prayer for the grace of being her servant. The last verse states that Krishna is pleased with one who reads it with a pure heart.",
+    "hi": "हर श्लोक में श्री राधिका के सौंदर्य, कृष्ण और सखियों के प्रति उनके प्रेम का वर्णन है और अंत में प्रार्थना है कि 'राधिका कब मुझे अपनी सेवा के अमृत में स्नान कराएँगी?'। यह उनकी दासी बनने की कृपा की प्रार्थना है। अंतिम श्लोक में कहा गया है कि निर्मल मन से पाठ करने वाले पर श्रीकृष्ण प्रसन्न होते हैं।",
+    "gu": "દરેક શ્લોકમાં શ્રી રાધિકાનું સૌંદર્ય, કૃષ્ણ અને સખીઓ પ્રત્યેનો તેમનો પ્રેમ વર્ણવ્યો છે અને અંતે પ્રાર્થના છે કે 'રાધિકા મને ક્યારે પોતાની સેવાના અમૃતમાં સ્નાન કરાવશે?'. તે તેમની સેવિકા બનવાની કૃપા માટેની પ્રાર્થના છે. છેલ્લા શ્લોકમાં કહ્યું છે કે શુદ્ધ મનથી પાઠ કરનાર પર શ્રીકૃષ્ણ પ્રસન્ન થાય છે."
+   },
+   "notes": "Both page images viewed. Readings that are hard to distinguish in the small print and were decided by sense/OCR: 'dasye' (ya-phala) in the refrain; 'samudyat' (v3); 'kananantar-milantam' (v4). A human check of the Bengali is advisable. Authorship: printed in Stavavali as no.14 'Sri Sri Radhikashtakam'."
+  },
+  {
+   "licenceClass": "public_domain",
+   "completeness": "complete",
+   "meaningKind": "general",
+   "script": "bengali",
+   "id": "radhashtakam-krishnadas-kaviraj-goswami",
+   "newComposition": {
+    "id": "radhashtakam-krishnadas-kaviraj-goswami",
+    "title": {
+     "en": "Shri Radhashtakam (Krishnadas Kaviraj Goswami)",
+     "hi": "श्री राधाष्टकम् (कृष्णदास कविराज गोस्वामी)",
+     "gu": "શ્રી રાધાષ્ટકમ્ (કૃષ્ણદાસ કવિરાજ ગોસ્વામી)"
+    },
+    "category": "ashtakam",
+    "deity": "radha",
+    "traditionalSource": "Govinda-lilamrita, canto 17, verses 59-67, 'Shri Radhikashtakam' (kunkumakta-kanchanabja-garva-hari-gaurabha ...)",
+    "author": "Shri Krishnadas Kaviraj Goswami (c.1496-1612)"
+   },
+   "textOriginal": "কুঙ্কুমাক্ত-কাঞ্চনাব্জ-গর্ব্বহারি-গৌরভা\nপীতনাঞ্চিতাব্জগন্ধ-কীর্ত্তিনিন্দি-সৌরভা ।\nবল্লবেশ-সূনু-সর্ব্ববাঞ্ছিতার্থ-সাধিকা\nমহ্যমাত্মপাদপদ্ম-দাস্যদাস্তু রাধিকা ॥ ৫৯ ॥\n\nকৌরবিন্দকান্তি-নিন্দি-চিত্রপট্টশাটিকা\nকৃষ্ণ-মত্তভৃঙ্গ-কেলি-ফুল্ল-পুষ্পবাটিকা ।\nকৃষ্ণ-নিত্য-সঙ্গমার্থ-পদ্মবন্ধু-রাধিকা\nমহ্যমাত্মপাদপদ্ম-দাস্যদাস্তু রাধিকা ॥ ৬০ ॥\n\nসৌকুমার্য্য-সৃষ্ট-পল্লবালি-কীর্ত্তি-নিগ্রহা\nচন্দ্র-চন্দনোৎপলেন্দু-সেব্য-শীতবিগ্রহা ।\nস্বাভিমর্শ-বল্লবীশ-কামতাপ-বাধিকা\nমহ্যমাত্মপাদপদ্ম-দাস্যদাস্তু রাধিকা ॥ ৬১ ॥\n\nবিশ্ববন্দ্য-যৌবতাভিবন্দিতাপি যা রমা\nরূপ-নব্য-যৌবনাদি-সম্পদা ন যৎসমা ।\nশীলহার্দ্দ-লীলয়া চ সা যতোহস্তি নাধিকা\nমহ্যমাত্মপাদপদ্ম-দাস্যদাস্তু রাধিকা ॥ ৬২ ॥\n\nরাসলাস্য-গীতনর্ম্ম-সৎকলালি-পণ্ডিতা\nপ্রেমরম্য-রূপ-বেশ-সদ্গুণালি-মণ্ডিতা ।\nবিশ্বনব্যগোপযোষিদালিতোহপি বাধিকা\nমহ্যমাত্মপাদপদ্ম-দাস্যদাস্তু রাধিকা ॥ ৬৩ ॥\n\nনিত্যনব্যরূপ-কেলি-কৃষ্ণভাব-সম্পদা\nকৃষ্ণ-রাগবন্ধগোপ-যৌবতেষু কম্পদা ।\nকৃষ্ণরূপবেশ-কেলিলগ্ন-সৎসমাধিকা\nমহ্যমাত্মপাদপদ্ম-দাস্যদাস্তু রাধিকা ॥ ৬৪ ॥\n\nস্বেদ-কম্প-কণ্টকাশ্রু-গদ্গদাদি-সঞ্চিতা\nমর্ষ-হর্ষ-বামতাদি-ভাবভূষণাঞ্চিতা ।\nকৃষ্ণ-নেত্র-তোষি-রত্ন-মণ্ডনালি-দাধিকা\nমহ্যমাত্মপাদপদ্ম-দাস্যদাস্তু রাধিকা ॥ ৬৫ ॥\n\nযা ক্ষণার্দ্ধ-কৃষ্ণবিপ্রয়োগ-সন্ততোদিতা-\nনেকদৈন্য-চাপলাদি-ভাববৃন্দ-মোদিতা ।\nযত্নলব্ধ-কৃষ্ণসঙ্গ-নির্গতাখিলাধিকা\nমহ্যমাত্মপাদপদ্ম-দাস্যদাস্তু রাধিকা ॥ ৬৬ ॥\n\nঅষ্টকেন যস্ত্বনেন নৌতি কৃষ্ণবল্লভাং\nদর্শনেঽপি শৈলজাদি-যোষিদাদি-দুর্ল্লভাম্ ।\nকৃষ্ণসঙ্গ-নন্দিতাত্ম-দাস্য-সীধু-ভাজনং\nতং করোতি নন্দিতালি-সঞ্চয়াশু সা জনম্ ॥ ৬৭ ॥",
+   "textDevanagariTransliteration": "कुङ्कुमाक्त-काञ्चनाव्ज-गर्व्वहारि-गौरभा\nपीतनाञ्चिताव्जगन्ध-कीर्त्तिनिन्दि-सौरभा ।\nवल्लवेश-सूनु-सर्व्ववाञ्छितार्थ-साधिका\nमह्यमात्मपादपद्म-दास्यदास्तु राधिका ॥ ५९ ॥\n\nकौरविन्दकान्ति-निन्दि-चित्रपट्टशाटिका\nकृष्ण-मत्तभृङ्ग-केलि-फुल्ल-पुष्पवाटिका ।\nकृष्ण-नित्य-सङ्गमार्थ-पद्मवन्धु-राधिका\nमह्यमात्मपादपद्म-दास्यदास्तु राधिका ॥ ६० ॥\n\nसौकुमार्य्य-सृष्ट-पल्लवालि-कीर्त्ति-निग्रहा\nचन्द्र-चन्दनोत्पलेन्दु-सेव्य-शीतविग्रहा ।\nस्वाभिमर्श-वल्लवीश-कामताप-वाधिका\nमह्यमात्मपादपद्म-दास्यदास्तु राधिका ॥ ६१ ॥\n\nविश्ववन्द्य-यौवताभिवन्दितापि या रमा\nरूप-नव्य-यौवनादि-सम्पदा न यत्समा ।\nशीलहार्द्द-लीलया च सा यतोहस्ति नाधिका\nमह्यमात्मपादपद्म-दास्यदास्तु राधिका ॥ ६२ ॥\n\nरासलास्य-गीतनर्म्म-सत्कलालि-पण्डिता\nप्रेमरम्य-रूप-वेश-सद्गुणालि-मण्डिता ।\nविश्वनव्यगोपयोषिदालितोहपि वाधिका\nमह्यमात्मपादपद्म-दास्यदास्तु राधिका ॥ ६३ ॥\n\nनित्यनव्यरूप-केलि-कृष्णभाव-सम्पदा\nकृष्ण-रागवन्धगोप-यौवतेषु कम्पदा ।\nकृष्णरूपवेश-केलिलग्न-सत्समाधिका\nमह्यमात्मपादपद्म-दास्यदास्तु राधिका ॥ ६४ ॥\n\nस्वेद-कम्प-कण्टकाश्रु-गद्गदादि-सञ्चिता\nमर्ष-हर्ष-वामतादि-भावभूषणाञ्चिता ।\nकृष्ण-नेत्र-तोषि-रत्न-मण्डनालि-दाधिका\nमह्यमात्मपादपद्म-दास्यदास्तु राधिका ॥ ६५ ॥\n\nया क्षणार्द्ध-कृष्णविप्रयोग-सन्ततोदिता-\nनेकदैन्य-चापलादि-भाववृन्द-मोदिता ।\nयत्नलव्ध-कृष्णसङ्ग-निर्गताखिलाधिका\nमह्यमात्मपादपद्म-दास्यदास्तु राधिका ॥ ६६ ॥\n\nअष्टकेन यस्त्वनेन नौति कृष्णवल्लभां\nदर्शनेऽपि शैलजादि-योषिदादि-दुर्ल्लभाम् ।\nकृष्णसङ्ग-नन्दितात्म-दास्य-सीधु-भाजनं\nतं करोति नन्दितालि-सञ्चयाशु सा जनम् ॥ ६७ ॥",
+   "traditionalSource": "Govinda-lilamrita (Krishnadas Kaviraj), sarga 17, verses 59-66 'atha Shri Radhikashtakam' (eight verses) with phalashruti verse 67; opening 'kunkumakta-kanchanabja-garva-hari-gaurabha'; refrain 'mahyam atma-pada-padma-dasya-dastu radhika'",
+   "author": "Shri Krishnadas Kaviraj Goswami, author of Chaitanya-charitamrita and Govinda-lilamrita (c.1496-1612)",
+   "editionTitle": "Shri Shri Govinda-lilamritam by Krishnadas Kaviraj Goswami (Sanskrit in Bengali script), ed. Haridasa Dasa",
+   "publisher": "Navadvipa (Haridasa Dasa), per archive.org record; 'missing pages' copy",
+   "publicationYear": "1949",
+   "pageRef": "printed pp.220-221 (archive.org leaves n225-n226); verse numbers 59-67 of sarga 17",
+   "sourceUrl": "https://archive.org/details/ijqs_shri-shri-govinda-lilamrita-by-krishnadas-kaviraj-goswami-sanskrit-in-benga (page images .../page/n225.jpg and n226.jpg)",
+   "sourceSite": "archive.org (eGangotri scan, marked CC0 / Public Domain)",
+   "rightsBasis": "Krishnadas Kaviraj died c.1612; only the verse text of a 1949 scan marked CC0 on archive.org was copied (no commentary).",
+   "variant": "Printed in Bengali script (textOriginal); textDevanagariTransliteration is a mechanical letter-for-letter script conversion, not a new edition. Appears inside Govinda-lilamrita 17.59-67 (sung by the female parrot Sarika). Verse 9 (67) is the phalashruti. Differs from Rupa's and Raghunatha Dasa's Radhashtakams (different compositions). (Transliteration maps Bengali ba-glyph to va; except bimba.)",
+   "verification": "ocr_proofread_against_scan_by_AI_not_human",
+   "meaning": {
+    "en": "Each verse praises Shri Radhika, whose golden complexion and fragrance are beyond that of lotuses, who is dear to Krishna and devoted to him. Each verse ends with the prayer that she may grant the speaker the service of her lotus feet. The last verse says she makes whoever reads it a recipient of the joy of her service.",
+    "hi": "हर श्लोक में श्री राधिका की स्तुति है, जिनकी स्वर्णिम आभा और सुगंध कमलों से भी बढ़कर है और जो कृष्ण की अत्यंत प्रिय हैं। हर श्लोक के अंत में प्रार्थना है कि वे अपने चरणकमलों की सेवा का अवसर दें। अंतिम श्लोक में कहा गया है कि इसका पाठ करने वाले को वे अपनी सेवा का आनंद प्रदान करती हैं।",
+    "gu": "દરેક શ્લોકમાં શ્રી રાધિકાની સ્તુતિ છે, જેમની સુવર્ણ કાંતિ અને સુગંધ કમળોથી પણ ચઢિયાતી છે અને જે કૃષ્ણને અત્યંત પ્રિય છે. દરેક શ્લોકના અંતે પ્રાર્થના છે કે તેઓ પોતાના ચરણકમળની સેવા આપે. છેલ્લા શ્લોકમાં કહ્યું છે કે તેનો પાઠ કરનારને તેઓ પોતાની સેવાના આનંદનો ભાગી બનાવે છે."
+   },
+   "notes": "Both page images viewed (low-resolution print; some readings decided with OCR: 'yastvanena' v9, 'sat-samadhika' v6, 'dadhika' v7, 'vadhika' v5, 'mahyam' in refrain). Human check advisable. The 1949 print marks the section 'atha Shri Radhikashtakam' and closes it 'iti Shri Radhikashtakam sampurnam'."
+  },
+  {
+   "id": "tulasi-stotra-closing-verse",
+   "textOriginal": "तुलसि श्रीसखि शुभे पापहारिणि पुण्यदे ।\nनमस्ते नारदनुते नारायणमनःप्रिये ॥",
+   "script": "devanagari",
+   "traditionalSource": "Verse 15 (last verse) of the 'Pundarika-krita Tulasi Stotra' (attributed to the sage/devotee Pundarika). Chosen verse: 'tulasi shrisakhi shubhe papaharini punyade'. The other circulating pranam verses ('vrindayai tulasidevyai...', 'mahaprasadajanani...') are different verses and were NOT collected.",
+   "author": "Attributed to Pundarika (traditional; date unknown; stotra appears in Padma-Purana-linked Tulasi literature, exact purana reference unverified). Printed 1912",
+   "editionTitle": "Brihat Stotra Ratnakara (Bruhat Stotra Ratnakara), stotra no.176 'Tulasi-stotram', last verse, p.364 (printed page); archive.org item title says 1912",
+   "publisher": "Nirnaya Sagar Press, Bombay (title page states this printer; 1912 per archive.org item title)",
+   "publicationYear": "1912",
+   "pageRef": "printed p.364; archive.org leaf n367 (0-based)",
+   "sourceUrl": "https://archive.org/download/116.brihatstotraratnakara1912/page/n367.jpg",
+   "sourceSite": "archive.org item 116.brihatstotraratnakara1912",
+   "rightsBasis": "Traditional Sanskrit stotra verse (ancient/pre-modern, anonymous attribution); 1912 print; archive.org scan.",
+   "licenceClass": "public_domain",
+   "variant": "The same verse also appears at the end of the 1892 Lakshmi Venkateshwara Press print of Brihat Stotra Ratnakara (OCR only). Printed 'तुलसि श्रीसखि शुभे'. Gaudiya tradition uses a different pranam verse.",
+   "verification": "ocr_proofread_against_scan_by_AI_not_human",
+   "meaning": {
+    "en": "A salutation to Tulasi, the sacred basil plant: she is called the dear friend of Shri (Lakshmi), auspicious, remover of faults and giver of merit, praised by the sage Narada and dear to Narayana. The verse simply bows to her.",
+    "hi": "यह तुलसी देवी को प्रणाम करने वाला श्लोक है। इसमें तुलसी को लक्ष्मी की प्रिय सखी, शुभ, पापों को दूर करने वाली और पुण्य देने वाली कहा गया है, जिसकी स्तुति नारद जी ने की और जो नारायण को प्रिय हैं। उन्हें नमस्कार है।",
+    "gu": "આ તુલસી દેવીને પ્રણામ કરતો શ્લોક છે. તેમાં તુલસીને લક્ષ્મીની પ્રિય સખી, શુભ, પાપ દૂર કરનારી અને પુણ્ય આપનારી કહી છે, જેની સ્તુતિ નારદજીએ કરી અને જે નારાયણને પ્રિય છે. તેમને નમસ્કાર છે."
+   },
+   "notes": "Moved from id tulsi-pranam-mantra (round 2) as a separate composition; this is NOT the 'vrindayai tulasidevyai' Tulsi Pranam verse. Printed page n367 viewed. Whether this is 'the' Tulsi pranam mantra is a naming choice: it is a widely used salutation verse but caller should confirm.",
+   "meaningKind": "general",
+   "completeness": "complete",
+   "newComposition": {
+    "id": "tulasi-stotra-closing-verse",
+    "title": {
+     "en": "Tulasi Stotra (closing verse, Pundarika)",
+     "hi": "तुलसी स्तोत्र (अंतिम श्लोक, पुण्डरीक)",
+     "gu": "તુલસી સ્તોત્ર (અંતિમ શ્લોક, પુંડરીક)"
+    },
+    "category": "stotra",
+    "deity": "tulsi",
+    "traditionalSource": "Verse 15 (last verse) of the 'Pundarika-krita Tulasi Stotra' (attributed to the sage/devotee Pundarika). Chosen verse: 'tulasi shrisakhi shubhe papaharini punyade'. The other circulating pranam verses ('vrindayai tulasidevyai...', 'mahaprasadajanani...') are different verses and were NOT collected.",
+    "author": "Attributed to Pundarika (traditional; date unknown; stotra appears in Padma-Purana-linked Tulasi literature, exact purana reference unverified). Printed 1912"
+   }
+  }
+ ],
+ "blocked": [
+  {
+   "id": "tulsi-pranam-mantra",
+   "reason": "The decided verse 'वृन्दायै तुलसीदेव्यै प्रियायै केशवस्य च । विष्णुभक्तिप्रदे देवि सत्यवत्यै नमो नमः' was searched (Devanagari and Bengali spellings: vrindayai / satyavatyai / vishnubhaktiprade) in the full OCR text of Brihat Stotra Ratnakara 1892/1912/1916/1956/1957 prints, Stotramala 1929/1940, Stotra-kusumanjali 1921, Pushtimargiya Stotra Ratnakara 1928, Padmapuranam (Anandashrama 1893-94, Uttarakhanda vol., Khemraj Hindi), Hari-bhakti-vilasa 1909 and the Gaudiya Grantha Mandir HBV volumes, and sa/hi/en Wikisource: no match in any. So no old print or openly licensed text was found that proves its Purana/stotra source; it is known only from modern Gaudiya/ISKCON sites (not reusable and not verified). Attributing it to the Padma Purana without a printed source would be unfounded, so it is not supplied.",
+   "triedSources": [
+    "archive.org Brihat Stotra Ratnakara 1892/1912/1956/1957",
+    "Stotramala 1929/1940",
+    "Stotra Kusumanjali 1921",
+    "Pushti-margiya Stotra Ratnakara 1928",
+    "Padmapuranam Anandashrama 1893-94",
+    "Hari-bhakti-vilasa 1909 + GGM vols",
+    "sa/hi/en Wikisource search"
+   ]
+  },
+  {
+   "id": "damodarashtakam",
+   "reason": "Every old print found has only 7 verses (namamishvaram, rudantam, varam deva, idam te, namo deva, kuberatmajau, namaste) and none contains verse 3 'itidrik svalilabhir ananda-kunde...': Brihat Stotra Ratnakara 1892, 1912 (no.138 'Satyavratokta-Damodara-stotram'), 1956 4th ed. (no.246) and 1957 (OCR checked, 'इतीदृ' not found). Anandashrama Padmapuranam 1893-94 (Uttarakhanda, Kartika-mahatmya in Krishna-Satyabhama form) and Khemraj 1895 do not contain the Satyavrata-Damodarashtaka; Hari-bhakti-vilasa 1909 (partial, early vilasas) and other Padma Purana / Kartika-mahatmya scans have no match. The 8-verse form (with verse 3) is found only in modern Gaudiya sources, which are not reusable. The 7-verse BSR text can be supplied if the owner accepts it (scan of 1912 print already viewed in round 2).",
+   "triedSources": [
+    "Brihat Stotra Ratnakara 1892/1912/1956/1957",
+    "Padmapuranam Anandashrama vols",
+    "Khemraj Padmapuranam 1895",
+    "Hari-bhakti-vilasa 1909",
+    "Stotramala 1929/1940",
+    "sa.wikisource search",
+    "archive.org Kartika-mahatmya items"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "hindi_name": {
+  "count": 82,
+  "of": 1901,
+  "percent": 4.3
+ },
+ "english_name": {
+  "count": 1523,
+  "of": 1901,
+  "percent": 80.1
+ },
+ "gujarati_name": {
+  "count": 0,
+  "of": 1901,
+  "percent": 0.0
+ },
+ "spiritual_description": {
+  "count": 0,
+  "of": 1901,
+  "percent": 0.0
+ },
+ "historical_description": {
+  "count": 0,
+  "of": 1901,
+  "percent": 0.0
+ },
+ "associated_deity_field": {
+  "count": 0,
+  "of": 1901,
+  "percent": 0.0
+ },
+ "krishna_leela_association": {
+  "count": 0,
+  "of": 1901,
+  "percent": 0.0
+ },
+ "radha_rani_association": {
+  "count": 3,
+  "of": 1901,
+  "percent": 0.2
+ },
+ "associated_saints": {
+  "count": 0,
+  "of": 1901,
+  "percent": 0.0
+ },
+ "religious_reference_scripture_attribution": {
+  "count": 2,
+  "of": 1901,
+  "percent": 0.1
+ },
+ "darshan_timings": {
+  "count": 0,
+  "of": 1901,
+  "percent": 0.0
+ },
+ "licensed_photographs": {
+  "count": 0,
+  "of": 1901,
+  "percent": 0.0
+ },
+ "sufficient_source_backed_content_for_braj_shravan_narration": {
+  "count": 0,
+  "of": 1901,
+  "percent": 0.0
+ },
+ "any_phase3_spiritual_item": {
+  "count": 45,
+  "of": 1901,
+  "percent": 2.4
+ },
+ "notes": "No description, deity, saint, darshan-timing or photograph field exists in any acquired source extract; these are 0 because the data was not acquired, not because the places lack them. Narration needs reviewed, licensed narrative text; none exists yet."
+}

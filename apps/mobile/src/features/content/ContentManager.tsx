@@ -54,7 +54,7 @@ export function ContentHomeScreen() {
   const router = useRouter();
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title="Content manager" back />
+      <AppHeader title="Content manager" />
       <AppText color="textSecondary">
         Add your own stories, places, groups, events, NGOs and campaigns. They are saved on this phone only, and
         sample items are marked as sample until you edit them.
@@ -80,7 +80,7 @@ export function ContentListScreen() {
   const { items, loaded } = useContentList(kind);
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={meta.plural} back />
+      <AppHeader title={meta.plural} />
       <PrimaryButton
         label={`Add ${meta.label.toLowerCase()}`}
         onPress={() => router.push({ pathname: '/settings/content-edit', params: { kind } } as never)}
@@ -178,7 +178,7 @@ export function ContentEditScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={`${editingId ? 'Edit' : 'Add'} ${meta.label.toLowerCase()}`} back />
+      <AppHeader title={`${editingId ? 'Edit' : 'Add'} ${meta.label.toLowerCase()}`} />
       {isSample ? <StatusPill label="Sample item. Saving makes it yours." tone="warning" /> : null}
       <View style={styles.form}>
         {meta.fields.map((f) => {

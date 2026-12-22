@@ -1,0 +1,288 @@
+[
+ {
+  "id": "jai-shri-radhe",
+  "title": {
+   "en": "Jai Shri Radhe",
+   "hi": "जय श्री राधे",
+   "gu": "જય શ્રી રાધે",
+   "hinglish": null
+  },
+  "category": "naam_jaap",
+  "deity": "radha",
+  "traditionalSource": "Naam sankirtan",
+  "earlierBlocker": "Devanagari would be our own spelling of a Latin-script source"
+ },
+ {
+  "id": "radhe-krishna-naam-jaap",
+  "title": {
+   "en": "Radhe Krishna Naam Jaap",
+   "hi": "राधे कृष्ण नाम जाप",
+   "gu": "રાધે કૃષ્ણ નામ જાપ",
+   "hinglish": null
+  },
+  "category": "naam_jaap",
+  "deity": "radha",
+  "traditionalSource": "Naam sankirtan",
+  "earlierBlocker": "Devanagari would be our own spelling of a Latin-script source"
+ },
+ {
+  "id": "shri-krishna-sharanam-mama",
+  "title": {
+   "en": "Shri Krishna Sharanam Mama",
+   "hi": "श्री कृष्ण शरणं मम",
+   "gu": "શ્રી કૃષ્ણ શરણં મમ",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "krishna",
+  "traditionalSource": "Ashtakshara mantra tradition (Pushtimarg)",
+  "earlierBlocker": "Only commercial/aggregator pages (shubhpanchang) and sanskritdocuments.org (terms prohibit automated/AI ingestion) found; no authoritative source tying the mantra to the Ashtakshara/Pushtimarg tradition was located, and the sharanam-mama refrain appears in differently attributed Krishna Sharanashtakam texts."
+ },
+ {
+  "id": "radha-kripa-kataksha-stotra",
+  "title": {
+   "en": "Radha Kripa Kataksha Stotra",
+   "hi": "राधा कृपा कटाक्ष स्तोत्र",
+   "gu": "રાધા કૃપા કટાક્ષ સ્તોત્ર",
+   "hinglish": null
+  },
+  "category": "stotra",
+  "deity": "radha",
+  "traditionalSource": "Traditionally from the Urdhvamnaya Tantra",
+  "earlierBlocker": "only source (bhaktibharat) carries a blanket copyright notice"
+ },
+ {
+  "id": "krishna-kripa-kataksha-stotra",
+  "title": {
+   "en": "Shri Krishna Kripa Kataksha Stotra",
+   "hi": "श्री कृष्ण कृपा कटाक्ष स्तोत्र",
+   "gu": "શ્રી કૃષ્ણ કૃપા કટાક્ષ સ્તોત્ર",
+   "hinglish": null
+  },
+  "category": "stotra",
+  "deity": "krishna",
+  "traditionalSource": "Attributed to Adi Shankaracharya",
+  "earlierBlocker": "text found is the Krishnashtakam; match with this title unconfirmed"
+ },
+ {
+  "id": "damodarashtakam",
+  "title": {
+   "en": "Damodarashtakam",
+   "hi": "दामोदराष्टकम्",
+   "gu": "દામોદરાષ્ટકમ્",
+   "hinglish": null
+  },
+  "category": "ashtakam",
+  "deity": "krishna",
+  "traditionalSource": "Padma Purana (Kartika Mahatmya)",
+  "earlierBlocker": "only source fetched (shlokam.org) bans scripted/AI use of its content"
+ },
+ {
+  "id": "radhashtakam",
+  "title": {
+   "en": "Radhashtakam",
+   "hi": "राधाष्टकम्",
+   "gu": "રાધાષ્ટકમ્",
+   "hinglish": null
+  },
+  "category": "ashtakam",
+  "deity": "radha",
+  "traditionalSource": "Traditional",
+  "earlierBlocker": "Ambiguous title: sanskritdocuments.org lists many different Radhashtakam texts and its terms forbid automated/AI ingestion; no Wikisource/other open copy of any single Radhashtakam found."
+ },
+ {
+  "id": "govardhanashtakam",
+  "title": {
+   "en": "Govardhanashtakam",
+   "hi": "गोवर्धनाष्टकम्",
+   "gu": "ગોવર્ધનાષ્ટકમ્",
+   "hinglish": null
+  },
+  "category": "ashtakam",
+  "deity": "govardhan",
+  "traditionalSource": "Traditional",
+  "earlierBlocker": "No Govardhanashtakam text found in an open source. Gujarati Wikisource has Vallabhacharya's \"Giriraj Dharyashtakam\" (https://gu.wikisource.org/wiki/ગિરિરાજધાર્યાષ્ટકમ્, 8 verses, Gujarati script, CC BY-SA) which is a different composition; not substituted. Can be added if the caller confirms it."
+ },
+ {
+  "id": "gita-dhyanam",
+  "title": {
+   "en": "Gita Dhyanam",
+   "hi": "गीता ध्यानम्",
+   "gu": "ગીતા ધ્યાનમ્",
+   "hinglish": null
+  },
+  "category": "shlokas",
+  "deity": "krishna",
+  "traditionalSource": "Traditional invocation preceding the Bhagavad Gita",
+  "earlierBlocker": "same: shlokam.org terms ban scripted use"
+ },
+ {
+  "id": "mere-to-giridhar-gopal",
+  "title": {
+   "en": "Mere To Giridhar Gopal",
+   "hi": "मेरे तो गिरधर गोपाल",
+   "gu": "મેરે તો ગિરધર ગોપાલ",
+   "hinglish": null
+  },
+  "category": "bhajan",
+  "deity": "krishna",
+  "traditionalSource": "Attributed to Mirabai (text; any tune has its own rights)",
+  "earlierBlocker": "source page claims all rights reserved; no open source found"
+ },
+ {
+  "id": "jaya-radha-madhava",
+  "title": {
+   "en": "Jaya Radha Madhava",
+   "hi": "जय राधा माधव",
+   "gu": "જય રાધા માધવ",
+   "hinglish": null
+  },
+  "category": "dhun",
+  "deity": "radha",
+  "traditionalSource": "Traditional kirtan",
+  "earlierBlocker": "only a Latin-script source; Devanagari would be our own transliteration"
+ },
+ {
+  "id": "shyam-baba-naam-jaap",
+  "title": {
+   "en": "Shyam Baba Naam Jaap",
+   "hi": "श्याम बाबा नाम जाप",
+   "gu": "શ્યામ બાબા નામ જાપ",
+   "hinglish": null
+  },
+  "category": "naam_jaap",
+  "deity": "khatu_shyam",
+  "traditionalSource": "Naam tradition",
+  "earlierBlocker": "No authoritative source for a naam-jaap unit: only commercial devotional sites give 'ॐ श्री श्याम देवाय नमः' (and other unverified variants) with no scriptural or traditional source; not on any open-licence page."
+ },
+ {
+  "id": "tulsi-pranam-mantra",
+  "title": {
+   "en": "Tulsi Pranam Mantra",
+   "hi": "तुलसी प्रणाम मंत्र",
+   "gu": "તુલસી પ્રણામ મંત્ર",
+   "hinglish": null
+  },
+  "category": "mantra",
+  "deity": "tulsi",
+  "traditionalSource": "Traditional",
+  "earlierBlocker": "Which verse is meant is ambiguous (several Tulsi pranam verses such as 'वृन्दायै तुलसीदेव्यै...' and 'महाप्रसादजननी...' circulate) and the pages found (sanskritdocuments.org forbids copying/ingestion; bhaktibharat.com copyrighted) do not allow reuse; no open-licence page located."
+ },
+ {
+  "id": "krishna-govind-hare-murari",
+  "title": {
+   "en": "Hey Govind Hey Gopal / Govind Hare Murari",
+   "hi": "हे गोविन्द हे गोपाल",
+   "gu": "હે ગોવિંદ હે ગોપાલ",
+   "hinglish": null
+  },
+  "category": "dhun",
+  "deity": "krishna",
+  "traditionalSource": "Traditional dhun",
+  "earlierBlocker": "Title mixes two different pieces ('हे गोविन्द हे गोपाल अब तो जीवन हारे' modern bhajan of unclear authorship, and 'गोविन्द हरे मुरारी'); only copyrighted commercial lyric sites (bhaktibharat.com) were found and the author could not be established."
+ },
+ {
+  "id": "hari-naam-sankirtan",
+  "title": {
+   "en": "Hari Bol Naam Sankirtan",
+   "hi": "हरि बोल नाम संकीर्तन",
+   "gu": "હરિ બોલ નામ સંકીર્તન",
+   "hinglish": null
+  },
+  "category": "dhun",
+  "deity": "krishna",
+  "traditionalSource": "Naam sankirtan",
+  "earlierBlocker": "'Hari Bol' is a free-form call-and-response chant with no fixed canonical text or reliable open source found; no page with reuse terms located (the Maha-mantra from Kali-Santarana Upanishad could be a substitute if the caller wants it)."
+ },
+ {
+  "id": "vasudevasutam-devam",
+  "title": {
+   "en": "Vasudeva Sutam Devam",
+   "hi": "वसुदेवसुतं देवं",
+   "gu": "વસુદેવસુતં દેવં",
+   "hinglish": null
+  },
+  "category": "shlokas",
+  "deity": "krishna",
+  "traditionalSource": "Traditional (Krishnashtakam opening)",
+  "earlierBlocker": "same: shlokam.org terms ban scripted use"
+ },
+ {
+  "id": "lakshmi-narayan-naam",
+  "title": {
+   "en": "Lakshmi Narayan Naam Jaap",
+   "hi": "लक्ष्मी नारायण नाम जाप",
+   "gu": "લક્ષ્મી નારાયણ નામ જાપ",
+   "hinglish": null
+  },
+  "category": "naam_jaap",
+  "deity": "vishnu",
+  "traditionalSource": "Naam tradition",
+  "earlierBlocker": "No reliable source stating the exact naam repetition unit; not located in an open source."
+ },
+ {
+  "id": "radha-vallabh-naam",
+  "title": {
+   "en": "Shri Radha Vallabh Shri Harivansh",
+   "hi": "श्री राधा वल्लभ श्री हरिवंश",
+   "gu": "શ્રી રાધા વલ્લભ શ્રી હરિવંશ",
+   "hinglish": null
+  },
+  "category": "naam_jaap",
+  "deity": "radha",
+  "traditionalSource": "Radha Vallabh sampraday naam",
+  "earlierBlocker": "Naam not found in Devanagari on Wikipedia's Radha Vallabh Sampradaya page or any open source checked."
+ },
+ {
+  "id": "radhe-radhe-shyam-dhun",
+  "title": {
+   "en": "Radhe Radhe Shyam Naam Dhun",
+   "hi": "राधे राधे श्याम धुन",
+   "gu": "રાધે રાધે શ્યામ ધૂન",
+   "hinglish": null
+  },
+  "category": "dhun",
+  "deity": "radha",
+  "traditionalSource": "Traditional dhun",
+  "earlierBlocker": "Generic traditional dhun; no authoritative open source located for a fixed text."
+ },
+ {
+  "id": "braj-ras-holi-bhajan",
+  "title": {
+   "en": "Braj Holi Rasiya (Rasiya geet)",
+   "hi": "ब्रज रसिया",
+   "gu": "વ્રજ રસિયા",
+   "hinglish": null
+  },
+  "category": "braj_ras",
+  "deity": "krishna",
+  "traditionalSource": "Braj folk tradition (individual compositions to be sourced)",
+  "earlierBlocker": "Placeholder for a genre (Braj rasiya folk songs); no specific composition identified, and no open source found for a particular rasiya."
+ },
+ {
+  "id": "braj-ras-sanjhi",
+  "title": {
+   "en": "Sanjhi Pad (Braj Ras)",
+   "hi": "सांझी पद",
+   "gu": "સાંઝી પદ",
+   "hinglish": null
+  },
+  "category": "braj_ras",
+  "deity": "radha",
+  "traditionalSource": "Braj tradition (specific padas to be sourced)",
+  "earlierBlocker": "Placeholder for a genre (sanjhi padas); no specific composition identified or sourced from an open source."
+ },
+ {
+  "id": "braj-ras-vrindavan-pad",
+  "title": {
+   "en": "Vrindavan Pad (Sur / Haridas / Hit Harivansh)",
+   "hi": "वृन्दावन पद",
+   "gu": "વૃંદાવન પદ",
+   "hinglish": null
+  },
+  "category": "braj_ras",
+  "deity": "radha",
+  "traditionalSource": "Braj poets (specific padas to be sourced)",
+  "earlierBlocker": "Placeholder for several poets' padas (Sur/Haridas/Hit Harivansh); no specific pada identified in this batch; needs a specific composition and source before collection."
+ }
+]

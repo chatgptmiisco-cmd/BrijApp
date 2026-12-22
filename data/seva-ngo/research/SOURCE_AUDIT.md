@@ -1,0 +1,26 @@
+# Source audit (retrieved 2026-12-11)
+
+Rule applied: bulk import only where an open licence or an explicit permission is stated. Otherwise only discovery leads (name, city, source URL) were written. Nothing was bulk imported, so `extra/` is empty.
+
+| Source | URL | Data offered | Licence / terms finding | Bulk reuse | Access notes |
+|---|---|---|---|---|---|
+| AWBI recognised organisations | https://www.awbi.gov.in/view/index/list-of-awo | PDF "List of AWOs as on 31.05.2026" (`/uploads/documents/178230542422List%20of%20AWOs%20as%20on%2031.05.2026.pdf`), plus earlier dated lists. No gaushala-specific list found. | Copyright Policy (https://www.awbi.gov.in/view/index/copyright-policy): "This contents of this website may not be reproduced partially or fully, without due permission from Animal Welfare Board of India". | No (permission needed) | robots.txt returns an HTML page (no rules). PDF not parsed. Write to AWBI for permission, then import UP and Braj rows. |
+| National Trust registered organisations | https://thenationaltrust.in/content/registered_organization.php | HTML table: state, district, name, address, contact person, email, phone, schemes, annual report, lat/long. 576 records overall; 75 for Uttar Pradesh, including 3 Mathura, 2 Agra, 2 Hathras and 1 Aligarh. | No terms, licence or copyright text found on the page. robots.txt is 404. | Unclear | Plain GET with `?select_state=31&search_area=ngo&btnsubmit=Search&start=N`. Fetched 8 pages at about 1 request/second. Only name and district kept as leads. Emails are obfuscated. Ask National Trust before importing contacts. |
+| Dataful NGO Darpan collection | https://dataful.in/collections/637/ | 38 datasets from NGO Darpan (master data, state/district/field-wise lists, UP included), as CSV, XLSX and PARQUET. | Footer "© 2014-2026 Factly Media & Research". The Terms and Conditions text was not retrievable. The free plan allows "Download only free datasets". Data is "voluntarily disclosed by the NGOs" and not verified. | Unclear (likely no) | Login and pricing wall. Not downloaded. |
+| ngosindia.org Mathura | https://ngosindia.org/uttar-pradesh/mathura-ngos/ | 21 organisations, name and city. | "Copyright © 2026 NGO Consultancy India". Terms page not read. robots.txt is `Disallow:` (empty). | No (third-party directory) | 21 leads written. |
+| give.do Mathura | https://give.do/discover/city/Mathura/ | 4 organisations. | robots.txt disallows /api/, /info, /pictures/ and others, but not /discover/. No terms page found. | No (third-party) | 4 leads written. |
+| kamdhenubharat.org UP cow shelters | https://kamdhenubharat.org/uttar-pradesh-list-of-registered-cow-shelters/ | Unknown. | HTTP 403 Forbidden to the fetch tool. | No | Blocked. Not circumvented, so no leads. |
+| mathura.nic.in | https://mathura.nic.in/ | No NGO, gaushala, old-age-home or orphanage list found on the home page. Possible leads at /service-category/social-security/ and /documents/. | Website Policies (https://mathura.nic.in/website-policies/): "Material featured on this website may be reproduced free of charge after taking proper permission by sending a mail to us." Source must be acknowledged. | No (permission needed) | Not crawled further. |
+| data.gov.in | https://data.gov.in/ | Catalogue of open datasets. Search found no usable UP NGO, gaushala or old-age-home dataset. | robots.txt is `User-agent: *` and `Disallow: /`. Datasets are normally GODL-India, but this was not verified for any NGO dataset. | Not applicable | Crawling is disallowed by robots.txt, so not crawled. Use the portal manually or its official API, and check the licence per dataset. |
+| AIKOSH (IndiaAI) NGO dataset | https://aikosh.indiaai.gov.in/home/datasets/details/ngos_running_integrated_complexes_with_state_grant.html | Tamil Nadu NGOs running integrated complexes. | "Open Government License, India". | Yes, but Tamil Nadu only and no download link | Out of scope for UP and Braj. Not imported. |
+| NGO Darpan (NITI Aayog) | https://ngodarpan.gov.in/ | State-wise pages with registration number, city, address and sectors. Pages are HTML and not an open export. | Terms not read. NGO Darpan has been behind CAPTCHA and login in the past. No open-licence export found. | Unclear | Not scraped. Dataful's copy (above) is also unclear. |
+| UP gaushala registers | Search results only. Registration portal named by a third-party guide: goshalareg.artest.in | Reports say about 567 to 582 gaushalas are registered under the UP Goshala Adhiniyam, 1964. No district-wise official PDF found. | Not assessed. The portal is unconfirmed as official. | Unclear | Ask the district Pashudhan office or the UP Animal Husbandry department. |
+| CARA specialised adoption agencies | adoptionindia.nic.in (via search) | A list of recognised agencies exists. | Not read. | Unclear | Not fetched. Follow up. |
+| Ministry of Social Justice grant-in-aid NGO lists, state social welfare lists, Rajasthan/Haryana gaushala boards, FSSAI | Not covered | Not covered | Not covered | Not covered | Not covered. |
+
+## Outputs
+- `leads_nationaltrust.jsonl` has 75 UP disability organisations.
+- `leads_ngosindia.jsonl` has 21 Mathura leads.
+- `leads_givedo.jsonl` has 4 Mathura leads.
+- All are `"confidence":"lead"` with no contact details.
+- `extra/` has no files, because no source met the permission bar.

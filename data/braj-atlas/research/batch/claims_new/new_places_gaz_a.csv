@@ -1,0 +1,111 @@
+place_printed,settlement,district,state,category,source_id,page,already_known,compared_to
+"Moti Jheel Bund, Atal Bund and Ajan Bund, Bharatpur",Bharatpur,Bharatpur,Rajasthan,tank/lake,gaz_bharatpur_1905_p2,p. 7,no,"searched Moti Jheel: DOC-0669 Moti-jhil is at Mant, Mathura, a different lake"
+Bharatpur Fort bastions,Bharatpur,Bharatpur,Rajasthan,fort/palace,gaz_bharatpur_1905_p2,p. 8,no,searched Bharatpur fort/Lohagarh: none (DOC-1114 Paharsar formerly Lohagarh is unrelated)
+"Kamra palace, Bharatpur Fort",Bharatpur,Bharatpur,Rajasthan,fort/palace,gaz_bharatpur_1905_p2,p. 8,no,searched Kamra: none
+Bharatpur (founding and name),Bharatpur,Bharatpur,Rajasthan,town,gaz_bharatpur_1905_p2,p. 9,maybe,"Bharatpur town not itemised as heritage place; DOC-0031 Bharat-pur and DOC-0348 are Growse-side entries, unclear same"
+Bharatpur (name and family deity Lachman),Bharatpur,Bharatpur,Rajasthan,town,gaz_bharatpur_1905_p2,p. 9,maybe,as above; DOC-0031 Bharat-pur
+"First British siege of Bharatpur, 1805",Bharatpur,Bharatpur,Rajasthan,fort/palace,gaz_bharatpur_1905_p2,p. 23,no,searched Bharatpur siege: none
+"Lord Lake camp north-east of Bharatpur Fort, 1805",Bharatpur,Bharatpur,Rajasthan,other,gaz_bharatpur_1905_p2,p. 24,no,searched: none
+"Muttra Gate and Kumher Gate, Bharatpur (storming 1826)",Bharatpur,Bharatpur,Rajasthan,fort/palace,gaz_bharatpur_1905_p2,p. 27,no,searched Bharatpur gates: none (DOC-0900 Dig Gate is at Kama)
+"Dig, Biana and Kama forts after the fall of Bharatpur 1826",Bharatpur State,Bharatpur,Rajasthan,fort/palace,gaz_bharatpur_1905_p2,p. 28,maybe,DOC-1105 Biana hill and fort and Dig Fort known; Kama fort not separately
+"Captured Bharatpur cannon, Fort William and Bharatpur Fort",Bharatpur,Bharatpur,Rajasthan,other,gaz_bharatpur_1905_p2,p. 28,no,searched: none
+"Bharatpur State major fairs (Sitla at Byana, Mohurrum at Bharatpur, Dusera)",Bharatpur State,Bharatpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 44,yes,earlier gaz_bharatpur_1905 Sitla fairs at Byana (p. 44)
+"Dargah Lashkari urs, Bharatpur",Bharatpur,Bharatpur,Rajasthan,dargah,gaz_bharatpur_1905_p2,p. 46,no,searched Lashkari: none
+"Saligram fair outside Gordhan Gate, Bharatpur",Bharatpur,Bharatpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 45,no,searched Saligram/Gordhan Gate: none
+"Birambad Sitla fair, Biana",Biana,Bharatpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 45,no,searched Birambad: none; Biana Sitla fairs known from earlier file
+"Nakti Devi fairs (Uchain, Chikhana, Weir area)",Bharatpur State,Bharatpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 45,no,searched Nakti Devi: none
+"Badri ka fair, Weir town",Weir,Bharatpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 45,no,searched Weir Badri: none (Badri entries are Adi Badri in Braj)
+"Yad Badri fair, Dig circle",Dig,Bharatpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 46,no,searched Dig Badri: none; DOC-0866 Adi Badri is a different place
+"Rath Yatra fairs at Nagar, Gole Bagh and Dig",Nagar,Bharatpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 45,no,searched: none
+"Bhojan Thali fair (Jatra Ramdal), Kama circle",Kama,Bharatpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 46,maybe,"DOC-0893 Bhojana-thali, Kaman known; the fair is new"
+"Janmashtami fair at Dharsoni, Weir circle",Dharsoni,Bharatpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 46,no,searched Dharsoni: none
+"Baldeoji fairs at Chalkora and Sanis (Rupbas, Pahari circles)",Rupbas,Bharatpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 46,no,searched Chalkora/Sanis Baldeoji: none
+Fairs at Milsanwan and Paharpur (Rupbas circle),Rupbas,Bharatpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 45,no,searched: none; DOC-1111 Rupbas is the town only
+Dargah Pir fairs at Pahari and Nagar (Thun),Pahari,Bharatpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 45,no,searched: none
+"Jati Durgah fair, Bhusawar",Bhusawar,Bharatpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 45,no,searched: none
+Bicharnath fairs at Baldeogarh (Bajna),Baldeogarh,Bharatpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 45,no,searched: none
+"Chhat fair at Bodli, Sikri circle",Bodli,Bharatpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 46,no,searched Bodli: none
+Parbati River source,Sir Muttra,Dholpur,Rajasthan,river,gaz_bharatpur_1905_p2,p. 228,no,searched Parbati: none; DOC-1123 Sir Muttra is a town
+Shergarh and Sagapara (old Dholpur),Dholpur,Dholpur,Rajasthan,town,gaz_bharatpur_1905_p2,p. 230,maybe,DOC-0655 Sher-garh fort is the Mathura-district Shergarh; Dholpur old town not itemised
+"Kesar Bagh, Dholpur",Dholpur,Dholpur,Rajasthan,fort/palace,gaz_bharatpur_1905_p2,p. 230,no,searched Kesar Bagh: none
+Baseri (Dholpur State),Baseri,Dholpur,Rajasthan,fort/palace,gaz_bharatpur_1905_p2,p. 231,no,searched: none
+Rajakhera (Dholpur State),Rajakhera,Dholpur,Rajasthan,fort/palace,gaz_bharatpur_1905_p2,p. 231,no,searched: none
+Dholpur State fairs list (Shivaratri at Sepau and Baseri),Dholpur State,Dholpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 287,no,searched Sepau: none
+Dabiji fair at Bari and Kalkaji fair at Rajakhera,Bari,Dholpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 287,no,searched Dabiji/Kalkaji: none; DOC-1121 Bari is the town
+"Muchkundji Bhadon fair and Ram Lila, Dholpur",Dholpur,Dholpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 287,yes,earlier gaz_bharatpur_1905 Much Kund (p. 231); fair is new detail
+"Deoji fair, Rajpur pergunnah, Dholpur",Dholpur State,Dholpur,Rajasthan,fair,gaz_bharatpur_1905_p2,p. 287,no,searched: none
+"Panchana river (five streams), Karauli",Karauli,Karauli,Rajasthan,river,gaz_bharatpur_1905_p2,p. 294,no,searched: none; DOC-1139 Bhadraoti stream is a different stream
+"Phutai Darwaza, Karauli",Karauli,Karauli,Rajasthan,fort/palace,gaz_bharatpur_1905_p2,p. 300,no,searched: none
+"Chalikna Bazar and Gosainpura, Karauli",Karauli,Karauli,Rajasthan,other,gaz_bharatpur_1905_p2,p. 300,no,searched: none
+Jerota fort,Jerota,Karauli,Rajasthan,fort/palace,gaz_bharatpur_1905_p2,p. 301,no,searched: none
+Sapotra fort,Sapotra,Karauli,Rajasthan,fort/palace,gaz_bharatpur_1905_p2,p. 301,no,searched: none
+Chambal ghats of Utgirh tehsil,Utgirh,Karauli,Rajasthan,ghat,gaz_bharatpur_1905_p2,p. 306,maybe,DOC-1134 Utgirh fort known; ghats not itemised
+Mandrail fort and town (pre-history claim),Mandrail,Karauli,Rajasthan,fort/palace,gaz_bharatpur_1905_p2,p. 307,yes,DOC-1135 Mandrail fort
+"Mandrail notable buildings (rampart, dargah, chhattri)",Mandrail,Karauli,Rajasthan,dargah,gaz_bharatpur_1905_p2,p. 308,yes,DOC-1136 Mandrail dargahs and tombs
+Kailagaon (near Kaila Devi shrine),Kailagaon,Karauli,Rajasthan,village,gaz_bharatpur_1905_p2,village list (page not recoverable),maybe,DOC-1137 Kaila Devi shrine and fair known; village itself not separate
+Biana in the Jadon descent legend,Biana,Karauli,Rajasthan,town,gaz_bharatpur_1905_p2,p. 317,maybe,DOC-1105 Biana hill and fort known; legend detail new
+Sinsini (Madan Pal legend),Sinsini,Bharatpur,Rajasthan,village,gaz_bharatpur_1905_p2,p. 317,no,searched: none
+Jamwai Mahadevi temple (Jamwa Ramgarh gorge),Jamwa Ramgarh,Jaipur,Rajasthan,temple,gaz_ulwur_1878_p2,p. 52,no,"searched Jamwa/Jamwai: none (Jaipur territory, outside Braj)"
+Jamwai Mahadevi temple tonsure rite,Jamwa Ramgarh,Jaipur,Rajasthan,temple,gaz_ulwur_1878_p2,p. 52,no,as above
+"Mathura (Krishna reverence, Ulwur ruling family)",Mathura,Mathura,Uttar Pradesh,temple,gaz_ulwur_1878_p2,p. 52,maybe,Mathura known as a place; the Alwar-side reverence is a note only
+Naldai near Khushalgarh,Naldai,Alwar,Rajasthan,temple,gaz_ulwur_1878_p2,p. 52,no,searched: none
+"Bakteswar temple, Baktawar Sagar (Alwar)",Alwar,Alwar,Rajasthan,temple,gaz_ulwur_1878_p2,p. 52,no,searched Bakteswar/Baktawar: none
+Vaishnava temples of Alwar city by sampradaya,Alwar,Alwar,Rajasthan,temple,gaz_ulwur_1878_p2,p. 53,no,"city-level count, not a place"
+"Maujpur (Lachmangarh pargana), Lal Das legend",Maujpur,Alwar,Rajasthan,village,gaz_ulwur_1878_p2,p. 55,no,searched: none
+Naga Charan Das of Mathura visits Lal Das,Mathura,Mathura,Uttar Pradesh,other,gaz_ulwur_1878_p2,p. 56,no,"person note, not a place"
+"Lal Das shrines at Sherpur, Bandoli, Dhaoli Dhub and Nagla (fairs)",Sherpur,Alwar,Rajasthan,shrine,gaz_ulwur_1878_p2,p. 59,maybe,"earlier gaz_ulwur_1878 Dhaoli Dhub, Nagla, Tomb of Lal Das Sherpur known; Bandoli new"
+Lal Das makans in Alwar city,Alwar,Alwar,Rajasthan,shrine,gaz_ulwur_1878_p2,p. 59,no,searched: none
+Dehra monument to Charan Das (relics),Dehra,Alwar,Rajasthan,shrine,gaz_ulwur_1878_p2,p. 60,no,searched Dehra: none
+"Charan Dasi temple and fair, Bahadarpur",Bahadarpur,Alwar,Rajasthan,temple,gaz_ulwur_1878_p2,p. 60,no,searched Bahadarpur: none
+Jain and Saraogi temples of Alwar city,Alwar,Alwar,Rajasthan,temple,gaz_ulwur_1878_p2,p. 69,no,searched: none
+"Saraogi temple, Rajgarh",Rajgarh,Alwar,Rajasthan,temple,gaz_ulwur_1878_p2,p. 70,no,searched: none
+"Gangor and Sawan Tij fairs, Alwar city (Mahadevi)",Alwar,Alwar,Rajasthan,fair,gaz_ulwur_1878_p2,p. 71,no,searched: none
+"Bilali fair, Bansur (Sitla Devi)",Bilali,Alwar,Rajasthan,fair,gaz_ulwur_1878_p2,p. 71,no,searched: none
+"Jagannath fair, Rajgarh",Rajgarh,Alwar,Rajasthan,fair,gaz_ulwur_1878_p2,p. 71,maybe,"earlier gaz_ulwur_1878 Jagannath temple, Alwar known; this is Rajgarh"
+Siliserh lake fair (Sitla Devi),Siliserh,Alwar,Rajasthan,fair,gaz_ulwur_1878_p2,p. 71,no,searched: none
+"Kundalka fair (Bhartari), Thana Ghazi",Kundalka,Alwar,Rajasthan,fair,gaz_ulwur_1878_p2,p. 71,no,searched: none
+"Ghasaoli fair (Sahibji), Kishengarh",Ghasaoli,Alwar,Rajasthan,fair,gaz_ulwur_1878_p2,p. 71,no,searched: none
+"Palpur fair (Sitla), Kishengarh",Palpur,Alwar,Rajasthan,fair,gaz_ulwur_1878_p2,p. 71,no,searched: none
+"Dahmi fair (Devi), Bahror",Dahmi,Alwar,Rajasthan,fair,gaz_ulwur_1878_p2,p. 71,no,searched: none
+"Macheri Devi fair, Rajgarh",Macheri,Alwar,Rajasthan,fair,gaz_ulwur_1878_p2,p. 71,no,searched: none
+"Barwa Dungri fair (Narayani), Baldeogarh",Barwa Dungri,Alwar,Rajasthan,fair,gaz_ulwur_1878_p2,p. 71,no,searched: none
+Bakhtawar Singh cenotaph (craftsmen note),Alwar,Alwar,Rajasthan,tomb,gaz_ulwur_1878_p2,p. 109,no,searched: none; see Alwar cenotaph row
+Temple grants of the Ulwur State,Alwar State,Alwar,Rajasthan,temple,gaz_ulwur_1878_p2,p. 111,maybe,"earlier gaz_ulwur_1878 Jagannath temple, Alwar known; grants and Govind Deoji Rajgarh new"
+Lachmangarh travellers' dole towards Mathura,Lachmangarh,Alwar,Rajasthan,other,gaz_ulwur_1878_p2,p. 111,no,searched: none
+Vishnu Gosain of Kama (hereditary guru of Ulwur house),Kama,Bharatpur,Rajasthan,other,gaz_ulwur_1878_p2,p. 123,no,searched: none
+"Teej fair on Bakhtawar Sagar, Alwar",Alwar,Alwar,Rajasthan,fair,gaz_ulwur_1878_p2,p. 117,no,searched Bakhtawar Sagar: none
+"Narainpur old Mahal, shrine and Kejra tree",Narainpur,Alwar,Rajasthan,monument,gaz_ulwur_1878_p2,p. 123,no,searched: none
+Rajgarh old town and temples,Rajgarh,Alwar,Rajasthan,town,gaz_ulwur_1878_p2,p. 163,no,searched Rajgarh: none
+Rajgarh temples and Dadupanthi monastery,Rajgarh,Alwar,Rajasthan,temple,gaz_ulwur_1878_p2,p. 163,no,searched: none
+Alawalpur (ruins east of Tijara),Tijara,Alwar,Rajasthan,monument,gaz_ulwur_1878_p2,p. 129,maybe,"earlier gaz_ulwur_1878 Pathan tomb, Tijara (Alawaldin) known; Alawalpur ruins not separate"
+"Balwant Singh palace, fort and dam at Tijara",Tijara,Alwar,Rajasthan,fort/palace,gaz_ulwur_1878_p2,p. 132,no,searched: none
+Tijara mosque and tombs near the town,Tijara,Alwar,Rajasthan,tomb,gaz_ulwur_1878_p2,p. 132,maybe,earlier gaz_ulwur_1878 Tijara tombs known; these further tombs are new
+"Tijara hills (Khanzada strongholds, hill road)",Tijara,Alwar,Rajasthan,hill,gaz_ulwur_1878_p2,p. 132,no,searched: none
+Shahbad (Khanzada tombs),Shahbad,Alwar,Rajasthan,village,gaz_ulwur_1878_p2,p. 133,no,searched shahbad: none
+"Bhindusi (Bhindihi) mosques, tomb and Salar ka makan",Bhindusi,Alwar,Rajasthan,village,gaz_ulwur_1878_p2,p. 133,no,searched bhindusi/bhindihi: none
+Baghor and Malikpuri ruins,Baghor,Alwar,Rajasthan,monument,gaz_ulwur_1878_p2,p. 133,no,searched malikpur/baghor: none
+"Nimli (tomb, mosque, old masonry)",Nimli,Alwar,Rajasthan,village,gaz_ulwur_1878_p2,p. 133,no,searched nimli: none
+Sarehta (old mosque with Hindu pillars),Sarehta,Alwar,Rajasthan,mosque,gaz_ulwur_1878_p2,p. 134,no,searched sarehta: none
+Damdamma and Gehrol (ruined fortified town),Damdamma,Alwar,Rajasthan,monument,gaz_ulwur_1878_p2,p. 134,no,searched gehrol: none
+"Mandka (Saiyad village, half-built fort)",Mandka,Alwar,Rajasthan,village,gaz_ulwur_1878_p2,p. 134,no,searched mandka: none
+"Alasit old mosque, Tapokra",Alasit,Alwar,Rajasthan,mosque,gaz_ulwur_1878_p2,p. 135,no,searched alasit: none
+"Jewano mosque, fort and old dam",Jewano,Alwar,Rajasthan,village,gaz_ulwur_1878_p2,p. 135,no,searched jewano: none
+Bambohra mosque and Idgah,Bambohra,Alwar,Rajasthan,mosque,gaz_ulwur_1878_p2,p. 137,no,searched bambohra: none
+"Kishengarh fort (Suraj Mal), Kishaneswa and Bihariji temples",Kishengarh (Kishangarh Bas),Alwar,Rajasthan,fort/palace,gaz_ulwur_1878_p2,p. 137,no,searched kishangarh/kishengarh: none
+"Kishaneswa and Bihariji temples, Kishengarh",Kishengarh,Alwar,Rajasthan,temple,gaz_ulwur_1878_p2,p. 137,no,searched kishaneswa/kishneswar: none
+"Muradganj and Mughal tombs, Kishengarh",Kishengarh,Alwar,Rajasthan,tomb,gaz_ulwur_1878_p2,p. 137,no,searched muradganj: none
+Ghasaoli fort and Govindgarh fort,Govindgarh,Alwar,Rajasthan,fort/palace,gaz_ulwur_1878_p2,p. 143,no,searched govindgarh/gobindgarh: none
+Mandan Hindu shrine and slate fort,Mandan,Alwar,Rajasthan,temple,gaz_ulwur_1878_p2,p. 142,no,searched mandan: none
+"Mata sati chhattri and well, Ramgarh",Ramgarh,Alwar,Rajasthan,monument,gaz_ulwur_1878_p2,p. 145,no,searched ramgarh: none
+Alaora tank and twelve-pillared tomb,Alaora,Alwar,Rajasthan,tomb,gaz_ulwur_1878_p2,p. 145,no,searched alaora: none
+Nogawan dargah,Nogawan,Alwar,Rajasthan,shrine,gaz_ulwur_1878_p2,p. 153,no,searched nogawan: none
+"Bakhtawar Singh cenotaph, Alwar",Alwar,Alwar,Rajasthan,tomb,gaz_ulwur_1878_p2,p. 156,no,searched bakhtawar/moosi: none
+"Old mosques and Bhikan shrine, Alwar",Alwar,Alwar,Rajasthan,shrine,gaz_ulwur_1878_p2,p. 156,no,searched bhikan: none
+"Fatah Jhang tomb, Alwar",Alwar,Alwar,Rajasthan,tomb,gaz_ulwur_1878_p2,p. 156,no,searched fateh/fatah/fatehjang: none
+Bahadarpur Jain temple and fort,Bahadarpur,Alwar,Rajasthan,temple,gaz_ulwur_1878_p2,p. 157,no,searched bahadarpur: none
+Talbirich hot springs and Shekhawat cenotaphs,Talbirich,Alwar,Rajasthan,kund,gaz_ulwur_1878_p2,p. 160,no,searched talbirich/talbrich: none
+Taldo tank and ancient temple remains,Taldo,Alwar,Rajasthan,kund,gaz_ulwur_1878_p2,p. 164,no,searched taldo/talao: none
+Kankwari Mahadeo temple and Chauburja,Kankwari,Alwar,Rajasthan,temple,gaz_ulwur_1878_p2,p. 165,no,searched kankwari: none
+Ajabgarh Saraogi and Jagannath temples; Som Sagar,Ajabgarh,Alwar,Rajasthan,temple,gaz_ulwur_1878_p2,p. 168,no,searched ajabgarh: none
+Baldeogarh fort and hot springs,Baldeogarh,Alwar,Rajasthan,temple,gaz_ulwur_1878_p2,p. 168,no,searched baldeogarh: none
+Partapgarh fairs to Devi and Narsinghji,Partapgarh,Alwar,Rajasthan,fair,gaz_ulwur_1878_p2,p. 169,no,searched partapgarh: none

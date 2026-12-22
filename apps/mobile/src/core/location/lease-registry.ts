@@ -12,10 +12,14 @@
  * of OS behaviour.
  */
 
-export type Purpose = 'yatra' | 'shravan' | 'passport';
+/**
+ * `presence` is the opt-in always-on location (daily distance and the nearby-town suggestions). It is
+ * stored directly by the background task from the database, not through the fix bus.
+ */
+export type Purpose = 'yatra' | 'shravan' | 'passport' | 'presence';
 
 /** Dispatch order: the durable consumer (Yatra) always runs before optional ones. */
-export const DISPATCH_ORDER: readonly Purpose[] = ['yatra', 'shravan', 'passport'];
+export const DISPATCH_ORDER: readonly Purpose[] = ['yatra', 'shravan', 'passport', 'presence'];
 
 export interface LeaseRequest {
   readonly purpose: Purpose;

@@ -1,0 +1,121 @@
+list_id,kind,list_source,source_claim,ordinal,name_as_printed,name_core,settlement_point,settlement_name,lat,lon,resolution,precision
+growse_manual_12_bans,van,"Mathura pilgrim manual, as given by Growse 1883 p. 80",growse_2:64,1,Madhu-ban,madhu,osm_pbf:node/6290752965,Maholi,27.4642612,77.6488888,alias,settlement-level; the van/upvan extent is NOT established
+growse_manual_12_bans,van,"Mathura pilgrim manual, as given by Growse 1883 p. 80",growse_2:64,2,Tal-ban,tal,,,,,none,not located
+growse_manual_12_bans,van,"Mathura pilgrim manual, as given by Growse 1883 p. 80",growse_2:64,3,Kumud-ban,kumud,,,,,none,not located
+growse_manual_12_bans,van,"Mathura pilgrim manual, as given by Growse 1883 p. 80",growse_2:64,4,Bahula-ban,vahul,osm_pbf:node/6283571490,Bati,27.5385468,77.6026583,alias,settlement-level; the van/upvan extent is NOT established
+growse_manual_12_bans,van,"Mathura pilgrim manual, as given by Growse 1883 p. 80",growse_2:64,5,Kam-ban,kam,osm_pbf:node/1838401830,Kaman,27.6526038,77.2696401,alias,settlement-level; the van/upvan extent is NOT established
+growse_manual_12_bans,van,"Mathura pilgrim manual, as given by Growse 1883 p. 80",growse_2:64,6,Khadira-ban,khadir,osm_pbf:node/2191625462,Khair,27.9420637,77.842669,town_preferred,settlement-level; the van/upvan extent is NOT established
+growse_manual_12_bans,van,"Mathura pilgrim manual, as given by Growse 1883 p. 80",growse_2:64,7,Brinda-ban,vrind,osm_pbf:node/617987467,Vrindavan,27.5753726,77.6938045,alias,settlement-level; the van/upvan extent is NOT established
+growse_manual_12_bans,van,"Mathura pilgrim manual, as given by Growse 1883 p. 80",growse_2:64,8,Bhadra-ban,vhadr,osm_pbf:node/8354883570,Bhadeera,27.296254,77.1916258,unique,settlement-level; the van/upvan extent is NOT established
+growse_manual_12_bans,van,"Mathura pilgrim manual, as given by Growse 1883 p. 80",growse_2:64,9,Bhandir-ban,vhandir,osm_pbf:node/8354883570,Bhadeera,27.296254,77.1916258,unique,settlement-level; the van/upvan extent is NOT established
+growse_manual_12_bans,van,"Mathura pilgrim manual, as given by Growse 1883 p. 80",growse_2:64,10,Bel-ban,vel,osm_pbf:node/7391442445,Bela,27.5868065,77.0959568,unique,settlement-level; the van/upvan extent is NOT established
+growse_manual_12_bans,van,"Mathura pilgrim manual, as given by Growse 1883 p. 80",growse_2:64,11,Loha-ban,loh,,,,,none,not located
+growse_manual_12_bans,van,"Mathura pilgrim manual, as given by Growse 1883 p. 80",growse_2:64,12,Maha-ban,mah,osm_pbf:node/6173925608,Mahaban,27.4330227,77.7421867,alias,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_bans,van,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:180,1,Maha-ban,mah,osm_pbf:node/6173925608,Mahaban,27.4330227,77.7421867,alias,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_bans,van,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:180,2,Kamya-ban,kamy,,,,,none,not located
+growse_vbv_12_bans,van,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:180,3,Kokila-ban,kokil,,,,,none,not located
+growse_vbv_12_bans,van,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:180,4,Tal-ban,tal,,,,,none,not located
+growse_vbv_12_bans,van,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:180,5,Kumud-ban,kumud,,,,,none,not located
+growse_vbv_12_bans,van,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:180,6,Bhandir-ban,vhandir,osm_pbf:node/8354883570,Bhadeera,27.296254,77.1916258,unique,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_bans,van,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:180,7,Chhatra-ban,chatr,,,,,none,not located
+growse_vbv_12_bans,van,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:180,8,Khadira-ban,khadir,osm_pbf:node/2191625462,Khair,27.9420637,77.842669,town_preferred,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_bans,van,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:180,9,Loha-ban,loh,,,,,none,not located
+growse_vbv_12_bans,van,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:180,10,Bhadra-ban,vhadr,osm_pbf:node/8354883570,Bhadeera,27.296254,77.1916258,unique,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_bans,van,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:180,11,Bahula-ban,vahul,osm_pbf:node/6283571490,Bati,27.5385468,77.6026583,alias,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_bans,van,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:180,12,Vilva-ban (Bel-ban),vil,,,,,none,not located
+vmp_padma_12_vanas,van,"Gaudiya guide p. 16, per the Padma Purana",vmp_1:15,1,Mahavana,mah,osm_pbf:node/6173925608,Mahaban,27.4330227,77.7421867,alias,settlement-level; the van/upvan extent is NOT established
+vmp_padma_12_vanas,van,"Gaudiya guide p. 16, per the Padma Purana",vmp_1:15,2,Kamyavana,kamy,osm_pbf:node/1838401830,Kaman,27.6526038,77.2696401,alias,settlement-level; the van/upvan extent is NOT established
+vmp_padma_12_vanas,van,"Gaudiya guide p. 16, per the Padma Purana",vmp_1:15,3,Madhuvana,madhu,osm_pbf:node/6290752965,Maholi,27.4642612,77.6488888,alias,settlement-level; the van/upvan extent is NOT established
+vmp_padma_12_vanas,van,"Gaudiya guide p. 16, per the Padma Purana",vmp_1:15,4,Talavana,tal,,,,,none,not located
+vmp_padma_12_vanas,van,"Gaudiya guide p. 16, per the Padma Purana",vmp_1:15,5,Kumudavana,kumud,,,,,none,not located
+vmp_padma_12_vanas,van,"Gaudiya guide p. 16, per the Padma Purana",vmp_1:15,6,Bhandiravana,vhandir,,,,,none,not located
+vmp_padma_12_vanas,van,"Gaudiya guide p. 16, per the Padma Purana",vmp_1:15,7,Vrindavana,vrind,osm_pbf:node/617987467,Vrindavan,27.5753726,77.6938045,alias,settlement-level; the van/upvan extent is NOT established
+vmp_padma_12_vanas,van,"Gaudiya guide p. 16, per the Padma Purana",vmp_1:15,8,Khadiravana,khadir,,,,,none,not located
+vmp_padma_12_vanas,van,"Gaudiya guide p. 16, per the Padma Purana",vmp_1:15,9,Lohavana,loh,osm_pbf:node/6173925619,Lohaban,27.5109359,77.7232503,unique,settlement-level; the van/upvan extent is NOT established
+vmp_padma_12_vanas,van,"Gaudiya guide p. 16, per the Padma Purana",vmp_1:15,10,Bhadravana,vhadr,,,,,none,not located
+vmp_padma_12_vanas,van,"Gaudiya guide p. 16, per the Padma Purana",vmp_1:15,11,Bahulavana,vahul,osm_pbf:node/6283571490,Bati,27.5385468,77.6026583,alias,settlement-level; the van/upvan extent is NOT established
+vmp_padma_12_vanas,van,"Gaudiya guide p. 16, per the Padma Purana",vmp_1:15,12,Baelvana,vael,,,,,none,not located
+vmp_vrindavan_12_forests,van_of_vrindavan,Gaudiya guide p. 655 (the twelve forests within Vrindavan - a different set),vmp_4:191,1,Atalavana,atal,,,,,none,not located
+vmp_vrindavan_12_forests,van_of_vrindavan,Gaudiya guide p. 655 (the twelve forests within Vrindavan - a different set),vmp_4:191,2,Kevarivana,kevari,,,,,none,not located
+vmp_vrindavan_12_forests,van_of_vrindavan,Gaudiya guide p. 655 (the twelve forests within Vrindavan - a different set),vmp_4:191,3,Viharavana,vihar,,,,,none,not located
+vmp_vrindavan_12_forests,van_of_vrindavan,Gaudiya guide p. 655 (the twelve forests within Vrindavan - a different set),vmp_4:191,4,Gocaranavana,gocaran,,,,,none,not located
+vmp_vrindavan_12_forests,van_of_vrindavan,Gaudiya guide p. 655 (the twelve forests within Vrindavan - a different set),vmp_4:191,5,Kaliya-damanavana,kaliyadaman,,,,,none,not located
+vmp_vrindavan_12_forests,van_of_vrindavan,Gaudiya guide p. 655 (the twelve forests within Vrindavan - a different set),vmp_4:191,6,Gopalavana,gopal,,,,,none,not located
+vmp_vrindavan_12_forests,van_of_vrindavan,Gaudiya guide p. 655 (the twelve forests within Vrindavan - a different set),vmp_4:191,7,Nikunjavana,nikunj,,,,,none,not located
+vmp_vrindavan_12_forests,van_of_vrindavan,Gaudiya guide p. 655 (the twelve forests within Vrindavan - a different set),vmp_4:191,8,Nidhuvana,nidhu,,,,,none,not located
+vmp_vrindavan_12_forests,van_of_vrindavan,Gaudiya guide p. 655 (the twelve forests within Vrindavan - a different set),vmp_4:191,9,Radhavana (Radha-baga),radh,,,,,none,not located
+vmp_vrindavan_12_forests,van_of_vrindavan,Gaudiya guide p. 655 (the twelve forests within Vrindavan - a different set),vmp_4:191,10,Jhulanavana,jhulan,,,,,none,not located
+vmp_vrindavan_12_forests,van_of_vrindavan,Gaudiya guide p. 655 (the twelve forests within Vrindavan - a different set),vmp_4:191,11,Gahvaravana,gahvar,,,,,none,not located
+vmp_vrindavan_12_forests,van_of_vrindavan,Gaudiya guide p. 655 (the twelve forests within Vrindavan - a different set),vmp_4:191,12,Papadavana,papad,,,,,none,not located
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,1,Gokul,gokul,osm_pbf:node/2377766084,Gokul,27.439072,77.7203733,alias,settlement-level; the van/upvan extent is NOT established
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,2,Gobardhan,govardhan,osm_pbf:node/2275304393,Govardhan,27.497349,77.4611872,alias,settlement-level; the van/upvan extent is NOT established
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,3,Barsana,varsan,osm_pbf:node/245761113,Barsana,27.6481353,77.3764667,alias,settlement-level; the van/upvan extent is NOT established
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,4,Nand-ganw,nandgan,osm_pbf:node/3429749321,Nandgaon,27.7109688,77.3856842,alias,settlement-level; the van/upvan extent is NOT established
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,5,Sanket,sanket,osm_pbf:node/6301195540,Sanket,27.6796898,77.3821163,unique,settlement-level; the van/upvan extent is NOT established
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,6,Paramadra,paramadr,osm_pbf:node/6313241698,Parmandra,27.5375384,77.3062849,unique,settlement-level; the van/upvan extent is NOT established
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,7,Aring,aring,osm_pbf:node/245759628,Aring,27.4840031,77.5282434,alias,settlement-level; the van/upvan extent is NOT established
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,8,Sessai,sesai,,,,,none,not located
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,9,Mat,mat,osm_pbf:node/1307180290,Mant,27.6344839,77.711505,alias,settlement-level; the van/upvan extent is NOT established
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,10,Uncha-ganw,unchagan,osm_pbf:node/6304113494,Unchagaon,27.6643335,77.3657976,alias,settlement-level; the van/upvan extent is NOT established
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,11,Khel-ban,khel,,,,,none,not located
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,12,Sri-kund,,osm_pbf:node/617987464,Radha Kund,27.524509,77.4905823,alias,settlement-level; the van/upvan extent is NOT established
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,13,Gandharv-ban,gandhar,,,,,none,not located
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,14,Parsoli,parsoli,osm_pbf:node/6283986839,Pasoli,27.6505368,77.6024007,unique,settlement-level; the van/upvan extent is NOT established
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,15,Bilchhu,vilchu,,,,,none,not located
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,16,Bachh-ban,vach,,,,,none,not located
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,17,Adi-badri,adivadri,,,,,none,not located
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,18,Karahla,karahl,osm_pbf:node/6304593116,Karhela,27.6486741,77.4307179,alias,settlement-level; the van/upvan extent is NOT established
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,19,Ajnokh,ajnokh,osm_pbf:node/6304592612,Ajnokh,27.6725828,77.4158048,unique,settlement-level; the van/upvan extent is NOT established
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,20,Pisaya,pisay,,,,,none,not located
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,21,Kokila-ban,kokil,,,,,none,not located
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,22,Dadhi-ganw,dadhigan,,,,,none,not located
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,23,Kot-ban,kot,osm_pbf:node/6365362046,Kot,27.9591922,77.2286939,unique,settlement-level; the van/upvan extent is NOT established
+growse_manual_24_upabans,upvan,"Mathura pilgrim manual, as given by Growse 1883 p. 81",growse_2:66,24,Raval,raval,osm_pbf:node/6173925611,Raval,27.477212,77.7258387,alias,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_upabans,upvan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:181,1,Brahma-ban,vrahm,,,,,none,not located
+growse_vbv_12_upabans,upvan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:181,2,Apsara-ban,apsar,,,,,none,not located
+growse_vbv_12_upabans,upvan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:181,3,Vihvala-ban,vihval,,,,,none,not located
+growse_vbv_12_upabans,upvan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:181,4,Kadamb-ban,kadam,,,,,none,not located
+growse_vbv_12_upabans,upvan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:181,5,Svarna-ban,svarn,,,,,none,not located
+growse_vbv_12_upabans,upvan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:181,6,Surabhi-ban,suravhi,,,,,none,not located
+growse_vbv_12_upabans,upvan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:181,7,Prem-ban,prem,,,,,none,not located
+growse_vbv_12_upabans,upvan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:181,8,Mayura (Mor-ban),mayur,,,,,none,not located
+growse_vbv_12_upabans,upvan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:181,9,Manengiti-ban,manengiti,,,,,none,not located
+growse_vbv_12_upabans,upvan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:181,10,Sesha-saiyi-ban,sesasaiyi,,,,,none,not located
+growse_vbv_12_upabans,upvan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:181,11,Narada-ban,narad,,,,,none,not located
+growse_vbv_12_upabans,upvan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:181,12,Paramananda-ban,paramanand,,,,,none,not located
+vmp_varaha_12_upavanas,upvan,"Gaudiya guide p. 17, per the Varaha Purana",vmp_1:16,1,Brahmavana,vrahm,,,,,none,not located
+vmp_varaha_12_upavanas,upvan,"Gaudiya guide p. 17, per the Varaha Purana",vmp_1:16,2,Apsaravana,apsar,,,,,none,not located
+vmp_varaha_12_upavanas,upvan,"Gaudiya guide p. 17, per the Varaha Purana",vmp_1:16,3,Vihvalavana,vihval,,,,,none,not located
+vmp_varaha_12_upavanas,upvan,"Gaudiya guide p. 17, per the Varaha Purana",vmp_1:16,4,Kadambavana,kadam,,,,,none,not located
+vmp_varaha_12_upavanas,upvan,"Gaudiya guide p. 17, per the Varaha Purana",vmp_1:16,5,Svarnavana,svarn,,,,,none,not located
+vmp_varaha_12_upavanas,upvan,"Gaudiya guide p. 17, per the Varaha Purana",vmp_1:16,6,Surabhivana,suravhi,,,,,none,not located
+vmp_varaha_12_upavanas,upvan,"Gaudiya guide p. 17, per the Varaha Purana",vmp_1:16,7,Premavana,prem,,,,,none,not located
+vmp_varaha_12_upavanas,upvan,"Gaudiya guide p. 17, per the Varaha Purana",vmp_1:16,8,Mayuravana,mayur,,,,,none,not located
+vmp_varaha_12_upavanas,upvan,"Gaudiya guide p. 17, per the Varaha Purana",vmp_1:16,9,Manengitavana,manengit,,,,,none,not located
+vmp_varaha_12_upavanas,upvan,"Gaudiya guide p. 17, per the Varaha Purana",vmp_1:16,10,Sesasayivana,sesasayi,,,,,none,not located
+vmp_varaha_12_upavanas,upvan,"Gaudiya guide p. 17, per the Varaha Purana",vmp_1:16,11,Naradavana,narad,,,,,none,not located
+vmp_varaha_12_upavanas,upvan,"Gaudiya guide p. 17, per the Varaha Purana",vmp_1:16,12,Paramanandavana,paramanand,,,,,none,not located
+growse_vbv_12_pratibans,prativan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:182,1,Ranka-ban,rank,,,,,none,not located
+growse_vbv_12_pratibans,prativan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:182,2,Varta-ban,vart,,,,,none,not located
+growse_vbv_12_pratibans,prativan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:182,3,Karahla,karahl,osm_pbf:node/6304593116,Karhela,27.6486741,77.4307179,alias,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_pratibans,prativan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:182,4,Kamya-ban,kamy,,,,,none,not located
+growse_vbv_12_pratibans,prativan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:182,5,Anjana-ban,anjan,osm_pbf:node/8735745293,Anjana,28.0254845,77.8470698,unique,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_pratibans,prativan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:182,6,Kama-ban,kam,osm_pbf:node/1838401830,Kaman,27.6526038,77.2696401,alias,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_pratibans,prativan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:182,7,Krishna-kshipanaka,krisnaksipanak,,,,,none,not located
+growse_vbv_12_pratibans,prativan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:182,8,Nanda-prekshana,nandapreksan,,,,,none,not located
+growse_vbv_12_pratibans,prativan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:182,9,Indra-ban,indr,,,,,none,not located
+growse_vbv_12_pratibans,prativan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:182,10,Siksha-ban,siks,,,,,none,not located
+growse_vbv_12_pratibans,prativan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:182,11,Chandravati-ban,chandravati,,,,,none,not located
+growse_vbv_12_pratibans,prativan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:182,12,Loha-ban,loh,,,,,none,not located
+growse_vbv_12_adhibans,adhivan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:183,1,Mathura,mathur,osm_pbf:node/568283868,Mathura,27.4955539,77.6855554,alias,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_adhibans,adhivan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:183,2,Radha-kund,radh,osm_pbf:node/617987464,Radha Kund,27.524509,77.4905823,alias,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_adhibans,adhivan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:183,3,Nanda-grama,nandagram,,,,,none,not located
+growse_vbv_12_adhibans,adhivan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:183,4,Gata-sthana,gatasthan,,,,,none,not located
+growse_vbv_12_adhibans,adhivan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:183,5,Lalita-grama,lalitagram,,,,,none,not located
+growse_vbv_12_adhibans,adhivan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:183,6,Brisha-bhanu-pur,vrisavhanupur,osm_pbf:node/245761113,Barsana,27.6481353,77.3764667,alias,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_adhibans,adhivan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:183,7,Gokul,gokul,osm_pbf:node/2377766084,Gokul,27.439072,77.7203733,alias,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_adhibans,adhivan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:183,8,Baladeva,valade,osm_pbf:node/6283358905,Baldeo,27.4070522,77.8222989,alias,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_adhibans,adhivan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:183,9,Gobardhan,govardhan,osm_pbf:node/2275304393,Govardhan,27.497349,77.4611872,alias,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_adhibans,adhivan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:183,10,Java-ban,ja,osm_pbf:node/6301409196,Jao,27.7309452,77.4129295,alias,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_adhibans,adhivan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:183,11,Brinda-ban,vrind,osm_pbf:node/617987467,Vrindavan,27.5753726,77.6938045,alias,settlement-level; the van/upvan extent is NOT established
+growse_vbv_12_adhibans,adhivan,"Vraja-bhakti-vilasa, as given by Growse 1883 p. 90",growse_2:183,12,Sanket,sanket,osm_pbf:node/6301195540,Sanket,27.6796898,77.3821163,unique,settlement-level; the van/upvan extent is NOT established

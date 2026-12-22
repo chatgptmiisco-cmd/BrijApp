@@ -1,0 +1,100 @@
+{
+ "generated_at": "2026-12-10T06:46:52Z",
+ "1_newly_documented_spiritual_places": {
+  "distinct_names_not_already_candidates": 656,
+  "with_settlement_level_point": 110,
+  "documented_no_coordinates": 518,
+  "ambiguous_or_rejected_match": 28,
+  "status_breakdown": {
+   "documented_no_coordinates": 518,
+   "ambiguous_candidates": 8,
+   "representative_point_settlement_level": 100,
+   "ambiguous_settlements": 10,
+   "rejected_prefix_variant": 2,
+   "representative_point_settlement_level_adjacency_disambiguated": 10,
+   "ambiguous": 8
+  }
+ },
+ "2_existing_places_enriched": {
+  "candidates_enriched": 45,
+  "with_2_or_more_new_classifications": 14
+ },
+ "3_traditional_forests": {
+  "identified_in_lists": 12,
+  "with_representative_point": 7,
+  "polygons": 0,
+  "listed_by_all_5_traditions": 9,
+  "without_representative_point": [
+   "khadiravana",
+   "bhadravana",
+   "bhandiravana",
+   "belavana",
+   "lohavana"
+  ]
+ },
+ "4_upvans": {
+  "braja_vastu_varnana_printed": 23,
+  "braja_vastu_varnana_with_settlement_point": 10,
+  "ambiguous": 1,
+  "vraja_bhakti_vilasa_varaha_12": 12,
+  "vraja_bhakti_vilasa_with_settlement_point": 0
+ },
+ "5_padav_sthals": {
+  "government_named": 2,
+  "third_party_named_groupings": 3,
+  "aggregate_claims": "36 (28 in UP) government; 8 trust"
+ },
+ "6_krishna_leela": {
+  "source_statement": 18,
+  "third_party_claim_unverified": 7
+ },
+ "7_radha_rani_leela": {
+  "source_statement": 1,
+  "name_implies": 27,
+  "third_party_claim_unverified": 6
+ },
+ "8_sequences": {
+  "gupta_sequences": 4,
+  "stops_by_sequence": {
+   "S01_vallabhacarya_vs1550": 21,
+   "S03_vitthalanatha_yatra2": 125,
+   "S04_outer_parikrama_sites": 78,
+   "S05_inner_parikrama_gaudiya_vallabha": 203
+  },
+  "gaudiya_chapter_itinerary": 19,
+  "stop_match_status": {
+   "unmatched_no_coordinates": 241,
+   "ambiguous_candidates": 13,
+   "matched_osm_settlement": 124,
+   "ambiguous_settlements": 13,
+   "matched_existing_candidate": 23,
+   "rejected_prefix_variant": 2,
+   "matched_adjacency": 11
+  },
+  "gaudiya_index_entries": 496,
+  "gaudiya_index_matches": {
+   "listed_no_match": 395,
+   "matched_osm_settlement": 42,
+   "matched_existing_candidate": 40,
+   "ambiguous": 19
+  },
+  "route_geometry_created": 0
+ },
+ "9_rajasthan_haryana": {
+  "documented_places_with_point": 38,
+  "by_state": {
+   "Rajasthan": 29,
+   "Haryana": 9
+  },
+  "phase2_candidates_in_rj_hr": 219
+ },
+ "10_coordinates_recovered": {
+  "not_recovered": 119,
+  "unconfirmed_proposal_only": 118,
+  "recovered_settlement_level": 33
+ },
+ "11_duplicates": {
+  "propose_link": 11,
+  "still_needs_human": 155
+ }
+}

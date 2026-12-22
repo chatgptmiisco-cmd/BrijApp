@@ -1,5 +1,6 @@
 import { mix, withAlpha } from './color.ts';
-import { themePalettes, type ThemeId } from './palettes.ts';
+import { activeFestival, type FestivalWindow } from './festivals.ts';
+import { FESTIVAL_THEME_IDS, themePalettes, type ThemeId } from './palettes.ts';
 
 /**
  * Semantic theme tokens derived from the owner's palettes (ADR-003). Screens and components use
@@ -118,11 +119,11 @@ const govardhan = lightTheme('govardhan', {
   secondaryMix: 0.25,
 });
 
-const shyam: Theme = (() => {
-  const p = themePalettes.shyam;
+function darkTheme(id: ThemeId, o: { brandTint: string; goldDeep: string }): Theme {
+  const p = themePalettes[id];
   const [bg, cardColor, gold, cream, steel] = p.swatches;
   return {
-    id: 'shyam',
+    id,
     name: p.name,
     isDark: true,
     colors: {
@@ -148,27 +149,50 @@ const shyam: Theme = (() => {
     gradients: {
       hero: [withAlpha(bg, 0), withAlpha(bg, 0.88)],
       card: [cardColor, mix(bg, cardColor, 0.55)],
-      primary: [gold, mix(gold, '#8A6F2E', 0.5)],
-      brand: [mix(cardColor, '#2F4A86', 0.45), mix(bg, '#000000', 0.25)],
+      primary: [gold, mix(gold, o.goldDeep, 0.5)],
+      brand: [mix(cardColor, o.brandTint, 0.45), mix(bg, '#000000', 0.25)],
     },
   };
-})();
+}
+
+const shyam = darkTheme('shyam', { brandTint: '#2F4A86', goldDeep: '#8A6F2E' });
+
+const LIGHT_STATUS = { success: '#2F6B4F', warning: '#8A5A00', error: '#B3261E', secondaryMix: 0.28 };
+
+const festival = {
+  diwali: darkTheme('diwali', { brandTint: '#8A2A1A', goldDeep: '#9A5A12' }),
+  holi: lightTheme('holi', LIGHT_STATUS),
+  rakshaBandhan: lightTheme('rakshaBandhan', LIGHT_STATUS),
+  janmashtami: lightTheme('janmashtami', LIGHT_STATUS),
+  navratri: lightTheme('navratri', LIGHT_STATUS),
+  dussehra: lightTheme('dussehra', LIGHT_STATUS),
+  ganeshChaturthi: lightTheme('ganeshChaturthi', LIGHT_STATUS),
+  makarSankranti: lightTheme('makarSankranti', LIGHT_STATUS),
+  mahaShivratri: darkTheme('mahaShivratri', { brandTint: '#3A4A8A', goldDeep: '#6F7FB0' }),
+  ramNavami: lightTheme('ramNavami', LIGHT_STATUS),
+};
 
 export const themes: Readonly<Record<ThemeId, Theme>> = {
   vrindavan,
   shyam,
   radhaRani,
   govardhan,
+  ...festival,
 };
 
-/** What the user picks in settings: a concrete theme or "follow the device appearance". */
-export type ThemeChoice = ThemeId | 'system';
+/**
+ * What the user picks in settings: a concrete theme, "festival" (the festival theme during a festival,
+ * otherwise follow the device appearance), or "system" (follow the device appearance).
+ */
+export type ThemeChoice = ThemeId | 'system' | 'festival';
 export const THEME_CHOICES: readonly ThemeChoice[] = [
   'system',
+  'festival',
   'vrindavan',
   'shyam',
   'radhaRani',
   'govardhan',
+  ...FESTIVAL_THEME_IDS,
 ];
 
 export function isThemeChoice(value: unknown): value is ThemeChoice {
@@ -176,13 +200,21 @@ export function isThemeChoice(value: unknown): value is ThemeChoice {
 }
 
 /**
- * Resolve the active theme. `system` follows the OS appearance: light → Vrindavan (the default
- * theme), dark → Shyam (the dark theme). An unknown OS scheme falls back to Vrindavan.
+ * Resolve the active theme. `system` follows the OS appearance: light -> Vrindavan (the default
+ * theme), dark -> Shyam (the dark theme). An unknown OS scheme falls back to Vrindavan. `festival`
+ * uses the festival theme for `day` ("YYYY-MM-DD", local) when one is in force, else behaves as `system`.
  */
 export function resolveTheme(
   choice: ThemeChoice,
   systemScheme: 'light' | 'dark' | null | undefined,
+  day?: string,
+  windows?: readonly FestivalWindow[],
 ): Theme {
+  if (choice === 'festival') {
+    const fest = day ? activeFestival(day, windows) : null;
+    if (fest) return themes[fest];
+    return systemScheme === 'dark' ? shyam : vrindavan;
+  }
   if (choice === 'system') return systemScheme === 'dark' ? shyam : vrindavan;
   return themes[choice];
 }

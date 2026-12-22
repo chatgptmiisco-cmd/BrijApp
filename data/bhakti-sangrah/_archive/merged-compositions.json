@@ -1,0 +1,125 @@
+{
+ "mergedOn": "2026-12-11",
+ "reason": "duplicate composition (identical text); title kept as search alias on the canonical record",
+ "merged": [
+  {
+   "duplicate": "brahma-murari-surarchita-lingam",
+   "canonical": "lingashtakam",
+   "row": {
+    "artwork_path": "deity/shiva-454233760e.jpg",
+    "category": "stotra",
+    "created_at": "2026-12-10T16:24:49.985729+00:00",
+    "deity": "shiva",
+    "description": {},
+    "id": "brahma-murari-surarchita-lingam",
+    "jaap_compatible": false,
+    "meaning": {
+     "_kind": "general meaning (original explanation)",
+     "_review": "unreviewed: prepared from the source text, not checked by a scholar or native speaker",
+     "en": "This is the Lingashtakam, an eight-verse hymn to the Shiva Linga, the formless symbol of Lord Shiva. Each verse praises the Linga as worshipped by Brahma, Vishnu and the gods, as pure and radiant, as the one who burned away desire and showed compassion, and as the humbler of Ravana's pride. Every verse ends with a bow to the eternal Sadashiva Linga, and a final verse speaks of reciting it near Shiva.",
+     "gu": "આ લિંગાષ્ટકમ્ છે, જે શિવના નિરાકાર પ્રતીક શિવલિંગને સમર્પિત આઠ શ્લોકોનું સ્તોત્ર છે. દરેક શ્લોકમાં લિંગને બ્રહ્મા, વિષ્ણુ અને દેવતાઓ દ્વારા પૂજિત, નિર્મળ અને તેજસ્વી, કામદેવને ભસ્મ કરનાર, કરુણાના સાગર તથા રાવણનું અભિમાન તોડનાર સ્વરૂપે સ્મર્યું છે. દરેક શ્લોક સદાશિવ લિંગને પ્રણામ સાથે પૂરો થાય છે, અને અંતિમ શ્લોક શિવની સમીપ તેના પાઠની વાત કરે છે.",
+     "hi": "यह लिंगाष्टकम् है, जो शिव के निराकार प्रतीक शिवलिंग को समर्पित आठ श्लोकों का स्तोत्र है। हर श्लोक में लिंग को ब्रह्मा, विष्णु और देवताओं द्वारा पूजित, निर्मल और तेजस्वी, कामदेव को भस्म करने वाले, करुणा के सागर तथा रावण का अहंकार तोड़ने वाले रूप में स्मरण किया गया है। प्रत्येक श्लोक सदाशिव लिंग को प्रणाम के साथ समाप्त होता है, और अंतिम श्लोक शिव के समीप इसके पाठ की बात कहता है।"
+    },
+    "occasion": [
+     "monday"
+    ],
+    "sort_priority": 57,
+    "source_status": "traditional",
+    "status": "draft",
+    "tags": [],
+    "text_original": "ब्रह्ममुरारी सुरार्चित लिङ्गं |\r\nनिर्मल भासित शोभित लिङ्गं ||\r\nजन्मज दुःख विनाशक लिङ्गं |\r\nतत् प्रणमामि सदाशिव लिङ्गं || १ ||\r\nदेवमुनि प्रवारार्चित लिङ्गं |\r\nकामदहन करुणाकर लिङ्गं ||\r\nरावण दर्प विनाशक लिङ्गं |\r\nतत् प्रणमामि सदाशिव लिङ्गं || २ ||\r\nसर्व सुगन्ध सुलेपित लिङ्गं |\r\nबुद्धी विवर्धन कारण लिङ्गं ||\r\nसिद्ध सुरासुर वंदित लिङ्गं |\r\nतत् प्रणमामि सदाशिव लिङ्गं || ३ ||\r\nकनक महामणि भूषित लिङ्गं |\r\nफणिपति वेष्टित शोभित लिङ्गं ||\r\nदक्ष सुयज्ञ विनाशन लिङ्गं |\r\nतत् प्रणमामि सदाशिव लिङ्गं || ४ ||\r\nकुमकुम चंदन लेपित लिङ्गं |\r\nपंकज हार सुशोभित लिङ्गं ||\r\nसंचित पाप विनाशक लिङ्गं |\r\nतत् प्रणमामि सदाशिव लिङ्गं || ५ ||\r\nदेवागणार्चित सेवित लिङ्गं |\r\nभावै-र्भक्तिभिरेव च लिङ्गं ||\r\nदिनकर कोटी प्रभाकर लिङ्गं |\r\nतत् प्रणमामि सदाशिव लिङ्गं || ६ ||\r\nअष्टोदलोपरीवेष्टित लिङ्गं |\r\nसर्वसमुद्भव कारण लिङ्गं ||\r\nअष्टदरिद्र विनाशन लिङ्गं |\r\nतत् प्रणमामि सदाशिव लिङ्गं || ७ ||\r\nसुरगुरु सुरवर पूजित लिङ्गं |\r\nसुरवन पुष्प सदार्चित लिङ्गं ||\r\nपरात्पर परामात्मक लिङ्गं |\r\nतत् प्रणमामि सदाशिव लिङ्गं || ८ ||\r\nलिङ्गाष्टकमिदं पुण्यं यः पठेश्शिव संनिधौ |\r\nशिवलोकमवाप्नोती शिवेन सह मोदिते ||",
+    "text_review_status": "collected_from_wikisource_NOT_scholar_verified",
+    "text_script": "devanagari",
+    "text_source_refs": [
+     "https://sa.wikisource.org/wiki/%E0%A4%B2%E0%A4%BF%E0%A4%99%E0%A5%8D%E0%A4%97%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A4%95%E0%A4%AE%E0%A5%8D (rev 229442); CC BY-SA 4.0 (Wikisource text); underlying work public domain per Wikisource page — confirm"
+    ],
+    "text_verified": false,
+    "title": {
+     "en": "Brahma Murari Surarchita Lingam",
+     "gu": "બ્રહ્મમુરારિ સુરાર્ચિત લિંગમ્",
+     "hi": "ब्रह्ममुरारि सुरार्चित लिङ्गम्"
+    },
+    "traditional_source": "Lingashtakam opening line",
+    "transliteration": "brahmamurārī surārcita liṅgaṃ |\r\nnirmala bhāsita śobhita liṅgaṃ ||\r\njanmaja duḥkha vināśaka liṅgaṃ |\r\ntat praṇamāmi sadāśiva liṅgaṃ || 1 ||\r\ndevamuni pravārārcita liṅgaṃ |\r\nkāmadahana karuṇākara liṅgaṃ ||\r\nrāvaṇa darpa vināśaka liṅgaṃ |\r\ntat praṇamāmi sadāśiva liṅgaṃ || 2 ||\r\nsarva sugandha sulepita liṅgaṃ |\r\nbuddhī vivardhana kāraṇa liṅgaṃ ||\r\nsiddha surāsura vaṃdita liṅgaṃ |\r\ntat praṇamāmi sadāśiva liṅgaṃ || 3 ||\r\nkanaka mahāmaṇi bhūṣita liṅgaṃ |\r\nphaṇipati veṣṭita śobhita liṅgaṃ ||\r\ndakṣa suyajña vināśana liṅgaṃ |\r\ntat praṇamāmi sadāśiva liṅgaṃ || 4 ||\r\nkumakuma caṃdana lepita liṅgaṃ |\r\npaṃkaja hāra suśobhita liṅgaṃ ||\r\nsaṃcita pāpa vināśaka liṅgaṃ |\r\ntat praṇamāmi sadāśiva liṅgaṃ || 5 ||\r\ndevāgaṇārcita sevita liṅgaṃ |\r\nbhāvai-rbhaktibhireva ca liṅgaṃ ||\r\ndinakara koṭī prabhākara liṅgaṃ |\r\ntat praṇamāmi sadāśiva liṅgaṃ || 6 ||\r\naṣṭodaloparīveṣṭita liṅgaṃ |\r\nsarvasamudbhava kāraṇa liṅgaṃ ||\r\naṣṭadaridra vināśana liṅgaṃ |\r\ntat praṇamāmi sadāśiva liṅgaṃ || 7 ||\r\nsuraguru suravara pūjita liṅgaṃ |\r\nsuravana puṣpa sadārcita liṅgaṃ ||\r\nparātpara parāmātmaka liṅgaṃ |\r\ntat praṇamāmi sadāśiva liṅgaṃ || 8 ||\r\nliṅgāṣṭakamidaṃ puṇyaṃ yaḥ paṭheśśiva saṃnidhau |\r\nśivalokamavāpnotī śivena saha modite ||",
+    "updated_at": "2026-12-11T07:57:44.725533+00:00"
+   }
+  },
+  {
+   "duplicate": "radha-naam-jaap",
+   "canonical": "radhe-radhe-naam-jaap",
+   "row": {
+    "artwork_path": "deity/radha-7ea3f2edf6.jpg",
+    "category": "naam_jaap",
+    "created_at": "2026-12-10T16:24:49.985729+00:00",
+    "deity": "radha",
+    "description": {},
+    "id": "radha-naam-jaap",
+    "jaap_compatible": true,
+    "meaning": {
+     "_kind": "general meaning (original explanation)",
+     "_review": "unreviewed: prepared from the source text, not checked by a scholar or native speaker",
+     "en": "This is the repetition of Radha's name as 'Radhe Radhe', the way devotees in Braj greet one another and remember Shri Radha. Chanting it is a simple way to turn the mind towards Radha with love and humility. It can be said quietly or aloud, at any time.",
+     "gu": "આ શ્રી રાધાના નામ \"રાધે રાધે\"નું સ્મરણ છે, જે વ્રજમાં ભક્તો એકબીજાને અભિવાદન કરતાં અને શ્રી રાધાને યાદ કરતાં બોલે છે. નામજપ એ મનને પ્રેમ અને નમ્રતા સાથે શ્રી રાધા તરફ વાળવાની સરળ રીત છે. તેને ધીમેથી કે મોટેથી, કોઈ પણ સમયે બોલી શકાય.",
+     "hi": "यह श्रीराधा के नाम \"राधे राधे\" का स्मरण है, जिसे ब्रज में भक्त एक-दूसरे का अभिवादन करते हुए और श्रीराधा को याद करते हुए बोलते हैं। नाम जपना मन को प्रेम और विनम्रता के साथ श्रीराधा की ओर लगाने का सरल तरीका है। इसे धीरे या ऊँचे स्वर में, किसी भी समय बोला जा सकता है।"
+    },
+    "occasion": [
+     "daily"
+    ],
+    "sort_priority": 2,
+    "source_status": "traditional",
+    "status": "draft",
+    "tags": [],
+    "text_original": "राधे राधे",
+    "text_review_status": "collected_NOT_scholar_verified",
+    "text_script": "devanagari",
+    "text_source_refs": [
+     "https://en.wikipedia.org/wiki/Radhe_Radhe | Wikipedia (en) - Radhe Radhe | licence: Wikipedia (CC BY-SA 4.0 per site footer); phrase is a common devotional/greeting expression, not a copyrighted text [open_licence] | variant: Braj Bhasha form \"Radhe Radhe\" (Wikipedia gives it as राधे राधे). Repetition unit is the two-word phrase."
+    ],
+    "text_verified": false,
+    "title": {
+     "en": "Radha Naam Jaap",
+     "gu": "રાધા નામ જાપ",
+     "hi": "राधा नाम जाप"
+    },
+    "traditional_source": "Naam sankirtan; Braj greeting/salutation (as described on Wikipedia)",
+    "transliteration": "rādhe rādhe",
+    "updated_at": "2026-12-11T07:57:44.725533+00:00"
+   }
+  },
+  {
+   "duplicate": "radhashtakam",
+   "canonical": "radhashtakam-rupa-goswami / radhashtakam-raghunatha-dasa-goswami / radhashtakam-krishnadas-kaviraj-goswami",
+   "reason": "ambiguous title superseded by three attributed compositions (owner decision 2026-12-11)",
+   "row": {
+    "artwork_path": "deity/radha-7ea3f2edf6.jpg",
+    "category": "ashtakam",
+    "created_at": "2026-12-10T16:24:49.985729+00:00",
+    "deity": "radha",
+    "description": {},
+    "id": "radhashtakam",
+    "jaap_compatible": false,
+    "meaning": null,
+    "occasion": [
+     "radhashtami"
+    ],
+    "sort_priority": 19,
+    "source_status": "to_verify",
+    "status": "draft",
+    "tags": [],
+    "text_original": null,
+    "text_review_status": "not_started",
+    "text_script": null,
+    "text_source_refs": [],
+    "text_verified": false,
+    "title": {
+     "en": "Radhashtakam",
+     "gu": "રાધાષ્ટકમ્",
+     "hi": "राधाष्टकम्"
+    },
+    "traditional_source": "Traditional",
+    "transliteration": null,
+    "updated_at": "2026-12-11T09:31:02.96147+00:00"
+   }
+  }
+ ]
+}

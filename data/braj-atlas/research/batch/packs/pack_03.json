@@ -1,0 +1,2811 @@
+[
+{
+"target_id": "DOC-1313",
+"target_type": "documented_place_no_coordinates",
+"name": "Iglas (Gangadhar Pandit grant)",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Iglas",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "basic",
+"n_claims": 1,
+"sources": [
+"gaz_aligarh_1909"
+],
+"claims": [
+{
+"claim_id": "gaz_aligarh_1909:17",
+"src": "gaz_aligarh_1909",
+"loc": "p. 264",
+"claim_class": "administrative",
+"place_printed": "Iglas (Gangadhar Pandit grant)",
+"settlement": "Iglas",
+"text": "In Maratha days the taluqa of Iglas (eleven villages) was assigned to Gangadhar Pandit for charitable and religious purposes; after 1816 the income went to public and charitable purposes through Agra College.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1816"
+],
+"builders_patrons": [
+"Gangadhar Pandit"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1314",
+"target_type": "documented_place_no_coordinates",
+"name": "Achhnera fairs (Devi, Kanslila, Phul-dol)",
+"name_hi": "",
+"category": "other_documented",
+"area": "Achhnera",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:1",
+"src": "gaz_agra_1905",
+"loc": "p. 187",
+"claim_class": "local_practice",
+"place_printed": "Achhnera fairs (Devi, Kanslila, Phul-dol)",
+"settlement": "Achhnera",
+"text": "Three fairs take place annually at Achhnera in Chait: one in honour of Devi and two on the Kanslila and Phul-dol festivals.",
+"quote": "",
+"entities": {
+"deities": [
+"Devi"
+],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Kanslila",
+"Phul-dol"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Page inferred from the next header (p. 188)."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1315",
+"target_type": "documented_place_no_coordinates",
+"name": "Achhnera (name and origin)",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Achhnera",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "basic",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:2",
+"src": "gaz_agra_1905",
+"loc": "pp. 187-188",
+"claim_class": "etymology",
+"place_printed": "Achhnera (name and origin)",
+"settlement": "Achhnera",
+"text": "Three origins are given for Achhnera: founded about 1250 by a Jat named Achhnidhar; ascribed to Achal Raja, son of Anang Pal the Tomar king of Dehli; or from achchha and ner, 'pleasant country'. The gazetteer calls the early history obscure.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"c. 1250",
+"1051"
+],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1316",
+"target_type": "documented_place_no_coordinates",
+"name": "Achhnera stone fort (remains)",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Achhnera",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:3",
+"src": "gaz_agra_1905",
+"loc": "pp. 187-188",
+"claim_class": "historical_record",
+"place_printed": "Achhnera stone fort (remains)",
+"settlement": "Achhnera",
+"text": "There are dismantled remains of a small stone fort at Achhnera that apparently dates from medieval times; nothing is known of its history.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1317",
+"target_type": "documented_place_no_coordinates",
+"name": "Batesar",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Batesar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:4",
+"src": "gaz_agra_1905",
+"loc": "p. 236",
+"claim_class": "historical_record",
+"place_printed": "Batesar",
+"settlement": "Batesar",
+"text": "Batesar is described as an ancient village on the right bank of the Jumna, 41 miles south-east of Agra, six miles from Bah; there is a ferry at Batesar.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1318",
+"target_type": "documented_place_no_coordinates",
+"name": "Batesar (etymology and Surajpur)",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Batesar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "basic",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:5",
+"src": "gaz_agra_1905",
+"loc": "p. 236",
+"claim_class": "etymology",
+"place_printed": "Batesar (etymology and Surajpur)",
+"settlement": "Batesar",
+"text": "The name is supposed to derive from vatesvaranath, a title of Siva meaning lord of the banyan tree; tradition says there was a former city Surajpur or Suryapur, a name still used by the Jains.",
+"quote": "",
+"entities": {
+"deities": [
+"Siva"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1319",
+"target_type": "documented_place_no_coordinates",
+"name": "Purana Khera and Aundha Khora (Batesar)",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Batesar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:6",
+"src": "gaz_agra_1905",
+"loc": "p. 236",
+"claim_class": "archaeological",
+"place_printed": "Purana Khera and Aundha Khora (Batesar)",
+"settlement": "Batesar",
+"text": "Bricks, building foundations, coins and sculpture have been found at Purana Khera (north-east) and Aundha Khora (north) near Batesar, apparently of Jain origin though some possibly Buddhist; the site was explored in 1871 (A.S.N.I. IV, 221).",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1871"
+],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1320",
+"target_type": "documented_place_no_coordinates",
+"name": "Batesar Nath temple",
+"name_hi": "",
+"category": "temple",
+"area": "Batesar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:7",
+"src": "gaz_agra_1905",
+"loc": "p. 236",
+"claim_class": "historical_record",
+"place_printed": "Batesar Nath temple",
+"settlement": "Batesar",
+"text": "Raja Badan Singh of Bhadawar built the shrine of Batesar Nath in 1646, one of many Mahadeo temples clustered on the Jumna bank at Batesar.",
+"quote": "",
+"entities": {
+"deities": [
+"Mahadeo"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1646"
+],
+"builders_patrons": [
+"Raja Badan Singh of Bhadawar"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1321",
+"target_type": "documented_place_no_coordinates",
+"name": "Nikunj Bihari temple, Batesar",
+"name_hi": "",
+"category": "temple",
+"area": "Batesar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:8",
+"src": "gaz_agra_1905",
+"loc": "p. 236",
+"claim_class": "historical_record",
+"place_printed": "Nikunj Bihari temple, Batesar",
+"settlement": "Batesar",
+"text": "One Batesar temple, known as Nikunj Bihari, owes its origin to Raja Bakht Singh; another was built in honour of Thakur Behari by the Raja's Diwan in 1773; these two each receive Rs 130 from Government in lieu of the original endowment.",
+"quote": "",
+"entities": {
+"deities": [
+"Thakur Behari"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1773"
+],
+"builders_patrons": [
+"Raja Bakht Singh",
+"Diwan of the Raja"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1322",
+"target_type": "documented_place_no_coordinates",
+"name": "Bhadawar fort and palace at Batesar (ruins)",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Batesar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:9",
+"src": "gaz_agra_1905",
+"loc": "p. 236",
+"claim_class": "historical_record",
+"place_printed": "Bhadawar fort and palace at Batesar (ruins)",
+"settlement": "Batesar",
+"text": "The Bhadawar Rajas built a fort and a palace on the high ground above the ravines at Batesar, both now in ruins; the fort was a spacious enclosure with a masonry wall.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1323",
+"target_type": "documented_place_no_coordinates",
+"name": "Batesar fair (Kartik)",
+"name_hi": "",
+"category": "other_documented",
+"area": "Batesar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:10",
+"src": "gaz_agra_1905",
+"loc": "pp. 236-237",
+"claim_class": "local_practice",
+"place_printed": "Batesar fair (Kartik)",
+"settlement": "Batesar",
+"text": "The Batesar fair begins mid-Kartik and peaks at the full moon, lasting a week or more; it is religious in origin, pilgrims come to bathe in the sacred waters, and it is the only gathering of great commercial importance in the district, with about 100,000 attending and large horse, camel and cattle sales.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Kartik full moon bathing"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "The text says pilgrims bathe in the sacred waters \"of the Ganges\" although the village stands on the Jumna; OCR/original wording kept as printed, not verified on the scan."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1324",
+"target_type": "documented_place_no_coordinates",
+"name": "Kachaura",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Kachaura",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:11",
+"src": "gaz_agra_1905",
+"loc": "p. 298",
+"claim_class": "historical_record",
+"place_printed": "Kachaura",
+"settlement": "Kachaura",
+"text": "Kachaura, amid ravines on the Jumna, was once an important Bhadawar centre: ruins of the Rajas' old fort, about 300 feet square, command the ferry, and a small fair called Deo Chhat is held at the start of Bhadon.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Deo Chhat"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1325",
+"target_type": "documented_place_no_coordinates",
+"name": "Pinahat fort and tank",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Pinahat",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:12",
+"src": "gaz_agra_1905",
+"loc": "p. 319",
+"claim_class": "historical_record",
+"place_printed": "Pinahat fort and tank",
+"settlement": "Pinahat",
+"text": "Raja Gopal Singh of Bhadawar built a large kankar fort at Pinahat above the Chambal ravines to hold the Rajghat ferry, a market-place, a walled town and a masonry tank about 300 yards square; the works are in disrepair.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Raja Gopal Singh of Bhadawar"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1326",
+"target_type": "documented_place_no_coordinates",
+"name": "Pinahat temples and fairs",
+"name_hi": "",
+"category": "temple",
+"area": "Pinahat",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:13",
+"src": "gaz_agra_1905",
+"loc": "p. 319",
+"claim_class": "local_practice",
+"place_printed": "Pinahat temples and fairs",
+"settlement": "Pinahat",
+"text": "Pinahat has three small endowed temples built by Rajas Bakht Singh, Himmat Singh and Gopal Singh of Bhadawar, and six fairs a year: Ramlila in Kuar, Debi in Chait, and Baldeo fairs in Bhadon, Kartik, Kuar and Aghan.",
+"quote": "",
+"entities": {
+"deities": [
+"Debi",
+"Baldeo"
+],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Ramlila",
+"Baldeo fairs"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Raja Bakht Singh",
+"Raja Himmat Singh",
+"Raja Gopal Singh"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1327",
+"target_type": "documented_place_no_coordinates",
+"name": "Parna mud fort",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Parna",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:14",
+"src": "gaz_agra_1905",
+"loc": "p. 318",
+"claim_class": "historical_record",
+"place_printed": "Parna mud fort",
+"settlement": "Parna",
+"text": "Parna, on the Jumna, has an old mud fort on a high cliff above the river, the residence of Diwan Chet Singh whose family were Diwans to the Bhadawar Rajas.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1328",
+"target_type": "documented_place_no_coordinates",
+"name": "Naugawan (Bhadawar palace)",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Naugawan",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:15",
+"src": "gaz_agra_1905",
+"loc": "p. 317",
+"claim_class": "historical_record",
+"place_printed": "Naugawan (Bhadawar palace)",
+"settlement": "Naugawan",
+"text": "Naugawan is the headquarters of the Bhadawar estate; the Raja's palace of masonry stands on a slight rise inside a mud wall and ditch, about 375 feet square.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1329",
+"target_type": "documented_place_no_coordinates",
+"name": "Jami Masjid and sarai, Fatehabad",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Fatehabad",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:16",
+"src": "gaz_agra_1905",
+"loc": "pp. 242-243",
+"claim_class": "historical_record",
+"place_printed": "Jami Masjid and sarai, Fatehabad",
+"settlement": "Fatehabad",
+"text": "Aurangzeb is said to have renamed Zafarnagar as Fatehabad after his victory over Dara Shikoh (1658) and built there a mosque (Jami Masjid), a walled sarai 340 feet square, and a grove with tank and elephant stable.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1658"
+],
+"builders_patrons": [
+"Aurangzeb"
+]
+},
+"conflict_note": "Text printed \"1G5S\"; read as 1658."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1330",
+"target_type": "documented_place_no_coordinates",
+"name": "Fatehabad tank (silted)",
+"name_hi": "",
+"category": "kund_sarovar",
+"area": "Fatehabad",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:17",
+"src": "gaz_agra_1905",
+"loc": "p. 243",
+"claim_class": "historical_record",
+"place_printed": "Fatehabad tank (silted)",
+"settlement": "Fatehabad",
+"text": "The old Aurangzeb tank at Fatehabad has almost silted up and only two of its kiosques survive; the garden buildings have gone and the land is nazul property managed by a Qazi for the mosque.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1331",
+"target_type": "documented_place_no_coordinates",
+"name": "Shamsabad",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Shamsabad",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:18",
+"src": "gaz_agra_1905",
+"loc": "pp. 323-325",
+"claim_class": "historical_record",
+"place_printed": "Shamsabad",
+"settlement": "Shamsabad",
+"text": "Shamsabad is said to be named after a faqir Shams or Shamsher Shah; its mud fort, now ruined, was built by Jawahir Singh of Bharatpur; fairs are held on Kanslila, Jal Jatra in Bhadon, and at the temple of Baldeo in Bhadon and Aghan.",
+"quote": "",
+"entities": {
+"deities": [
+"Baldeo"
+],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Kanslila",
+"Jal Jatra"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Jawahir Singh of Bharatpur"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1332",
+"target_type": "documented_place_no_coordinates",
+"name": "Kolara Kalan Devi fair",
+"name_hi": "",
+"category": "other_documented",
+"area": "Kolara Kalan",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:19",
+"src": "gaz_agra_1905",
+"loc": "p. 314",
+"claim_class": "local_practice",
+"place_printed": "Kolara Kalan Devi fair",
+"settlement": "Kolara Kalan",
+"text": "A fair in honour of Devi is held at Kolara Kalan in Chait.",
+"quote": "",
+"entities": {
+"deities": [
+"Devi"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "OCR: \"Dobi\" read as Devi."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1333",
+"target_type": "documented_place_no_coordinates",
+"name": "Kiraoli fairs",
+"name_hi": "",
+"category": "other_documented",
+"area": "Kiraoli",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:20",
+"src": "gaz_agra_1905",
+"loc": "p. 308",
+"claim_class": "local_practice",
+"place_printed": "Kiraoli fairs",
+"settlement": "Kiraoli",
+"text": "Kanslila and Phul-dol fairs take place annually at Kiraoli in Chait; the tahsil offices are in an old baradari once in a walled garden, the land still called Bagh Badshahi.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Kanslila",
+"Phul-dol"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1334",
+"target_type": "documented_place_no_coordinates",
+"name": "Dura (Phul-dol and Salono fairs)",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Dura",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:21",
+"src": "gaz_agra_1905",
+"loc": "p. 242",
+"claim_class": "local_practice",
+"place_printed": "Dura (Phul-dol and Salono fairs)",
+"settlement": "Dura",
+"text": "At Dura, five miles south-east of Fatehpur Sikri, the Phul-dol festival is celebrated each Chait and a second fair, the Salonon, is held in Bhadon; its Jats are said to be related to the Bharatpur ruling family.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Phul-dol",
+"Salono"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "OCR: \"Salonon\" as printed."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1335",
+"target_type": "documented_place_no_coordinates",
+"name": "dargah of Sarwar Sultan, Runkuta",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Runkuta",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:23",
+"src": "gaz_agra_1905",
+"loc": "p. 321",
+"claim_class": "historical_record",
+"place_printed": "dargah of Sarwar Sultan, Runkuta",
+"settlement": "Runkuta",
+"text": "Close to the Runkuta ghats stands an ancient but decayed building known as the dargah of Sarwar Sultan, a saint revered by both Musalmans and Hindus.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Sarwar Sultan"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Entry text cut off after \"alike\" in the OCR; any further detail not read."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1336",
+"target_type": "documented_place_no_coordinates",
+"name": "Runkuta sarai",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Runkuta",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:24",
+"src": "gaz_agra_1905",
+"loc": "p. 321",
+"claim_class": "historical_record",
+"place_printed": "Runkuta sarai",
+"settlement": "Runkuta",
+"text": "Runkuta has an encamping-ground and a ruined sarai dating from Mughal times.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1337",
+"target_type": "documented_place_no_coordinates",
+"name": "Akbar's tomb, Sikandra",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Sikandra",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:26",
+"src": "gaz_agra_1905",
+"loc": "pp. 326-327",
+"claim_class": "historical_record",
+"place_printed": "Akbar's tomb, Sikandra",
+"settlement": "Sikandra",
+"text": "The gazetteer says Sikandra is officially Sikandra Bihishtabad after the garden Akbar laid out; Jahangir was dissatisfied with the first building and erected the present tomb, in five storeys on a marble platform with a vault holding the emperor's tomb.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Akbar",
+"Jahangir"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1338",
+"target_type": "documented_place_no_coordinates",
+"name": "Sikandar Lodi's baradari, Sikandra (tomb of Mariam Zamani)",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Sikandra",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:27",
+"src": "gaz_agra_1905",
+"loc": "p. 326",
+"claim_class": "historical_record",
+"place_printed": "Sikandar Lodi's baradari, Sikandra (tomb of Mariam Zamani)",
+"settlement": "Sikandra",
+"text": "A red sandstone baradari built in 1495 for Sikandar Lodi was later used as the tomb of Akbar's wife Mariam Zamani, who died in 1623 and was buried here by Jahangir.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1495",
+"1623"
+],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1339",
+"target_type": "documented_place_no_coordinates",
+"name": "Kanch Mahal, Sikandra",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Sikandra",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:28",
+"src": "gaz_agra_1905",
+"loc": "p. 329",
+"claim_class": "historical_record",
+"place_printed": "Kanch Mahal, Sikandra",
+"settlement": "Sikandra",
+"text": "The Kanch Mahal, east of the main entrance to Akbar's tomb, is a fine early-17th-century house probably built by Jahangir for his wife Jodh Bai, also called Birbal's house; the compound belongs to the Church Missionary Society.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1340",
+"target_type": "documented_place_no_coordinates",
+"name": "stone horse and Guru-ka-tal, Sikandra",
+"name_hi": "",
+"category": "kund_sarovar",
+"area": "Sikandra",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:29",
+"src": "gaz_agra_1905",
+"loc": "p. 330",
+"claim_class": "historical_record",
+"place_printed": "stone horse and Guru-ka-tal, Sikandra",
+"settlement": "Sikandra",
+"text": "Near Sikandra stands a life-size red sandstone horse of unknown origin and, opposite, the gateway of a sarai said to be Khwaja Itibar Khan's with a ruined masonry tank locally called Guru-ka-tal.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1341",
+"target_type": "documented_place_no_coordinates",
+"name": "tomb of Sadiq Khan, Sikandra",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Sikandra",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:30",
+"src": "gaz_agra_1905",
+"loc": "p. 330",
+"claim_class": "historical_record",
+"place_printed": "tomb of Sadiq Khan, Sikandra",
+"settlement": "Sikandra",
+"text": "Across the fields east of Sikandra is the large octagonal domed tomb of Sadiq Khan, one of Akbar's pirs and mansabdars, beside a masonry tank; another open hall tomb nearby is ascribed to Salabat Khan, with the identification disputed.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Sadiq Khan"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1342",
+"target_type": "documented_place_no_coordinates",
+"name": "Sheikh Salim Chishti and the founding of Fatehpur Sikri",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:31",
+"src": "gaz_agra_1905",
+"loc": "pp. 249-250",
+"claim_class": "historical_record",
+"place_printed": "Sheikh Salim Chishti and the founding of Fatehpur Sikri",
+"settlement": "Fatehpur Sikri",
+"text": "The gazetteer says the place gained importance when the saint Sheikh Salim Chishti took up residence in a cave on the hill; Akbar sought his prayers for a son, Prince Salim (Jahangir) was born at Sikri, and Akbar founded a new city, which was left almost deserted after he moved to Lahore and Agra.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Sheikh Salim Chishti"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1527",
+"1605"
+],
+"builders_patrons": [
+"Akbar"
+]
+},
+"conflict_note": "Source prints date \"1509\" for Akbar halting at Sikri; likely OCR error for 1569, flagged not corrected."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1343",
+"target_type": "documented_place_no_coordinates",
+"name": "Akbar's city walls and gates, Fatehpur Sikri",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:32",
+"src": "gaz_agra_1905",
+"loc": "p. 251",
+"claim_class": "historical_record",
+"place_printed": "Akbar's city walls and gates, Fatehpur Sikri",
+"settlement": "Fatehpur Sikri",
+"text": "Akbar's city is about six miles round and walled on three sides, the fourth side being protected by a great artificial lake formed by a dam; nine gateways include the Dehli, Lal, Agra, Birbal, Chandanpal, Gwalior, Tehra, Chor and Ajmer gates.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Akbar"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1344",
+"target_type": "documented_place_no_coordinates",
+"name": "low whitewashed tombs near Agra gate, Fatehpur Sikri",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:33",
+"src": "gaz_agra_1905",
+"loc": "p. 252",
+"claim_class": "historical_record",
+"place_printed": "low whitewashed tombs near Agra gate, Fatehpur Sikri",
+"settlement": "Fatehpur Sikri",
+"text": "Close to the baradari inside the Agra gate are low whitewashed tombs held in great sanctity by the inhabitants.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1345",
+"target_type": "documented_place_no_coordinates",
+"name": "Diwan-i-khas, Fatehpur Sikri",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:34",
+"src": "gaz_agra_1905",
+"loc": "p. 255",
+"claim_class": "tradition",
+"place_printed": "Diwan-i-khas, Fatehpur Sikri",
+"settlement": "Fatehpur Sikri",
+"text": "The Diwan-i-khas has a central octagonal column with a huge capital; tradition places Akbar's throne at its top, though the building may be the Ibadat-khana (completed 1575) where scholars met, linked to Akbar's departure from Islam and his new religion.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1575"
+],
+"builders_patrons": [
+"Akbar"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1346",
+"target_type": "documented_place_no_coordinates",
+"name": "astrologer's seat, Fatehpur Sikri",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:35",
+"src": "gaz_agra_1905",
+"loc": "p. 255",
+"claim_class": "historical_record",
+"place_printed": "astrologer's seat, Fatehpur Sikri",
+"settlement": "Fatehpur Sikri",
+"text": "Near the Diwan-i-khas a small chhattri in Jain style, called the astrologer's seat, was set apart by Akbar for a Hindu Jogi.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Akbar"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1347",
+"target_type": "documented_place_no_coordinates",
+"name": "Panch Mahal, Fatehpur Sikri",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:36",
+"src": "gaz_agra_1905",
+"loc": "p. 259",
+"claim_class": "historical_record",
+"place_printed": "Panch Mahal, Fatehpur Sikri",
+"settlement": "Fatehpur Sikri",
+"text": "The Panch Mahal is a five-storey pavilion with 84 Hindu-pattern columns on the ground floor, each storey smaller than the one below; the gazetteer says its design resembles a Buddhist vihara and it was probably a pleasure resort for the emperor or the court ladies.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1348",
+"target_type": "documented_place_no_coordinates",
+"name": "Mariam's house (Sonahra Makan), Fatehpur Sikri",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:37",
+"src": "gaz_agra_1905",
+"loc": "pp. 259-260",
+"claim_class": "tradition",
+"place_printed": "Mariam's house (Sonahra Makan), Fatehpur Sikri",
+"settlement": "Fatehpur Sikri",
+"text": "Mariam's house, also called Sonahra Makan, is said to be the residence of Akbar's wife buried at Sikandra; the gazetteer calls the Portuguese Christian story a fable and says she was a Hindu, sister of Raja Bhagwan Das, and the frescoes (Shah-nama scenes, possibly Christian) are largely lost to whitewash.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Akbar"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1349",
+"target_type": "documented_place_no_coordinates",
+"name": "Jodh Bai palace, Fatehpur Sikri",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:38",
+"src": "gaz_agra_1905",
+"loc": "pp. 260-262",
+"claim_class": "historical_record",
+"place_printed": "Jodh Bai palace, Fatehpur Sikri",
+"settlement": "Fatehpur Sikri",
+"text": "The Jodh Bai palace is a large paved-court block with bell-and-chain carving on its pillars and blue-tiled gabled roofs, in an essentially Hindu style; it was used as the tahsil until 1850 when the tahsil moved to Kiraoli.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1850"
+],
+"builders_patrons": []
+},
+"conflict_note": "Described under the heading of a palace of Jahangir in the OCR; identification with Jodh Bai taken from the text at line 14442."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1350",
+"target_type": "documented_place_no_coordinates",
+"name": "Magina Masjid, Fatehpur Sikri",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:39",
+"src": "gaz_agra_1905",
+"loc": "p. 263",
+"claim_class": "historical_record",
+"place_printed": "Magina Masjid, Fatehpur Sikri",
+"settlement": "Fatehpur Sikri",
+"text": "A small mosque called the Magina Masjid, set apart for the ladies of the court, stands west of the viaduct beside the north wall of Birbal's house court.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1351",
+"target_type": "documented_place_no_coordinates",
+"name": "Jami Masjid and tomb of Sheikh Salim Chishti, Fatehpur Sikri",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:40",
+"src": "gaz_agra_1905",
+"loc": "p. 265",
+"claim_class": "historical_record",
+"place_printed": "Jami Masjid and tomb of Sheikh Salim Chishti, Fatehpur Sikri",
+"settlement": "Fatehpur Sikri",
+"text": "South-west of the palace is a vast enclosure, 542 by 438 feet, containing the great mosque and the shrine of Sheikh Salim Chishti, patron saint of Fatehpur Sikri.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Sheikh Salim Chishti"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Dimension text truncated at \"north\" in OCR."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1352",
+"target_type": "documented_place_no_coordinates",
+"name": "Buland Darwaza, Fatehpur Sikri",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:41",
+"src": "gaz_agra_1905",
+"loc": "p. 267",
+"claim_class": "historical_record",
+"place_printed": "Buland Darwaza, Fatehpur Sikri",
+"settlement": "Fatehpur Sikri",
+"text": "The Buland Darwaza, the most conspicuous building in the city, was erected in 1601 to commemorate Akbar's victory over southern India, as recorded in an Arabic inscription; the gazetteer calls it the highest and greatest gateway in India.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1601"
+],
+"builders_patrons": [
+"Akbar"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1353",
+"target_type": "documented_place_no_coordinates",
+"name": "Buland Darwaza baoli and Badshahi Darwaza",
+"name_hi": "",
+"category": "kund_sarovar",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:42",
+"src": "gaz_agra_1905",
+"loc": "p. 268",
+"claim_class": "historical_record",
+"place_printed": "Buland Darwaza baoli and Badshahi Darwaza",
+"settlement": "Fatehpur Sikri",
+"text": "Outside the Buland Darwaza lies a huge octagonal baoli about 33 feet across; on the east side of the mosque quadrangle is the Badshahi Darwaza (king's gate), by which Akbar passed to the Jami Masjid.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Akbar"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1354",
+"target_type": "documented_place_no_coordinates",
+"name": "tomb of Sheikh Salim Chishti, Fatehpur Sikri",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:43",
+"src": "gaz_agra_1905",
+"loc": "p. 269",
+"claim_class": "historical_record",
+"place_printed": "tomb of Sheikh Salim Chishti, Fatehpur Sikri",
+"settlement": "Fatehpur Sikri",
+"text": "The marble mausoleum of Sheikh Salim Chishti stands on an inlaid marble platform 48 feet square, with pierced marble screens, a domed cenotaph chamber and the real tomb in a blocked crypt; an inscription shows he died in 1571.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Sheikh Salim Chishti"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1571"
+],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1355",
+"target_type": "documented_place_no_coordinates",
+"name": "tomb of Islam Khan and infant tomb, Fatehpur Sikri",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:44",
+"src": "gaz_agra_1905",
+"loc": "p. 269",
+"claim_class": "tradition",
+"place_printed": "tomb of Islam Khan and infant tomb, Fatehpur Sikri",
+"settlement": "Fatehpur Sikri",
+"text": "Within the quadrangle east of Salim Chishti's tomb is the large mausoleum of his grandson Islam Khan, governor of Bengal; the tomb of the infant son who by legend gave his life to save Akbar's child is shown outside the great mosque to the west.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Islam Khan"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1356",
+"target_type": "documented_place_no_coordinates",
+"name": "stone-cutters' mosque and Salim's cave, Fatehpur Sikri",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:45",
+"src": "gaz_agra_1905",
+"loc": "p. 271",
+"claim_class": "tradition",
+"place_printed": "stone-cutters' mosque and Salim's cave, Fatehpur Sikri",
+"settlement": "Fatehpur Sikri",
+"text": "West of the Jami Masjid is the stone-cutters' mosque, said to have been built for Sheikh Salim before Akbar's city; tradition holds that a cell at the back conceals the cave where Salim first lived, which only Musalmans may enter.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Sheikh Salim Chishti"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1357",
+"target_type": "documented_place_no_coordinates",
+"name": "Akbar lake and dam, Fatehpur Sikri",
+"name_hi": "",
+"category": "kund_sarovar",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:46",
+"src": "gaz_agra_1905",
+"loc": "p. 272",
+"claim_class": "historical_record",
+"place_printed": "Akbar lake and dam, Fatehpur Sikri",
+"settlement": "Fatehpur Sikri",
+"text": "Akbar's lake, about two miles wide and over six miles long, was formed by an embankment across the Utangan overflow between the Fatehpur Sikri and Bandrauli ridges; the road to Bharatpur crosses it near the villages of Nagar and Sikri.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"Akbar"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1358",
+"target_type": "documented_place_no_coordinates",
+"name": "tomb of Musa and other tombs, Fatehpur Sikri",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:47",
+"src": "gaz_agra_1905",
+"loc": "p. 272",
+"claim_class": "historical_record",
+"place_printed": "tomb of Musa and other tombs, Fatehpur Sikri",
+"settlement": "Fatehpur Sikri",
+"text": "Near the viaduct on the Bharatpur road is the domed tomb of Musa, an uncle of Salim Chishti, with many other tombs; the mosque and tomb of Baha-ud-din, overseer of the works, stand near the Tehra gate.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Salim Chishti (uncle Musa)"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1359",
+"target_type": "documented_place_no_coordinates",
+"name": "Idgah and cemetery, Fatehpur Sikri",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Fatehpur Sikri",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_agra_1905"
+],
+"claims": [
+{
+"claim_id": "gaz_agra_1905:48",
+"src": "gaz_agra_1905",
+"loc": "p. 273",
+"claim_class": "historical_record",
+"place_printed": "Idgah and cemetery, Fatehpur Sikri",
+"settlement": "Fatehpur Sikri",
+"text": "On the Nasirabad road are small buildings including an Idgah and a large cemetery, with a tomb said to be that of a daughter of Salim Chishti.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1360",
+"target_type": "documented_place_no_coordinates",
+"name": "Soron (Burhganga bank, pilgrim town)",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Soron",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_etah_1911"
+],
+"claims": [
+{
+"claim_id": "gaz_etah_1911:1",
+"src": "gaz_etah_1911",
+"loc": "p. 223",
+"claim_class": "historical_record",
+"place_printed": "Soron (Burhganga bank, pilgrim town)",
+"settlement": "Soron",
+"text": "Soron lies on the Burhganga; about half its Hindu population are Soron Brahmans who live on pilgrim donations and annual tours among jajman clients, and the town is chiefly important for its religious associations and numerous melas.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [
+"Burhganga"
+],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1361",
+"target_type": "documented_place_no_coordinates",
+"name": "Garhia Ghat and Burhganga pool, Soron",
+"name_hi": "",
+"category": "ghat",
+"area": "Soron",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_etah_1911"
+],
+"claims": [
+{
+"claim_id": "gaz_etah_1911:2",
+"src": "gaz_etah_1911",
+"loc": "pp. 223-224",
+"claim_class": "local_practice",
+"place_printed": "Garhia Ghat and Burhganga pool, Soron",
+"settlement": "Soron",
+"text": "Pilgrims who have visited Muttra bathe in the Burhganga and in the Ganges at Garhia Ghat, four miles north of Soron; the Marg Sri fair in Aghan is the great day for Garhia Ghat.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Marg Sri fair (Aghan)"
+],
+"related_places": [
+"Muttra"
+],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "OCR: \"Marg Sri\" as printed (Margasirsha)."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1362",
+"target_type": "documented_place_no_coordinates",
+"name": "Burhganga pool and eighteen ghats, Soron",
+"name_hi": "",
+"category": "ghat",
+"area": "Soron",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_etah_1911"
+],
+"claims": [
+{
+"claim_id": "gaz_etah_1911:3",
+"src": "gaz_etah_1911",
+"loc": "p. 224",
+"claim_class": "historical_record",
+"place_printed": "Burhganga pool and eighteen ghats, Soron",
+"settlement": "Soron",
+"text": "The Burhganga at Soron forms a considerable pool fed by a canal channel, with temples and ghats on the east and north; there are eighteen ghats of kankar or stone, fifty to sixty temples, and about thirty dharmsalas, many built by pilgrims from Gwalior and Bhartpur.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1363",
+"target_type": "documented_place_no_coordinates",
+"name": "Soron (Sukara-kshetra)",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Soron",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "basic",
+"n_claims": 1,
+"sources": [
+"gaz_etah_1911"
+],
+"claims": [
+{
+"claim_id": "gaz_etah_1911:4",
+"src": "gaz_etah_1911",
+"loc": "p. 226",
+"claim_class": "etymology",
+"place_printed": "Soron (Sukara-kshetra)",
+"settlement": "Soron",
+"text": "The gazetteer says the original name was Ukala kshetra and became Sukara-kshetra, place of the wild boar, after Vishnu in his boar form slew the demon Hiranyakasyapa here.",
+"quote": "",
+"entities": {
+"deities": [
+"Vishnu (Varaha)"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1364",
+"target_type": "documented_place_no_coordinates",
+"name": "Soron hila (fort mound)",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Soron",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_etah_1911"
+],
+"claims": [
+{
+"claim_id": "gaz_etah_1911:5",
+"src": "gaz_etah_1911",
+"loc": "p. 226",
+"claim_class": "archaeological",
+"place_printed": "Soron hila (fort mound)",
+"settlement": "Soron",
+"text": "The old town is represented by a mound called the hila or fort, a quarter-mile long, on the old Ganges high bank and covered with broken bricks and wall foundations; the only buildings on it are the Sita Ramji temple and the tomb of Shaikh Jamal.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Shaikh Jamal"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Tradition attributes it to Raja Somadatta; original settlement to Raja Bena Chakravartti."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1365",
+"target_type": "documented_place_no_coordinates",
+"name": "Varahaji temple, Soron",
+"name_hi": "",
+"category": "temple",
+"area": "Soron",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_etah_1911"
+],
+"claims": [
+{
+"claim_id": "gaz_etah_1911:6",
+"src": "gaz_etah_1911",
+"loc": "p. 226",
+"claim_class": "tradition",
+"place_printed": "Varahaji temple, Soron",
+"settlement": "Soron",
+"text": "The temple of Varahaji, north-west of Soron, holds a statue of Varaha-Lakshmi and is visited by crowds on the eleventh of the waxing moon of Margasirsha in remembrance of the boar incarnation.",
+"quote": "",
+"entities": {
+"deities": [
+"Varaha-Lakshmi"
+],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Margasirsha Ekadashi"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1366",
+"target_type": "documented_place_no_coordinates",
+"name": "Sita Ramji temple, Soron",
+"name_hi": "",
+"category": "temple",
+"area": "Soron",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_etah_1911"
+],
+"claims": [
+{
+"claim_id": "gaz_etah_1911:7",
+"src": "gaz_etah_1911",
+"loc": "p. 226",
+"claim_class": "historical_record",
+"place_printed": "Sita Ramji temple, Soron",
+"settlement": "Soron",
+"text": "The temple of Sita Ramji is said to have been destroyed by Aurangzeb and was restored by a wealthy Bania in 1860 by filling the spaces between its pillars with plain whitewashed walls; its columns resemble an older set.",
+"quote": "",
+"entities": {
+"deities": [
+"Sita-Rama"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1860"
+],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1367",
+"target_type": "documented_place_no_coordinates",
+"name": "pilgrim inscriptions at Soron temple",
+"name_hi": "",
+"category": "other_documented",
+"area": "Soron",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_etah_1911"
+],
+"claims": [
+{
+"claim_id": "gaz_etah_1911:8",
+"src": "gaz_etah_1911",
+"loc": "pp. 226-227",
+"claim_class": "archaeological",
+"place_printed": "pilgrim inscriptions at Soron temple",
+"settlement": "Soron",
+"text": "General Cunningham, quoted in the gazetteer, notes 38 short pilgrim records at the Soron temple dated from A.D. 1169 to 1511, from which he infers the temple's history and its destruction under Sikandar Lodi.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1169-1511"
+],
+"builders_patrons": []
+},
+"conflict_note": "The citation to Cunningham is Arch. Surv. Rep. I p. 266 as printed; text between lines 12038 and 12050 partly garbled."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1368",
+"target_type": "documented_place_no_coordinates",
+"name": "Jalesar fort mound",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Jalesar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_etah_1911"
+],
+"claims": [
+{
+"claim_id": "gaz_etah_1911:9",
+"src": "gaz_etah_1911",
+"loc": "p. 175",
+"claim_class": "historical_record",
+"place_printed": "Jalesar fort mound",
+"settlement": "Jalesar",
+"text": "Jalesar's fort is now a shapeless mound with ruined kankar walls; its erection is ascribed to Rana Katira of Mewar, about the fall of Chitor in 1403, and the tahsil offices stand on it.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"c. 1403"
+],
+"builders_patrons": [
+"Rana Katira of Mewar"
+]
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1369",
+"target_type": "documented_place_no_coordinates",
+"name": "Saiyid Ibrahim dargah and urs, Jalesar",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Jalesar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_etah_1911"
+],
+"claims": [
+{
+"claim_id": "gaz_etah_1911:10",
+"src": "gaz_etah_1911",
+"loc": "pp. 175-176",
+"claim_class": "tradition",
+"place_printed": "Saiyid Ibrahim dargah and urs, Jalesar",
+"settlement": "Jalesar",
+"text": "A Saiyid Ibrahim, said to have been killed resisting Rana Katira's invasion, is revered as a martyr; his urs is held from 19 to 26 Shaban at a modern tomb and dargah in a tamarind grove north of the town, visited by Hindu and Muhammadan pilgrims.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Saiyid Ibrahim"
+],
+"leelas": [],
+"festivals": [
+"urs, 19-26 Shaban"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "The gazetteer adds that he cannot be identified with the famous Shia martyr."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1370",
+"target_type": "documented_place_no_coordinates",
+"name": "Bara Miyan shrine and Saturday fair, Jalesar",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Jalesar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_etah_1911"
+],
+"claims": [
+{
+"claim_id": "gaz_etah_1911:11",
+"src": "gaz_etah_1911",
+"loc": "pp. 175-176",
+"claim_class": "local_practice",
+"place_printed": "Bara Miyan shrine and Saturday fair, Jalesar",
+"settlement": "Jalesar",
+"text": "A fair is held every Saturday in honour of Bara Miyan, a Malang faqir who came from Ajmer in the 17th century; his shrine is near the fort and 'mohri' where the sun god (Suraj Narayan) is said to have shown himself and disappeared.",
+"quote": "",
+"entities": {
+"deities": [
+"Suraj Narayan"
+],
+"saints": [
+"Bara Miyan"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "OCR garbled across the page break; the \"drain or mohri\" reading is uncertain."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1371",
+"target_type": "documented_place_no_coordinates",
+"name": "tomb of Saiyid Shah Barkatullah and mosque, Marehra",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Marehra",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_etah_1911"
+],
+"claims": [
+{
+"claim_id": "gaz_etah_1911:13",
+"src": "gaz_etah_1911",
+"loc": "pp. 188-189",
+"claim_class": "historical_record",
+"place_printed": "tomb of Saiyid Shah Barkatullah and mosque, Marehra",
+"settlement": "Marehra",
+"text": "Miyan-ki-basti, the Saiyid quarter of Marehra, is owned by descendants of Saiyid Shah Barkatullah, now worshipped as a saint; his tomb, with a Quran school room, and the adjoining mosque built in 1732 are the town's attractive features, supported by 22 revenue-free villages.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Saiyid Shah Barkatullah"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"1729-1732"
+],
+"builders_patrons": [
+"Shujaat Khan",
+"Muhammad Afzal"
+]
+},
+"conflict_note": "Dates read from Hijri 1142 and 1146 as printed."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1372",
+"target_type": "documented_place_no_coordinates",
+"name": "ruined shrines of Marehra",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Marehra",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_etah_1911"
+],
+"claims": [
+{
+"claim_id": "gaz_etah_1911:14",
+"src": "gaz_etah_1911",
+"loc": "p. 189",
+"claim_class": "historical_record",
+"place_printed": "ruined shrines of Marehra",
+"settlement": "Marehra",
+"text": "Marehra once held three shrines of great repute, of which only that of Shah Barkatullah is intact; the ruined tombs held Saiyid Abdul Jalil Bilgrami (came 1608) and Saiyid Shah Jalil Bukhari (Alamgir's reign).",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Saiyid Abdul Jalil Bilgrami",
+"Saiyid Shah Jalil Bukhari"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1373",
+"target_type": "documented_place_no_coordinates",
+"name": "Dankaur (Drona Charj)",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Dankaur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bulandshahr_1922"
+],
+"claims": [
+{
+"claim_id": "gaz_bulandshahr_1922:1",
+"src": "gaz_bulandshahr_1922",
+"loc": "pp. 227-228",
+"claim_class": "tradition",
+"place_printed": "Dankaur (Drona Charj)",
+"settlement": "Dankaur",
+"text": "The gazetteer says Dankaur is of great antiquity, named for Drona, tutor of the Hastinapur princes; a masonry tank and an ancient temple called Drona Charj remain, and the story of the Bhil prince who made a clay image of Drona and was made to forgo the use of his forefinger in archery is told here.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Drona"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [
+"Hastinapur"
+],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Printed page numbers in this OCR are garbled; page taken from the nearest readable header number."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1374",
+"target_type": "documented_place_no_coordinates",
+"name": "Drona Charj tank, Dankaur",
+"name_hi": "",
+"category": "kund_sarovar",
+"area": "Dankaur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bulandshahr_1922"
+],
+"claims": [
+{
+"claim_id": "gaz_bulandshahr_1922:2",
+"src": "gaz_bulandshahr_1922",
+"loc": "p. 227",
+"claim_class": "historical_record",
+"place_printed": "Drona Charj tank, Dankaur",
+"settlement": "Dankaur",
+"text": "Weekly Sunday markets are held beside the Drona Charj tank at Dankaur, and a road runs from the police station to the temple; the gazetteer proposes a drain from the town to the Drona Charj.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Printed page numbers in this OCR are garbled; page taken from the nearest readable header number."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1375",
+"target_type": "documented_place_no_coordinates",
+"name": "Bulandshahr (Baran) antiquity",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Bulandshahr",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bulandshahr_1922"
+],
+"claims": [
+{
+"claim_id": "gaz_bulandshahr_1922:3",
+"src": "gaz_bulandshahr_1922",
+"loc": "pp. 206-207",
+"claim_class": "historical_record",
+"place_printed": "Bulandshahr (Baran) antiquity",
+"settlement": "Bulandshahr",
+"text": "Baran is described as a place of great antiquity, said to be founded by the Tomar chief Parmal of Ahar and called Banchhati; Mr Growse's finds show Buddhist habitation about A.D. 400-600; ruins called Balai Kot are pointed out as Har Dat's building.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [
+"400-600 A.D."
+],
+"builders_patrons": [
+"Parmal",
+"Har Dat"
+]
+},
+"conflict_note": "Printed page numbers in this OCR are garbled; page taken from the nearest readable header number."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1376",
+"target_type": "documented_place_no_coordinates",
+"name": "Rameswar temple ghat, Bulandshahr",
+"name_hi": "",
+"category": "ghat",
+"area": "Bulandshahr",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bulandshahr_1922"
+],
+"claims": [
+{
+"claim_id": "gaz_bulandshahr_1922:4",
+"src": "gaz_bulandshahr_1922",
+"loc": "p. 205",
+"claim_class": "historical_record",
+"place_printed": "Rameswar temple ghat, Bulandshahr",
+"settlement": "Bulandshahr",
+"text": "A bathing ghat for women was built, beside the temple of Rameswar a short distance above the bridge, under Mr Growse's direction; a larger two-terrace bathing ghat was built at the bridge entrance.",
+"quote": "",
+"entities": {
+"deities": [
+"Rameswar (Siva)"
+],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": [
+"F. S. Growse"
+]
+},
+"conflict_note": "Printed page numbers in this OCR are garbled; page taken from the nearest readable header number."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1377",
+"target_type": "documented_place_no_coordinates",
+"name": "Idgah, Jami Masjid and tombs of Bulandshahr",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Bulandshahr",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"gaz_bulandshahr_1922"
+],
+"claims": [
+{
+"claim_id": "gaz_bulandshahr_1922:5",
+"src": "gaz_bulandshahr_1922",
+"loc": "p. 207",
+"claim_class": "historical_record",
+"place_printed": "Idgah, Jami Masjid and tombs of Bulandshahr",
+"settlement": "Bulandshahr",
+"text": "Bulandshahr has an Idgah built from older building fragments, a Jami Masjid on Balai Kot begun in 1730 and finished in 1830, the maqbara of Miyan Bahlo Khan (1006 H.), the dargah of Makhdum Shah, and the tomb and well of Khwaja Lal Ali killed in Chandra Sen's defence.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [
+"Makhdum Shah",
+"Khwaja Lal Ali"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Printed page numbers in this OCR are garbled; page taken from the nearest readable header number."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1378",
+"target_type": "documented_place_no_coordinates",
+"name": "Ahar town (Mahadeo temple and fairs)",
+"name_hi": "",
+"category": "temple",
+"area": "Ahar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bulandshahr_1922"
+],
+"claims": [
+{
+"claim_id": "gaz_bulandshahr_1922:6",
+"src": "gaz_bulandshahr_1922",
+"loc": "p. 170",
+"claim_class": "local_practice",
+"place_printed": "Ahar town (Mahadeo temple and fairs)",
+"settlement": "Ahar",
+"text": "Ahar, on the Ganges, abounds in old temples, the most remarkable dedicated to Mahadeo; fairs are held on Sheoratri in Phagun and on Dasehra in Jeth, with large crowds bathing in the Ganges.",
+"quote": "",
+"entities": {
+"deities": [
+"Mahadeo"
+],
+"saints": [],
+"leelas": [],
+"festivals": [
+"Sheoratri",
+"Dasehra"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Printed page numbers in this OCR are garbled; page taken from the nearest readable header number."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1379",
+"target_type": "documented_place_no_coordinates",
+"name": "Ambika Debi temple, Muhammadpur (near Ahar)",
+"name_hi": "",
+"category": "temple",
+"area": "Muhammadpur",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bulandshahr_1922"
+],
+"claims": [
+{
+"claim_id": "gaz_bulandshahr_1922:7",
+"src": "gaz_bulandshahr_1922",
+"loc": "p. 170",
+"claim_class": "tradition",
+"place_printed": "Ambika Debi temple, Muhammadpur (near Ahar)",
+"settlement": "Muhammadpur",
+"text": "Fairs in honour of Ambika Debi are held at Muhammadpur, two miles from Ahar, on the 9th of the light half of Chet and Kuar; the people say it is the temple from which Krishna carried off Rukmini.",
+"quote": "",
+"entities": {
+"deities": [
+"Ambika Devi"
+],
+"saints": [],
+"leelas": [
+"Krishna carries off Rukmini"
+],
+"festivals": [
+"Chet and Kuar navami fairs"
+],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Printed page numbers in this OCR are garbled; page taken from the nearest readable header number."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1380",
+"target_type": "documented_place_no_coordinates",
+"name": "Ahar (Janamejaya snake sacrifice tradition)",
+"name_hi": "",
+"category": "historical_settlement_name",
+"area": "Ahar",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "spiritual",
+"n_claims": 1,
+"sources": [
+"gaz_bulandshahr_1922"
+],
+"claims": [
+{
+"claim_id": "gaz_bulandshahr_1922:8",
+"src": "gaz_bulandshahr_1922",
+"loc": "p. 170",
+"claim_class": "tradition",
+"place_printed": "Ahar (Janamejaya snake sacrifice tradition)",
+"settlement": "Ahar",
+"text": "The name Ahar is locally derived from ahi and har, serpent killing; the town is said to be where Janamejaya performed the snake sacrifice, and also the residence of Rukmini, wife of Krishna, which the gazetteer notes as local belief.",
+"quote": "",
+"entities": {
+"deities": [
+"Krishna",
+"Rukmini"
+],
+"saints": [
+"Janamejaya"
+],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": "Printed page numbers in this OCR are garbled; page taken from the nearest readable header number."
+}
+],
+"other_documented_spots_in_settlement": []
+},
+{
+"target_id": "DOC-1381",
+"target_type": "documented_place_no_coordinates",
+"name": "Chaonsat-khamba mosque, Kaman",
+"name_hi": "",
+"category": "heritage_site",
+"area": "Kama",
+"point_precision": "NO coordinates: documented by the sources only; never imply the listener is at this place",
+"existing_basic_en": "",
+"max_level": "historical",
+"n_claims": 1,
+"sources": [
+"asi_cunningham_v20"
+],
+"claims": [
+{
+"claim_id": "asi_cunningham_v20:40",
+"src": "asi_cunningham_v20",
+"loc": "pp. 55-57",
+"claim_class": "archaeological",
+"place_printed": "Chaonsat-khamba mosque, Kaman",
+"settlement": "Kama",
+"text": "Cunningham describes the old Kaman mosque (Chaonsat-khamba), a cloistered court with 96 standing pillars, 52 of them double, so about 200 Hindu pillars in all; sculptures of Kali, Ganesa, Vishnu and Nara Sinha were mutilated, with no Buddhist trace.",
+"quote": "",
+"entities": {
+"deities": [],
+"saints": [],
+"leelas": [],
+"festivals": [],
+"related_places": [],
+"dates": [],
+"builders_patrons": []
+},
+"conflict_note": ""
+}
+],
+"other_documented_spots_in_settlement": []
+}
+]
