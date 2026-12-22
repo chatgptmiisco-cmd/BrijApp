@@ -41,3 +41,8 @@ out/
 apps/portfolio/public/admin/
 apps/portfolio/shots/
 __pycache__/
+
+# Downloaded image-sourcing cache and generated files (rebuilt by their scripts)
+apps/portfolio/scripts/sourcing/cache/
+next-env.d.ts
+*.generated.json
