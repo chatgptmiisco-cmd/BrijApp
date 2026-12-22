@@ -139,11 +139,13 @@ const en: Record<Slug, Doc> = {
         'It is not available while a journey is still open. Finish or discard the journey first.',
         'You can tap “Share a copy of my data” first to keep a copy.',
       ] },
-      { h: '2. Delete your account and the data saved to it (by request)', p: ['Deleting the account from inside the app is not available yet. Until it is, send us a request and we will do it for you.'], ul: [
-        'Email us from the address below. Write “Delete my account” and give the mobile number you log in with.',
-        'We will check that the request is from the owner of that number before deleting anything.',
-        'We then delete your account and the data saved to it.',
+      { h: '2. Delete your account and the data saved to it (in the app)', ul: [
+        'Open the app and go to Privacy in your settings, while signed in.',
+        'Under “Account”, tap “Delete account” and confirm.',
+        'This permanently deletes your account and the data saved to it from our servers. It cannot be undone, and you would need a new account to use the app again with that number.',
+        'It is not available while a journey is still open. Finish or discard the journey first.',
       ] },
+      { h: 'Prefer to ask us instead?', p: ['If you cannot use the app, email us from the address below. Write “Delete my account” and give the mobile number you log in with. We will check that the request is from the owner of that number before deleting anything, then delete your account and the data saved to it.'] },
       { h: 'What is deleted', ul: [
         'Your account and mobile number.',
         'The journeys, route points and sankalps saved to your account.',
@@ -286,11 +288,13 @@ const hi: Record<Slug, Doc> = {
         'कोई यात्रा खुली हो तो यह उपलब्ध नहीं है। पहले यात्रा पूरी करें या रद्द करें।',
         'पहले “मेरे डेटा की प्रति साझा करें” पर टैप करके प्रति रख सकते हैं।',
       ] },
-      { h: '2. अपना खाता और उसमें सहेजा डेटा हटाएँ (अनुरोध पर)', p: ['ऐप के भीतर से खाता हटाना अभी उपलब्ध नहीं है। जब तक वह नहीं आता, हमें अनुरोध भेजें और हम यह आपके लिए कर देंगे।'], ul: [
-        'नीचे दिए पते पर हमें ईमेल करें। “मेरा खाता हटाएँ” लिखें और वह मोबाइल नंबर बताएँ जिससे आप लॉगिन करते हैं।',
-        'कुछ भी हटाने से पहले हम जाँचेंगे कि अनुरोध उस नंबर के स्वामी का है।',
-        'फिर हम आपका खाता और उसमें सहेजा डेटा हटा देंगे।',
+      { h: '2. अपना खाता और उसमें सहेजा डेटा हटाएँ (ऐप में)', ul: [
+        'लॉग इन रहते हुए ऐप खोलें और सेटिंग में गोपनीयता पर जाएँ।',
+        '“खाता” के अंतर्गत “खाता हटाएँ” पर टैप करके पुष्टि करें।',
+        'यह आपका खाता और उसमें सहेजा डेटा हमारे सर्वर से स्थायी रूप से हटा देता है। इसे वापस नहीं किया जा सकता, और उस नंबर से ऐप फिर इस्तेमाल करने के लिए नया खाता बनाना होगा।',
+        'कोई यात्रा खुली हो तो यह उपलब्ध नहीं है। पहले यात्रा पूरी करें या रद्द करें।',
       ] },
+      { h: 'ऐप इस्तेमाल नहीं कर पा रहे?', p: ['ऐप इस्तेमाल न कर पाएँ तो नीचे दिए पते पर हमें ईमेल करें। “मेरा खाता हटाएँ” लिखें और वह मोबाइल नंबर बताएँ जिससे आप लॉगिन करते हैं। कुछ भी हटाने से पहले हम जाँचेंगे कि अनुरोध उस नंबर के स्वामी का है, फिर आपका खाता और उसमें सहेजा डेटा हटा देंगे।'] },
       { h: 'क्या हटाया जाता है', ul: [
         'आपका खाता और मोबाइल नंबर।',
         'आपके खाते में सहेजी यात्राएँ, मार्ग-बिंदु और संकल्प।',

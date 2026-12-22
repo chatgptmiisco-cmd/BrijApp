@@ -1,11 +1,79 @@
 import { randomUUID } from 'expo-crypto';
 import { accountProfile } from '@/core/identity/account-profile';
 import { isAvailable, optionalModules } from '@/core/native/optional-modules';
+import { cloudClientFor } from '@/core/sync/cloud-sync';
 import { createLogger } from '@/core/telemetry/logger';
 
 const log = createLogger('avatar');
 const ROOT = 'profile-photos';
 const EDGE = 512;
+const BUCKET = 'avatars';
+
+/** Fixed path per account: a re-upload overwrites it, so the cloud never holds more than one old photo. */
+function cloudPath(ownerId: string): string {
+  return `${ownerId}/avatar.jpg`;
+}
+
+/**
+ * Uploads the saved photo to the signed-in person's own storage folder (best effort: a guest owner, a
+ * missing session or no network just leaves the local copy as the only one; nothing here blocks the UI).
+ */
+async function uploadToCloud(ownerId: string, fileName: string): Promise<void> {
+  try {
+    const client = await cloudClientFor(ownerId);
+    if (!client) return; // guest owner, or no live/restorable session: nothing to upload to
+    const FS = optionalModules.fileSystem();
+    const dir = ownerDirectory(ownerId);
+    if (!FS || !dir) return;
+    const bytes = await new FS.File(dir, fileName).arrayBuffer();
+    const { error } = await client.storage.from(BUCKET).upload(cloudPath(ownerId), bytes, {
+      contentType: 'image/jpeg',
+      upsert: true,
+    });
+    if (error) log.warn('could not upload the profile photo', error);
+  } catch (error) {
+    log.warn('could not upload the profile photo', error);
+  }
+}
+
+/** Removes the cloud copy (best effort; a guest owner or missing session is a normal no-op). */
+async function removeFromCloud(ownerId: string): Promise<void> {
+  try {
+    const client = await cloudClientFor(ownerId);
+    if (!client) return;
+    await client.storage.from(BUCKET).remove([cloudPath(ownerId)]);
+  } catch (error) {
+    log.warn('could not remove the cloud profile photo', error);
+  }
+}
+
+/**
+ * When this phone has no local copy but the account has one saved to the cloud (a reinstall or a new
+ * phone), downloads it once and caches it under the usual local file name. Best effort and silent:
+ * no cloud copy, no session or no network all just mean the picture stays blank, same as today.
+ */
+export async function restoreAvatarFromCloud(ownerId: string): Promise<string | null> {
+  const FS = optionalModules.fileSystem();
+  const dir = ownerDirectory(ownerId);
+  if (!FS || !dir) return null;
+  try {
+    const client = await cloudClientFor(ownerId);
+    if (!client) return null;
+    const { data, error } = await client.storage.from(BUCKET).download(cloudPath(ownerId));
+    if (error || !data) return null;
+    const bytes = new Uint8Array(await data.arrayBuffer());
+    dir.create({ intermediates: true, idempotent: true });
+    const fileName = `avatar-${randomUUID()}.jpg`;
+    const file = new FS.File(dir, fileName);
+    file.create({ intermediates: true });
+    file.write(bytes);
+    await accountProfile.setPhoto(ownerId, fileName);
+    return fileName;
+  } catch (error) {
+    log.warn('could not restore the profile photo from the cloud', error);
+    return null;
+  }
+}
 
 export type AvatarOutcome =
   | { ok: true; fileName: string }
@@ -46,8 +114,10 @@ function deleteFile(ownerId: string, fileName: string | null): void {
 
 /**
  * Lets the person choose a photo, crops it square, shrinks it to 512 px and re-encodes it as JPEG
- * (re-encoding drops the original's metadata such as location). It stays on this phone, under the
- * signed-in owner; nothing is uploaded. The previous photo file is deleted once the new one is saved.
+ * (re-encoding drops the original's metadata such as location). It is saved on this phone first, so the
+ * picture shows at once; a signed-in account's copy is then uploaded to its own private storage folder
+ * in the background (best effort — see uploadToCloud). A guest has no cloud account, so theirs always
+ * stays phone-only. The previous photo file is deleted once the new one is saved.
  */
 export async function pickAvatar(ownerId: string, previous: string | null): Promise<AvatarOutcome> {
   const Picker = optionalModules.imagePicker();
@@ -79,6 +149,7 @@ export async function pickAvatar(ownerId: string, previous: string | null): Prom
     new FS.File(saved.uri).copy(new FS.File(dir, fileName));
     await accountProfile.setPhoto(ownerId, fileName);
     deleteFile(ownerId, previous);
+    void uploadToCloud(ownerId, fileName);
     return { ok: true, fileName };
   } catch (error) {
     log.warn('could not save the profile photo', error);
@@ -89,4 +160,5 @@ export async function pickAvatar(ownerId: string, previous: string | null): Prom
 export async function removeAvatar(ownerId: string, current: string | null): Promise<void> {
   await accountProfile.setPhoto(ownerId, null);
   deleteFile(ownerId, current);
+  void removeFromCloud(ownerId);
 }

@@ -18,7 +18,7 @@ import { ListGroup, ListRow } from '@/components/ListGroup';
 import { Avatar } from '@/components/Avatar';
 import { PressableScale } from '@/components/PressableScale';
 import { atlasEnabled } from '@/features/atlas/atlas-data';
-import { avatarUri } from './avatar-service';
+import { avatarUri, restoreAvatarFromCloud } from './avatar-service';
 import { accountProfile, type AccountProfile } from '@/core/identity/account-profile';
 import { formatIndianMobile } from '@/features/auth/auth-logic';
 import { useEntering } from '@/theme/motion';
@@ -84,7 +84,17 @@ export function ProfileScreen() {
   useFocusEffect(
     useCallback(() => {
       if (!ownerId || !signedIn) return;
-      void accountProfile.load(ownerId).then(setProfile).catch(() => undefined);
+      void accountProfile
+        .load(ownerId)
+        .then(async (p) => {
+          setProfile(p);
+          // Reinstall or a new phone: no local photo file yet, but the account may have one saved.
+          if (!p.photo) {
+            const restored = await restoreAvatarFromCloud(ownerId).catch(() => null);
+            if (restored) setProfile((cur) => (cur ? { ...cur, photo: restored } : cur));
+          }
+        })
+        .catch(() => undefined);
     }, [ownerId, signedIn]),
   );
   const [confirmOut, setConfirmOut] = useState(false);

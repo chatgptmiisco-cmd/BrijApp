@@ -101,8 +101,8 @@ and background audio behaviour will be validated on real devices in Phase 05/16 
 - **Yatra credit:** a journey is credited only if a linked, active goal exists when it is saved. Journeys saved earlier are not
   back-credited; a goal paused at save time is not credited. The server `sankalp_definitions` table has no `credit_source`
   column yet and the sync mapper does not send it (needs a server migration when sync is enabled).
-- **Local deletion** removes data on this phone only. Cloud data and the account cannot be deleted until sign-in and the backend
-  deletion workflow exist; the external web deletion URL required by the stores is not built.
+- **Local deletion** removes data on this phone only; it does not touch the cloud account (use Profile > Privacy > Delete
+  account for that; see below). The external web deletion URL required by the stores is not built.
 
 
 ## Journey photos
@@ -162,7 +162,7 @@ and background audio behaviour will be validated on real devices in Phase 05/16 
 - Owner decision: data is saved to Supabase. Built (push only, NOT tested against the live project or on a device; the queue-building logic has unit tests): after sign-in the app queues and sends consent events, sankalps and their events, every SAVED journey (manual or GPS, with route points in batches of 200) and the profile name, through the durable outbox. It re-runs at app start, when the app returns to the front, every minute, and after saving a journey/sankalp entry.
 - Saved to the cloud: `consent_events`, `sankalp_definitions`, `sankalp_events`, `yatra_sessions`, `yatra_points`/`yatra_segments` (via `upload_yatra_batch`), `profiles.display_name`.
 - NOT saved to the cloud yet: journey photos and the profile photo (no storage bucket), Passport visits and QR scans, Shravan listening history, Content-manager items, Parivar/Seva choices, theme/language preferences, and edits made after a journey was first queued (journey name/note edits, sankalp edits other than a new version).
-- Not built: restoring data on a new phone or after reinstall (nothing is read back), deleting cloud data when "Delete my data" is used, account deletion, conflict handling between two phones. A rejected item is parked as "needs attention" and not shown in the UI yet.
+- Not built: restoring data on a new phone or after reinstall (nothing is read back), deleting cloud data when "Delete my data" is used (that remains local-only by design; see Account deletion below for the cloud equivalent), conflict handling between two phones. A rejected item is parked as "needs attention" and not shown in the UI yet.
 - Data made before sign-in stays under the old guest owner and is not uploaded (no merge flow).
 - Consent removed (owner decision 2026-12-08): there is NO "save to my account" consent step any more (prompt and Privacy switch removed; the app sends without checking). This reverses the earlier privacy design and PRODUCT_SPEC AUTH-04 for cloud data, including route points. Server side: migration `20261208100000_cloud_save_without_consent_gate.sql` makes `has_consent('cloud_backup')` mean "signed in". It is written but was NOT applied to the project at the time of writing (apply with `npx supabase db push --remote`); until it is applied the database still refuses uploads that have no consent record. Analytics/marketing consent is unchanged. Legal review of storing location data without a consent step is the owner's responsibility.
 
@@ -349,3 +349,37 @@ By owner decision the heartbeat runs for every install without a consent toggle,
 AGENTS.md scopes the repository to the mobile phases; by owner request `apps/admin` (Vite + React) was added anyway, as a read-only operations dashboard plus feature-flag switches. It is not the Next.js admin/partner portal of ADR-009 (no partner scope, no finance or privacy-request screens, no server-side rendering). Sign-in is email and password only (no MFA, by owner decision), although the architecture asks for MFA on privileged roles. Its backend (`supabase/proposed/20261220000000_admin_console.sql`) was applied by the owner through the SQL editor; sign-in to `/` is gated by a row in `admin_users`. See docs/ADMIN_CONSOLE.md.
 
 - **Admin Command Centre** (`apps/admin`): usage analytics start only when a mobile build with `core/analytics` ships and people keep Anonymous usage statistics on; no history before that. Passport, Parivar and Naam Jaap listening detail are phone-local and visible only as events. No feedback/crash collection exists. Notification scheduling and in-app announcements unsupported; `admin-send-push` not deployed; migration `20261221000000` not applied; seva review needs the admin in `seva_admins`. See `docs/ADMIN_CONSOLE.md`.
+
+### Self-service account deletion (2026-12-22)
+Built: Profile > Privacy > "Delete account" (signed-in accounts only) calls a new Supabase edge function
+(`supabase/functions/delete-account`) that resolves the caller from their own access token (never a body-
+supplied id — there is no "delete any account" path and no master code), removes their files from the
+private `bhajans` storage bucket, writes one `audit_logs` row, then calls `auth.admin.deleteUser`. Every
+table that references `auth.users` does so with `on delete cascade`, so this removes `profiles`,
+`consent_events`, `yatra_sessions/segments/points`, `sync_batches`, `sankalp_definitions/events`,
+`bhajans` and its child rows, `bhajan_quota_usage`, `bhajan_allowlist` and `push_tokens` in the same
+step. Blocked, like sign-out, while a journey is recording. Client: `accountSession.deleteAccount()`
+(`apps/mobile/src/core/auth/account-session.ts`) then clears local SQLite rows and local photo/bhajan
+files via the same path `PrivacyScreen`'s "delete my data" uses, and returns to a fresh guest owner.
+TypeScript typecheck is clean and the existing mobile test suite (435 tests, including i18n key-parity
+across en/hi/gu/hinglish) passes unchanged. NOT RUN: the edge function has not been deployed
+(`supabase functions deploy delete-account`) or exercised against the live project, and the deletion has
+not been exercised on a device or simulator. There is no financial/legal retention table yet to isolate
+before cascade; add that exclusion if one is introduced. The external web deletion URL required by the
+app stores is still not built (see Local deletion, above).
+
+### Profile photo now uploads to the account (2026-12-22)
+Built: a signed-in account's profile photo is uploaded to a new private Supabase storage bucket
+(`avatars`, migration `20261222000000_profile_avatars_storage.sql`), at a fixed path
+`<user_id>/avatar.jpg` (one photo per account; a re-upload overwrites it, so there is no table column
+to keep in sync and nothing orphaned to track). Owner-folder storage policies mirror the existing
+`bhajans` bucket. `avatar-service.ts`: `pickAvatar`/`removeAvatar` save/delete the local file first (the
+picture never waits on the network) then upload/remove the cloud copy in the background, best effort —
+a guest owner, no live session or no network just leaves the phone-only copy, same as before this
+change. `restoreAvatarFromCloud` downloads the cloud copy once if a signed-in account has no local file
+(a reinstall or a new phone), wired into both Profile and Edit profile on focus. `delete-account` removes
+the stored object before deleting the account. A guest's photo is unaffected and still never uploaded.
+TypeScript typecheck is clean and the existing mobile test suite (435 tests) passes unchanged. NOT RUN:
+the new migration has not been applied to the live project, the upload/download/delete path has not been
+exercised against the live project or on a device/simulator, and there is no automated test for
+avatar-service.ts (none existed before this change either).

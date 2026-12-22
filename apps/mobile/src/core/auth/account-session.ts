@@ -2,6 +2,7 @@ import { identityRepository } from '@/core/identity/identity-repository';
 import { ownerLifecycle } from '@/core/identity/owner-lifecycle';
 import { getOpenSession } from '@/features/yatra/yatra-persistence';
 import { getDatabase } from '@/core/storage/database';
+import { cloudClientFor } from '@/core/sync/cloud-sync';
 import { getSupabase } from '@/core/sync/supabase-client';
 import { pushService } from '@/core/push/push-runtime';
 import { credentialStore } from './secure-credentials';
@@ -17,7 +18,7 @@ import { type OtpSession } from './otp-api';
  *     under the guest owner and are NOT merged into the account (that needs an explicit,
  *     confirmed merge screen, which does not exist yet).
  */
-export type AccountChange = { ok: true } | { ok: false; reason: 'journey-open' | 'storage' };
+export type AccountChange = { ok: true } | { ok: false; reason: 'journey-open' | 'storage' | 'network' | 'unavailable' };
 
 const USER_ID = /^[A-Za-z0-9-]{8,64}$/;
 
@@ -68,6 +69,40 @@ export const accountSession = {
       memorySession = null;
       void getSupabase()?.auth.signOut({ scope: 'local' }).catch(() => undefined);
       await identityRepository.activateOwner(plan.toOwnerId, 'guest');
+      return { ok: true };
+    } catch {
+      return { ok: false, reason: 'storage' };
+    }
+  },
+
+  /**
+   * Permanently deletes the signed-in person's own cloud account (self-service only; nobody else's
+   * account can be named here). Blocked exactly like sign-out while a journey is recording. The server
+   * (`delete-account` edge function) removes the account and, by cascade, every row that references it;
+   * this then clears what the phone itself holds for that owner and returns to a fresh guest, the same
+   * teardown sign-out uses. The caller is responsible for also clearing local app data (SQLite rows and
+   * files), which stays outside this module's scope (see PrivacyScreen's "delete my data" flow).
+   */
+  async deleteAccount(): Promise<AccountChange> {
+    const current = await identityRepository.ensureActiveOwner();
+    if (current.kind !== 'account') return { ok: false, reason: 'storage' };
+    if (await journeyIsOpen(current.id)) return { ok: false, reason: 'journey-open' };
+    const client = await cloudClientFor(current.id);
+    if (!client) return { ok: false, reason: 'unavailable' };
+    try {
+      const { error } = await client.functions.invoke('delete-account', { method: 'POST' });
+      if (error) return { ok: false, reason: 'network' };
+    } catch {
+      return { ok: false, reason: 'network' };
+    }
+    try {
+      await pushService.revokeForSignOut(current.id);
+      const guestId = await identityRepository.ensureDeviceGuestOwnerId();
+      await ownerLifecycle.runTeardowns({ fromOwnerId: current.id, toOwnerId: guestId, reason: 'sign-out' });
+      await credentialStore.removeAll(current.id);
+      memorySession = null;
+      void getSupabase()?.auth.signOut({ scope: 'local' }).catch(() => undefined);
+      await identityRepository.activateOwner(guestId, 'guest');
       return { ok: true };
     } catch {
       return { ok: false, reason: 'storage' };

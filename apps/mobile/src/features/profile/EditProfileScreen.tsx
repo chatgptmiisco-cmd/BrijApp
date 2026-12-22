@@ -17,7 +17,7 @@ import { accountProfile, MAX_NAME_LENGTH, type AccountProfile } from '@/core/ide
 import { formatIndianMobile } from '@/features/auth/auth-logic';
 import { useIdentityStore } from '@/stores/identity-store';
 import { useTheme } from '@/theme/ThemeProvider';
-import { avatarAvailable, avatarUri, pickAvatar, removeAvatar } from './avatar-service';
+import { avatarAvailable, avatarUri, pickAvatar, removeAvatar, restoreAvatarFromCloud } from './avatar-service';
 
 /** Best effort: the name is also kept in the person's own account row. */
 async function saveNameToAccount(ownerId: string, name: string): Promise<void> {
@@ -36,6 +36,7 @@ export function EditProfileScreen() {
   const router = useRouter();
   const toast = useToast();
   const ownerId = useIdentityStore((s) => s.ownerId);
+  const signedIn = useIdentityStore((s) => s.kind === 'account');
   const [profile, setProfile] = useState<AccountProfile | null>(null);
   const [name, setName] = useState('');
   const [error, setError] = useState<string | undefined>();
@@ -46,12 +47,17 @@ export function EditProfileScreen() {
       if (!ownerId) return;
       void accountProfile
         .load(ownerId)
-        .then((p) => {
+        .then(async (p) => {
           setProfile(p);
           setName((current) => (current === '' ? (p.name ?? '') : current));
+          // Reinstall or a new phone: no local photo file yet, but the account may have one saved.
+          if (signedIn && !p.photo) {
+            const restored = await restoreAvatarFromCloud(ownerId).catch(() => null);
+            if (restored) setProfile((cur) => (cur ? { ...cur, photo: restored } : cur));
+          }
         })
         .catch(() => undefined);
-    }, [ownerId]),
+    }, [ownerId, signedIn]),
   );
 
   const phone = profile?.phone ?? null;
@@ -155,7 +161,7 @@ export function EditProfileScreen() {
         </View>
 
         <AppText variant="small" color="textSecondary">
-          {t('profile.localNote')}
+          {t(signedIn ? 'profile.localNoteAccount' : 'profile.localNoteGuest')}
         </AppText>
 
         <PrimaryButton label={t('profile.save')} onPress={() => void save()} />
