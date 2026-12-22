@@ -24,8 +24,15 @@ MAROON_DK = (84, 24, 40)
 CREAM = (251, 247, 238)
 
 # ---- feather geometry (design units, feather centred around x=500) ------------------------------
-TOP, BOT = 70, 930          # tip and stem foot
-EYE_Y = 360
+# The feather is shortened from the old 70-930 span to 70-760 so the flute (drawn separately, after
+# the feather's rotation, so it stays level) fits below it in the same 0-1000 unit square: owner
+# decision 2026-12-22, replacing the feather-alone mark with "the feather, resting on the flute".
+TOP, BOT = 70, 760          # tip and leaf taper end (the stem itself still runs on past BOT)
+EYE_Y = 305
+STEM_FOOT = 845             # how far the stem runs down to meet the flute
+FLUTE_CY = 835              # flute bar centre line (tuned so the ROTATED stem foot actually touches it)
+FLUTE_W, FLUTE_H = 700, 64  # flute bar width/height
+FLUTE_HOLES = 5
 
 
 def xc(y):
@@ -93,8 +100,8 @@ def draw_feather(size, palette, with_eye=True, mono=False):
             col = lerp(palette["barb_a"], palette["barb_b"], 0.5 + 0.5 * math.sin(i * 0.9 + (0 if side < 0 else 1.3))) + (255,)
             line((x0, y0), (ex, ey), col, 7.5)
 
-    # stem
-    stem_pts = [P(xc(y), y) for y in [TOP + 20 + i * (BOT + 40 - TOP - 20) / 120 for i in range(121)]]
+    # stem: runs on past the leaf's taper to meet the flute
+    stem_pts = [P(xc(y), y) for y in [TOP + 20 + i * (STEM_FOOT - TOP - 20) / 120 for i in range(121)]]
     d.line(stem_pts, fill=palette["stem"] + (255,), width=int(13 * k), joint="curve")
 
     if with_eye:
@@ -109,7 +116,37 @@ def draw_feather(size, palette, with_eye=True, mono=False):
 
     img = img.rotate(-12, resample=Image.BICUBIC, center=(S / 2, S * 0.55))
     img = img.transform(img.size, Image.AFFINE, (1, 0, int(S * 0.045), 0, 1, 0), resample=Image.BICUBIC)
+
+    # the flute: drawn AFTER the feather's rotate/shear, so it stays perfectly level underneath it
+    draw_flute(ImageDraw.Draw(img), k, palette, mono)
     return img.resize((size, size), Image.LANCZOS)
+
+
+def draw_flute(d, k, palette, mono=False):
+    """The flute as a level horizontal bar the feather's stem rests on. Drawn straight onto the
+    already-rotated feather canvas (same `d`/`k`), never rotated itself."""
+    gold = (255, 255, 255) if mono else palette["stem"]
+    gold_lt = (255, 255, 255) if mono else GOLD_LT
+    x0, x1 = 500 - FLUTE_W / 2, 500 + FLUTE_W / 2
+    y0, y1 = FLUTE_CY - FLUTE_H / 2, FLUTE_CY + FLUTE_H / 2
+
+    def R(a, b, c, e):
+        return [a * k, b * k, c * k, e * k]
+
+    d.rounded_rectangle(R(x0, y0, x1, y1), radius=(FLUTE_H / 2) * k, fill=gold + (255,))
+    # a thin highlight near the top edge, for roundness
+    d.rounded_rectangle(R(x0 + 10, y0 + 8, x1 - 10, y0 + 18), radius=5 * k, fill=gold_lt + (150,))
+    if not mono:
+        # decorative end bands (two close lines near each tip), as on a real bansuri
+        for ex in (x0 + 46, x0 + 58, x1 - 58, x1 - 46):
+            d.line([(ex * k, (y0 - 3) * k), (ex * k, (y1 + 3) * k)], fill=MAROON_DK + (255,), width=max(1, int(3.4 * k)))
+    # finger holes: real cut-outs (transparent), not a solid colour, so the mark reads correctly on
+    # every background it is placed on (the maroon icon, the Android safe zone, the cream splash).
+    span0, span1 = x0 + 118, x1 - 118
+    r = 15
+    for i in range(FLUTE_HOLES):
+        hx = span0 + (span1 - span0) * i / (FLUTE_HOLES - 1)
+        d.ellipse(R(hx - r, FLUTE_CY - r, hx + r, FLUTE_CY + r), fill=(0, 0, 0, 0))
 
 
 COLOR = dict(body=(22, 92, 92), barb_a=GOLD_DK, barb_b=GOLD_LT, stem=GOLD,
@@ -161,16 +198,17 @@ icon = gradient_bg(BIG)
 place(feather_big, icon, 0.95, dy=0.0)
 icon.convert("RGB").save(OUT / "icon.png")
 
-# 2) Android adaptive icon (108dp canvas, safe zone = central ~61%): feather kept inside ~58%.
+# 2) Android adaptive icon (108dp canvas, safe zone = central ~66%): the flute is now the widest
+#    part of the mark, so it (not the feather) sets how small this must be to clear a circular mask.
 adaptive_bg = gradient_bg(BIG).convert("RGB")
 adaptive_bg.save(OUT / "android-icon-background.png")
 fg = Image.new("RGBA", (BIG, BIG), (0, 0, 0, 0))
-place(feather_big, fg, 0.72, dy=0.0)
+place(feather_big, fg, 0.60, dy=0.0)
 fg.save(OUT / "android-icon-foreground.png")
 
 # 3) Android themed (monochrome) icon: single-colour silhouette; alpha is what matters.
 mono = Image.new("RGBA", (BIG, BIG), (0, 0, 0, 0))
-place(draw_feather(BIG, MONO), mono, 0.72, dy=0.0)
+place(draw_feather(BIG, MONO), mono, 0.60, dy=0.0)
 # Android tints every opaque pixel: turn the black 'holes' into real transparency.
 px = mono.load()
 for y in range(mono.size[1]):
