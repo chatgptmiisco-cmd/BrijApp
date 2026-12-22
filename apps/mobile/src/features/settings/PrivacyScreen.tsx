@@ -1,18 +1,15 @@
 import { useState } from 'react';
 import { Share, StyleSheet, View } from 'react-native';
-import { useRouter } from 'expo-router';
-import { Download, ShieldAlert, Trash2 } from 'lucide-react-native';
+import { Download, Trash2 } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { spacing } from '@mera-braj/design-tokens';
 import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { ListGroup, ListRow } from '@/components/ListGroup';
-import { LoadingOverlay } from '@/components/BrijLoader';
 import { Toggle } from '@/components/Toggle';
 import { ConfirmationDialog } from '@/components/ConfirmationDialog';
 import { useToast } from '@/components/Toast';
-import { accountSession } from '@/core/auth/account-session';
 import { isGranted, type ConsentPurpose } from '@/core/consent/consent';
 import { identityRepository } from '@/core/identity/identity-repository';
 import { deleteAllBhajanFiles } from '@/features/bhajan/bhajan-files';
@@ -37,15 +34,11 @@ const CONTROLS: readonly { purpose: ConsentPurpose; title: string; body: string 
  */
 export function PrivacyScreen() {
   const { t } = useTranslation();
-  const router = useRouter();
   const toast = useToast();
   const consent = useConsentStore((s) => s.state);
   const setPurpose = useConsentStore((s) => s.setPurpose);
-  const signedIn = useIdentityStore((s) => s.kind === 'account');
   const [busy, setBusy] = useState<ConsentPurpose | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [confirmDeleteAccount, setConfirmDeleteAccount] = useState(false);
-  const [deletingAccount, setDeletingAccount] = useState(false);
 
   const exportData = async () => {
     try {
@@ -83,36 +76,6 @@ export function PrivacyScreen() {
       toast.show(t('ui.dataDeleted'));
     } catch {
       toast.show(t('privacy.saveError'), 'error');
-    }
-  };
-
-  /** Permanently deletes the cloud account (self only), then clears what this phone holds for it. */
-  const deleteAccountNow = async () => {
-    setConfirmDeleteAccount(false);
-    setDeletingAccount(true);
-    try {
-      const owner = await identityRepository.ensureActiveOwner();
-      const r = await accountSession.deleteAccount();
-      if (!r.ok) {
-        toast.show(t(r.reason === 'journey-open' ? 'auth.logOutBlocked' : 'account.deleteFailed'), 'error');
-        return;
-      }
-      try {
-        const { db } = await getDatabase();
-        await deleteOwnerData(db, owner.id);
-        deleteAllPhotoFiles(owner.id);
-        deleteAllBhajanFiles(owner.id);
-        useYatraStore.getState().reset();
-      } catch {
-        // The account is already gone server-side; a leftover local cache is cleaned up at next sign-in.
-      }
-      await useIdentityStore.getState().hydrate();
-      router.replace('/login' as never);
-      toast.show(t('account.deleted'));
-    } catch {
-      toast.show(t('account.deleteFailed'), 'error');
-    } finally {
-      setDeletingAccount(false);
     }
   };
 
@@ -177,19 +140,6 @@ export function PrivacyScreen() {
         </ListGroup>
       </View>
 
-      {signedIn ? (
-        <View style={styles.list}>
-          <ListGroup title={t('account.title')} footer={t('account.deleteHint')}>
-            <ListRow
-              icon={ShieldAlert}
-              title={t('account.delete')}
-              destructive
-              onPress={() => setConfirmDeleteAccount(true)}
-            />
-          </ListGroup>
-        </View>
-      ) : null}
-
       <ConfirmationDialog
         visible={confirmDelete}
         title={t('ui.dataDeleteTitle')}
@@ -200,17 +150,6 @@ export function PrivacyScreen() {
         onCancel={() => setConfirmDelete(false)}
         onConfirm={() => void deleteData()}
       />
-      <ConfirmationDialog
-        visible={confirmDeleteAccount}
-        title={t('account.deleteTitle')}
-        message={t('account.deleteBody')}
-        destructive
-        confirmLabel={t('account.delete')}
-        cancelLabel={t('common.cancel')}
-        onCancel={() => setConfirmDeleteAccount(false)}
-        onConfirm={() => void deleteAccountNow()}
-      />
-      <LoadingOverlay visible={deletingAccount} label={t('account.deleting')} />
     </AppScreen>
   );
 }

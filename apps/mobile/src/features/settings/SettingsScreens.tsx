@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { useRouter } from 'expo-router';
-import { Bell, Languages, Palette, ShieldCheck, Vibrate, Volume2 } from 'lucide-react-native';
+import { Bell, Languages, Palette, ShieldAlert, Vibrate, Volume2 } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { TEXT_SCALES, spacing, type TextScale } from '@mera-braj/design-tokens';
@@ -7,13 +8,24 @@ import { AUDIO_LANGUAGE_CHOICES } from '@mera-braj/i18n';
 import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
+import { LoadingOverlay } from '@/components/BrijLoader';
+import { ConfirmationDialog } from '@/components/ConfirmationDialog';
+import { useToast } from '@/components/Toast';
 import { previewFeaturesEnabled } from '@/core/config/feature-flags';
 import { ListGroup, ListRow } from '@/components/ListGroup';
 import { LanguageSelector, ThemeSelector } from '@/components/Selectors';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { Toggle } from '@/components/Toggle';
+import { accountSession } from '@/core/auth/account-session';
+import { identityRepository } from '@/core/identity/identity-repository';
+import { deleteAllBhajanFiles } from '@/features/bhajan/bhajan-files';
+import { deleteOwnerData } from '@/core/privacy/local-data';
+import { deleteAllPhotoFiles } from '@/features/yatra/photo-service';
+import { getDatabase } from '@/core/storage/database';
 import { LANGUAGE_NATIVE_NAMES } from '@/i18n';
+import { useIdentityStore } from '@/stores/identity-store';
 import { usePreferencesStore } from '@/stores/preferences-store';
+import { useYatraStore } from '@/stores/yatra-store';
 
 const SCALE_LABEL_KEY: Record<TextScale, string> = {
   default: 'settings.accessibility.textSizeDefault',
@@ -24,6 +36,7 @@ const SCALE_LABEL_KEY: Record<TextScale, string> = {
 export function SettingsScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const toast = useToast();
   const themeChoice = usePreferencesStore((s) => s.themeChoice);
   const language = usePreferencesStore((s) => s.language);
   const audioLanguage = usePreferencesStore((s) => s.audioLanguage);
@@ -31,6 +44,39 @@ export function SettingsScreen() {
   const haptics = usePreferencesStore((s) => s.hapticsEnabled);
   const setTextScale = usePreferencesStore((s) => s.setTextScale);
   const setHaptics = usePreferencesStore((s) => s.setHapticsEnabled);
+  const signedIn = useIdentityStore((s) => s.kind === 'account');
+  const [confirmDeleteAccount, setConfirmDeleteAccount] = useState(false);
+  const [deletingAccount, setDeletingAccount] = useState(false);
+
+  /** Permanently deletes the cloud account (self only), then clears what this phone holds for it. */
+  const deleteAccountNow = async () => {
+    setConfirmDeleteAccount(false);
+    setDeletingAccount(true);
+    try {
+      const owner = await identityRepository.ensureActiveOwner();
+      const r = await accountSession.deleteAccount();
+      if (!r.ok) {
+        toast.show(t(r.reason === 'journey-open' ? 'auth.logOutBlocked' : 'account.deleteFailed'), 'error');
+        return;
+      }
+      try {
+        const { db } = await getDatabase();
+        await deleteOwnerData(db, owner.id);
+        deleteAllPhotoFiles(owner.id);
+        deleteAllBhajanFiles(owner.id);
+        useYatraStore.getState().reset();
+      } catch {
+        // The account is already gone server-side; a leftover local cache is cleaned up at next sign-in.
+      }
+      await useIdentityStore.getState().hydrate();
+      router.replace('/login' as never);
+      toast.show(t('account.deleted'));
+    } catch {
+      toast.show(t('account.deleteFailed'), 'error');
+    } finally {
+      setDeletingAccount(false);
+    }
+  };
 
   return (
     <AppScreen edges={['top', 'bottom']}>
@@ -77,15 +123,6 @@ export function SettingsScreen() {
           />
         </ListGroup>
 
-        <ListGroup title={t('privacy.title')}>
-          <ListRow
-            icon={ShieldCheck}
-            title={t('privacy.title')}
-            subtitle={t('privacy.rowHint')}
-            onPress={() => router.push('/settings/privacy')}
-          />
-        </ListGroup>
-
         <ListGroup
           title={t('settings.accessibility.title')}
           footer={t('settings.accessibility.reducedMotion')}
@@ -117,7 +154,30 @@ export function SettingsScreen() {
             }
           />
         </ListGroup>
+
+        {signedIn ? (
+          <ListGroup title={t('account.title')} footer={t('account.deleteHint')}>
+            <ListRow
+              icon={ShieldAlert}
+              title={t('account.delete')}
+              destructive
+              onPress={() => setConfirmDeleteAccount(true)}
+            />
+          </ListGroup>
+        ) : null}
       </View>
+
+      <ConfirmationDialog
+        visible={confirmDeleteAccount}
+        title={t('account.deleteTitle')}
+        message={t('account.deleteBody')}
+        destructive
+        confirmLabel={t('account.delete')}
+        cancelLabel={t('common.cancel')}
+        onCancel={() => setConfirmDeleteAccount(false)}
+        onConfirm={() => void deleteAccountNow()}
+      />
+      <LoadingOverlay visible={deletingAccount} label={t('account.deleting')} />
     </AppScreen>
   );
 }
