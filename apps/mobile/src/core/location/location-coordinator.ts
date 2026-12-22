@@ -23,6 +23,8 @@ import {
 export const LOCATION_TASK = 'mera-braj-location-task';
 
 const log = createLogger('location');
+/** How long `stopAll()` waits for the native task to confirm it stopped before giving up on it. */
+const STOP_TIMEOUT_MS = 4000;
 
 export const leaseRegistry = new LeaseRegistry();
 
@@ -110,11 +112,24 @@ export const locationCoordinator = {
     return result;
   },
 
-  /** Global "stop location features", logout, account switch, fatal error. */
+  /**
+   * Global "stop location features", logout, account switch, fatal error. Sign-out awaits this (it is
+   * an owner-change teardown), so it must always settle: the native stop/start bridge calls
+   * (`hasStartedLocationUpdatesAsync`, `stopLocationUpdatesAsync`) have no timeout of their own and
+   * have been seen to hang on some Android OEM battery states, especially right after a Parikrama
+   * recording (the high-accuracy foreground-service task) was running. A hang here used to hang
+   * sign-out itself, with no error and no way out but to force-quit the app. Race it against a timeout
+   * instead: the in-memory lease is always cleared either way, so the app stops using location even if
+   * the native task cannot be confirmed stopped in time; a later app start's `stopOrphanedTask` check
+   * catches it if the native stop never actually landed.
+   */
   async stopAll(): Promise<void> {
     leaseRegistry.stopAll();
     try {
-      await stopNative();
+      await Promise.race([
+        stopNative(),
+        new Promise<void>((resolve) => setTimeout(resolve, STOP_TIMEOUT_MS)),
+      ]);
     } catch (error) {
       log.error('could not stop the native location task', error);
     }

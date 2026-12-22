@@ -383,3 +383,22 @@ TypeScript typecheck is clean and the existing mobile test suite (435 tests) pas
 the new migration has not been applied to the live project, the upload/download/delete path has not been
 exercised against the live project or on a device/simulator, and there is no automated test for
 avatar-service.ts (none existed before this change either).
+
+### Logout no longer warns about or blocks on an open journey (2026-12-23, owner decision)
+Departs from PRODUCT_SPEC AUTH-07, which calls for "stop location task on logout/account switch
+after warning about active/unsynced recordings". By explicit owner request ("logout should be
+independent of everything... no blocker"), sign-out and account deletion no longer refuse or warn
+when a journey is being recorded. Instead `accountSession.signOut()`/`deleteAccount()`
+(`apps/mobile/src/core/auth/account-session.ts`) call `yatraRecorder.markInterrupted` on any open
+journey first: it stops location and marks the journey INTERRUPTED, the same honest label already
+used when the OS revokes location mid-journey, so every point collected so far is kept, not
+silently discarded, before the owner changes. No confirmation dialog is shown first. Signing IN
+still refuses while a DIFFERENT owner's journey is open (unchanged) — only sign-out and deletion
+were relaxed. Separately, the native location-stop call (`expo-location`'s
+`stopLocationUpdatesAsync`), which has no timeout of its own and has been seen to hang on some
+Android OEM battery states, is now raced against a 4s timeout in `locationCoordinator.stopAll()`
+so a hung native call can no longer hang sign-out itself; the in-memory lease is cleared either
+way. TypeScript typecheck is clean and the existing mobile test suite (435 tests) passes
+unchanged (no test covered the old blocking behavior). NOT RUN: not exercised on a device or
+emulator, so the mid-journey interrupt-and-keep behavior and the location-stop timeout have not
+been observed firing for real, only read and typechecked.
