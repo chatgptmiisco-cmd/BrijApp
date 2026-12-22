@@ -91,6 +91,12 @@ const hi: Resources = {
     ready: 'नया संस्करण तैयार है',
     restart: 'रीस्टार्ट करें',
     later: 'बाद में',
+    splashChecking: 'नवीनतम संस्करण की जाँच हो रही है…',
+    splashDownloading: 'अपडेट डाउनलोड हो रहा है…',
+    splashApplying: 'बस कुछ ही पल…',
+    appliedTitle: 'सब तैयार है!',
+    appliedBody: 'मेरा ब्रज अभी अपने नवीनतम संस्करण में अपडेट हुआ है।',
+    appliedCta: 'बढ़िया!',
   },
   about: {
     title: 'ऐप के बारे में',

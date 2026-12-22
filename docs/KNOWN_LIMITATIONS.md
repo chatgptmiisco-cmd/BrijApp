@@ -402,3 +402,22 @@ way. TypeScript typecheck is clean and the existing mobile test suite (435 tests
 unchanged (no test covered the old blocking behavior). NOT RUN: not exercised on a device or
 emulator, so the mid-journey interrupt-and-keep behavior and the location-stop timeout have not
 been observed firing for real, only read and typechecked.
+
+### EAS Update now also checked on the splash screen (2026-12-23, owner decision)
+Added a second, faster path alongside the existing quiet background check
+(`useAppUpdate`/`UpdateBanner`, unchanged): the brand splash (`BrandSplash.tsx`) now checks for and
+downloads an EAS update immediately while it's on screen, bounded by a 6s timeout
+(`checkAndFetchUpdateForSplash` in `core/updates/update-service.ts`) so a slow or stalled network
+can never hold the splash open indefinitely. A staged (not literal byte-level — expo-updates does
+not report that) progress bar with a shimmer sweep replaces the splash's loading dots once a check
+is actually in flight. If an update is fetched in time, the app restarts onto it immediately
+(`Updates.reloadAsync`) instead of waiting for a manual "Restart" tap; a device-level flag
+(`expo-secure-store`, not owner-scoped) records that, and Home shows a one-time "You're all set!"
+celebration (`UpdateAppliedModal.tsx`) the next time it mounts. If updates are off in this build,
+there's nothing to fetch, the check errors, or it times out, the splash behaves exactly as before
+and the existing background mechanism is still what finds and offers that update later — the two
+paths are independent; nothing was removed. TypeScript typecheck is clean and the existing mobile
+test suite (435 tests) passes unchanged (no test covers the splash flow itself, native-reload
+behaviour, or the real EAS Update server). NOT RUN: not exercised on a device, an emulator, or
+against a real EAS Update deployment — the check-in-flight UI, the restart-and-show-popup
+sequence, and the 6s timeout have only been read and typechecked, never seen firing for real.

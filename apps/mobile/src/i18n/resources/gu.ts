@@ -92,6 +92,12 @@ const gu: Resources = {
     ready: 'નવું સંસ્કરણ તૈયાર છે',
     restart: 'ફરી શરૂ કરો',
     later: 'પછી',
+    splashChecking: 'નવીનતમ સંસ્કરણ માટે તપાસ ચાલુ છે…',
+    splashDownloading: 'અપડેટ ડાઉનલોડ થઈ રહ્યું છે…',
+    splashApplying: 'બસ થોડી જ વાર…',
+    appliedTitle: 'બધું તૈયાર છે!',
+    appliedBody: 'મેરા બ્રિજ હમણાં જ પોતાના નવીનતમ સંસ્કરણમાં અપડેટ થયું છે.',
+    appliedCta: 'સરસ!',
   },
   about: {
     title: 'એપ વિશે',

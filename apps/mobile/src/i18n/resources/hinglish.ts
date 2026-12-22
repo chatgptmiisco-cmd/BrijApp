@@ -96,6 +96,12 @@ const hinglish: Resources = {
     ready: 'Naya version taiyaar hai',
     restart: 'Restart karein',
     later: 'Baad mein',
+    splashChecking: 'Latest version ke liye jaanch ho rahi hai…',
+    splashDownloading: 'Update download ho raha hai…',
+    splashApplying: 'Bas thodi si der…',
+    appliedTitle: 'Sab taiyaar hai!',
+    appliedBody: 'Mera Brij abhi apne latest version mein update hua hai.',
+    appliedCta: 'Badhiya!',
   },
   about: {
     title: 'App ke baare mein',

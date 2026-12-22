@@ -96,6 +96,12 @@ const en = {
     ready: 'A new version is ready',
     restart: 'Restart',
     later: 'Later',
+    splashChecking: 'Checking for the latest version…',
+    splashDownloading: 'Downloading the update…',
+    splashApplying: 'Almost there…',
+    appliedTitle: "You're all set!",
+    appliedBody: 'Mera Brij just updated itself to the latest version.',
+    appliedCta: 'Nice!',
   },
   about: {
     title: 'About',
