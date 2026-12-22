@@ -71,6 +71,7 @@ test('empty database migrates to latest and records history', async () => {
     'local_choices',
     'local_consent_events',
     'local_content',
+    'local_donations',
     'local_listens',
     'local_media',
     'local_merge_journal',

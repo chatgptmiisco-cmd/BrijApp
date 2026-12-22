@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
-  Building2, ChevronRight, Flag, Gift, Globe, HandHeart, Mail, MapPin, MessageCircle, Package, Phone, Plus, Briefcase,
+  Building2, ChevronRight, Flag, Gift, Globe, Mail, MapPin, MessageCircle, Phone, Plus,
   Search, Settings2, SlidersHorizontal, type LucideIcon,
 } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -23,10 +23,12 @@ import { artwork } from '@/theme/artwork';
 import { GOLD_LINE, tileWash } from '@/theme/devotional';
 import { useTheme } from '@/theme/ThemeProvider';
 import { PhotoViewer, creditFor } from './SevaMedia';
+import { DonationNoteSheet, useDonationNotes } from './SevaDonations';
+import { formatRupees, totalRupees } from './donations-sql';
 import { fetchFacets, fetchOrg, myOrgIds, reportOrg, type Facet } from './seva-api';
 import {
   BRIJ_PLACE, CATEGORY_IDS, contactActions, EMPTY_FILTERS, HELP_OPTIONS, locationLine, requirementsAreCurrent,
-  activeFilterCount, type ContactAction, type HelpOption, type OrgDetail, type SearchFilters,
+  activeFilterCount, type ContactAction, type OrgDetail, type SearchFilters,
 } from './seva-logic';
 import { CATEGORY_ICON, CategoryTag, Logo, OrgCardView, OutlineButton, SevaHeader, StatusBadge, useOrgList } from './seva-ui';
 
@@ -34,29 +36,6 @@ const path = (p: string, params?: Record<string, string>) => ({ pathname: p, par
 const cardShadow = { shadowColor: '#30241F', shadowOpacity: 0.06, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 1 } as const;
 
 /* ------------------------------------------------------------------ home */
-
-const HELP_TILE: Record<HelpOption, { icon: LucideIcon; tone: 'blush' | 'sand' }> = {
-  volunteer: { icon: HandHeart, tone: 'blush' },
-  services: { icon: Briefcase, tone: 'sand' },
-  goods: { icon: Package, tone: 'blush' },
-  donate: { icon: Gift, tone: 'sand' },
-};
-
-function Tile({ icon: Icon, title, sub, tone, onPress }: { icon: LucideIcon; title: string; sub: string; tone: 'blush' | 'sand'; onPress: () => void }) {
-  const { colors, isDark } = useTheme();
-  return (
-    <PressableScale onPress={onPress} accessibilityRole="button" accessibilityLabel={`${title}. ${sub}`} style={styles.tile}>
-      <LinearGradient colors={tileWash(tone, colors, isDark, mix)} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-      <Icon size={30} color={colors.primary} strokeWidth={2} />
-      <AppText variant="small" display weight="bold" color="heading" align="center" numberOfLines={2} maxScale={1.2} style={styles.tileTitle}>
-        {title}
-      </AppText>
-      <AppText variant="caption" color="textSecondary" align="center" numberOfLines={3} maxScale={1.1}>
-        {sub}
-      </AppText>
-    </PressableScale>
-  );
-}
 
 function Section({ title, allLabel, onAll, children }: { title: string; allLabel?: string; onAll?: () => void; children?: React.ReactNode }) {
   const { colors } = useTheme();
@@ -103,6 +82,15 @@ function HubOrgs({ go }: { go: (params?: Record<string, string>) => void }) {
       {!useAll ? <OutlineButton label={t('seva.seeAllIn', { place: BRIJ_PLACE.district })} ring="primary" onPress={() => go({ region: 'brij' })} /> : null}
     </>
   );
+}
+
+/** Hub row to the person's own donation notes; shows the running total once there is one. */
+function MyDonationsRow({ onPress }: { onPress: () => void }) {
+  const { t } = useTranslation();
+  const { list } = useDonationNotes();
+  const notes = Array.isArray(list) ? list : [];
+  const sub = notes.length > 0 ? `${formatRupees(totalRupees(notes))} · ${t('seva.donationsCount', { count: notes.length })}` : t('seva.donationsRowSub');
+  return <CardRow icon={Gift} tone="wash" title={t('seva.donationsRow')} sub={sub} onPress={onPress} />;
 }
 
 function CardRow({ icon: Icon, tone, title, sub, onPress, circle = true }: { icon: LucideIcon; tone: 'soft' | 'wash'; title: string; sub: string; onPress: () => void; circle?: boolean }) {
@@ -167,6 +155,8 @@ export function SevaHub() {
         </View>
       </View>
 
+      <MyDonationsRow onPress={() => router.push(path('/seva/donations'))} />
+
       <PressableScale
         onPress={() => go()}
         accessibilityRole="search"
@@ -180,12 +170,6 @@ export function SevaHub() {
       </PressableScale>
 
       <CardRow icon={MapPin} tone="soft" title={t('seva.chooseLocation')} sub={t('seva.chooseLocationHint')} onPress={() => go({ filters: '1' })} />
-
-      <View style={styles.tiles}>
-        {HELP_OPTIONS.map((h) => (
-          <Tile key={h} icon={HELP_TILE[h].icon} title={t(`seva.help.${h}`)} sub={t(`seva.helpSub.${h}`)} tone={HELP_TILE[h].tone} onPress={() => go({ help: h })} />
-        ))}
-      </View>
 
       <Section title={t('seva.categories')} allLabel={t('seva.seeAll')} onAll={() => go()}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.catRow}>
@@ -453,6 +437,9 @@ export function OrgProfileScreen() {
   const [reporting, setReporting] = useState(false);
   const [reportDone, setReportDone] = useState<'ok' | 'fail' | null>(null);
   const [viewing, setViewing] = useState<string | null>(null);
+  const [noting, setNoting] = useState(false);
+  const [noteRound, setNoteRound] = useState(0);
+  const [noted, setNoted] = useState(false);
 
   const load = useCallback(() => {
     if (!id) return;
@@ -584,6 +571,30 @@ export function OrgProfileScreen() {
               <AppText variant="small">{t('seva.contactDirectly')}</AppText>
             </>
           ) : null}
+          {org.helpOptions.includes('donate') ? (
+            <>
+              <Heading title={t('seva.giveTitle')} />
+              <AppText>{t('seva.giveBody')}</AppText>
+              {actions.length === 0 ? (
+                <AppText variant="small" color="textSecondary">
+                  {t('seva.giveNoContact')}
+                </AppText>
+              ) : null}
+              <OutlineButton label={t('seva.giveNoted')} icon={<Gift size={18} color={colors.primary} />} onPress={() => { setNoted(false); setNoteRound((n) => n + 1); setNoting(true); }} />
+              {noted ? (
+                <AppText variant="small" color="success" accessibilityLiveRegion="polite">
+                  {t('seva.giveSaved')}
+                </AppText>
+              ) : null}
+              <DonationNoteSheet
+                key={noteRound}
+                visible={noting}
+                org={{ id: org.id, name: org.name }}
+                onClose={() => setNoting(false)}
+                onSaved={() => { setNoting(false); setNoted(true); }}
+              />
+            </>
+          ) : null}
           {requirementsAreCurrent(org) ? (
             <>
               <Heading title={t('seva.requirements')} />
@@ -681,9 +692,6 @@ const styles = StyleSheet.create({
   fakeSearch: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 50, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1 },
   cardRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60, paddingVertical: 8, paddingHorizontal: 14, borderRadius: 17 },
   rowCircle: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
-  tiles: { flexDirection: 'row', gap: 8 },
-  tile: { overflow: 'hidden', flex: 1, alignItems: 'center', gap: 4, paddingTop: 14, paddingBottom: 12, paddingHorizontal: 4, borderRadius: 18 },
-  tileTitle: { marginTop: 2 },
   section: { gap: 10 },
   sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   seeAll: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 40, paddingHorizontal: 4 },

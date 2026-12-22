@@ -24,6 +24,7 @@ export interface OwnerExport {
   /** Photo records only (file name, size, time). The image files are not embedded in this export. */
   readonly journeyPhotos: readonly Record<string, unknown>[];
   readonly listeningHistory: readonly Record<string, unknown>[];
+  readonly donationNotes: readonly Record<string, unknown>[];
   readonly passportScans: readonly Record<string, unknown>[];
   readonly passportVisits: readonly Record<string, unknown>[];
   readonly sankalps: readonly Record<string, unknown>[];
@@ -77,6 +78,10 @@ export async function exportOwnerData(
     listeningHistory: await all(
       `SELECT id, item_id, started_at, played_ms, completed, is_fixture
          FROM local_listens WHERE owner_id = ? ORDER BY started_at, id`,
+    ),
+    donationNotes: await all(
+      `SELECT id, org_id, org_name, amount_paise, donated_on, note, created_at
+         FROM local_donations WHERE owner_id = ? ORDER BY donated_on, id`,
     ),
     passportScans: await all(
       `SELECT id, place_code, scanned_at, status FROM local_qr_scans WHERE owner_id = ? ORDER BY scanned_at, id`,

@@ -463,4 +463,23 @@ ALTER TABLE local_bhajan_jobs ADD COLUMN stage INTEGER;
 ALTER TABLE local_bhajan_jobs ADD COLUMN attempts INTEGER NOT NULL DEFAULT 0;
 `,
   },
+  {
+    version: 19,
+    name: 'seva_donation_notes',
+    // The person's own notes of what they gave to an organisation (My Seva > My donations). Nothing is paid or verified in the app;
+    // the amount is kept in paise (integer) so totals never drift, and the organisation name is copied so the note still reads if the listing changes.
+    sql: `
+CREATE TABLE local_donations (
+  id           TEXT PRIMARY KEY NOT NULL,
+  owner_id     TEXT NOT NULL REFERENCES local_owners (id) ON DELETE CASCADE,
+  org_id       TEXT NOT NULL CHECK (length(org_id) BETWEEN 1 AND 100),
+  org_name     TEXT NOT NULL CHECK (length(org_name) BETWEEN 1 AND 200),
+  amount_paise INTEGER NOT NULL CHECK (amount_paise > 0 AND amount_paise <= 100000000),
+  donated_on   TEXT NOT NULL CHECK (donated_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+  note         TEXT CHECK (note IS NULL OR length(note) <= 300),
+  created_at   TEXT NOT NULL
+);
+CREATE INDEX idx_local_donations_owner ON local_donations (owner_id, donated_on DESC);
+`,
+  },
 ];
