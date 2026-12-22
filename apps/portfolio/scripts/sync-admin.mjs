@@ -4,7 +4,7 @@
 //   node scripts/sync-admin.mjs --if-missing  rebuild only when public/admin has no build yet
 // The admin reads VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY (public values) from apps/admin/.env.local.
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,4 +23,8 @@ catch { console.warn('[admin] vite is not installed (run npm install at the repo
 console.log('[admin] building the admin console for /admin ...');
 const r = spawnSync(process.execPath, [vite, 'build', '--base', '/admin/', '--outDir', outDir, '--emptyOutDir'], { cwd: adminDir, stdio: 'inherit' });
 if (r.status !== 0) { console.error('[admin] build failed'); process.exit(r.status ?? 1); }
-console.log('[admin] ready at /admin');
+// Clean addresses (/admin/users, not /admin/#/users) on a plain static host: every route gets its own copy of index.html,
+// so a refresh or a pasted link finds a real file and the admin then shows that page.
+const routes = [...readFileSync(join(adminDir, 'src/App.tsx'), 'utf8').matchAll(/<Route path="([a-z0-9/-]+)"/g)].map((m) => m[1]);
+for (const r of routes) { mkdirSync(join(outDir, r), { recursive: true }); copyFileSync(join(outDir, 'index.html'), join(outDir, r, 'index.html')); }
+console.log(`[admin] ready at /admin (${routes.length} page addresses)`);

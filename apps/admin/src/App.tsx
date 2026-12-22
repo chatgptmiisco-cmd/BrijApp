@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { lazy, Suspense } from 'react';
-import { HashRouter, Navigate, Route, Routes } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { Shell } from './components/Shell.tsx';
 import { ErrorState, Skeleton, ToastProvider } from './ds/ui.tsx';
 import { useMe } from './hooks/queries.ts';
@@ -86,9 +86,9 @@ export function App() {
       <AuthProvider>
         <ToastProvider>
           <RangeProvider>
-            <HashRouter>
+            <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || undefined}>
               <Gate />
-            </HashRouter>
+            </BrowserRouter>
           </RangeProvider>
         </ToastProvider>
       </AuthProvider>
