@@ -13,7 +13,7 @@ Four themes, chosen in Settings (live previews) or the palette button in the top
 | --- | --- |
 | Super Admin (`owner`) | everything, incl. user export, team, retention purge, slow-query view |
 | Content Manager | content status changes, notifications, flags, read dashboards |
-| Support | users (masked) incl. suspend/reactivate, moderation, read dashboards |
+| Support | users (full details) incl. suspend/reactivate, moderation, read dashboards |
 | Analyst | analytics and module dashboards, no personal detail |
 | Read-only (`viewer`) | dashboards only |
 

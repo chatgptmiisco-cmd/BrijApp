@@ -55,7 +55,7 @@ export function Kpi({ label, value, delta, hint, spark, short, format, icon, una
         {icon}
       </div>
       {loading ? <Skeleton className="mt-3 h-7 w-20" /> : (
-        <p className="tnum mt-2 text-[26px] font-semibold leading-none tracking-tight">{value === null ? <span className="text-[var(--muted)]" title={unavailable}>n/a</span> : <CountUp value={value} short={short} format={format} />}</p>
+        <p className="tnum mt-2 text-[26px] font-semibold leading-none tracking-tight">{value === null && format ? <span className="text-[var(--muted)]" title={unavailable}>n/a</span> : <CountUp value={value ?? 0} short={short} format={format} />}</p>
       )}
       <div className="mt-2 flex min-h-4 items-center gap-2">
         {value !== null && delta !== undefined ? <Delta value={delta} /> : null}

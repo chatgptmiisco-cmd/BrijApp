@@ -25,7 +25,7 @@ function ModuleCard({ img, label, value, unit, hint, to, loading }: { img: strin
       <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/30 to-black/5" />
       <span className="flex h-full min-h-[132px] flex-col justify-end p-3.5 text-white">
         <span className="flex items-center justify-between text-[11px] font-medium uppercase tracking-wider text-white/80">{label}<ArrowUpRight className="size-3.5 opacity-0 transition group-hover:opacity-100" /></span>
-        <span className="tnum mt-1 text-2xl font-semibold leading-none">{loading || value === null ? <span className="text-white/60">{loading ? '…' : 'n/a'}</span> : <><CountUp value={value} short /> {unit ? <span className="text-xs font-normal text-white/80">{unit}</span> : null}</>}</span>
+        <span className="tnum mt-1 text-2xl font-semibold leading-none">{loading ? <span className="text-white/60">…</span> : <><CountUp value={value ?? 0} short /> {unit ? <span className="text-xs font-normal text-white/80">{unit}</span> : null}</>}</span>
         {hint ? <span className="mt-1 text-[11px] text-white/80">{hint}</span> : null}
       </span>
     </motion.button>
@@ -74,7 +74,7 @@ export function CommandCentre() {
             ].map((x) => (
               <div key={x.l} className="bg-[var(--panel)]/60 p-4">
                 <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--muted)]">{x.l}</p>
-                <p className="tnum mt-1 text-2xl font-semibold">{x.v === null ? <span className="text-[var(--muted)]" title="not measurable yet">n/a</span> : <CountUp value={x.v} short={x.short} />}</p>
+                <p className="tnum mt-1 text-2xl font-semibold"><CountUp value={x.v ?? 0} short={x.short} /></p>
                 <p className="text-[11px] text-[var(--muted)]">{x.sub}</p>
               </div>
             ))}

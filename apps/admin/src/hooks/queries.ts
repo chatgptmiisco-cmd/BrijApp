@@ -1,8 +1,17 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { api } from '../lib/api.ts';
+import { api, ApiError } from '../lib/api.ts';
+import { useAuth } from './useAuth.tsx';
 import type { Page } from '../lib/types.ts';
 
-export const useMe = () => useQuery({ queryKey: ['me'], queryFn: api.me, staleTime: 5 * 60_000 });
+/**
+ * Asks the server for this person's admin role. Only runs once a session exists, and is keyed by the signed-in user:
+ * asking before sign-in (no token yet) gets "forbidden", and that answer used to be kept and shown as "No admin role".
+ */
+export const useMe = () => {
+  const { session } = useAuth();
+  const uid = session?.user?.id ?? 'none';
+  return useQuery({ queryKey: ['me', uid], queryFn: api.me, enabled: !!session, staleTime: 5 * 60_000, retry: (n, e) => !(e instanceof ApiError && e.kind === 'forbidden') && n < 2 });
+};
 
 /** Server-side paging: the first page loads when a table opens, the next only when "Load more" is pressed. */
 export function usePaged<T>(key: readonly unknown[], fetcher: (cursor: number) => Promise<Page<T>>, opts: { refetchMs?: number } = {}) {
