@@ -46,3 +46,6 @@ __pycache__/
 apps/portfolio/scripts/sourcing/cache/
 next-env.d.ts
 *.generated.json
+
+# Raw research data, source PDFs/texts and audio experiments (large; kept on disk, never in git)
+data/
