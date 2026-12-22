@@ -33,9 +33,9 @@ export interface Coverage {
   events: { name: string; module: string; description: string; allowed_keys: string[]; total: number; first_at: string | null; last_at: string | null }[];
   sources: Record<string, number>;
 }
-export interface UserRow { id: string; name: string | null; email: string | null; locale: string; status: string; created_at: string; last_sign_in_at: string | null; yatras: number; sankalps: number; bhajans: number }
+export interface UserRow { id: string; name: string | null; email: string | null; phone: string | null; locale: string; status: string; created_at: string; last_sign_in_at: string | null; yatras: number; sankalps: number; bhajans: number }
 export interface UserDetail {
-  id: string; name: string | null; email: string | null; locale: string; status: string; createdAt: string; lastSignIn: string | null; providers: string[];
+  id: string; name: string | null; email: string | null; phone: string | null; locale: string; status: string; createdAt: string; lastSignIn: string | null; providers: string[];
   consent: Record<string, string>; devices: { platform: string; env: string; lastSeen: string }[];
   yatras: { id: string; name: string; startedAt: string; km: number; minutes: number; completion: string | null }[]; yatraTotals: { sessions: number; km: number };
   sankalp: { created: number; active: number }; jaap: { total: number; activeDays: number }; bhajans: { created: number; jobs: number; failed: number };

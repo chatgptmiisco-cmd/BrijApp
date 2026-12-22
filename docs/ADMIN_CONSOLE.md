@@ -17,7 +17,7 @@ Four themes, chosen in Settings (live previews) or the palette button in the top
 | Analyst | analytics and module dashboards, no personal detail |
 | Read-only (`viewer`) | dashboards only |
 
-Every screen reads through `security definer` functions (`set search_path = ''`) that call `admin_role()` / `_ag(roles)`. Writes call `_audit(...)`. The browser has only the publishable key; there is no service-role key in `apps/admin`. Names and emails are masked; sankalp titles, exact yatra points, push tokens, recordings and user ids are never returned. Opening a person and exporting users are audited.
+Every screen reads through `security definer` functions (`set search_path = ''`) that call `admin_role()` / `_ag(roles)`. Writes call `_audit(...)`. The browser has only the publishable key; there is no service-role key in `apps/admin`. Users & Community shows full names, emails and phone numbers (`20261222000000_admin_users_full_details.sql`, owner decision) to Super Admin and Support; the export is Super Admin only. Sankalp titles, exact yatra points, push tokens and recordings are never returned. Listing, opening and exporting people are audited.
 
 ## Tracking (new)
 `supabase/proposed/20261221000000_admin_command_centre.sql` adds `app_event_catalog` (21 events), `app_events`, `track_events(...)` (validated, batched, deduplicated by client event id, no PII, 7-day backdating limit), `forget_app_events`, retention purge (>= 30 days), funnels and all reporting functions. The mobile app sends events only when **Anonymous usage statistics** is on (`apps/mobile/src/core/analytics`); the device heartbeat stays separate.

@@ -61,3 +61,10 @@ export function trend(values: readonly number[], n = 7): number | null {
   const before = values.slice(-n * 2, -n).reduce((a, b) => a + b, 0);
   return change(recent, before);
 }
+
+/** Phone numbers are stored as digits with the country code (919549405281). Shown as +91 95494 05281. */
+export function phone(n: string | null | undefined): string {
+  if (!n) return '-';
+  const d = n.replace(/\D/g, '');
+  return d.length === 12 && d.startsWith('91') ? `+91 ${d.slice(2, 7)} ${d.slice(7)}` : `+${d}`;
+}
