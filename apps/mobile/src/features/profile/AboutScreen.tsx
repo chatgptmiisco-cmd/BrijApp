@@ -1,6 +1,5 @@
 import Constants from 'expo-constants';
-import { useRouter } from 'expo-router';
-import { Flower2, Footprints, Headphones, HeartHandshake, Info, RefreshCw, ShieldCheck, Stamp, Users } from 'lucide-react-native';
+import { Flower2, Footprints, Headphones, HeartHandshake, Info, RefreshCw, Stamp, Users } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -31,7 +30,6 @@ export function AboutScreen() {
   const { t } = useTranslation();
   const { theme, colors } = useTheme();
   const { reduced } = useMotion();
-  const router = useRouter();
   const [checked, setChecked] = useState<UpdateOutcome | 'checking' | null>(null);
   const running = currentUpdate();
   const enter = (i: number) => (reduced ? undefined : FadeInDown.delay(80 + i * 70).duration(380));
@@ -105,17 +103,6 @@ export function AboutScreen() {
               />
             )
           ) : null}
-        </ListGroup>
-      </Animated.View>
-
-      <Animated.View entering={enter(4)}>
-        <ListGroup title={t('about.privacyTitle')}>
-          <ListRow
-            icon={ShieldCheck}
-            title={t('about.privacyHead')}
-            subtitle={t('about.privacyBody')}
-            onPress={() => router.push('/settings/privacy' as never)}
-          />
         </ListGroup>
       </Animated.View>
 

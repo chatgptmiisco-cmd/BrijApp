@@ -107,9 +107,6 @@ const en = {
     title: 'About',
     inside: 'What is inside',
     intro: 'Mera Brij is a companion for people who love Brij. Record your pilgrimages, hear stories of the places you pass, keep your own spiritual commitments, and take part in service, all in your own language.',
-    privacyTitle: 'Your information',
-    privacyHead: 'Private by default',
-    privacyBody: 'Your journeys, sankalps and photos stay on your phone unless you choose otherwise. Tap to see your choices.',
     madeFor: 'Made for the people of Brij and everyone who carries Brij in their heart.',
   },
   profile: {
@@ -423,22 +420,13 @@ const en = {
     routeLine: '{{km}} km · Sacred circumambulation',
     exploreRoute: 'Explore Route',
   },
+  /** Not a settings screen any more (owner decision 2026-12-23: removed entirely). These few keys are
+   * a shared, generic toggle-label/error vocabulary still used by other screens' own switches
+   * (Presence, Notifications, Mera Bhajan's recording consent) — keep them. */
   privacy: {
-    title: 'Privacy',
-    rowHint: 'Choose what optional information is used',
-    subtitle:
-      'You decide what optional information is used. Everything here is off until you turn it on, and you can turn it off at any time.',
-    nothingCollected:
-      'The app sends a basic activity signal: a random app ID, the app version, your phone type and when the app was last opened. It never includes your name, phone number, location or anything you write. Everything else here is off until you turn it on.',
-    analyticsTitle: 'Anonymous usage statistics',
-    analyticsBody:
-      'Helps us see which features are useful. Never includes your location, name, phone number or anything you write.',
-    marketingTitle: 'Updates and offers',
-    marketingBody: 'Occasional news about Mera Brij. You never need this to use the app.',
     toggleLabel: '{{name}}, {{state}}',
     on: 'on',
     off: 'off',
-    withdrawNote: 'Turning a choice off takes effect immediately.',
     saveError: 'Your choice could not be saved. Please try again.',
   },
   settings: {

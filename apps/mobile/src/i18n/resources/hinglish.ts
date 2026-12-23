@@ -107,9 +107,6 @@ const hinglish: Resources = {
     title: 'App ke baare mein',
     inside: 'Isme kya hai',
     intro: 'Mera Brij un sabka saathi hai jo Brij se prem karte hain. Apni yatrayein record karein, raah ke sthanon ki kathayein sunein, apne adhyatmik sankalp nibhayein aur seva mein bhaag lein, sab apni bhasha mein.',
-    privacyTitle: 'Aapki jaankari',
-    privacyHead: 'Default roop se private',
-    privacyBody: 'Aapki yatrayein, sankalp aur photo aapke phone mein hi rehte hain, jab tak aap kuch aur na chunein. Apne vikalp dekhne ke liye tap karein.',
     madeFor: 'Brij ke logon aur har us vyakti ke liye jo Brij ko apne hriday mein rakhta hai.',
   },
   profile: {
@@ -427,22 +424,9 @@ const hinglish: Resources = {
     exploreRoute: 'Marg dekhein',
   },
   privacy: {
-    title: 'Privacy',
-    rowHint: 'Chunein ki kaun si optional jaankari upyog ho',
-    subtitle:
-      'Kaun si optional jaankari upyog ho, yeh aap tay karte hain. Yahan sab kuch tab tak band hai jab tak aap use chalu na karein, aur aap use kabhi bhi band kar sakte hain.',
-    nothingCollected:
-      'App ek basic activity signal bhejta hai: random app ID, app ka version, phone ka type aur app aakhri baar kab khuli. Isme aapka naam, phone number, location ya aapka likha kuch bhi nahi hota. Baaki sab kuch aapke chalu karne tak band rehta hai.',
-    analyticsTitle: 'Gumnaam usage ke aankde',
-    analyticsBody:
-      'Hamein dekhne mein madad karta hai ki kaun si suvidhayein kaam ki hain. Isme aapki location, naam, phone number ya aapka likha kuch bhi kabhi nahi hota.',
-    marketingTitle: 'Updates aur offers',
-    marketingBody:
-      'Mera Brij ke baare mein kabhi-kabhar khabrein. App chalane ke liye iski kabhi zaroorat nahin.',
     toggleLabel: '{{name}}, {{state}}',
     on: 'chalu',
     off: 'band',
-    withdrawNote: 'Kisi chunav ko band karne ka asar turant hota hai.',
     saveError: 'Aapka chunav save nahin ho saka. Kripya phir koshish karein.',
   },
   settings: {

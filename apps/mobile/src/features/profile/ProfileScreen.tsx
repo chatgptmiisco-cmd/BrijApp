@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { Camera, Info, Landmark, LogIn, LogOut, Navigation, Settings, ShieldCheck, UserPen, UserRound } from 'lucide-react-native';
+import { Camera, Info, Landmark, LogIn, LogOut, Navigation, Settings, UserPen, UserRound } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -152,12 +152,6 @@ export function ProfileScreen() {
                 onPress={() => router.push('/settings/location-tracking' as never)}
               />
             ) : null}
-            <ListRow
-              icon={ShieldCheck}
-              title={t('privacy.title')}
-              subtitle={t('privacy.rowHint')}
-              onPress={() => router.push('/settings/privacy')}
-            />
           </ListGroup>
         </Animated.View>
 

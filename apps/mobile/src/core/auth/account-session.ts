@@ -110,7 +110,7 @@ export const accountSession = {
    * removes the account and, by cascade, every row that references it; this then clears what the
    * phone itself holds for that owner and returns to a fresh guest, the same teardown sign-out uses.
    * The caller is responsible for also clearing local app data (SQLite rows and files), which stays
-   * outside this module's scope (see PrivacyScreen's "delete my data" flow).
+   * outside this module's scope (see SettingsScreens.tsx's Delete Account flow, which does this).
    */
   async deleteAccount(): Promise<AccountChange> {
     const current = await identityRepository.ensureActiveOwner();

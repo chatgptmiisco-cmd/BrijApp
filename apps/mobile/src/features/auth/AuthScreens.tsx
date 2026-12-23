@@ -423,8 +423,6 @@ export function SignupScreen() {
     }
   };
 
-  const openPrivacy = () => router.push('/settings/privacy' as never);
-
   return (
     <AuthFrame>
       <LoadingOverlay visible={busy} label={t('auth.sendingCode')} />
@@ -502,11 +500,11 @@ export function SignupScreen() {
         <CheckRow checked={agree} onToggle={() => setAgree((v) => !v)} size={22} accessibilityLabel={`${t('auth.agreeStart')} ${t('auth.terms')} ${t('auth.agreeAnd')} ${t('auth.privacyPolicy')}`}>
           <AppText variant="small" color="textSecondary">
             {t('auth.agreeStart')}{' '}
-            <AppText variant="small" weight="semibold" color="primary" onPress={openPrivacy} accessibilityRole="link">
+            <AppText variant="small" weight="semibold" color="primary">
               {t('auth.terms')}
             </AppText>{' '}
             {t('auth.agreeAnd')}{' '}
-            <AppText variant="small" weight="semibold" color="primary" onPress={openPrivacy} accessibilityRole="link">
+            <AppText variant="small" weight="semibold" color="primary">
               {t('auth.privacyPolicy')}
             </AppText>
             .

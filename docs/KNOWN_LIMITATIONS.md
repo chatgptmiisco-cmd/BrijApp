@@ -421,3 +421,32 @@ test suite (435 tests) passes unchanged (no test covers the splash flow itself, 
 behaviour, or the real EAS Update server). NOT RUN: not exercised on a device, an emulator, or
 against a real EAS Update deployment — the check-in-flight UI, the restart-and-show-popup
 sequence, and the 6s timeout have only been read and typechecked, never seen firing for real.
+
+### Privacy screen removed entirely (2026-12-23, owner decision)
+Departs from PRODUCT_SPEC's Profile table ("Account, language, privacy, permissions, notifications,
+backup/sync, export/delete...") and PRIV-T03/AUTH-04, which call for in-app consent controls and a
+data export/delete path. By explicit owner request ("remove privacy completely... it is waste",
+confirmed after being told exactly what this removes), the whole Privacy screen and every link to it
+were deleted: `features/settings/PrivacyScreen.tsx` and its route `app/settings/privacy.tsx` are gone;
+the "Privacy" row is removed from Profile and from About; Signup's "I agree to Terms and Privacy
+Policy" checkbox still requires ticking to continue, but the "Terms" and "Privacy Policy" words inside
+it are no longer tappable (they had both pointed at this same in-app screen, not real legal pages, even
+before this change).
+- **Gone with no replacement:** the two consent toggles (anonymous usage statistics, updates/offers —
+  so analytics and marketing consent now simply stay permanently ungranted, with no way to turn them
+  on), "share a copy of my data" (export), and "delete all my data on this phone" (local-only delete).
+  No app-store-required way remains to delete LOCAL-only data from inside the app for a guest, or for a
+  signed-in person who doesn't want to delete their whole account; Settings' "Delete account" (added
+  2026-12-22) still exists but only for a signed-in cloud account, and deletes everything, not local
+  data alone.
+- **Kept, unaffected:** the underlying code these UI's used — `core/consent/consent.ts`, the consent
+  ledger/store, and `core/privacy/local-data.ts`'s `deleteOwnerData`/`exportOwnerData` — was left alone
+  and is still exercised elsewhere (Mera Bhajan's own upload-consent prompt; Settings' Delete Account
+  flow, which still calls `deleteOwnerData` to clear local data after a cloud account is deleted).
+- Four shared i18n keys (`privacy.toggleLabel/on/off/saveError`) were kept because Presence,
+  Notifications and Mera Bhajan's own toggles/errors still use them; only the Privacy-screen-specific
+  keys (title, subtitle, analytics/marketing copy, etc.) and `about.privacyTitle/Head/Body` were removed,
+  in all four languages.
+TypeScript typecheck is clean and the existing mobile test suite (450 tests) passes unchanged. NOT RUN:
+not exercised on a device — only read and typechecked. The design canvas's Profile board (board 18) was
+updated to match (no Privacy row).
