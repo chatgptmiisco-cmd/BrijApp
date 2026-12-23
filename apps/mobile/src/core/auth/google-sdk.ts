@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import type { GoogleConfig, GoogleSdkLike } from './google-api';
 
 /**
@@ -11,6 +12,8 @@ export function getGoogleConfig(): GoogleConfig | undefined {
   const webClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID?.trim();
   if (!webClientId) return undefined;
   const iosClientId = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID?.trim();
+  // On iPhone, Google needs the iOS client ID (and the URL scheme made from it); without it the button would only fail.
+  if (Platform.OS === 'ios' && !iosClientId) return undefined;
   return { webClientId, ...(iosClientId ? { iosClientId } : {}) };
 }
 

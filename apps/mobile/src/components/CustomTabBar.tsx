@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { BottomTabBarHeightCallbackContext, type BottomTabBarProps } from 'expo-router/js-tabs';
+import { BottomTabBarHeightCallbackContext } from 'expo-router/js-tabs';
 import { Compass, Footprints, House, UserRound, Users, type LucideIcon } from 'lucide-react-native';
 import { useContext } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -37,7 +37,14 @@ function isTabName(name: string): name is TabName {
  * by a blush circle and a heavier icon, never colour alone. Safe-area aware, haptic on change.
  * It is a normal navigator tab bar, so tab state (and any active journey or audio) survives changes.
  */
-export function CustomTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
+export interface CustomTabBarProps {
+  readonly state: { readonly index: number; readonly routes: readonly { readonly key: string; readonly name: string }[] };
+  /** A tab was pressed. The layout decides how to switch (and may veto it); `focused` says it was already the current tab. */
+  readonly onTabPress: (route: { key: string; name: string }, focused: boolean) => void;
+  readonly onTabLongPress?: (route: { key: string; name: string }) => void;
+}
+
+export function CustomTabBar({ state, onTabPress, onTabLongPress }: CustomTabBarProps) {
   const { colors, theme } = useTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
@@ -54,13 +61,10 @@ export function CustomTabBar({ state, emitter, navigateToTab }: BottomTabBarProp
     const isCenter = route.name === 'yatra';
 
     const onPress = () => {
-      const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-      if (!focused && !event.defaultPrevented) {
-        haptic.selection();
-        navigateToTab(route.key);
-      }
+      if (!focused) haptic.selection();
+      onTabPress(route, focused);
     };
-    const onLongPress = () => emitter.emit({ type: 'tabLongPress', target: route.key });
+    const onLongPress = () => onTabLongPress?.(route);
 
     return (
       <Pressable

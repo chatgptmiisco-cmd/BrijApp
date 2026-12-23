@@ -1,15 +1,17 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Eye, EyeOff, Lock, Mail, Phone, UserRound } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { AppText } from '@/components/AppText';
 import { LoadingOverlay } from '@/components/BrijLoader';
 import { useMotion } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
+import { getGoogleConfig } from '@/core/auth/google-sdk';
 import {
   AuthFrame,
+  AppleButton,
   AuthHeading,
   CheckRow,
   Field,
@@ -114,6 +116,23 @@ function useSubmitNotice() {
   return { notice, busy, run, clear: () => setNotice(null) };
 }
 
+/** Google, and (on an iPhone) Apple. Apple's review rules require Apple whenever another account provider is offered. */
+function SocialButtons({ run }: { run: (call: () => Promise<AuthResult>) => Promise<AuthResult> }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const enter = (r: AuthResult) => {
+    if (r.ok) router.replace('/home' as never);
+  };
+  return (
+    <>
+      {Platform.OS === 'ios' && !getGoogleConfig() ? null : (
+        <GoogleButton label={t('auth.google')} onPress={() => void run(() => authService.signInWithGoogle()).then(enter)} />
+      )}
+      <AppleButton onPress={() => void run(() => authService.signInWithApple()).then(enter)} />
+    </>
+  );
+}
+
 function SwitchTabs({ active, onChange }: { active: LoginMode; onChange: (mode: LoginMode) => void }) {
   const { t } = useTranslation();
   return (
@@ -213,7 +232,7 @@ function PhoneForm() {
       <AppText variant="small" color="textSecondary">{t('auth.otpWhatsapp')}</AppText>
       <PrimaryCta label={t('auth.sendOtp')} onPress={() => void submit()} loading={busy} />
       <OrDivider label={t('auth.or')} />
-      <GoogleButton label={t('auth.google')} onPress={() => void run(() => authService.signInWithGoogle()).then((r) => { if (r.ok) router.replace('/home' as never); })} />
+      <SocialButtons run={run} />
       <View style={styles.footRow}>
         <AppText variant="body" color="textSecondary">
           {t('auth.newHere')}{' '}
@@ -309,7 +328,7 @@ function EmailForm() {
       {notice ? <Notice text={notice} /> : null}
       <PrimaryCta label={t('auth.logIn')} onPress={() => void submit()} loading={busy} />
       <OrDivider label={t('auth.or')} />
-      <GoogleButton label={t('auth.google')} onPress={() => void run(() => authService.signInWithGoogle()).then((r) => { if (r.ok) router.replace('/home' as never); })} />
+      <SocialButtons run={run} />
       <View style={styles.footRow}>
         <AppText variant="body" color="textSecondary">
           {t('auth.newHere')}{' '}
@@ -519,7 +538,7 @@ export function SignupScreen() {
       {notice ? <Notice text={notice} /> : null}
       <PrimaryCta label={t('auth.createAccount')} onPress={() => void submit()} loading={busy} />
       <OrDivider label={t('auth.or')} />
-      <GoogleButton label={t('auth.google')} onPress={() => void run(() => authService.signInWithGoogle()).then((r) => { if (r.ok) router.replace('/home' as never); })} />
+      <SocialButtons run={run} />
       <View style={styles.footRow}>
         <AppText variant="body" color="textSecondary">
           {t('auth.haveAccount')}{' '}

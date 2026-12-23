@@ -13,6 +13,8 @@ import { createOtpApi, type AuthClientLike, type OtpSession } from '@/core/auth/
 import { createEmailApi, type EmailAuthClientLike } from '@/core/auth/email-api';
 import { createGoogleApi, type IdTokenAuthClientLike } from '@/core/auth/google-api';
 import { getGoogleConfig, getGoogleSdk } from '@/core/auth/google-sdk';
+import { createAppleApi, type AppleIdTokenAuthClientLike } from '@/core/auth/apple-api';
+import { getAppleSdk } from '@/core/auth/apple-sdk';
 import { getSupabase } from '@/core/sync/supabase-client';
 import { useIdentityStore } from '@/stores/identity-store';
 
@@ -123,6 +125,24 @@ export const authService = {
     await useIdentityStore.getState().hydrate(); // owner changed: reload owner-scoped stores
     return { ok: true };
   },
+
+  /** True on an iPhone that can show the Apple sheet (iOS 13+, native module present). Android and Expo Go: false. */
+  async isAppleAvailable(): Promise<boolean> {
+    return createAppleApi(getAppleSdk(), getSupabase()?.auth as unknown as AppleIdTokenAuthClientLike | undefined).isAvailable();
+  },
+
+  /** Apple's sheet, then a Supabase session from Apple's identity token (core/auth/apple-api.ts). Creates the account on first use. */
+  async signInWithApple(): Promise<AuthResult> {
+    const apple = createAppleApi(getAppleSdk(), getSupabase()?.auth as unknown as AppleIdTokenAuthClientLike | undefined);
+    const r = await apple.signIn();
+    if (!r.ok) return { ok: false, reason: r.reason };
+    const change = await accountSession.signIn(r.session, true);
+    if (!change.ok) return { ok: false, reason: change.reason };
+    await syncName(r.session.userId, r.name); // Apple sends the name only the first time
+    await useIdentityStore.getState().hydrate(); // owner changed: reload owner-scoped stores
+    return { ok: true };
+  },
+
   /** Emails a 6-digit recovery code. */
   async requestPasswordReset(email: string): Promise<AuthResult> {
     const r = await emailApi().requestReset(email);

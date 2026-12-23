@@ -304,6 +304,8 @@ const hinglish: Resources = {
     saveError: 'Save nahin ho saka. Kripya phir koshish karein.',
     historyTitle: 'Meri yatraein',
     historyEmpty: 'Abhi koi yatra nahin. Save karne par woh yahan dikhegi.',
+    statsTitle: 'Aapki Brij Sadhana',
+    statsTotal: 'Total doori',
     statsSaved: 'Yatraein',
     statsCompleted: 'Poori',
     statsGps: 'GPS doori (andaaza)',

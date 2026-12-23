@@ -26,6 +26,7 @@ import { artwork } from '@/theme/artwork';
 import { fontFamilyFor } from '@/theme/fonts';
 import { useTheme } from '@/theme/ThemeProvider';
 import { OTP_LENGTH } from './auth-logic';
+import { authService } from './auth-service';
 
 // Painted-palette golds used on the maroon banner (decorative; the form below uses theme colours).
 const GOLD_LIGHT = '#F3DDA6';
@@ -451,6 +452,36 @@ export function GoogleButton({ label, onPress }: { label: string; onPress: () =>
   );
 }
 
+/**
+ * "Continue with Apple", drawn by iOS itself (Apple's review guidelines require its own button, which also
+ * translates its wording into the phone's language). Shown only on an iPhone that can use it; nothing on Android.
+ */
+export function AppleButton({ onPress }: { onPress: () => void }) {
+  const { isDark } = useTheme();
+  const [Native, setNative] = useState<typeof import('expo-apple-authentication') | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void authService.isAppleAvailable().then((ok) => {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      if (alive && ok) setNative(require('expo-apple-authentication') as typeof import('expo-apple-authentication'));
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  if (!Native) return null;
+  const { AppleAuthenticationButton, AppleAuthenticationButtonType, AppleAuthenticationButtonStyle } = Native;
+  return (
+    <AppleAuthenticationButton
+      buttonType={AppleAuthenticationButtonType.CONTINUE}
+      buttonStyle={isDark ? AppleAuthenticationButtonStyle.WHITE : AppleAuthenticationButtonStyle.BLACK}
+      cornerRadius={27}
+      style={styles.apple}
+      onPress={onPress}
+    />
+  );
+}
+
 export function OrDivider({ label }: { label: string }) {
   const { colors } = useTheme();
   return (
@@ -619,6 +650,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   googleText: { color: '#30241F' },
+  apple: { height: 54, width: '100%' },
   or: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   orLine: { flex: 1, height: StyleSheet.hairlineWidth },
   notice: { borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, padding: 12 },

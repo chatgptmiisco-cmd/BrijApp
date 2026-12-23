@@ -1,5 +1,6 @@
 #import "BhajanEngineBridge.h"
 
+#include <cstring>
 #include <new>
 #include <string>
 #include <vector>

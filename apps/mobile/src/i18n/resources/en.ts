@@ -302,6 +302,8 @@ const en = {
     saveError: 'Could not save. Please try again.',
     historyTitle: 'My journeys',
     historyEmpty: 'No journeys yet. They will appear here once you save one.',
+    statsTitle: 'Your Brij Sadhana',
+    statsTotal: 'Total distance',
     statsSaved: 'Journeys',
     statsCompleted: 'Completed',
     statsGps: 'GPS distance (estimated)',

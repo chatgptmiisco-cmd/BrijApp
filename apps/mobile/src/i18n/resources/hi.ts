@@ -290,6 +290,8 @@ const hi: Resources = {
     saveError: 'सहेजा नहीं जा सका। कृपया फिर कोशिश करें।',
     historyTitle: 'मेरी यात्राएँ',
     historyEmpty: 'अभी कोई यात्रा नहीं। सहेजने पर वह यहाँ दिखेगी।',
+    statsTitle: 'आपकी ब्रज साधना',
+    statsTotal: 'कुल दूरी',
     statsSaved: 'यात्राएँ',
     statsCompleted: 'पूर्ण',
     statsGps: 'GPS दूरी (अनुमानित)',

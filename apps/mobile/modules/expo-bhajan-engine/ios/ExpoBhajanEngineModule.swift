@@ -1,4 +1,5 @@
 import AVFoundation
+import os
 import ExpoModulesCore
 
 /// Mera Bhajan on-device engine (Mode A) for iOS: decode (AVFoundation), the shared C++ engine, AAC/M4A encode (AVFoundation).
@@ -72,7 +73,8 @@ public class ExpoBhajanEngineModule: Module {
       sendEvent("onProgress", ["jobId": jobId, "stage": Self.saveStage, "fraction": 0.0])
       let frames = rendered.count / (2 * MemoryLayout<Float>.size)
       try Self.encodeM4a(stereo: rendered, to: outURL, expectedFrames: frames)
-      let bytes = (try? FileManager.default.attributesOfItem(atPath: outURL.path)[.size] as? NSNumber)??.int64Value ?? 0
+      let attributes = try? FileManager.default.attributesOfItem(atPath: outURL.path)
+      let bytes = (attributes?[.size] as? NSNumber)?.int64Value ?? 0
       return [
         "outputPath": outURL.path, "bytes": bytes, "durationMs": Int(Double(frames) * 1000.0 / 44100.0),
         "reportJson": (report as String?) ?? "{}", "lightweight": lightweight, "decodedSampleRate": Int(decoded.sampleRate),

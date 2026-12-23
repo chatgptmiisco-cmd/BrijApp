@@ -298,6 +298,8 @@ const gu: Resources = {
     saveError: 'સાચવી શકાયું નથી. કૃપા કરીને ફરી પ્રયત્ન કરો.',
     historyTitle: 'મારી યાત્રાઓ',
     historyEmpty: 'હજી કોઈ યાત્રા નથી. સાચવ્યા પછી તે અહીં દેખાશે.',
+    statsTitle: 'તમારી બ્રજ સાધના',
+    statsTotal: 'કુલ અંતર',
     statsSaved: 'યાત્રાઓ',
     statsCompleted: 'પૂર્ણ',
     statsGps: 'GPS અંતર (અંદાજિત)',

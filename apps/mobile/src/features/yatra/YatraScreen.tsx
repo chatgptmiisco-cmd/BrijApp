@@ -13,6 +13,7 @@ import {
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
+import Svg, { Circle } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 import { intlLocaleFor } from '@mera-braj/i18n';
 import { mix, radius, spacing } from '@mera-braj/design-tokens';
@@ -57,6 +58,26 @@ function Stat({ label, value }: { label: string; value: string }) {
         {label}
       </AppText>
       <AppText variant="subtitle">{value}</AppText>
+    </View>
+  );
+}
+
+const RING_SIZE = 76;
+
+/** Decorative badge framing the lifetime distance total — a closed ring, not a progress gauge (there is no target to measure against). */
+function DistanceRing({ km, label }: { km: string; label: string }) {
+  const { colors } = useTheme();
+  const r = RING_SIZE / 2 - 4;
+  return (
+    <View style={styles.ring} accessible accessibilityLabel={`${label}: ${km}`}>
+      <Svg width={RING_SIZE} height={RING_SIZE}>
+        <Circle cx={RING_SIZE / 2} cy={RING_SIZE / 2} r={r} stroke={colors.primary} strokeWidth={3} fill="none" />
+      </Svg>
+      <View style={styles.ringText}>
+        <AppText variant="subtitle" numberOfLines={1} maxScale={1}>
+          {km}
+        </AppText>
+      </View>
     </View>
   );
 }
@@ -379,7 +400,7 @@ function StartPanel({ onForegroundOnly }: { onForegroundOnly: (v: boolean) => vo
 /** The Yatra tab: begin a journey, or watch and control the one in progress. */
 export function YatraScreen() {
   const { t } = useTranslation();
-  const { language } = useTheme();
+  const { language, colors } = useTheme();
   const router = useRouter();
   const open = useYatraStore((s) => s.open);
   const stats = useYatraStore((s) => s.stats);
@@ -407,12 +428,22 @@ export function YatraScreen() {
       </Animated.View>
 
       {!open && stats.savedCount > 0 ? (
-        <Animated.View entering={enter(1)}>
+        <Animated.View entering={enter(1)} style={styles.statsSection}>
+          <AppText variant="caption" weight="semibold" color="textSecondary" style={styles.statsTitle}>
+            {t('yatra.statsTitle').toUpperCase()}
+          </AppText>
           <SpiritualCard tone="tinted" style={styles.statsCard}>
-            <View style={styles.statsRow}>
-              <Stat label={t('yatra.statsSaved')} value={String(stats.savedCount)} />
-              <Stat label={t('yatra.statsCompleted')} value={String(stats.completedCount)} />
+            <View style={styles.statsHead}>
+              <DistanceRing
+                km={t('yatra.km', { value: formatKm(stats.gpsDistanceM + stats.manualDistanceM, intl) })}
+                label={t('yatra.statsTotal')}
+              />
+              <View style={styles.statsHeadStats}>
+                <Stat label={t('yatra.statsSaved')} value={String(stats.savedCount)} />
+                <Stat label={t('yatra.statsCompleted')} value={String(stats.completedCount)} />
+              </View>
             </View>
+            <View style={[styles.statsDivider, { backgroundColor: colors.border }]} />
             <View style={styles.statsRow}>
               <Stat
                 label={t('yatra.statsGps')}
@@ -474,6 +505,13 @@ const styles = StyleSheet.create({
   detailsBody: { gap: spacing.md, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg },
   statsRow: { flexDirection: 'row', gap: spacing.md },
   stat: { flex: 1, gap: 2 },
-  statsCard: { marginTop: spacing.lg, gap: spacing.md },
+  statsSection: { marginTop: spacing.lg, gap: spacing.sm },
+  statsTitle: { paddingHorizontal: spacing.xs, letterSpacing: 0.6 },
+  statsCard: { gap: spacing.md },
+  statsHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
+  statsHeadStats: { flex: 1, gap: spacing.md },
+  statsDivider: { height: StyleSheet.hairlineWidth },
+  ring: { width: RING_SIZE, height: RING_SIZE, alignItems: 'center', justifyContent: 'center' },
+  ringText: { position: 'absolute', alignItems: 'center', paddingHorizontal: 4 },
   links: { marginTop: spacing.lg },
 });
