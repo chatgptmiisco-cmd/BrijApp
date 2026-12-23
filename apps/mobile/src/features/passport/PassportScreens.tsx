@@ -29,6 +29,9 @@ import { localDateOf } from '@/features/sankalp/dates';
 import { deviceTimeZone } from '@/stores/sankalp-store';
 import { useYatraStore } from '@/stores/yatra-store';
 import { useTheme } from '@/theme/ThemeProvider';
+import { GuideHelpButton } from '@/features/guide/GuideHelpButton';
+import { GuideOffer } from '@/features/guide/GuideOffer';
+import { TourTarget } from '@/features/guide/TourTarget';
 import { artForKey } from '@/features/shravan/story-view';
 import { artwork } from '@/theme/artwork';
 import { placeArtworkKey, regionArtworkKey, stampArtworkKey } from '@/theme/artwork-keys';
@@ -195,11 +198,19 @@ export function PassportHome() {
             {t('ui.ppSub')}
           </AppText>
         </View>
-        <IconButton icon={QrCode} accessibilityLabel={t('ui.qrScan')} onPress={() => router.push('/passport/scan' as never)} style={styles.headerButton} />
+        <TourTarget id="passport.scan">
+          <IconButton icon={QrCode} accessibilityLabel={t('ui.qrScan')} onPress={() => router.push('/passport/scan' as never)} style={styles.headerButton} />
+        </TourTarget>
+        <GuideHelpButton tourId="passport" />
       </View>
 
-      <PassportCover title={t('ui.ppCoverTitle')} subtitle={t('ui.passportCoverSub')} />
+      <GuideOffer tourId="passport" />
 
+      <TourTarget id="passport.cover">
+        <PassportCover title={t('ui.ppCoverTitle')} subtitle={t('ui.passportCoverSub')} />
+      </TourTarget>
+
+      <TourTarget id="passport.stats">
       <View style={[styles.statsStrip, { backgroundColor: colors.card }]}>
         <PassportStat icon={MapPin} value={`${progress.placesVisited} / ${progress.placesTotal}`} label={t('ui.passportPlacesVisited')} />
         <View style={[styles.statDivider, { backgroundColor: colors.separator }]} />
@@ -207,6 +218,7 @@ export function PassportHome() {
         <View style={[styles.statDivider, { backgroundColor: colors.separator }]} />
         <PassportStat icon={BadgeCheck} value={`${percent}%`} label={t('ui.passportCompletion')} />
       </View>
+      </TourTarget>
 
       {places.some((p) => p.sample) ? <StatusPill label={t('ui.passportSampleShort')} tone="warning" /> : null}
 
@@ -216,6 +228,7 @@ export function PassportHome() {
         <AppText color="textSecondary">{t('ui.contentEmptyHint')}</AppText>
       ) : (
         <>
+          <TourTarget id="passport.collection">
           <View style={styles.sectionHead}>
             <AppText variant="subtitle" roboto weight="medium" accessibilityRole="header" style={styles.grow}>
               {t('ui.ppProgress')}
@@ -227,6 +240,7 @@ export function PassportHome() {
               <ChevronRight size={16} color={colors.primary} />
             </PressableScale>
           </View>
+          </TourTarget>
           <View style={styles.regionDots}>
             {progress.collections.slice(0, 5).map((c) => (
               <PressableScale
@@ -295,8 +309,12 @@ export function PassportHome() {
         </AppText>
       </View>
 
-      <PrimaryButton label={t('ui.ppAdd')} icon={<Plus size={22} color={colors.onPrimary} />} onPress={() => router.push('/passport/history' as never)} />
-      <SecondaryButton label={t('ui.passportHistory')} onPress={() => router.push('/passport/history' as never)} />
+      <TourTarget id="passport.add">
+        <PrimaryButton label={t('ui.ppAdd')} icon={<Plus size={22} color={colors.onPrimary} />} onPress={() => router.push('/passport/history' as never)} />
+      </TourTarget>
+      <TourTarget id="passport.history">
+        <SecondaryButton label={t('ui.passportHistory')} onPress={() => router.push('/passport/history' as never)} />
+      </TourTarget>
       <AppText variant="caption" roboto color="textSecondary" align="center">
         {t('ui.passportDisclaimer')}
       </AppText>

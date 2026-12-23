@@ -52,7 +52,7 @@ export function CategoryTag({ id, strong = false }: { id: string; strong?: boole
 }
 
 /** Round back button with the page title (and an optional one-line subtitle), as in the My Seva designs. */
-export function SevaHeader({ title, subtitle }: { title: string; subtitle?: string }) {
+export function SevaHeader({ title, subtitle, trailing }: { title: string; subtitle?: string; trailing?: ReactNode }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
@@ -72,6 +72,7 @@ export function SevaHeader({ title, subtitle }: { title: string; subtitle?: stri
           </AppText>
         ) : null}
       </View>
+      {trailing}
     </View>
   );
 }

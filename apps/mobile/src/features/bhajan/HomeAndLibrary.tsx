@@ -14,6 +14,9 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { EmptyState } from '@/components/States';
 import { useToast } from '@/components/Toast';
+import { GuideHelpButton } from '@/features/guide/GuideHelpButton';
+import { GuideOffer } from '@/features/guide/GuideOffer';
+import { TourTarget } from '@/features/guide/TourTarget';
 import { useTheme } from '@/theme/ThemeProvider';
 import { formatDuration } from './bhajan-format';
 import { pickAndAddRecording } from './bhajan-upload';
@@ -51,28 +54,35 @@ export function BhajanHomeScreen() {
 
   return (
     <AppScreen gap={spacing.lg}>
-      <PageHeader title={t('bhajan.title')} path={t('nav.home')} />
+      <PageHeader title={t('bhajan.title')} path={t('nav.home')} trailing={<GuideHelpButton tourId="bhajan" />} />
+      <GuideOffer tourId="bhajan" />
 
       <SpiritualCard tone="tinted">
         <AppText variant="bodyLarge" display color="heading">{t('bhajan.tagline')}</AppText>
-        <PrimaryButton
-          label={t('bhajan.recordNew')}
-          icon={<Mic size={22} color={colors.onPrimary} />}
-          onPress={() => router.push('/bhajan/record' as Href)}
-        />
-        <SecondaryButton
-          label={t('bhajan.uploadOld')}
-          icon={<Upload size={20} color={colors.primary} />}
-          loading={busy}
-          onPress={() => void upload()}
-        />
+        <TourTarget id="bhajan.record">
+          <PrimaryButton
+            label={t('bhajan.recordNew')}
+            icon={<Mic size={22} color={colors.onPrimary} />}
+            onPress={() => router.push('/bhajan/record' as Href)}
+          />
+        </TourTarget>
+        <TourTarget id="bhajan.upload">
+          <SecondaryButton
+            label={t('bhajan.uploadOld')}
+            icon={<Upload size={20} color={colors.primary} />}
+            loading={busy}
+            onPress={() => void upload()}
+          />
+        </TourTarget>
         <View style={styles.pair}>
           <View style={styles.grow}>
-            <GhostButton
-              label={t('bhajan.myBhajans')}
-              icon={<Library size={18} color={colors.primary} />}
-              onPress={() => router.push('/bhajan/library' as Href)}
-            />
+            <TourTarget id="bhajan.library">
+              <GhostButton
+                label={t('bhajan.myBhajans')}
+                icon={<Library size={18} color={colors.primary} />}
+                onPress={() => router.push('/bhajan/library' as Href)}
+              />
+            </TourTarget>
           </View>
           <View style={styles.grow}>
             <GhostButton label={t('bhajan.howItWorks')} onPress={() => setHow((v) => !v)} />
@@ -122,7 +132,9 @@ export function BhajanLibraryScreen() {
   return (
     <AppScreen gap={spacing.md}>
       <PageHeader title={t('bhajan.myBhajans')} path={t('bhajan.title')} />
-      <FormInput label={t('bhajan.searchPh')} value={q} onChangeText={setQ} placeholder={t('bhajan.searchPh')} />
+      <TourTarget id="bhajan.search">
+        <FormInput label={t('bhajan.searchPh')} value={q} onChangeText={setQ} placeholder={t('bhajan.searchPh')} />
+      </TourTarget>
       <SegmentedControl
         accessibilityLabel={t('bhajan.myBhajans')}
         value={filter}

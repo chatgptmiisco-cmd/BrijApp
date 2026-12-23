@@ -12,6 +12,9 @@ import { PressableScale } from '@/components/PressableScale';
 import { EmptyState, ErrorState } from '@/components/States';
 import { BrijLoader } from '@/components/BrijLoader';
 import { useTheme } from '@/theme/ThemeProvider';
+import { GuideHelpButton } from '../guide/GuideHelpButton';
+import { GuideOffer } from '../guide/GuideOffer';
+import { TourTarget } from '../guide/TourTarget';
 import { fetchLookups, fetchPrayersPage, fetchTracksPage, type Lookups, type PageFilters } from './bhakti-api';
 import { PrayerCard, PrayerRow, TrackCard, TrackRow } from './BhaktiCards';
 import { MiniPlayer, MINI_PLAYER_SPACE, trackFrom, useVariantLabel } from './BhaktiPlayerUI';
@@ -132,6 +135,7 @@ export function BhaktiLibrary({ top }: { top: (count: string | undefined) => Rea
       {top(!active.loading && !active.error && active.total > 0 ? t(mode === 'prayers' ? 'bhakti.count' : 'bhakti.trackCount', { n: active.total }) : undefined)}
       {lookups ? (
         <>
+          <TourTarget id="bhakti.switch">
           <View style={[styles.switch, { backgroundColor: colors.primarySoft }]}>
             {(['recordings', 'prayers'] as const).map((m) => (
               <PressableScale key={m} onPress={() => setMode(m)} accessibilityRole="button" accessibilityState={{ selected: mode === m }} style={[styles.seg, mode === m && { backgroundColor: colors.primary }]}>
@@ -139,9 +143,13 @@ export function BhaktiLibrary({ top }: { top: (count: string | undefined) => Rea
               </PressableScale>
             ))}
           </View>
-          <FormInput label={t('bhakti.searchLabel')} placeholder={t('bhakti.search')} value={query} onChangeText={setQuery} />
+          </TourTarget>
+          <TourTarget id="bhakti.search">
+            <FormInput label={t('bhakti.searchLabel')} placeholder={t('bhakti.search')} value={query} onChangeText={setQuery} />
+          </TourTarget>
           <View style={styles.controls}>
             {mode === 'recordings' ? (
+              <TourTarget id="bhakti.voice">
               <View style={styles.voices}>
                 {(['ai', 'human'] as const).map((v) => (
                   <PressableScale key={v} onPress={() => setVoice(v)} accessibilityRole="button" accessibilityState={{ selected: voice === v }} style={[styles.chip, { backgroundColor: voice === v ? colors.primary : colors.primarySoft }]}>
@@ -149,10 +157,13 @@ export function BhaktiLibrary({ top }: { top: (count: string | undefined) => Rea
                   </PressableScale>
                 ))}
               </View>
+              </TourTarget>
             ) : (
               <AppText variant="small" color="textSecondary">{!prayers.loading && !prayers.error && prayers.total > 0 ? t('bhakti.count', { n: prayers.total }) : ''}</AppText>
             )}
-            <ViewToggle grid={mode === 'recordings' ? recGrid : prayCards} onChange={mode === 'recordings' ? setRecGrid : setPrayCards} />
+            <TourTarget id="bhakti.view">
+              <ViewToggle grid={mode === 'recordings' ? recGrid : prayCards} onChange={mode === 'recordings' ? setRecGrid : setPrayCards} />
+            </TourTarget>
           </View>
         </>
       ) : null}
@@ -228,7 +239,16 @@ export function BhaktiLibrary({ top }: { top: (count: string | undefined) => Rea
 /** The stand-alone library page (opened from a link): its own header, with the number of items under it. */
 export function BhaktiGalleryScreen() {
   const { t } = useTranslation();
-  return <BhaktiLibrary top={(count) => <PageHeader title={t('bhakti.title')} path={t('modules.shravan.name')} subtitle={count} />} />;
+  return (
+    <BhaktiLibrary
+      top={(count) => (
+        <>
+          <PageHeader title={t('bhakti.title')} path={t('modules.shravan.name')} subtitle={count} trailing={<GuideHelpButton tourId="bhakti" />} />
+          <GuideOffer tourId="bhakti" />
+        </>
+      )}
+    />
+  );
 }
 
 const Gap = () => <View style={{ height: spacing.md }} />;

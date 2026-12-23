@@ -30,6 +30,9 @@ import { storyArtworkKey } from '@/theme/artwork-keys';
 import { usePreferencesStore } from '@/stores/preferences-store';
 import { useTheme } from '@/theme/ThemeProvider';
 import { BhaktiLibrary } from '../bhakti/BhaktiGalleryScreen';
+import { GuideHelpButton } from '../guide/GuideHelpButton';
+import { GuideOffer } from '../guide/GuideOffer';
+import { TourTarget } from '../guide/TourTarget';
 import { listRecentListens, type ListenRecord } from './listening-sql';
 import { usePlaybackStore } from './playback-store';
 import { fetchRemoteStoriesByIds, fetchRemoteStoriesPage } from './stories-remote';
@@ -301,8 +304,16 @@ function ShravanTop({ tab, onTab }: { tab: 'stories' | 'bhakti'; onTab: (t: 'sto
       <PageHeader
         title={t('modules.shravan.name')}
         path={t('nav.home')}
-        trailing={<IconButton icon={History} size={22} accessibilityLabel={t('ui.shravanHistory')} onPress={() => router.push('/shravan/history' as never)} style={styles.headerButton} />}
+        trailing={
+          <View style={styles.headerActions}>
+            <GuideHelpButton tourId="shravan" />
+            <TourTarget id="shravan.history">
+              <IconButton icon={History} size={22} accessibilityLabel={t('ui.shravanHistory')} onPress={() => router.push('/shravan/history' as never)} style={styles.headerButton} />
+            </TourTarget>
+          </View>
+        }
       />
+      <TourTarget id="shravan.tabs">
       <View style={[styles.tabs, { backgroundColor: colors.primarySoft }]}>
         {(['stories', 'bhakti'] as const).map((k) => (
           <PressableScale key={k} onPress={() => onTab(k)} accessibilityRole="button" accessibilityState={{ selected: tab === k }} style={[styles.tab, tab === k && { backgroundColor: colors.primary }]}>
@@ -310,6 +321,7 @@ function ShravanTop({ tab, onTab }: { tab: 'stories' | 'bhakti'; onTab: (t: 'sto
           </PressableScale>
         ))}
       </View>
+      </TourTarget>
 
     </>
   );
@@ -342,6 +354,7 @@ export function ShravanCatalogue() {
   return (
     <AppScreen edges={['top']} gap={14} stickyFirst onEndReached={hasMore ? loadMore : undefined}>
       <ShravanTop tab={tab} onTab={setTab} />
+      <GuideOffer tourId="shravan" />
         <>
       {!loaded ? <SkeletonLoader height={240} borderRadius={radius.xxl} /> : null}
       {stories.length > 6 ? (
@@ -786,6 +799,7 @@ const styles = StyleSheet.create({
   grow: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   headerButton: { width: 46, height: 46, borderRadius: 23 },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   card: { borderRadius: 18, paddingHorizontal: 10, overflow: 'hidden' },
   recent: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: 10 },
   storyRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: 8 },

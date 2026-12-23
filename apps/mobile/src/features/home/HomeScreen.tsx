@@ -32,6 +32,7 @@ import { Art } from '@/components/art/Art';
 import { SpiritualCard } from '@/components/Cards';
 import { IconButton } from '@/components/IconButton';
 import { FeatureTile } from '@/components/FeatureTile';
+import { TourTarget } from '@/features/guide/TourTarget';
 import { PressableScale } from '@/components/PressableScale';
 import { ProgressBar, ProgressRing } from '@/components/Progress';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -594,14 +595,18 @@ export function HomeScreen() {
   return (
     <AppScreen stickyFirst>
       <HomeHeader />
-      <Animated.View entering={enter(0)}>
-        <Hero />
-      </Animated.View>
+      <TourTarget id="home.hero">
+        <Animated.View entering={enter(0)}>
+          <Hero />
+        </Animated.View>
+      </TourTarget>
       <GreetingRow />
       <Dashboard />
       <NearbyCard />
       <SectionHeader title={t('ui.yourBraj')} />
-      <Modules />
+      <TourTarget id="home.modules">
+        <Modules />
+      </TourTarget>
       <UpdateAppliedModal />
     </AppScreen>
   );

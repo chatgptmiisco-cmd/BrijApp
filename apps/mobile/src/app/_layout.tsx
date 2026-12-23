@@ -9,6 +9,7 @@ import { ConfigErrorScreen } from '@/components/ConfigErrorScreen';
 import { AnalyticsBridge } from '@/core/analytics/AnalyticsBridge';
 import { HeartbeatBridge } from '@/core/heartbeat/HeartbeatBridge';
 import { PushBridge } from '@/core/push/PushBridge';
+import { GuideHost } from '@/features/guide/GuideHost';
 import { ToastProvider } from '@/components/Toast';
 import { envResult } from '@/core/config/env';
 import { UpdateBanner } from '@/core/updates/UpdateBanner';
@@ -126,6 +127,7 @@ function AppRoot() {
             <HeartbeatBridge />
             <AnalyticsBridge />
             <UpdateBanner />
+            <GuideHost />
           </ToastProvider>
         </ThemeProvider>
       </SafeAreaProvider>

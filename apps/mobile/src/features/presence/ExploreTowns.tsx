@@ -5,6 +5,7 @@ import { FlatList, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { radius, spacing, withAlpha } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
+import { TourTarget } from '@/features/guide/TourTarget';
 import { SectionRow } from '@/components/ExploreSectionRow';
 import { PressableScale } from '@/components/PressableScale';
 import { TownArt } from '@/components/TownArt';
@@ -34,6 +35,7 @@ function TownBubbles({ query, state }: { query: string; state: BrijState | '' })
   const towns = matchingTowns(query, state);
   if (towns.length === 0) return null;
   return (
+    <TourTarget id="explore.towns">
     <View style={styles.block}>
       <SectionRow icon="pin" title={t('presence.townsTitle')} viewAll={t('ui.exploreViewAll')} onViewAll={() => router.push('/brij-towns' as never)} />
       <FlatList
@@ -65,6 +67,7 @@ function TownBubbles({ query, state }: { query: string; state: BrijState | '' })
         }}
       />
     </View>
+    </TourTarget>
   );
 }
 

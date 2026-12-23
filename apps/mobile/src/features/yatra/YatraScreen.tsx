@@ -31,6 +31,9 @@ import { useToast } from '@/components/Toast';
 import { useEntering } from '@/theme/motion';
 import { useYatraStore } from '@/stores/yatra-store';
 import { useTheme } from '@/theme/ThemeProvider';
+import { GuideHelpButton } from '@/features/guide/GuideHelpButton';
+import { GuideOffer } from '@/features/guide/GuideOffer';
+import { TourTarget } from '@/features/guide/TourTarget';
 import { canDiscard } from './session-machine';
 import { formatDuration, formatKm, signalQuality } from './format';
 import { useStartJourney } from './StartJourney';
@@ -332,13 +335,15 @@ function StartPanel({ onForegroundOnly }: { onForegroundOnly: (v: boolean) => vo
   return (
     <View style={styles.gap}>
       <LocationMap height={220} />
-      <ImmersiveCard
-        variant="brand"
-        art="feather"
-        height={148}
-        title={t('ui.yatraIntroTitle')}
-        subtitle={t('ui.yatraIntroBody')}
-      />
+      <TourTarget id="yatra.intro">
+        <ImmersiveCard
+          variant="brand"
+          art="feather"
+          height={148}
+          title={t('ui.yatraIntroTitle')}
+          subtitle={t('ui.yatraIntroBody')}
+        />
+      </TourTarget>
       <FormInput
         label={t('ui.yatraNameOptional')}
         value={shown}
@@ -346,17 +351,21 @@ function StartPanel({ onForegroundOnly }: { onForegroundOnly: (v: boolean) => vo
         maxLength={120}
         placeholder={defaultName}
       />
-      <PrimaryButton
-        label={t('home.startParikrama')}
-        icon={<Footprints size={20} color={colors.onPrimary} />}
-        onPress={begin}
-        loading={starting}
-      />
-      <GhostButton
-        label={t('ui.whyLocationLink')}
-        icon={<Info size={16} color={colors.primary} />}
-        onPress={() => setWhyOpen(true)}
-      />
+      <TourTarget id="yatra.start">
+        <PrimaryButton
+          label={t('home.startParikrama')}
+          icon={<Footprints size={20} color={colors.onPrimary} />}
+          onPress={begin}
+          loading={starting}
+        />
+      </TourTarget>
+      <TourTarget id="yatra.why">
+        <GhostButton
+          label={t('ui.whyLocationLink')}
+          icon={<Info size={16} color={colors.primary} />}
+          onPress={() => setWhyOpen(true)}
+        />
+      </TourTarget>
       <BottomSheet visible={whyOpen} onClose={() => setWhyOpen(false)} title={t('ui.whyLocationTitle')}>
         <AppText color="textSecondary">{t('yatra.whyLocation')}</AppText>
         <AppText color="textSecondary">{t('yatra.startIntro')}</AppText>
@@ -387,7 +396,8 @@ export function YatraScreen() {
 
   return (
     <AppScreen>
-      <LargeTitle title={t('modules.yatra.name')} icon={Footprints} />
+      <LargeTitle title={t('modules.yatra.name')} icon={Footprints} trailing={<GuideHelpButton tourId="yatra" />} />
+      <GuideOffer tourId="yatra" />
       <Animated.View entering={enter(0)}>
         {open ? (
           <ActiveJourney session={open} foregroundOnly={foregroundOnly} />
@@ -418,6 +428,7 @@ export function YatraScreen() {
       ) : null}
 
       <Animated.View entering={enter(2)} style={styles.links}>
+        <TourTarget id="yatra.history">
         <ListGroup>
           <ListRow
             icon={History}
@@ -432,6 +443,7 @@ export function YatraScreen() {
             />
           ) : null}
         </ListGroup>
+        </TourTarget>
       </Animated.View>
     </AppScreen>
   );

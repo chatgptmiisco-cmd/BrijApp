@@ -53,13 +53,15 @@ interface OnboardingFrameProps {
   onSkip?: () => void;
   /** Extra controls under the main button. */
   below?: ReactNode;
+  /** Replaces the round back button's default (go to the previous route), e.g. to step back inside one screen. */
+  onBack?: () => void;
 }
 
 /**
  * Shared layout of onboarding steps 2 to 4 (the approved design): a round back button, the progress dots, an optional Skip, the title
  * and content, and the main button pinned at the bottom.
  */
-export function OnboardingFrame({ step, title, subtitle, children, ctaLabel, onCta, illustration, centered = false, onSkip, below }: OnboardingFrameProps) {
+export function OnboardingFrame({ step, title, subtitle, children, ctaLabel, onCta, illustration, centered = false, onSkip, below, onBack }: OnboardingFrameProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
@@ -70,7 +72,7 @@ export function OnboardingFrame({ step, title, subtitle, children, ctaLabel, onC
       <View style={styles.fill}>
         <View style={styles.bar}>
           {step > 1 ? (
-            <PressableScale onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t('common.back')} style={[styles.back, { backgroundColor: colors.card, borderColor: colors.separator }]}>
+            <PressableScale onPress={onBack ?? (() => router.back())} accessibilityRole="button" accessibilityLabel={t('common.back')} style={[styles.back, { backgroundColor: colors.card, borderColor: colors.separator }]}>
               <ChevronLeft size={20} color={colors.text} />
             </PressableScale>
           ) : (

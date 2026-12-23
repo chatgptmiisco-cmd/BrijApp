@@ -28,6 +28,9 @@ import { localDateOf } from '@/features/sankalp/dates';
 import { deviceTimeZone } from '@/stores/sankalp-store';
 import { artwork } from '@/theme/artwork';
 import { useTheme } from '@/theme/ThemeProvider';
+import { GuideHelpButton } from '@/features/guide/GuideHelpButton';
+import { GuideOffer } from '@/features/guide/GuideOffer';
+import { TourTarget } from '@/features/guide/TourTarget';
 import {
   citiesOf,
   filterCommunities,
@@ -337,11 +340,14 @@ function ParivarHome({ onGroups, onEvents }: { onGroups: () => void; onEvents: (
         <AppText variant="headline" display color="heading" accessibilityRole="header" style={styles.grow}>
           {t('ui.pvTitle')}
         </AppText>
+        <GuideHelpButton tourId="parivar" />
       </View>
       <AppText variant="small" roboto color="textSecondary">
         {t('ui.pvSub')}
       </AppText>
+      <GuideOffer tourId="parivar" />
 
+      <TourTarget id="parivar.banner">
       <View style={styles.banner}>
         <LinearGradient colors={theme.gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
         {image ? (
@@ -359,17 +365,21 @@ function ParivarHome({ onGroups, onEvents }: { onGroups: () => void; onEvents: (
           </AppText>
         </View>
       </View>
+      </TourTarget>
 
+      <TourTarget id="parivar.tiles">
       <View style={styles.tiles}>
         <Tile icon={Users} title={t('ui.pvTileGroups')} sub={t('ui.pvTileGroupsSub')} onPress={onGroups} />
         <Tile icon={Calendar} title={t('ui.pvTileEvents')} sub={t('ui.pvTileEventsSub')} onPress={onEvents} />
         <Tile icon={HeartHandshake} title={t('ui.pvTileSeva')} sub={t('ui.pvTileSevaSub')} onPress={() => router.push('/seva' as never)} />
       </View>
+      </TourTarget>
 
       {!loaded ? (
         <SkeletonLoader height={120} borderRadius={radius.xl} />
       ) : (
         <>
+          <TourTarget id="parivar.mine">
           <View style={styles.sectionHead}>
             <AppText variant="subtitle" display color="heading" accessibilityRole="header" style={styles.grow}>
               {t('ui.pvMine')}
@@ -381,6 +391,7 @@ function ParivarHome({ onGroups, onEvents }: { onGroups: () => void; onEvents: (
               <ChevronRight size={16} color={colors.primary} />
             </PressableScale>
           </View>
+          </TourTarget>
           {communities.length === 0 ? (
             <AppText color="textSecondary">{t('ui.contentEmptyHint')}</AppText>
           ) : (

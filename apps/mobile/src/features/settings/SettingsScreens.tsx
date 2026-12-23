@@ -7,6 +7,9 @@ import { TEXT_SCALES, spacing, type TextScale } from '@mera-braj/design-tokens';
 import { AUDIO_LANGUAGE_CHOICES } from '@mera-braj/i18n';
 import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
+import { GuideHelpButton } from '@/features/guide/GuideHelpButton';
+import { GuideOffer } from '@/features/guide/GuideOffer';
+import { TourTarget } from '@/features/guide/TourTarget';
 import { AppText } from '@/components/AppText';
 import { LoadingOverlay } from '@/components/BrijLoader';
 import { ConfirmationDialog } from '@/components/ConfirmationDialog';
@@ -80,9 +83,11 @@ export function SettingsScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('settings.title')} />
+      <AppHeader title={t('settings.title')} trailing={<GuideHelpButton tourId="settings" />} />
+      <GuideOffer tourId="settings" />
 
       <View style={styles.groups}>
+        <TourTarget id="settings.appearance">
         <ListGroup title={t('settings.appearance')}>
           <ListRow
             icon={Palette}
@@ -103,6 +108,7 @@ export function SettingsScreen() {
             onPress={() => router.push('/settings/audio-language')}
           />
         </ListGroup>
+        </TourTarget>
 
         {previewFeaturesEnabled() ? (
           <ListGroup title="Development">
@@ -114,6 +120,7 @@ export function SettingsScreen() {
           </ListGroup>
         ) : null}
 
+        <TourTarget id="settings.notifications">
         <ListGroup title={t('notifications.title')}>
           <ListRow
             icon={Bell}
@@ -122,7 +129,9 @@ export function SettingsScreen() {
             onPress={() => router.push('/settings/notifications' as never)}
           />
         </ListGroup>
+        </TourTarget>
 
+        <TourTarget id="settings.accessibility">
         <ListGroup
           title={t('settings.accessibility.title')}
           footer={t('settings.accessibility.reducedMotion')}
@@ -154,6 +163,7 @@ export function SettingsScreen() {
             }
           />
         </ListGroup>
+        </TourTarget>
 
         {signedIn ? (
           <ListGroup title={t('account.title')} footer={t('account.deleteHint')}>

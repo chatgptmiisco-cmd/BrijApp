@@ -21,6 +21,18 @@ export function previewFeaturesEnabled(): boolean {
   return env === '' || env === 'dev' || env === 'staging';
 }
 
+/**
+ * Rollout flag of the guide system (welcome stories, tours, tips, Explore Brij, What's New). On in development and staging builds;
+ * in production it stays off until `EXPO_PUBLIC_GUIDE=on` is set for a reviewed build. `off` always wins. The variable is read as a
+ * literal so Expo inlines it at build time.
+ */
+export function guideEnabled(): boolean {
+  const flag = (process.env.EXPO_PUBLIC_GUIDE ?? '').trim().toLowerCase();
+  if (flag === 'off') return false;
+  if (flag === 'on') return true;
+  return previewFeaturesEnabled();
+}
+
 /** Every module is available in development, staging and production. The server kill switch can still turn one off. */
 const LOCAL_DEFAULTS: Readonly<Record<ModuleId, boolean>> = {
   yatra: true,

@@ -22,6 +22,9 @@ import { EmptyState, ErrorState } from '@/components/States';
 import { artwork } from '@/theme/artwork';
 import { GOLD_LINE, tileWash } from '@/theme/devotional';
 import { useTheme } from '@/theme/ThemeProvider';
+import { GuideHelpButton } from '@/features/guide/GuideHelpButton';
+import { GuideOffer } from '@/features/guide/GuideOffer';
+import { TourTarget } from '@/features/guide/TourTarget';
 import { PhotoViewer, creditFor } from './SevaMedia';
 import { DonationNoteSheet, useDonationNotes } from './SevaDonations';
 import { useMyRequests } from './SevaRequests';
@@ -141,7 +144,8 @@ export function SevaHub() {
 
   return (
     <AppScreen edges={['top', 'bottom']} gap={14}>
-      <SevaHeader title={t('modules.seva.name')} subtitle={t('seva.subtitle')} />
+      <SevaHeader title={t('modules.seva.name')} subtitle={t('seva.subtitle')} trailing={<GuideHelpButton tourId="seva" />} />
+      <GuideOffer tourId="seva" />
 
       <View style={styles.banner}>
         <LinearGradient colors={theme.gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
@@ -167,8 +171,11 @@ export function SevaHub() {
       </View>
 
       <MyRequestsRow onPress={() => router.push(path('/seva/requests'))} />
-      <MyDonationsRow onPress={() => router.push(path('/seva/donations'))} />
+      <TourTarget id="seva.donations">
+        <MyDonationsRow onPress={() => router.push(path('/seva/donations'))} />
+      </TourTarget>
 
+      <TourTarget id="seva.search">
       <PressableScale
         onPress={() => go()}
         accessibilityRole="search"
@@ -180,9 +187,11 @@ export function SevaHub() {
           {t('seva.searchPlaceholder')}
         </AppText>
       </PressableScale>
+      </TourTarget>
 
       <CardRow icon={MapPin} tone="soft" title={t('seva.chooseLocation')} sub={t('seva.chooseLocationHint')} onPress={() => go({ filters: '1' })} />
 
+      <TourTarget id="seva.categories">
       <Section title={t('seva.categories')} allLabel={t('seva.seeAll')} onAll={() => go()}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.catRow}>
           {CATEGORY_IDS.map((c) => {
@@ -200,10 +209,13 @@ export function SevaHub() {
           })}
         </ScrollView>
       </Section>
+      </TourTarget>
 
       <HubOrgs go={go} />
 
-      <CardRow icon={Plus} tone="wash" title={t('seva.registerTitle')} sub={t('seva.registerSub')} onPress={() => router.push(path('/seva/register'))} />
+      <TourTarget id="seva.register">
+        <CardRow icon={Plus} tone="wash" title={t('seva.registerTitle')} sub={t('seva.registerSub')} onPress={() => router.push(path('/seva/register'))} />
+      </TourTarget>
 
       <AppText variant="caption" color="textSecondary" align="center">
         {t('seva.directNote')}

@@ -13,6 +13,9 @@ import { TitleBadge } from '@/components/TitleBadge';
 import { FilterChips, SearchField } from '@/components/discovery';
 import { PressableScale } from '@/components/PressableScale';
 import { EmptyState } from '@/components/States';
+import { GuideHelpButton } from '@/features/guide/GuideHelpButton';
+import { GuideOffer } from '@/features/guide/GuideOffer';
+import { TourTarget } from '@/features/guide/TourTarget';
 import { ExploreTownSections, matchingTowns } from '@/features/presence/ExploreTowns';
 import { BRIJ_STATES, type BrijState } from '@/core/presence/braj-towns';
 import { stateLabel } from '@/features/presence/town-ui';
@@ -100,6 +103,9 @@ function ExploreHeader({ title, subtitle, progress }: { title: string; subtitle:
       <AppText accessibilityRole="header" style={styles.srOnly}>
         {title}
       </AppText>
+      <View style={styles.help}>
+        <GuideHelpButton tourId="explore" />
+      </View>
     </View>
   );
 }
@@ -130,6 +136,8 @@ export function ExploreScreen() {
         ),
       }}
     >
+      <GuideOffer tourId="explore" />
+      <TourTarget id="explore.search">
       <View style={styles.searchRow}>
         <View style={styles.grow}>
           <SearchField pill value={query} onChangeText={setQuery} placeholder={t('ui.exploreSearch')} clearLabel={t('ui.clearSearch')} />
@@ -144,6 +152,7 @@ export function ExploreScreen() {
           <SlidersHorizontal size={22} color={colors.primary} strokeWidth={2} />
         </PressableScale>
       </View>
+      </TourTarget>
 
       {filters ? (
         <FilterChips
@@ -154,6 +163,7 @@ export function ExploreScreen() {
         />
       ) : null}
 
+      <TourTarget id="explore.categories">
       <View style={styles.cats}>
         {CATEGORIES.map((c) => {
           const Icon = c.icon;
@@ -180,6 +190,7 @@ export function ExploreScreen() {
           );
         })}
       </View>
+      </TourTarget>
 
 
       {nothing ? <EmptyState art="hills" title={t('ui.exploreNothing')} body={t('ui.exploreNothingBody')} /> : <ExploreTownSections query={query} state={state} />}
@@ -190,6 +201,7 @@ export function ExploreScreen() {
 const styles = StyleSheet.create({
   header: { flex: 1, justifyContent: 'center' },
   headerCollapsed: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, flexDirection: 'row', alignItems: 'center', gap: spacing.sm + 2, justifyContent: 'flex-start', paddingHorizontal: screenPadding },
+  help: { position: 'absolute', top: 6, right: screenPadding },
   srOnly: { position: 'absolute', width: 1, height: 1, opacity: 0 },
   headerImage: { position: 'absolute', top: 0, right: 0, height: 176, aspectRatio: 720 / 636 },
   headerTitleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm + 2 },

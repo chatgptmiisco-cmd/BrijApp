@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { mix } from '@mera-braj/design-tokens';
 import { ActivityDock } from '@/components/ActivityDock';
 import { haptic } from '@/core/haptics';
+import { TourTarget } from '@/features/guide/TourTarget';
 import { useTheme } from '@/theme/ThemeProvider';
 
 type TabName = 'home' | 'explore' | 'yatra' | 'parivar' | 'profile';
@@ -114,6 +115,7 @@ export function CustomTabBar({ state, emitter, navigateToTab }: BottomTabBarProp
           {renderTab(4)}
         </View>
       </View>
+      <TourTarget id="tabs.bar" pointerEvents="none" style={[styles.barTarget, { bottom: Math.max(insets.bottom, 10) - 6, height: PILL_HEIGHT + 12 }]} />
     </View>
   );
 }
@@ -129,6 +131,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingTop: 8,
   },
+  // Invisible marker the guide uses to point at the whole bar; it takes no touches.
+  barTarget: { position: 'absolute', left: 6, right: 6 },
   pill: {
     height: PILL_HEIGHT,
     borderRadius: PILL_HEIGHT / 2,

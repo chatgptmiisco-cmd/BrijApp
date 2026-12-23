@@ -33,6 +33,9 @@ import { EmptyState } from '@/components/States';
 import { StatusPill } from '@/components/StatusPill';
 import { useToast } from '@/components/Toast';
 import { haptic } from '@/core/haptics';
+import { GuideHelpButton } from '@/features/guide/GuideHelpButton';
+import { GuideOffer } from '@/features/guide/GuideOffer';
+import { TourTarget } from '@/features/guide/TourTarget';
 import { useIdentityStore } from '@/stores/identity-store';
 import { useSankalpStore, type NewGoalInput } from '@/stores/sankalp-store';
 import { useEntering } from '@/theme/motion';
@@ -147,10 +150,14 @@ export function SankalpHomeScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('modules.sankalp.name')} icon={Flower2} />
-      <AppText variant="small" color="textSecondary" style={styles.note}>
-        {t('sankalp.privacyNote')}
-      </AppText>
+      <AppHeader title={t('modules.sankalp.name')} icon={Flower2} trailing={<GuideHelpButton tourId="sankalp" />} />
+      <GuideOffer tourId="sankalp" />
+      <TourTarget id="sankalp.note" style={styles.note}>
+        <AppText variant="small" color="textSecondary">
+          {t('sankalp.privacyNote')}
+        </AppText>
+      </TourTarget>
+      <TourTarget id="sankalp.list">
       {goals.length === 0 ? (
         <SpiritualCard tone="accent" style={styles.empty}>
           <Art name="lotus" width={120} />
@@ -170,12 +177,14 @@ export function SankalpHomeScreen() {
           ))}
         </View>
       )}
-      <PrimaryButton
-        label={t('sankalp.newCta')}
-        icon={<Plus size={22} color={colors.onPrimary} />}
-        onPress={() => router.push('/sankalp/new')}
-        style={styles.cta}
-      />
+      </TourTarget>
+      <TourTarget id="sankalp.new" style={styles.cta}>
+        <PrimaryButton
+          label={t('sankalp.newCta')}
+          icon={<Plus size={22} color={colors.onPrimary} />}
+          onPress={() => router.push('/sankalp/new')}
+        />
+      </TourTarget>
     </AppScreen>
   );
 }
@@ -334,16 +343,18 @@ export function NewSankalpScreen() {
               {t('ui.sankalpPickHint')}
             </AppText>
           </View>
-          <ListGroup>
-            {TEMPLATES.map((tpl) => (
-              <ListRow
-                key={tpl.key}
-                icon={tpl.icon}
-                title={t(`sankalp.${tpl.key}`)}
-                onPress={() => apply(tpl)}
-              />
-            ))}
-          </ListGroup>
+          <TourTarget id="sankalp.templates">
+            <ListGroup>
+              {TEMPLATES.map((tpl) => (
+                <ListRow
+                  key={tpl.key}
+                  icon={tpl.icon}
+                  title={t(`sankalp.${tpl.key}`)}
+                  onPress={() => apply(tpl)}
+                />
+              ))}
+            </ListGroup>
+          </TourTarget>
         </View>
       ) : (
         <View style={styles.form}>
