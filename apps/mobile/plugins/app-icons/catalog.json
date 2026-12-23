@@ -1,0 +1,114 @@
+{
+  "icons": [
+    {
+      "id": "divine_bansuri",
+      "category": "signature",
+      "source": "01-Divine-Bansuri.png"
+    },
+    {
+      "id": "celestial_krishna",
+      "category": "signature",
+      "source": "02-Celestial-Krishna.png"
+    },
+    {
+      "id": "eternal_radha_krishna",
+      "category": "signature",
+      "source": "03-Eternal-Radha-Krishna.png"
+    },
+    {
+      "id": "sacred_lotus_morpankh",
+      "category": "signature",
+      "source": "04-Sacred-Lotus-Morpankh.png"
+    },
+    {
+      "id": "divine_morpankh",
+      "category": "signature",
+      "source": "05-Divine-Morpankh.png"
+    },
+    {
+      "id": "krishna_under_the_moon",
+      "category": "signature",
+      "source": "06-Krishna-Under-the-Moon.png"
+    },
+    {
+      "id": "shri_radha",
+      "category": "signature",
+      "source": "07-Shri-Radha.png"
+    },
+    {
+      "id": "celestial_bansuri",
+      "category": "signature",
+      "source": "08-Celestial-Bansuri.png"
+    },
+    {
+      "id": "radha_krishna",
+      "category": "signature",
+      "source": "09-Radha-Krishna.png"
+    },
+    {
+      "id": "mystical_vrindavan",
+      "category": "signature",
+      "source": "10-Mystical-Vrindavan.png"
+    },
+    {
+      "id": "holi",
+      "category": "festival",
+      "source": "01-Holi.png"
+    },
+    {
+      "id": "janmashtami",
+      "category": "festival",
+      "source": "02-Janmashtami.png"
+    },
+    {
+      "id": "radhashtami",
+      "category": "festival",
+      "source": "03-Radhashtami.png"
+    },
+    {
+      "id": "diwali",
+      "category": "festival",
+      "source": "04-Diwali.png"
+    },
+    {
+      "id": "govardhan_puja",
+      "category": "festival",
+      "source": "05-Govardhan-Puja.png"
+    },
+    {
+      "id": "guru_purnima",
+      "category": "festival",
+      "source": "06-Guru-Purnima.png"
+    },
+    {
+      "id": "sharad_purnima",
+      "category": "festival",
+      "source": "07-Sharad-Purnima.png"
+    },
+    {
+      "id": "basant_panchami",
+      "category": "festival",
+      "source": "08-Basant-Panchami.png"
+    },
+    {
+      "id": "kartik_deepdaan",
+      "category": "festival",
+      "source": "09-Kartik-Deepdaan.png"
+    },
+    {
+      "id": "phoolon_ki_holi",
+      "category": "festival",
+      "source": "10-Phoolon-Ki-Holi.png"
+    },
+    {
+      "id": "jhulan_utsav",
+      "category": "festival",
+      "source": "11-Jhulan-Utsav.png"
+    },
+    {
+      "id": "gopashtami",
+      "category": "festival",
+      "source": "12-Gopashtami.png"
+    }
+  ]
+}

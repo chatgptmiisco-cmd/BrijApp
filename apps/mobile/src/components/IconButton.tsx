@@ -13,7 +13,7 @@ interface IconButtonProps {
   style?: StyleProp<ViewStyle>;
 }
 
-/** 42-unit round icon button; `hitSlop` brings the touch area to 50 (Android 48 dp / iOS 44 pt). */
+/** Plain icon-only button, no fill behind it; `hitSlop` brings the touch area to 50 (Android 48 dp / iOS 44 pt). */
 export function IconButton({
   icon: Icon,
   accessibilityLabel,
@@ -32,7 +32,7 @@ export function IconButton({
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled: !!disabled }}
       hitSlop={4}
-      style={[styles.base, { backgroundColor: colors.surface, opacity: disabled ? 0.5 : 1 }, style]}
+      style={[styles.base, { opacity: disabled ? 0.5 : 1 }, style]}
     >
       <Icon size={size} color={colors.text} strokeWidth={2} />
     </PressableScale>
@@ -40,5 +40,5 @@ export function IconButton({
 }
 
 const styles = StyleSheet.create({
-  base: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },
+  base: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center' },
 });

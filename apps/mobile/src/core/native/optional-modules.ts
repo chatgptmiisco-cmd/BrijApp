@@ -73,6 +73,11 @@ export const optionalModules = {
     if (!requireOptionalNativeModule('ExpoBhajanEngine')) throw new Error('the bhajan engine is not in this build');
     return require('../../../modules/expo-bhajan-engine') as typeof import('../../../modules/expo-bhajan-engine');
   }),
+  /** Launcher icon switching (modules/expo-app-icon). */
+  appIcon: guarded(() => {
+    if (!requireOptionalNativeModule('ExpoAppIcon')) throw new Error('app icon switching is not in this build');
+    return require('../../../modules/expo-app-icon') as typeof import('../../../modules/expo-app-icon');
+  }),
 };
 /* eslint-enable @typescript-eslint/no-require-imports */
 

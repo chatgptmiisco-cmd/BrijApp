@@ -764,3 +764,11 @@ Implemented and unit-tested (12 tests), typechecked; NOT applied (migration 2026
 ## Festival themes — 2026-12-17
 
 Implemented, unit-tested (design-tokens 10 tests incl. WCAG contrast for all 14 themes; app suite 417 pass), typechecked; NOT seen on a phone. 10 festival themes, an automatic "Festival themes" choice driven by a date-window list, manual pick anytime, i18n in 4 languages. Built-in windows cover 2027 only; admin-supplied windows and new palettes not built. See docs/FESTIVAL_THEMES.md.
+
+## Alternate app icons — 2026-12-23
+
+Implemented: 22 alternate icons (10 Signature + 12 Festival) bundled natively on Android (launcher aliases) and iOS (alternate icon sets), local Expo module `expo-app-icon`, config plugin `plugins/app-icons`, gallery at Settings > Appearance > App icon, 4 languages. `version` bumped to 1.4.0 (native change; OTA must not reach 1.3.x). Evidence: typecheck clean, app suite incl. new catalog/asset/i18n tests pass; Android prebuild + Gradle manifest merge, resource link and Kotlin compile of the module succeeded. NOT RUN: on-device icon switching (Android and iOS), iOS compile/prebuild, EAS build. See docs/APP_ICONS.md.
+
+## App icons: Supabase backend + Follow Brij — 2026-12-24
+
+Migration `20261224000000_app_icon_remote_config.sql` APPLIED to production (owner-approved) with `supabase db push`; existing schema unchanged (same table/function/policy/trigger counts and column hash before and after). Validation `supabase/tests/app_icon_validation.sql` passed on the real project and rolled back (no fixtures, audit rows or schedules left; a tampered copy fails as expected). Live state: 22 icons (10 + 12), remote switching OFF, no schedules. Anonymous API checks: RPC answers `enabled:false`; schedule insert, settings update, `updated_by` read and admin functions are all refused. App side: typecheck clean, 488 tests pass, Android bundle builds. NOT RUN: device behaviour, an admin-role session against production (admin permissions were exercised by the rolled-back test with fixture admins). See docs/APP_ICONS.md.

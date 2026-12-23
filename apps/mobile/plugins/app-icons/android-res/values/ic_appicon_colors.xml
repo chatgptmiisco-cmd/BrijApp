@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="ic_appicon_divine_bansuri_bg">#360013</color>
+  <color name="ic_appicon_celestial_krishna_bg">#20052F</color>
+  <color name="ic_appicon_eternal_radha_krishna_bg">#24031D</color>
+  <color name="ic_appicon_sacred_lotus_morpankh_bg">#0C092B</color>
+  <color name="ic_appicon_divine_morpankh_bg">#2D0011</color>
+  <color name="ic_appicon_krishna_under_the_moon_bg">#10042B</color>
+  <color name="ic_appicon_shri_radha_bg">#23001C</color>
+  <color name="ic_appicon_celestial_bansuri_bg">#070722</color>
+  <color name="ic_appicon_radha_krishna_bg">#1F0019</color>
+  <color name="ic_appicon_mystical_vrindavan_bg">#011316</color>
+  <color name="ic_appicon_holi_bg">#4D0544</color>
+  <color name="ic_appicon_janmashtami_bg">#030934</color>
+  <color name="ic_appicon_radhashtami_bg">#340020</color>
+  <color name="ic_appicon_diwali_bg">#2A000D</color>
+  <color name="ic_appicon_govardhan_puja_bg">#03170E</color>
+  <color name="ic_appicon_guru_purnima_bg">#47172B</color>
+  <color name="ic_appicon_sharad_purnima_bg">#020C34</color>
+  <color name="ic_appicon_basant_panchami_bg">#172601</color>
+  <color name="ic_appicon_kartik_deepdaan_bg">#300A2F</color>
+  <color name="ic_appicon_phoolon_ki_holi_bg">#360024</color>
+  <color name="ic_appicon_jhulan_utsav_bg">#0F2D1F</color>
+  <color name="ic_appicon_gopashtami_bg">#051F0B</color>
+</resources>

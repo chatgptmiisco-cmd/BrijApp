@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { useRouter } from 'expo-router';
-import { Bell, Languages, Palette, ShieldAlert, Vibrate, Volume2 } from 'lucide-react-native';
+import { useCallback, useState } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { Bell, Languages, Palette, Shapes, ShieldAlert, Vibrate, Volume2 } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { TEXT_SCALES, spacing, type TextScale } from '@mera-braj/design-tokens';
@@ -12,6 +12,8 @@ import { GuideOffer } from '@/features/guide/GuideOffer';
 import { TourTarget } from '@/features/guide/TourTarget';
 import { AppText } from '@/components/AppText';
 import { LoadingOverlay } from '@/components/BrijLoader';
+import { appIconSupported, readActiveAppIcon } from '@/features/app-icon/app-icon-service';
+import type { AppIconId } from '@/features/app-icon/app-icon-catalog';
 import { ConfirmationDialog } from '@/components/ConfirmationDialog';
 import { useToast } from '@/components/Toast';
 import { previewFeaturesEnabled } from '@/core/config/feature-flags';
@@ -50,6 +52,14 @@ export function SettingsScreen() {
   const signedIn = useIdentityStore((s) => s.kind === 'account');
   const [confirmDeleteAccount, setConfirmDeleteAccount] = useState(false);
   const [deletingAccount, setDeletingAccount] = useState(false);
+  // Shown only on builds that can really change the icon; re-read on return from the gallery.
+  const [iconSupported] = useState(appIconSupported);
+  const [activeIcon, setActiveIcon] = useState<AppIconId | null>(() => (appIconSupported() ? readActiveAppIcon() : null));
+  useFocusEffect(
+    useCallback(() => {
+      if (iconSupported) setActiveIcon(readActiveAppIcon());
+    }, [iconSupported]),
+  );
 
   /** Permanently deletes the cloud account (self only), then clears what this phone holds for it. */
   const deleteAccountNow = async () => {
@@ -95,6 +105,14 @@ export function SettingsScreen() {
             value={t(`settings.theme.${themeChoice}`)}
             onPress={() => router.push('/settings/theme')}
           />
+          {iconSupported ? (
+            <ListRow
+              icon={Shapes}
+              title={t('appIcon.row')}
+              value={activeIcon ? t(`appIcon.names.${activeIcon}`) : t('appIcon.defaultName')}
+              onPress={() => router.push('/settings/app-icon' as never)}
+            />
+          ) : null}
           <ListRow
             icon={Languages}
             title={t('settings.language.title')}
