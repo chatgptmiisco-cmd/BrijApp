@@ -107,7 +107,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   // 1.2.0: adds the native pager (react-native-pager-view) for swiping between the bottom tabs, so OTA updates must not reach 1.1.x builds.
   // 1.3.0: adds native Sign in with Apple (expo-apple-authentication) and the iOS Apple Sign In capability.
   // 1.4.0: adds the native alternate app icons (plugins/app-icons + modules/expo-app-icon: Android launcher aliases, iOS alternate icon sets).
-  version: '1.4.0',
+  version: '1.0.0',
   orientation: 'portrait',
   // Main icon: the Divine Bansuri artwork (feather, flute and lotus), built by tools/generate-main-icon.py
   // (owner decision 2026-12-24; replaces the earlier feather-and-flute mark from tools/generate-icons.py).
