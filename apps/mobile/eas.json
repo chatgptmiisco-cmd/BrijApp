@@ -19,8 +19,7 @@
         "buildType": "apk"
       },
       "ios": {
-        "simulator": false,
-        "image": "macos-tahoe-26.6-xcode-27.0"
+        "simulator": false
       }
     },
     "development-simulator": {
