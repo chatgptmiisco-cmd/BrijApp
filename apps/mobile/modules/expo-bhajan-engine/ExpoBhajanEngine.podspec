@@ -15,10 +15,11 @@ Pod::Spec.new do |s|
     'DEFINES_MODULE' => 'YES',
     'SWIFT_COMPILATION_MODE' => 'wholemodule',
     'CLANG_CXX_LANGUAGE_STANDARD' => 'c++17',
-    'HEADER_SEARCH_PATHS' => '"$(PODS_TARGET_SRCROOT)/../cpp"'
+    'HEADER_SEARCH_PATHS' => '"$(PODS_TARGET_SRCROOT)/cpp"'
   }
-  # The shared C++ engine lives one level up so Android and iOS compile the very same code.
-  s.source_files = '*.{h,m,mm,swift}', '../cpp/{dsp,analysis,synth,engine}.{h,cpp}'
-  s.public_header_files = 'BhajanEngineBridge.h'
-  s.private_header_files = '../cpp/*.h'
+  # The podspec sits at the module root (not in ios/) so the shared C++ engine in cpp/ is INSIDE the pod root.
+  # CocoaPods silently drops source files referenced through '../', which left the engine unlinked.
+  s.source_files = 'ios/*.{h,m,mm,swift}', 'cpp/{dsp,analysis,synth,engine}.{h,cpp}'
+  s.public_header_files = 'ios/BhajanEngineBridge.h'
+  s.private_header_files = 'cpp/*.h'
 end
