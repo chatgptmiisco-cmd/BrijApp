@@ -1,4 +1,4 @@
-import { Activity, BellRing, BookHeart, BookOpenText, Bot, Compass, FileClock, Flag, Gauge, HandHeart, Layers, LayoutDashboard, LineChart, MapPinned, Mic2, Settings, ShieldCheck, Sparkles, Stamp, Target, Users, UsersRound, type LucideIcon } from 'lucide-react';
+import { Activity, BellRing, BookHeart, BookOpenText, Bot, Compass, FileClock, Flag, Gauge, HandHeart, Layers, LayoutDashboard, LineChart, MapPinned, Mic2, Shapes, Settings, ShieldCheck, Sparkles, Stamp, Target, Users, UsersRound, type LucideIcon } from 'lucide-react';
 
 export interface NavItem { to: string; label: string; icon: LucideIcon; keywords?: string }
 export interface NavGroup { label: string; items: NavItem[] }
@@ -29,6 +29,9 @@ export const NAV: NavGroup[] = [
     { to: '/content', label: 'Content Operations', icon: Compass, keywords: 'translations quality drafts publish' },
     { to: '/notifications', label: 'Notifications', icon: BellRing, keywords: 'push announcements' },
     { to: '/health', label: 'System Health', icon: Bot, keywords: 'database storage errors incidents' },
+  ] },
+  { label: 'App Management', items: [
+    { to: '/app-icons', label: 'App Icon Studio', icon: Shapes, keywords: 'launcher icon festival schedule branding home screen' },
   ] },
   { label: 'Administration', items: [
     { to: '/team', label: 'Team & Roles', icon: ShieldCheck, keywords: 'admins permissions' },

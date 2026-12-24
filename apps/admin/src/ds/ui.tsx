@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { AlertTriangle, Check, DatabaseZap, Inbox, Loader2, Search, ShieldOff, X } from 'lucide-react';
+import { createPortal } from 'react-dom';
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react';
 import { ApiError } from '../lib/api.ts';
 
@@ -195,18 +196,31 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 }
 
 /* ---------- overlays ---------- */
+/** Open layers, innermost last: Escape closes only the topmost one (a confirm over a drawer must not close the drawer too). */
+const escapeStack: symbol[] = [];
 function useEscape(onClose: () => void, on: boolean) {
+  const close = useRef(onClose);
+  useEffect(() => { close.current = onClose; });
   useEffect(() => {
     if (!on) return;
-    const h = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    const id = Symbol('layer');
+    escapeStack.push(id);
+    const h = (e: KeyboardEvent) => { if (e.key === 'Escape' && escapeStack[escapeStack.length - 1] === id) close.current(); };
     window.addEventListener('keydown', h);
-    return () => window.removeEventListener('keydown', h);
-  }, [on, onClose]);
+    return () => {
+      window.removeEventListener('keydown', h);
+      const i = escapeStack.indexOf(id);
+      if (i >= 0) escapeStack.splice(i, 1);
+    };
+  }, [on]);
 }
+
+/** Drawers and dialogs are drawn on document.body: the page area is its own stacking layer under the top bar, which would otherwise cover their headers. */
+const onBody = (node: ReactNode) => createPortal(node, document.body);
 
 export function Drawer({ open, onClose, title, subtitle, children, width = 480 }: { open: boolean; onClose: () => void; title: ReactNode; subtitle?: ReactNode; children: ReactNode; width?: number }) {
   useEscape(onClose, open);
-  return (
+  return onBody(
     <AnimatePresence>
       {open ? (
         <>
@@ -239,7 +253,7 @@ export function ConfirmDialog({ open, onClose, title, body, confirmLabel, danger
     setError(null);
     try { await onConfirm(reason.trim()); onClose(); } catch (e) { setError(e instanceof Error ? e.message : 'Failed'); } finally { setBusy(false); }
   }
-  return (
+  return onBody(
     <AnimatePresence>
       {open ? (
         <motion.div className="fixed inset-0 z-[55] grid place-items-center bg-ink-950/50 p-4 backdrop-blur-[2px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>

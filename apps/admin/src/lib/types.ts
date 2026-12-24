@@ -89,3 +89,13 @@ export interface TeamRow { user_id: string; email: string; role: Role; created_a
 export interface AuditRow { id: string; actor: string; actor_role: string | null; action: string; entity_type: string; entity_id: string | null; reason: string | null; metadata: Record<string, unknown>; created_at: string }
 export interface AuditPage extends Page<AuditRow> { actions: string[] }
 export interface FlagRow { key: string; enabled: boolean; note: string | null; updated_at: string }
+
+// ---- App Icon Studio (backend: supabase/migrations/20261224000000_app_icon_remote_config.sql) ----
+export type IconCategory = 'signature' | 'festival';
+export type ScheduleStatus = 'draft' | 'upcoming' | 'live' | 'ended';
+export interface IconCatalogueRow { id: string; category: IconCategory; name: string; names: Record<string, string>; previewRef: string; available: boolean }
+export interface IconSettings { remoteEnabled: boolean; activeIcon: string | null; defaultIcon: string | null; updatedAt: string }
+export interface IconScheduleRow { id: string; festival: string; icon: string; published: boolean; startsAt: string; endsAt: string; startsIst: string; endsIst: string; status: ScheduleStatus }
+export interface AppIconsAdmin { serverTime: string; settings: IconSettings; catalogue: IconCatalogueRow[]; schedules: IconScheduleRow[] }
+/** What phones receive (public get_app_icon_config). */
+export interface AppIconPublic { enabled: boolean; icon: string | null; source: 'off' | 'schedule' | 'pinned' | 'default'; defaultIcon: string | null; restIcon: string | null; festival: string | null; activeUntil: string | null; nextChangeAt: string | null; updatedAt: string; serverTime: string }

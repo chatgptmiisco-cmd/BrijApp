@@ -2,7 +2,7 @@ import { randomUUID } from 'expo-crypto';
 import { Image } from 'expo-image';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { BadgeCheck, Check, ChevronRight, Circle, CircleCheck, Footprints, MapPin, Plus, QrCode, Stamp, type LucideIcon } from 'lucide-react-native';
+import { BadgeCheck, ChevronRight, Circle, CircleCheck, Footprints, MapPin, Plus, QrCode, Stamp, type LucideIcon } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -231,7 +231,7 @@ export function PassportHome() {
           <TourTarget id="passport.collection">
           <View style={styles.sectionHead}>
             <AppText variant="subtitle" roboto weight="medium" accessibilityRole="header" style={styles.grow}>
-              {t('ui.ppProgress')}
+              {t('ui.ppByRegion')}
             </AppText>
             <PressableScale onPress={allPlaces} accessibilityRole="button" accessibilityLabel={t('ui.ppViewAll')} style={styles.viewAll}>
               <AppText variant="small" roboto weight="medium" color="primary">
@@ -241,28 +241,6 @@ export function PassportHome() {
             </PressableScale>
           </View>
           </TourTarget>
-          <View style={styles.regionDots}>
-            {progress.collections.slice(0, 5).map((c) => (
-              <PressableScale
-                key={c.region}
-                onPress={() => router.push({ pathname: '/passport/collection', params: { region: c.region } } as never)}
-                accessibilityRole="button"
-                accessibilityLabel={`${c.region}. ${t('ui.ppProgressOf', { done: c.visited, total: c.total })}`}
-                style={styles.regionDot}
-              >
-                <View style={[styles.dot, c.visited > 0 ? { backgroundColor: colors.primary } : { backgroundColor: colors.primarySoft, borderColor: colors.border, borderWidth: 1.5 }]}>
-                  {c.visited > 0 ? <Check size={22} color={colors.onPrimary} strokeWidth={2.6} /> : null}
-                </View>
-                <AppText variant="caption" roboto color={c.visited > 0 ? 'text' : 'textSecondary'} numberOfLines={1} maxScale={1.2}>
-                  {c.region}
-                </AppText>
-              </PressableScale>
-            ))}
-          </View>
-
-          <AppText variant="subtitle" roboto weight="medium" accessibilityRole="header">
-            {t('ui.ppByRegion')}
-          </AppText>
           <View style={styles.regionCards}>
             {progress.collections.map((c) => {
               const first = places.find((p) => p.region === c.region);
@@ -520,9 +498,6 @@ const styles = StyleSheet.create({
   statDivider: { width: StyleSheet.hairlineWidth },
   sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.xs },
   viewAll: { flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 36 },
-  regionDots: { flexDirection: 'row', justifyContent: 'space-between' },
-  regionDot: { width: 64, alignItems: 'center', gap: spacing.xs + 2 },
-  dot: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   regionCards: { flexDirection: 'row', flexWrap: 'wrap', columnGap: '3.5%', rowGap: spacing.sm + 2 },
   regionCard: { width: '31%', borderRadius: 18, overflow: 'hidden', paddingBottom: spacing.md },
   regionPic: { height: 84, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },

@@ -39,3 +39,15 @@ Additive only: three tables (`app_icon_catalogue`, `app_icon_settings`, `app_ico
 - **App:** Follow card in the gallery (off by default). Fetch only when Follow is on: once at launch, and on return to the foreground at most every 10 minutes. No timers. The last answer is saved for offline use and a saved festival still ends on time. Picking an icon yourself turns Follow off. Unknown icon ids fall back to the default icon. Remote switched off takes back only an icon Follow set.
 - **iOS:** every change shows a system notice and only works in the foreground, so an automatic change waits as an "Apply" card until the person taps (turning Follow on counts as a tap). Android applies by itself.
 - **Safe before the migration:** a failed call reads as "no configuration" and the app does nothing, so the app can ship first.
+
+## App Icon Studio (admin console)
+
+Admin page `/app-icons` (sidebar: App Management > App Icon Studio), `apps/admin/src/pages/AppIconStudio.tsx` + `components/appicon/`. It uses only the existing App icon functions (`admin_app_icons`, `get_app_icon_config`, `admin_app_icon_settings_set`, `admin_app_icon_set_available`, `admin_app_icon_schedule_save`, `admin_app_icon_schedule_delete`) and the existing audit search; no new migration.
+
+- **Overview:** active icon (what phones get now; while remote switching is off it shows what they _would_ get), default icon (changeable), remote switching toggle, next upcoming festival.
+- **Gallery:** the 22 original icons by collection with Set active (pin) / Set default / Schedule / Enable-Disable and Live, Active, Default, Scheduled, Disabled badges.
+- **Schedules:** calendar (IST month grid, one strip per festival) and list (Active, Upcoming, Drafts, Expired, each showing the icon restored afterwards). Editor takes IST dates, saves as draft or publishes, and warns about conflicts before the database refuses them.
+- **Live preview:** iPhone / Android home-screen mock-up drawn in the browser; it never calls the server.
+- **Permissions:** `owner` and `content_manager` can change things; every other role sees the page read-only. Every change opens a confirmation that requires a reason. "Recent changes" reads the audit trail (Super Admin and Support only).
+- **Artwork:** `apps/admin/public/app-icons/*.webp` (512 px copies of the app's own icons), made by `tools/sync-admin-app-icons.py`.
+- **Shared change:** `Drawer` and `ConfirmDialog` now render on `document.body` so the top bar no longer covers drawer headers.

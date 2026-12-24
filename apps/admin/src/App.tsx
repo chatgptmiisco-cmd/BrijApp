@@ -35,6 +35,7 @@ const Team = page(() => import('./pages/Operate.tsx'), 'Team');
 const Audit = page(() => import('./pages/Operate.tsx'), 'Audit');
 const Flags = page(() => import('./pages/Operate.tsx'), 'Flags');
 const Settings = page(() => import('./pages/Operate.tsx'), 'Settings');
+const AppIconStudio = page(() => import('./pages/AppIconStudio.tsx'), 'AppIconStudio');
 
 const client = new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, retry: 1, refetchOnWindowFocus: true } } });
 
@@ -72,6 +73,7 @@ function Gate() {
           <Route path="audit" element={<Audit />} />
           <Route path="flags" element={<Flags />} />
           <Route path="settings" element={<Settings />} />
+          <Route path="app-icons" element={<AppIconStudio />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

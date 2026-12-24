@@ -26,6 +26,7 @@ export const MODULE_ART: Record<string, { img: string; eyebrow: string; accent?:
   content: { img: 'manuscript', eyebrow: 'Content Operations' },
   notifications: { img: 'flute', eyebrow: 'Notifications' },
   health: { img: 'yamuna', eyebrow: 'System Health' },
+  appicon: { img: 'flute', eyebrow: 'App Management' },
   admin: { img: 'courtyard', eyebrow: 'Administration' },
   moderation: { img: 'seva', eyebrow: 'Feedback & Moderation' },
 };

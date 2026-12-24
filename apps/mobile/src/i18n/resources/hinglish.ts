@@ -1410,7 +1410,6 @@ const hinglish: Resources = {
     pvBanner: 'Brij ki bhaavna mein bhakt ek saath.',
     ppCoverTitle: 'Mera Brij Yatra Passport',
     ppSub: 'Brij ke pavitra sthaanon ka aapka niji record',
-    ppProgress: 'Meri yatra ki pragati',
     ppViewAll: 'Sabhi sthaan dekhein',
     ppByRegion: 'Kshetra ke anusaar sthaan',
     ppAdd: 'Sthaan ki yatra jodein',

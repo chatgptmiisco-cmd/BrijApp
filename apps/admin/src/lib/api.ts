@@ -1,5 +1,5 @@
 import { supabase } from './supabase.ts';
-import type { Analytics, AuditPage, BhajanStats, BhaktiItem, Command, ContentStats, Coverage, FlagRow, Funnel, Health, JobRow, Me, Moderation, Page, PlaceRow, PlacesQuality, PushStats, Retention, Revision, SankalpStats, SearchHit, SevaOverview, StoryItem, TeamRow, UserDetail, UserRow } from './types.ts';
+import type { AppIconPublic, AppIconsAdmin, Analytics, AuditPage, BhajanStats, BhaktiItem, Command, ContentStats, Coverage, FlagRow, Funnel, Health, JobRow, Me, Moderation, Page, PlaceRow, PlacesQuality, PushStats, Retention, Revision, SankalpStats, SearchHit, SevaOverview, StoryItem, TeamRow, UserDetail, UserRow } from './types.ts';
 
 export class ApiError extends Error {
   constructor(readonly kind: 'forbidden' | 'missing' | 'network' | 'server' | 'rule', message: string) {
@@ -77,4 +77,18 @@ export const api = {
   sevaReviewChange: (id: string, approve: boolean) => call<null>('seva_admin_review_change', { p_id: id, p_approve: approve }),
   sevaResolveReport: (id: string, status: 'resolved' | 'dismissed') => call<null>('seva_admin_resolve_report', { p_id: id, p_status: status }),
   sevaSetStatus: (org: string, status: string) => call<null>('seva_admin_set_status', { p_org: org, p_status: status }),
+  // App Icon Studio: the existing App icon functions (migration 20261224000000). Nothing here talks to the tables directly.
+  appIcons: () => call<AppIconsAdmin>('admin_app_icons'),
+  appIconPublic: () => call<AppIconPublic>('get_app_icon_config'),
+  setIconSettings: (s: { enabled: boolean; active: string | null; default: string | null }, reason: string) => call<AppIconPublic>('admin_app_icon_settings_set', { p_enabled: s.enabled, p_active_icon: s.active, p_default_icon: s.default, p_reason: reason }),
+  setIconAvailable: (id: string, available: boolean, reason: string) => call<null>('admin_app_icon_set_available', { p_id: id, p_available: available, p_reason: reason }),
+  saveIconSchedule: (x: { id: string | null; festival: string; icon: string; startsIst: string; endsIst: string; published: boolean }, reason: string) =>
+    call<{ id: string; startsAt: string; endsAt: string }>('admin_app_icon_schedule_save', { p_id: x.id, p_festival: x.festival, p_icon: x.icon, p_starts_ist: x.startsIst, p_ends_ist: x.endsIst, p_published: x.published, p_reason: reason }),
+  deleteIconSchedule: (id: string, reason: string) => call<null>('admin_app_icon_schedule_delete', { p_id: id, p_reason: reason }),
+  /** Recent App icon entries of the audit trail (the audit search takes one exact action at a time). Owner and Support only. */
+  iconAudit: async (): Promise<import('./types.ts').AuditRow[]> => {
+    const actions = ['app_icon.settings', 'app_icon.availability', 'app_icon.schedule.create', 'app_icon.schedule.update', 'app_icon.schedule.delete'];
+    const pages = await Promise.all(actions.map((a) => call<AuditPage>('admin_audit_search', { p_action: a, p_q: null, p_limit: 12, p_cursor: 0 })));
+    return pages.flatMap((p) => p.items).sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)).slice(0, 15);
+  },
 };

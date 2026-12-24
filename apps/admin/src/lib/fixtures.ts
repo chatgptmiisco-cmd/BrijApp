@@ -12,8 +12,94 @@ const stories = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `story
 const bhakti = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `bh-${i + 1}`, title: `Test composition ${i + 1}`, category: ['aarti', 'chalisa', 'bhajan'][i % 3]!, deity: 'krishna', status: ['published', 'review', 'draft'][i % 3]!, source_status: 'cited', text_verified: i % 4 !== 0, updated_at: iso(-i), audio: i % 3, audio_licensed: i % 2, issues: i % 3 ? [] : ['no_audio'] }));
 const page = <T,>(all: T[], cursor: number, limit: number) => ({ items: all.slice(cursor, cursor + limit), total: all.length, next: cursor + limit < all.length ? cursor + limit : null });
 
+
+// ---- App Icon Studio fixtures: an in-memory copy of the App icon backend so the screen can be tried with no production data. ----
+const ICON_ROWS: [string, string, string][] = [
+  ['divine_bansuri', 'signature', 'Divine Bansuri'],
+  ['celestial_krishna', 'signature', 'Celestial Krishna'],
+  ['eternal_radha_krishna', 'signature', 'Eternal Radha Krishna'],
+  ['sacred_lotus_morpankh', 'signature', 'Sacred Lotus Morpankh'],
+  ['divine_morpankh', 'signature', 'Divine Morpankh'],
+  ['krishna_under_the_moon', 'signature', 'Krishna Under the Moon'],
+  ['shri_radha', 'signature', 'Shri Radha'],
+  ['celestial_bansuri', 'signature', 'Celestial Bansuri'],
+  ['radha_krishna', 'signature', 'Radha Krishna'],
+  ['mystical_vrindavan', 'signature', 'Mystical Vrindavan'],
+  ['holi', 'festival', 'Holi'],
+  ['janmashtami', 'festival', 'Janmashtami'],
+  ['radhashtami', 'festival', 'Radhashtami'],
+  ['diwali', 'festival', 'Diwali'],
+  ['govardhan_puja', 'festival', 'Govardhan Puja'],
+  ['guru_purnima', 'festival', 'Guru Purnima'],
+  ['sharad_purnima', 'festival', 'Sharad Purnima'],
+  ['basant_panchami', 'festival', 'Basant Panchami'],
+  ['kartik_deepdaan', 'festival', 'Kartik Deepdaan'],
+  ['phoolon_ki_holi', 'festival', 'Phoolon Ki Holi'],
+  ['jhulan_utsav', 'festival', 'Jhulan Utsav'],
+  ['gopashtami', 'festival', 'Gopashtami'],
+];
+const IST_MS = 330 * 60000;
+const istMs = (local: string) => { const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(local)!; return Date.UTC(+m[1]!, +m[2]! - 1, +m[3]!, +m[4]!, +m[5]!) - IST_MS; };
+const istStr = (ms: number) => new Date(ms + IST_MS).toISOString().slice(0, 16).replace('T', ' ');
+const icons = {
+  catalogue: ICON_ROWS.map(([id, category, name]) => ({ id, category, name, names: {}, previewRef: `assets/app-icons/thumbs/${id}.webp`, available: true })),
+  settings: { remoteEnabled: false, activeIcon: null as string | null, defaultIcon: 'shri_radha' as string | null, updatedAt: new Date().toISOString() },
+  schedules: [] as { id: string; festival: string; icon: string; published: boolean; startsAt: string; endsAt: string }[],
+};
+{
+  const d = (o: number, h = 0) => new Date(Date.now() + o * DAY + h * 3600000).toISOString();
+  icons.schedules.push(
+    { id: 'fx-1', festival: 'Holi', icon: 'holi', published: true, startsAt: d(12), endsAt: d(14) },
+    { id: 'fx-2', festival: 'Janmashtami', icon: 'janmashtami', published: false, startsAt: d(40), endsAt: d(42) },
+    { id: 'fx-3', festival: 'Basant Panchami', icon: 'basant_panchami', published: true, startsAt: d(-30), endsAt: d(-28) },
+  );
+}
+const iconView = () => ({
+  serverTime: new Date().toISOString(),
+  settings: icons.settings,
+  catalogue: icons.catalogue,
+  schedules: icons.schedules.map((s) => {
+    const now = Date.now();
+    return { ...s, startsIst: istStr(Date.parse(s.startsAt)), endsIst: istStr(Date.parse(s.endsAt)), status: !s.published ? 'draft' : now < Date.parse(s.startsAt) ? 'upcoming' : now < Date.parse(s.endsAt) ? 'live' : 'ended' };
+  }).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)),
+});
+const iconPublic = () => {
+  const now = Date.now();
+  const ok = (id: string | null) => !!id && icons.catalogue.some((c) => c.id === id && c.available);
+  const live = icons.schedules.find((s) => s.published && ok(s.icon) && Date.parse(s.startsAt) <= now && now < Date.parse(s.endsAt));
+  const st = icons.settings;
+  const rest = ok(st.activeIcon) ? st.activeIcon : ok(st.defaultIcon) ? st.defaultIcon : null;
+  const res = !st.remoteEnabled ? { enabled: false, icon: null, source: 'off' } : live ? { enabled: true, icon: live.icon, source: 'schedule' } : { enabled: true, icon: rest, source: ok(st.activeIcon) ? 'pinned' : 'default' };
+  return { ...res, defaultIcon: ok(st.defaultIcon) ? st.defaultIcon : null, restIcon: rest, festival: live?.festival ?? null, activeUntil: live?.endsAt ?? null, nextChangeAt: null, updatedAt: st.updatedAt, serverTime: new Date().toISOString() };
+};
+function need(reason: unknown) { if (typeof reason !== 'string' || reason.trim().length < 3) throw new Error('a reason is required'); }
+function iconFixture(fn: string, a: Record<string, unknown>): unknown {
+  if (role !== 'owner' && fn !== 'admin_app_icons' && fn !== 'get_app_icon_config') throw new Error('Your role cannot do this.');
+  switch (fn) {
+    case 'admin_app_icons': return iconView();
+    case 'get_app_icon_config': return iconPublic();
+    case 'admin_app_icon_settings_set': need(a.p_reason); Object.assign(icons.settings, { remoteEnabled: !!a.p_enabled, activeIcon: a.p_active_icon ?? null, defaultIcon: a.p_default_icon ?? null, updatedAt: new Date().toISOString() }); return iconPublic();
+    case 'admin_app_icon_set_available': need(a.p_reason); icons.catalogue.find((c) => c.id === a.p_id)!.available = !!a.p_available; return null;
+    case 'admin_app_icon_schedule_delete': need(a.p_reason); icons.schedules = icons.schedules.filter((s) => s.id !== a.p_id); return null;
+    case 'admin_app_icon_schedule_save': {
+      need(a.p_reason);
+      const s = istMs(String(a.p_starts_ist)); const e = istMs(String(a.p_ends_ist));
+      if (e <= s) throw new Error('the end must be after the start');
+      const clash = a.p_published === false ? undefined : icons.schedules.find((x) => x.published && x.id !== a.p_id && Date.parse(x.startsAt) < e && s < Date.parse(x.endsAt));
+      if (clash) throw new Error(`overlaps "${clash.festival}" (${istStr(Date.parse(clash.startsAt))} to ${istStr(Date.parse(clash.endsAt))} IST)`);
+      const row = { id: String(a.p_id ?? `fx-${Math.random().toString(36).slice(2, 8)}`), festival: String(a.p_festival).trim(), icon: String(a.p_icon), published: a.p_published !== false, startsAt: new Date(s).toISOString(), endsAt: new Date(e).toISOString() };
+      const i = icons.schedules.findIndex((x) => x.id === row.id);
+      if (i >= 0) icons.schedules[i] = row; else icons.schedules.push(row);
+      return { id: row.id, startsAt: row.startsAt, endsAt: row.endsAt };
+    }
+    default: return undefined;
+  }
+}
+
 export async function fixture(fn: string, a: Record<string, unknown>): Promise<unknown> {
   await new Promise((r) => setTimeout(r, 120));
+  if (fn.includes('app_icon')) return iconFixture(fn, a);
+  if (fn === 'admin_audit_search' && String(a.p_action ?? '').startsWith('app_icon')) return { items: a.p_action === 'app_icon.settings' ? [{ id: 'fx-a1', actor: 'test.admin@example.test', actor_role: 'owner', action: 'app_icon.settings', entity_type: 'app_icon_settings', entity_id: 'singleton', reason: 'fixture example', metadata: { enabled: false, active: null, default: 'shri_radha' }, created_at: iso(-1) }] : [], total: 0, next: null, actions: [] };
   const cursor = Number(a.p_cursor ?? 0);
   const limit = Number(a.p_limit ?? 25);
   switch (fn) {
