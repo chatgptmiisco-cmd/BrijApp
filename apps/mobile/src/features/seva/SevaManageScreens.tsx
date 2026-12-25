@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Camera, FileText, ShieldCheck, Trash2 } from 'lucide-react-native';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { radius, spacing } from '@mera-braj/design-tokens';
@@ -9,7 +9,7 @@ import { AppText } from '@/components/AppText';
 import { GhostButton, PrimaryButton, SecondaryButton, DestructiveButton } from '@/components/Buttons';
 import { FormInput } from '@/components/FormInput';
 import { PlaceField } from './PlaceSearch';
-import { SevaHeader } from './seva-ui';
+import { OutlineButton, SevaHeader } from './seva-ui';
 import { ListRow } from '@/components/ListGroup';
 import { PressableScale } from '@/components/PressableScale';
 import { SkeletonLoader } from '@/components/Progress';
@@ -18,9 +18,9 @@ import { StatusPill } from '@/components/StatusPill';
 import { optionalModules } from '@/core/native/optional-modules';
 import { useTheme } from '@/theme/ThemeProvider';
 import {
-  adminQueue, amAdmin, documentLink, fetchOrg, myApplications, myOrgIds, resolveReport, reviewApplication, reviewChange,
-  setOrgStatus, submitApplication, updateOrg, uploadDocument, uploadMedia, type AdminApplication, type AdminChange, type AdminReport,
-  type MyApplication, type PickedFile, type Result,
+  ADMIN_QUEUE_PAGE_SIZE, adminApplications, adminChanges, adminReports, amAdmin, documentLink, fetchOrg, myApplications, myOrgIds,
+  resolveReport, reviewApplication, reviewChange, setOrgStatus, submitApplication, updateOrg, uploadDocument, uploadMedia,
+  type AdminApplication, type AdminChange, type AdminReport, type MyApplication, type PickedFile, type Result,
 } from './seva-api';
 import {
   CATEGORY_IDS, diffForUpdate, draftPayload, EMPTY_DRAFT, HELP_OPTIONS, ORG_TYPES, phoneInput, toManageDraft, validateDraft,
@@ -386,22 +386,77 @@ function Payload({ data }: { data: Record<string, unknown> }) {
   );
 }
 
+type QueueKind = 'applications' | 'changes' | 'reports';
+const QUEUE_LOADERS = { applications: adminApplications, changes: adminChanges, reports: adminReports } as const;
+
+/** One queue section's paging state: more of its own kind loads independently of the other two. */
+function useQueueSection<T>(kind: QueueKind, onDenied: () => void, onFailed: () => void) {
+  const [items, setItems] = useState<T[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [done, setDone] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const ticket = useRef(0);
+
+  const run = useCallback(
+    (offset: number) => {
+      const mine = ++ticket.current;
+      if (offset > 0) setLoadingMore(true);
+      void QUEUE_LOADERS[kind](offset).then((r) => {
+        if (mine !== ticket.current) return;
+        setLoading(false);
+        setLoadingMore(false);
+        if (!r.ok) {
+          if (r.reason === 'denied' || r.reason === 'signed-out') onDenied();
+          else onFailed();
+          return;
+        }
+        const page = r.data as T[];
+        setItems((prev) => (offset === 0 ? page : [...prev, ...page]));
+        setDone(page.length < ADMIN_QUEUE_PAGE_SIZE);
+      });
+    },
+    [kind, onDenied, onFailed],
+  );
+
+  const reload = useCallback(() => {
+    setItems([]);
+    setDone(false);
+    setLoading(true);
+    run(0);
+  }, [run]);
+  const loadMore = useCallback(() => {
+    if (!loadingMore && !done) run(items.length);
+  }, [run, loadingMore, done, items.length]);
+
+  return { items, loading, done, loadingMore, reload, loadMore };
+}
+
 export function AdminScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const [q, setQ] = useState<{ applications: AdminApplication[]; changes: AdminChange[]; reports: AdminReport[] } | null>(null);
   const [denied, setDenied] = useState(false);
   const [failed, setFailed] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  const onDenied = useCallback(() => setDenied(true), []);
+  const onFailed = useCallback(() => setFailed(true), []);
+
+  const applicationsSection = useQueueSection<AdminApplication>('applications', onDenied, onFailed);
+  const changesSection = useQueueSection<AdminChange>('changes', onDenied, onFailed);
+  const reportsSection = useQueueSection<AdminReport>('reports', onDenied, onFailed);
+  const q = { applications: applicationsSection.items, changes: changesSection.items, reports: reportsSection.items };
+  const loaded = useRef(false);
 
   const load = useCallback(() => {
-    void adminQueue().then((r) => {
-      if (r.ok) setQ(r.data);
-      else if (r.reason === 'denied' || r.reason === 'signed-out') setDenied(true);
-      else setFailed(true);
-    });
+    applicationsSection.reload();
+    changesSection.reload();
+    reportsSection.reload();
+  }, [applicationsSection, changesSection, reportsSection]);
+  useEffect(() => {
+    if (loaded.current) return;
+    loaded.current = true;
+    load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  useEffect(load, [load]);
   const retry = () => {
     setFailed(false);
     load();
@@ -427,13 +482,14 @@ export function AdminScreen() {
       </AppScreen>
     );
   }
+  const initialLoading = applicationsSection.loading || changesSection.loading || reportsSection.loading;
   return (
     <AppScreen edges={['top', 'bottom']} gap={14} onRefresh={load}>
       <SevaHeader title={t('seva.adminTitle')} />
       {failed ? <ErrorState title={t('seva.error')} body={t('seva.errorHint')} onRetry={retry} /> : null}
-      {!q && !failed ? <SkeletonLoader height={160} borderRadius={radius.xl} /> : null}
+      {initialLoading && !failed ? <SkeletonLoader height={160} borderRadius={radius.xl} /> : null}
       {msg ? <AppText color="error">{msg}</AppText> : null}
-      {q ? (
+      {!initialLoading ? (
         <>
           <AppText variant="subtitle" display accessibilityRole="header">{`${t('seva.adminApplications')} (${q.applications.length})`}</AppText>
           {q.applications.length === 0 ? <AppText color="textSecondary">{t('seva.adminNone')}</AppText> : null}
@@ -452,6 +508,7 @@ export function AdminScreen() {
               </View>
             </View>
           ))}
+          {!applicationsSection.done ? <OutlineButton label={t('seva.showMore')} ring="primary" onPress={applicationsSection.loadMore} /> : null}
 
           <AppText variant="subtitle" display accessibilityRole="header">{`${t('seva.adminChanges')} (${q.changes.length})`}</AppText>
           {q.changes.map((c) => (
@@ -464,6 +521,7 @@ export function AdminScreen() {
               </View>
             </View>
           ))}
+          {!changesSection.done ? <OutlineButton label={t('seva.showMore')} ring="primary" onPress={changesSection.loadMore} /> : null}
 
           <AppText variant="subtitle" display accessibilityRole="header">{`${t('seva.adminReports')} (${q.reports.length})`}</AppText>
           {q.reports.map((r) => (
@@ -478,6 +536,7 @@ export function AdminScreen() {
               </View>
             </View>
           ))}
+          {!reportsSection.done ? <OutlineButton label={t('seva.showMore')} ring="primary" onPress={reportsSection.loadMore} /> : null}
         </>
       ) : null}
     </AppScreen>

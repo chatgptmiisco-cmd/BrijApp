@@ -160,38 +160,75 @@ export interface AdminApplication { id: string; kind: 'register' | 'claim'; orgI
 export interface AdminChange { id: string; orgId: string; patch: Record<string, unknown>; createdAt: string }
 export interface AdminReport { id: string; orgId: string; reason: string; note: string | null; createdAt: string }
 
-export async function adminQueue(): Promise<Result<{ applications: AdminApplication[]; changes: AdminChange[]; reports: AdminReport[] }>> {
+/** One page of a moderation queue; a backlog can outgrow a single fetch, so each kind pages independently. */
+export const ADMIN_QUEUE_PAGE_SIZE = 20;
+
+type Authed = { db: NonNullable<ReturnType<typeof getSupabase>>; userId: string };
+
+async function orgNamesFor(a: Authed, ids: readonly string[]): Promise<Map<string, string>> {
+  const names = new Map<string, string>();
+  const unique = [...new Set(ids)];
+  if (unique.length === 0) return names;
+  const { data } = await a.db.from('seva_orgs').select('id,name').in('id', unique);
+  for (const r of data ?? []) names.set((r as { id: string }).id, (r as { name: string }).name);
+  return names;
+}
+
+export async function adminApplications(offset = 0, limit: number = ADMIN_QUEUE_PAGE_SIZE): Promise<Result<AdminApplication[]>> {
   const a = await authed();
   if (isFail(a)) return a;
-  const [apps, changes, reports] = await Promise.all([
-    a.db.from('seva_applications').select('id,kind,org_id,payload,documents,applicant_note,created_at').eq('status', 'submitted').order('created_at').limit(50),
-    a.db.from('seva_org_changes').select('id,org_id,patch,created_at').eq('status', 'submitted').order('created_at').limit(50),
-    a.db.from('seva_reports').select('id,org_id,reason,note,created_at').eq('status', 'open').order('created_at').limit(50),
-  ]);
-  const err = apps.error ?? changes.error ?? reports.error;
-  if (err) return fail(err, 'queue');
-  const ids = [...new Set((apps.data ?? []).map((r) => (r as { org_id: string | null }).org_id).filter((x): x is string => !!x))];
-  const names = new Map<string, string>();
-  if (ids.length) {
-    const { data } = await a.db.from('seva_orgs').select('id,name').in('id', ids);
-    for (const r of data ?? []) names.set((r as { id: string }).id, (r as { name: string }).name);
-  }
+  const { data, error } = await a.db
+    .from('seva_applications')
+    .select('id,kind,org_id,payload,documents,applicant_note,created_at')
+    .eq('status', 'submitted')
+    .order('created_at')
+    .range(offset, offset + limit - 1);
+  if (error) return fail(error, 'queue-applications');
+  const names = await orgNamesFor(a, (data ?? []).map((r) => (r as { org_id: string | null }).org_id).filter((x): x is string => !!x));
   return {
     ok: true,
-    data: {
-      applications: (apps.data ?? []).map((r) => {
-        const x = r as { id: string; kind: 'register' | 'claim'; org_id: string | null; payload: Record<string, unknown>; documents: string[]; applicant_note: string | null; created_at: string };
-        return { id: x.id, kind: x.kind, orgId: x.org_id, orgName: x.org_id ? names.get(x.org_id) ?? null : null, payload: x.payload ?? {}, documents: x.documents ?? [], note: x.applicant_note, createdAt: x.created_at };
-      }),
-      changes: (changes.data ?? []).map((r) => {
-        const x = r as { id: string; org_id: string; patch: Record<string, unknown>; created_at: string };
-        return { id: x.id, orgId: x.org_id, patch: x.patch, createdAt: x.created_at };
-      }),
-      reports: (reports.data ?? []).map((r) => {
-        const x = r as { id: string; org_id: string; reason: string; note: string | null; created_at: string };
-        return { id: x.id, orgId: x.org_id, reason: x.reason, note: x.note, createdAt: x.created_at };
-      }),
-    },
+    data: (data ?? []).map((r) => {
+      const x = r as { id: string; kind: 'register' | 'claim'; org_id: string | null; payload: Record<string, unknown>; documents: string[]; applicant_note: string | null; created_at: string };
+      return { id: x.id, kind: x.kind, orgId: x.org_id, orgName: x.org_id ? names.get(x.org_id) ?? null : null, payload: x.payload ?? {}, documents: x.documents ?? [], note: x.applicant_note, createdAt: x.created_at };
+    }),
+  };
+}
+
+export async function adminChanges(offset = 0, limit: number = ADMIN_QUEUE_PAGE_SIZE): Promise<Result<AdminChange[]>> {
+  const a = await authed();
+  if (isFail(a)) return a;
+  const { data, error } = await a.db
+    .from('seva_org_changes')
+    .select('id,org_id,patch,created_at')
+    .eq('status', 'submitted')
+    .order('created_at')
+    .range(offset, offset + limit - 1);
+  if (error) return fail(error, 'queue-changes');
+  return {
+    ok: true,
+    data: (data ?? []).map((r) => {
+      const x = r as { id: string; org_id: string; patch: Record<string, unknown>; created_at: string };
+      return { id: x.id, orgId: x.org_id, patch: x.patch, createdAt: x.created_at };
+    }),
+  };
+}
+
+export async function adminReports(offset = 0, limit: number = ADMIN_QUEUE_PAGE_SIZE): Promise<Result<AdminReport[]>> {
+  const a = await authed();
+  if (isFail(a)) return a;
+  const { data, error } = await a.db
+    .from('seva_reports')
+    .select('id,org_id,reason,note,created_at')
+    .eq('status', 'open')
+    .order('created_at')
+    .range(offset, offset + limit - 1);
+  if (error) return fail(error, 'queue-reports');
+  return {
+    ok: true,
+    data: (data ?? []).map((r) => {
+      const x = r as { id: string; org_id: string; reason: string; note: string | null; created_at: string };
+      return { id: x.id, orgId: x.org_id, reason: x.reason, note: x.note, createdAt: x.created_at };
+    }),
   };
 }
 
