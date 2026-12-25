@@ -1,7 +1,7 @@
-import { Stack } from 'expo-router';
+import { DarkTheme as NavDarkTheme, DefaultTheme as NavDefaultTheme, Stack, ThemeProvider as NavigationThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -149,35 +149,56 @@ function ThemedStatusBar() {
  */
 function RootStack() {
   const onboardingCompleted = usePreferencesStore((s) => s.onboardingCompleted);
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
+
+  // React Navigation's own theme (not our ThemeProvider) backs the scene container the top-tab
+  // pager paints behind each tab while it mounts. Left at its white/black default, a cold-start
+  // swipe into a not-yet-mounted tab flashes that default for a frame before the tab's own
+  // background renders. Matching it to our real background removes the flash.
+  const navigationTheme = useMemo(() => {
+    const base = isDark ? NavDarkTheme : NavDefaultTheme;
+    return {
+      ...base,
+      colors: {
+        ...base.colors,
+        background: colors.background,
+        card: colors.card,
+        border: colors.border,
+        text: colors.text,
+        primary: colors.primary,
+      },
+    };
+  }, [isDark, colors]);
 
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        contentStyle: { backgroundColor: colors.background },
-        // Screen transitions: a gentle slide-in. The OS "remove animations" setting still applies.
-        animation: 'slide_from_right',
-        animationDuration: 260,
-      }}
-    >
-      <Stack.Protected guard={!onboardingCompleted}>
-        <Stack.Screen name="(onboarding)" />
-      </Stack.Protected>
-      <Stack.Protected guard={onboardingCompleted}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="shravan" />
-        <Stack.Screen name="passport" />
-        <Stack.Screen name="sankalp" />
-        <Stack.Screen name="journey" />
-        <Stack.Screen name="seva" />
-        <Stack.Screen name="bhajan" />
-        <Stack.Screen name="settings" />
-        <Stack.Screen name="nearby" />
-        <Stack.Screen name="brij-towns" />
-        <Stack.Screen name="town" />
-        <Stack.Screen name="temple" />
-      </Stack.Protected>
-    </Stack>
+    <NavigationThemeProvider value={navigationTheme}>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: colors.background },
+          // Screen transitions: a gentle slide-in. The OS "remove animations" setting still applies.
+          animation: 'slide_from_right',
+          animationDuration: 260,
+        }}
+      >
+        <Stack.Protected guard={!onboardingCompleted}>
+          <Stack.Screen name="(onboarding)" />
+        </Stack.Protected>
+        <Stack.Protected guard={onboardingCompleted}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="shravan" />
+          <Stack.Screen name="passport" />
+          <Stack.Screen name="sankalp" />
+          <Stack.Screen name="journey" />
+          <Stack.Screen name="seva" />
+          <Stack.Screen name="bhajan" />
+          <Stack.Screen name="settings" />
+          <Stack.Screen name="nearby" />
+          <Stack.Screen name="brij-towns" />
+          <Stack.Screen name="town" />
+          <Stack.Screen name="temple" />
+        </Stack.Protected>
+      </Stack>
+    </NavigationThemeProvider>
   );
 }

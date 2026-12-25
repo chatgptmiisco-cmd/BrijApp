@@ -111,6 +111,9 @@ const hinglish: Resources = {
   },
   profile: {
     editProfile: 'Profile badlein',
+    statJourneys: 'Yatraein',
+    statPlaces: 'Sthaan',
+    statNaamJap: 'Naam jap',
     changePhoto: 'Photo badlein',
     removePhoto: 'Photo hataein',
     nameLabel: 'Aapka naam',

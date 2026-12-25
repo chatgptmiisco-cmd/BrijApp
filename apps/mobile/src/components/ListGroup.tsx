@@ -1,10 +1,23 @@
 import { Check, ChevronRight, type LucideIcon } from 'lucide-react-native';
 import { Children, isValidElement, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { radius, spacing } from '@mera-braj/design-tokens';
+import { Platform, StyleSheet, View } from 'react-native';
+import { elevation, radius, spacing } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
 import { PressableScale } from '@/components/PressableScale';
 import { useTheme } from '@/theme/ThemeProvider';
+
+function cardShadow(color: string) {
+  const e = elevation.raised;
+  return Platform.select({
+    ios: {
+      shadowColor: color,
+      shadowOpacity: e.shadowOpacity,
+      shadowRadius: e.shadowRadius,
+      shadowOffset: { width: 0, height: e.shadowOffsetY },
+    },
+    default: { elevation: e.elevation, shadowColor: color },
+  });
+}
 
 /**
  * Borderless grouped list in the native settings style: one soft surface, rows divided by hairlines,
@@ -34,21 +47,68 @@ export function ListGroup({
           {title.toUpperCase()}
         </AppText>
       ) : null}
-      <View style={[styles.surface, { backgroundColor: colors.card }]}>
-        {rows.map((row, index) => (
-          <View key={row.key ?? index}>
-            {row}
-            {index < rows.length - 1 ? (
-              <View style={[styles.separator, { backgroundColor: colors.separator }]} />
-            ) : null}
-          </View>
-        ))}
+      <View style={[styles.shadowWrap, cardShadow(colors.text)]}>
+        <View style={[styles.surface, { backgroundColor: colors.card }]}>
+          {rows.map((row, index) => (
+            <View key={row.key ?? index}>
+              {row}
+              {index < rows.length - 1 ? (
+                <View style={[styles.separator, { backgroundColor: colors.separator }]} />
+              ) : null}
+            </View>
+          ))}
+        </View>
       </View>
       {footer ? (
         <AppText variant="caption" color="textSecondary" style={styles.footer}>
           {footer}
         </AppText>
       ) : null}
+    </View>
+  );
+}
+
+/**
+ * Several ListGroup-style sections sharing one card and one shadow (section labels inside, a small
+ * gap between sections, hairlines only between rows of the same section). Use when the design calls
+ * for one continuous card rather than a stack of separately-shadowed ones.
+ */
+export function SectionedCard({
+  sections,
+}: {
+  sections: { title?: string; rows: ReactNode[] }[];
+}) {
+  const { colors } = useTheme();
+  const visible = sections
+    .map((section) => ({ ...section, rows: section.rows.filter(Boolean) }))
+    .filter((section) => section.rows.length > 0);
+  return (
+    <View style={[styles.shadowWrap, cardShadow(colors.text)]}>
+      <View style={[styles.surface, styles.sectionedSurface, { backgroundColor: colors.card }]}>
+        {visible.map((section, si) => (
+          <View key={section.title ?? si} style={si > 0 ? styles.sectionGap : undefined}>
+            {section.title ? (
+              <AppText
+                variant="caption"
+                weight="semibold"
+                color="textSecondary"
+                accessibilityRole="header"
+                style={styles.sectionTitle}
+              >
+                {section.title.toUpperCase()}
+              </AppText>
+            ) : null}
+            {section.rows.map((row, ri) => (
+              <View key={ri}>
+                {row}
+                {ri < section.rows.length - 1 ? (
+                  <View style={[styles.separator, { backgroundColor: colors.separator }]} />
+                ) : null}
+              </View>
+            ))}
+          </View>
+        ))}
+      </View>
     </View>
   );
 }
@@ -65,6 +125,8 @@ interface ListRowProps {
   /** Choice mode: shows a check when true and an empty slot when false (instead of a chevron). */
   selected?: boolean;
   destructive?: boolean;
+  /** Tinted square well behind the icon, as most lists use. Set false for a design with a bare icon (e.g. Profile). */
+  iconBackground?: boolean;
   accessibilityLabel?: string;
   accessibilityHint?: string;
 }
@@ -78,6 +140,7 @@ export function ListRow({
   onPress,
   selected,
   destructive,
+  iconBackground = true,
   accessibilityLabel,
   accessibilityHint,
 }: ListRowProps) {
@@ -89,10 +152,10 @@ export function ListRow({
         <View
           style={[
             styles.iconWell,
-            { backgroundColor: destructive ? colors.surface : colors.primarySoft },
+            iconBackground ? { backgroundColor: destructive ? colors.surface : colors.primarySoft } : null,
           ]}
         >
-          <Icon size={19} color={tint} strokeWidth={2} />
+          <Icon size={20} color={tint} strokeWidth={2} />
         </View>
       ) : null}
       <View style={styles.text}>
@@ -142,7 +205,11 @@ const styles = StyleSheet.create({
   group: { gap: spacing.sm },
   title: { paddingHorizontal: spacing.xs, letterSpacing: 0.6 },
   footer: { paddingHorizontal: spacing.xs },
+  shadowWrap: { borderRadius: radius.xl },
   surface: { borderRadius: radius.xl, overflow: 'hidden' },
+  sectionedSurface: { paddingVertical: spacing.xs },
+  sectionGap: { marginTop: spacing.sm },
+  sectionTitle: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xs, letterSpacing: 0.6 },
   separator: { height: StyleSheet.hairlineWidth, marginLeft: spacing.lg + 36 + spacing.md },
   row: {
     flexDirection: 'row',

@@ -107,6 +107,9 @@ const gu: Resources = {
   },
   profile: {
     editProfile: 'પ્રોફાઇલ બદલો',
+    statJourneys: 'યાત્રાઓ',
+    statPlaces: 'સ્થળો',
+    statNaamJap: 'નામ જપ',
     changePhoto: 'ફોટો બદલો',
     removePhoto: 'ફોટો કાઢી નાખો',
     nameLabel: 'તમારું નામ',

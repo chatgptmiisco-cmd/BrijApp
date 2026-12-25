@@ -1,3 +1,5 @@
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
 import {
   ChevronDown,
@@ -16,15 +18,14 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 import { intlLocaleFor } from '@mera-braj/i18n';
-import { mix, radius, spacing } from '@mera-braj/design-tokens';
+import { mix, radius, screenPadding, spacing, withAlpha } from '@mera-braj/design-tokens';
 import { LargeTitle } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { BottomSheet } from '@/components/BottomSheet';
 import { DestructiveButton, GhostButton, PrimaryButton, SecondaryButton } from '@/components/Buttons';
-import { SpiritualCard } from '@/components/Cards';
+import { GradientCard, SpiritualCard } from '@/components/Cards';
 import { FormInput } from '@/components/FormInput';
-import { ImmersiveCard } from '@/components/ImmersiveCard';
 import { ListGroup, ListRow } from '@/components/ListGroup';
 import { PressableScale } from '@/components/PressableScale';
 import { StatusPill } from '@/components/StatusPill';
@@ -32,6 +33,7 @@ import { useToast } from '@/components/Toast';
 import { useEntering } from '@/theme/motion';
 import { useYatraStore } from '@/stores/yatra-store';
 import { useTheme } from '@/theme/ThemeProvider';
+import { artwork } from '@/theme/artwork';
 import { GuideHelpButton } from '@/features/guide/GuideHelpButton';
 import { GuideOffer } from '@/features/guide/GuideOffer';
 import { TourTarget } from '@/features/guide/TourTarget';
@@ -40,7 +42,7 @@ import { formatDuration, formatKm, signalQuality } from './format';
 import { useStartJourney } from './StartJourney';
 import { JourneyMap } from '@/core/maps/JourneyMap';
 import { LocationMap } from '@/core/maps/LocationMap';
-import { type SessionRow } from './yatra-persistence';
+import { type LifetimeStats, type SessionRow } from './yatra-persistence';
 import { readPermissionSnapshot, yatraRecorder } from './yatra-recorder';
 
 const STATE_KEY: Record<string, string> = {
@@ -63,6 +65,8 @@ function Stat({ label, value }: { label: string; value: string }) {
 }
 
 const RING_SIZE = 76;
+/** How far the name/start card floats up over the hero's bottom edge. */
+const NAME_CARD_OVERLAP = 20;
 
 /** Decorative badge framing the lifetime distance total — a closed ring, not a progress gauge (there is no target to measure against). */
 function DistanceRing({ km, label }: { km: string; label: string }) {
@@ -341,7 +345,82 @@ function shortDate(intl: string): string {
   }
 }
 
-function StartPanel({ onForegroundOnly }: { onForegroundOnly: (v: boolean) => void }) {
+/** Dark brand banner that opens the tab: the page's own title, the ask ("Begin a parikrama"), and why. */
+function YatraHero({ trailing }: { trailing?: ReactNode }) {
+  const { t } = useTranslation();
+  const { theme, colors } = useTheme();
+  return (
+    <View style={styles.hero}>
+      <LinearGradient
+        colors={theme.gradients.brand}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={StyleSheet.absoluteFill}
+      />
+      <View pointerEvents="none" style={styles.heroWatermark}>
+        <Image source={artwork('icon.peacock-feather')} contentFit="contain" style={styles.heroFeather} />
+      </View>
+      <View style={styles.heroHeader}>
+        <View style={[styles.heroIcon, { backgroundColor: withAlpha(colors.onHero, 0.16) }]}>
+          <Footprints size={22} color={colors.onHero} strokeWidth={2} />
+        </View>
+        <AppText variant="title" color="onHero" numberOfLines={1} style={styles.grow}>
+          {t('modules.yatra.name')}
+        </AppText>
+        {trailing}
+      </View>
+      <View style={styles.heroBody}>
+        <AppText variant="display" display color="onHero" style={styles.heroHeadline}>
+          {t('ui.yatraIntroTitle')}
+        </AppText>
+        <AppText variant="body" color="onHero" style={styles.heroSubtitle}>
+          {t('ui.yatraIntroBody')}
+        </AppText>
+      </View>
+    </View>
+  );
+}
+
+/** Lifetime totals, shown only once there is something real to show (no fabricated placeholder numbers). */
+function StatsCard({ stats, intl }: { stats: LifetimeStats; intl: string }) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  return (
+    <GradientCard style={styles.statsCard}>
+      <AppText variant="caption" weight="semibold" color="primary" align="center" style={styles.statsTitle}>
+        {t('yatra.statsTitle').toUpperCase()}
+      </AppText>
+      <View style={styles.statsHead}>
+        <DistanceRing
+          km={t('yatra.km', { value: formatKm(stats.gpsDistanceM + stats.manualDistanceM, intl) })}
+          label={t('yatra.statsTotal')}
+        />
+        <View style={styles.statsHeadStats}>
+          <Stat label={t('yatra.statsSaved')} value={String(stats.savedCount)} />
+          <Stat label={t('yatra.statsCompleted')} value={String(stats.completedCount)} />
+        </View>
+      </View>
+      <View style={[styles.statsDivider, { backgroundColor: colors.border }]} />
+      <View style={styles.statsRow}>
+        <Stat label={t('yatra.statsGps')} value={t('yatra.km', { value: formatKm(stats.gpsDistanceM, intl) })} />
+        <Stat
+          label={t('yatra.statsManual')}
+          value={t('yatra.km', { value: formatKm(stats.manualDistanceM, intl) })}
+        />
+      </View>
+    </GradientCard>
+  );
+}
+
+function StartPanel({
+  onForegroundOnly,
+  stats,
+  intl,
+}: {
+  onForegroundOnly: (v: boolean) => void;
+  stats: LifetimeStats;
+  intl: string;
+}) {
   const { t } = useTranslation();
   const { colors, language } = useTheme();
   // The journey name is optional: it starts as an editable default ("Parikrama · 27 Nov") and if the
@@ -355,31 +434,30 @@ function StartPanel({ onForegroundOnly }: { onForegroundOnly: (v: boolean) => vo
 
   return (
     <View style={styles.gap}>
-      <LocationMap height={220} />
-      <TourTarget id="yatra.intro">
-        <ImmersiveCard
-          variant="brand"
-          art="feather"
-          height={148}
-          title={t('ui.yatraIntroTitle')}
-          subtitle={t('ui.yatraIntroBody')}
-        />
-      </TourTarget>
-      <FormInput
-        label={t('ui.yatraNameOptional')}
-        value={shown}
-        onChangeText={setCustom}
-        maxLength={120}
-        placeholder={defaultName}
-      />
-      <TourTarget id="yatra.start">
-        <PrimaryButton
-          label={t('home.startParikrama')}
-          icon={<Footprints size={20} color={colors.onPrimary} />}
-          onPress={begin}
-          loading={starting}
-        />
-      </TourTarget>
+      <SpiritualCard tone="raised" style={styles.nameCard}>
+        <TourTarget id="yatra.intro">
+          <FormInput
+            label={t('ui.yatraNameOptional')}
+            value={shown}
+            onChangeText={setCustom}
+            maxLength={120}
+            placeholder={defaultName}
+          />
+        </TourTarget>
+        <TourTarget id="yatra.start">
+          <PrimaryButton
+            label={t('home.startParikrama')}
+            icon={<Footprints size={20} color={colors.onPrimary} />}
+            onPress={begin}
+            loading={starting}
+          />
+        </TourTarget>
+      </SpiritualCard>
+
+      {stats.savedCount > 0 ? <StatsCard stats={stats} intl={intl} /> : null}
+
+      <LocationMap height={160} />
+
       <TourTarget id="yatra.why">
         <GhostButton
           label={t('ui.whyLocationLink')}
@@ -400,7 +478,7 @@ function StartPanel({ onForegroundOnly }: { onForegroundOnly: (v: boolean) => vo
 /** The Yatra tab: begin a journey, or watch and control the one in progress. */
 export function YatraScreen() {
   const { t } = useTranslation();
-  const { language, colors } = useTheme();
+  const { language } = useTheme();
   const router = useRouter();
   const open = useYatraStore((s) => s.open);
   const stats = useYatraStore((s) => s.stats);
@@ -417,46 +495,19 @@ export function YatraScreen() {
 
   return (
     <AppScreen>
-      <LargeTitle title={t('modules.yatra.name')} icon={Footprints} trailing={<GuideHelpButton tourId="yatra" />} />
+      {open ? (
+        <LargeTitle title={t('modules.yatra.name')} icon={Footprints} trailing={<GuideHelpButton tourId="yatra" />} />
+      ) : (
+        <YatraHero trailing={<GuideHelpButton tourId="yatra" />} />
+      )}
       <GuideOffer tourId="yatra" />
-      <Animated.View entering={enter(0)}>
+      <Animated.View entering={enter(0)} style={!open ? styles.startOverlap : undefined}>
         {open ? (
           <ActiveJourney session={open} foregroundOnly={foregroundOnly} />
         ) : (
-          <StartPanel onForegroundOnly={setForegroundOnly} />
+          <StartPanel onForegroundOnly={setForegroundOnly} stats={stats} intl={intl} />
         )}
       </Animated.View>
-
-      {!open && stats.savedCount > 0 ? (
-        <Animated.View entering={enter(1)} style={styles.statsSection}>
-          <AppText variant="caption" weight="semibold" color="textSecondary" style={styles.statsTitle}>
-            {t('yatra.statsTitle').toUpperCase()}
-          </AppText>
-          <SpiritualCard tone="tinted" style={styles.statsCard}>
-            <View style={styles.statsHead}>
-              <DistanceRing
-                km={t('yatra.km', { value: formatKm(stats.gpsDistanceM + stats.manualDistanceM, intl) })}
-                label={t('yatra.statsTotal')}
-              />
-              <View style={styles.statsHeadStats}>
-                <Stat label={t('yatra.statsSaved')} value={String(stats.savedCount)} />
-                <Stat label={t('yatra.statsCompleted')} value={String(stats.completedCount)} />
-              </View>
-            </View>
-            <View style={[styles.statsDivider, { backgroundColor: colors.border }]} />
-            <View style={styles.statsRow}>
-              <Stat
-                label={t('yatra.statsGps')}
-                value={t('yatra.km', { value: formatKm(stats.gpsDistanceM, intl) })}
-              />
-              <Stat
-                label={t('yatra.statsManual')}
-                value={t('yatra.km', { value: formatKm(stats.manualDistanceM, intl) })}
-              />
-            </View>
-          </SpiritualCard>
-        </Animated.View>
-      ) : null}
 
       <Animated.View entering={enter(2)} style={styles.links}>
         <TourTarget id="yatra.history">
@@ -505,13 +556,28 @@ const styles = StyleSheet.create({
   detailsBody: { gap: spacing.md, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg },
   statsRow: { flexDirection: 'row', gap: spacing.md },
   stat: { flex: 1, gap: 2 },
-  statsSection: { marginTop: spacing.lg, gap: spacing.sm },
-  statsTitle: { paddingHorizontal: spacing.xs, letterSpacing: 0.6 },
-  statsCard: { gap: spacing.md },
-  statsHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
+  statsTitle: { letterSpacing: 0.6 },
+  statsCard: { gap: spacing.md, alignItems: 'center' },
+  statsHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, alignSelf: 'stretch' },
   statsHeadStats: { flex: 1, gap: spacing.md },
-  statsDivider: { height: StyleSheet.hairlineWidth },
+  statsDivider: { height: StyleSheet.hairlineWidth, alignSelf: 'stretch' },
   ring: { width: RING_SIZE, height: RING_SIZE, alignItems: 'center', justifyContent: 'center' },
   ringText: { position: 'absolute', alignItems: 'center', paddingHorizontal: 4 },
   links: { marginTop: spacing.lg },
+  hero: {
+    marginHorizontal: -screenPadding,
+    paddingHorizontal: screenPadding,
+    paddingTop: spacing.xl,
+    paddingBottom: spacing.xxl + NAME_CARD_OVERLAP,
+    overflow: 'hidden',
+  },
+  heroWatermark: { position: 'absolute', right: -40, top: -8, width: 170, height: 170, opacity: 0.3 },
+  heroFeather: { width: 170, height: 170 },
+  heroHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  heroIcon: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
+  heroBody: { marginTop: spacing.xl, maxWidth: '78%' },
+  heroHeadline: { lineHeight: 34 },
+  heroSubtitle: { marginTop: spacing.xs, opacity: 0.9 },
+  startOverlap: { marginTop: -NAME_CARD_OVERLAP },
+  nameCard: { borderWidth: 0 },
 });

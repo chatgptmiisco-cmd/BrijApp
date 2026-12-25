@@ -83,7 +83,7 @@ export function SegmentedControl<T extends string>({
 const styles = StyleSheet.create({
   track: {
     flexDirection: 'row',
-    borderRadius: radius.lg,
+    borderRadius: radius.pill,
     padding: spacing.xs,
   },
   indicator: {
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     top: spacing.xs,
     bottom: spacing.xs,
     left: spacing.xs,
-    borderRadius: radius.md,
+    borderRadius: radius.pill,
   },
   segment: {
     flex: 1,

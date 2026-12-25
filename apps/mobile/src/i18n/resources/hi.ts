@@ -106,6 +106,9 @@ const hi: Resources = {
   },
   profile: {
     editProfile: 'प्रोफ़ाइल बदलें',
+    statJourneys: 'यात्राएँ',
+    statPlaces: 'स्थान',
+    statNaamJap: 'नाम जप',
     changePhoto: 'फ़ोटो बदलें',
     removePhoto: 'फ़ोटो हटाएँ',
     nameLabel: 'आपका नाम',

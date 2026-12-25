@@ -111,6 +111,9 @@ const en = {
   },
   profile: {
     editProfile: 'Edit profile',
+    statJourneys: 'Journeys',
+    statPlaces: 'Places',
+    statNaamJap: 'Naam jap',
     changePhoto: 'Change photo',
     removePhoto: 'Remove photo',
     nameLabel: 'Your name',
