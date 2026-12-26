@@ -426,11 +426,6 @@ export function ShravanCatalogue() {
         </View>
         <ChevronRight size={20} color={colors.text} />
       </PressableScale>
-      {stories.some((s) => s.sample) ? (
-        <AppText variant="caption" roboto color="textSecondary" align="center">
-          {t('ui.shrSampleShort')}
-        </AppText>
-      ) : null}
         </>
     </AppScreen>
   );
@@ -630,11 +625,6 @@ export function StoryDetailsScreen() {
                 ))}
               </View>
             </>
-          ) : null}
-          {story.sample ? (
-            <AppText variant="caption" roboto color="textSecondary">
-              {t('ui.storiesSampleNote')}
-            </AppText>
           ) : null}
         </>
       ) : null}

@@ -93,7 +93,7 @@ function CommunityCard({ c, joined, onOpen, onToggle }: { c: CommunityView; join
           {c.name}
         </AppText>
         <AppText variant="small" color="textSecondary" numberOfLines={1}>
-          {c.sample ? `${c.city} · ${t('ui.parivarDemo')}` : c.city}
+          {c.city}
         </AppText>
       </View>
       {joined ? (
@@ -108,7 +108,7 @@ function CommunityCard({ c, joined, onOpen, onToggle }: { c: CommunityView; join
 function EventCard({ e, onOpen }: { e: EventView; onOpen: () => void }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const meta = [e.where, e.capacity !== null ? t('ui.eventSeats', { count: e.capacity }) : '', e.sample ? t('ui.parivarDemoEvent') : '']
+  const meta = [e.where, e.capacity !== null ? t('ui.eventSeats', { count: e.capacity }) : '']
     .filter((x) => x !== '')
     .join(' · ');
   return (
@@ -191,8 +191,6 @@ function ParivarLists({ initialTab, onBack }: { initialTab: Tab; onBack: () => v
           { value: 'events', label: t('ui.eventsTitle') },
         ]}
       />
-      {communities.some((c) => c.sample) ? <StatusPill label={t('ui.parivarPreviewShort')} tone="warning" /> : null}
-
       {!loaded ? (
         <SkeletonLoader height={72} borderRadius={radius.xl} />
       ) : tab === 'discover' ? (
@@ -303,7 +301,7 @@ function GroupRow({ c, joined, last, onOpen, onToggle }: { c: CommunityView; joi
         <View style={styles.cityLine}>
           <MapPin size={15} color={colors.primary} strokeWidth={2} />
           <AppText variant="small" roboto color="textSecondary" numberOfLines={1} style={styles.grow}>
-            {c.sample ? `${c.city} · ${t('ui.parivarDemo')}` : c.city}
+            {c.city}
           </AppText>
         </View>
       </View>
@@ -336,8 +334,8 @@ function ParivarHome({ onGroups, onEvents }: { onGroups: () => void; onEvents: (
   return (
     <AppScreen edges={['top']} gap={14} stickyFirst>
       <View style={styles.titleRow}>
-        <TitleBadge icon={Users} />
-        <AppText variant="headline" display color="heading" accessibilityRole="header" style={styles.grow}>
+        <TitleBadge icon={Users} size={36} />
+        <AppText variant="title" display color="heading" accessibilityRole="header" style={styles.grow}>
           {t('ui.pvTitle')}
         </AppText>
         <GuideHelpButton tourId="parivar" />
@@ -481,7 +479,6 @@ export function CommunityDetailsScreen() {
           </View>
           <View style={styles.tags}>
             <StatusPill label={c.city} tone="primary" />
-            {c.sample ? <StatusPill label={t('ui.parivarDemo')} tone="warning" /> : null}
           </View>
           <AppText variant="title" accessibilityRole="header">
             {c.name}
@@ -539,7 +536,6 @@ export function EventDetailsScreen() {
               <AppText variant="title" accessibilityRole="header">
                 {e.title}
               </AppText>
-              {e.sample ? <StatusPill label={t('ui.parivarDemoEvent')} tone="warning" /> : null}
             </View>
           </View>
           <AppText color="textSecondary">{[e.date, e.where].filter((x) => x !== '').join(' · ')}</AppText>

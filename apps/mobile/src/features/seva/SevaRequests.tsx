@@ -74,7 +74,7 @@ export function RequestsScreen() {
   const date = (iso: string) => new Date(iso).toLocaleDateString();
 
   return (
-    <AppScreen edges={['top', 'bottom']} gap={14}>
+    <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
       <SevaHeader title={t('seva.requestsTitle')} subtitle={t('seva.requestsSubtitle')} />
       {state === null ? (
         <SkeletonLoader height={120} borderRadius={radius.xl} />

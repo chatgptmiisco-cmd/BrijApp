@@ -141,7 +141,7 @@ export function RegisterScreen() {
 
   if (sent) {
     return (
-      <AppScreen edges={['top', 'bottom']} gap={14}>
+      <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
         <SevaHeader title={t('seva.registerTitle')} />
         <EmptyState icon={ShieldCheck} title={t('seva.sentTitle')} body={t('seva.sentBody')} action={{ label: t('seva.done'), onPress: () => router.back(), primary: true }} />
       </AppScreen>
@@ -150,7 +150,7 @@ export function RegisterScreen() {
 
   const err = (k: keyof typeof errors, key: string) => (showErrors && errors[k] ? t(key) : undefined);
   return (
-    <AppScreen edges={['top', 'bottom']} gap={14}>
+    <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
       <SevaHeader title={claim ? t('seva.claim') : t('seva.registerTitle')} />
 
       {!claim && (mine.length > 0 || apps.length > 0 || admin) ? (
@@ -311,7 +311,7 @@ export function ManageScreen() {
   };
 
   return (
-    <AppScreen edges={['top', 'bottom']} gap={14}>
+    <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
       <SevaHeader title={t('seva.manage')} />
       {failed ? (
         <ErrorState title={t('seva.error')} body={t('seva.errorHint')} onRetry={retry} />
@@ -476,7 +476,7 @@ export function AdminScreen() {
 
   if (denied) {
     return (
-      <AppScreen edges={['top', 'bottom']}>
+      <AppScreen edges={['top', 'bottom']} stickyFirst>
         <SevaHeader title={t('seva.adminTitle')} />
         <EmptyState icon={ShieldCheck} title={t('seva.notAllowed')} body="" />
       </AppScreen>
@@ -484,7 +484,7 @@ export function AdminScreen() {
   }
   const initialLoading = applicationsSection.loading || changesSection.loading || reportsSection.loading;
   return (
-    <AppScreen edges={['top', 'bottom']} gap={14} onRefresh={load}>
+    <AppScreen edges={['top', 'bottom']} gap={14} onRefresh={load} stickyFirst>
       <SevaHeader title={t('seva.adminTitle')} />
       {failed ? <ErrorState title={t('seva.error')} body={t('seva.errorHint')} onRetry={retry} /> : null}
       {initialLoading && !failed ? <SkeletonLoader height={160} borderRadius={radius.xl} /> : null}

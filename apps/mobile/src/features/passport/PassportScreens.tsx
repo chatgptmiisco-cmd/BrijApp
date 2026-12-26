@@ -2,7 +2,7 @@ import { randomUUID } from 'expo-crypto';
 import { Image } from 'expo-image';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { BadgeCheck, ChevronRight, Circle, CircleCheck, Footprints, MapPin, Plus, QrCode, Stamp, type LucideIcon } from 'lucide-react-native';
+import { BadgeCheck, ChevronRight, Circle, CircleCheck, Footprints, MapPin, Plus, Stamp, type LucideIcon } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -14,7 +14,6 @@ import { TitleBadge } from '@/components/TitleBadge';
 import { Art } from '@/components/art/Art';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { FilterChips, PlaceCard } from '@/components/discovery';
-import { IconButton } from '@/components/IconButton';
 import { PressableScale } from '@/components/PressableScale';
 import { ProgressBar, SkeletonLoader } from '@/components/Progress';
 import { EmptyState } from '@/components/States';
@@ -198,9 +197,6 @@ export function PassportHome() {
             {t('ui.ppSub')}
           </AppText>
         </View>
-        <TourTarget id="passport.scan">
-          <IconButton icon={QrCode} accessibilityLabel={t('ui.qrScan')} onPress={() => router.push('/passport/scan' as never)} style={styles.headerButton} />
-        </TourTarget>
         <GuideHelpButton tourId="passport" />
       </View>
 
@@ -219,8 +215,6 @@ export function PassportHome() {
         <PassportStat icon={BadgeCheck} value={`${percent}%`} label={t('ui.passportCompletion')} />
       </View>
       </TourTarget>
-
-      {places.some((p) => p.sample) ? <StatusPill label={t('ui.passportSampleShort')} tone="warning" /> : null}
 
       {loading ? (
         <SkeletonLoader height={120} borderRadius={radius.xl} />
@@ -433,8 +427,6 @@ export function PlaceDetailsScreen() {
             {place.name}
           </AppText>
           <View style={styles.tags}>
-            {place.sample ? <StatusPill label={t('ui.storiesSampleTag')} tone="warning" /> : null}
-            {!place.reviewed ? <StatusPill label={t('ui.placeNotReviewed')} tone="neutral" /> : null}
             {progress.firstVisit.has(place.id) ? <StatusPill label={t('ui.placeVisited')} tone="success" /> : null}
           </View>
           <PrimaryButton label={t('ui.placeIVisited')} onPress={() => void markVisited(place)} />

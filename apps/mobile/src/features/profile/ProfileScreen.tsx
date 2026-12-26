@@ -119,17 +119,48 @@ function SparkleDot({ style, size = 10, color }: { style: object; size?: number;
 }
 
 /** Account card: a brand banner behind the picture, name, phone number, stats and an Edit profile button. */
+/** The sticky bar pinned to the top while the page scrolls: back, page title, edit. */
+function ProfileTopBar({ onBack, onEdit }: { onBack: () => void; onEdit: () => void }) {
+  const { t } = useTranslation();
+  const { theme, colors } = useTheme();
+  const glassButton = [styles.bannerEdit, { backgroundColor: withAlpha(colors.onHero, 0.12), borderColor: withAlpha(colors.onHero, 0.3) }];
+  return (
+    <EdgeToEdge style={styles.topBar}>
+      <LinearGradient colors={theme.gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+      <View style={styles.bannerHeader}>
+        <PressableScale
+          onPress={onBack}
+          accessibilityRole="button"
+          accessibilityLabel={t('common.back')}
+          style={glassButton}
+        >
+          <ArrowLeft size={16} color={colors.onHero} strokeWidth={2.2} />
+        </PressableScale>
+        <AppText variant="title" color="onHero" align="center" accessibilityRole="header" style={styles.bannerTitle}>
+          {t('profile.title')}
+        </AppText>
+        <PressableScale
+          onPress={onEdit}
+          accessibilityRole="button"
+          accessibilityLabel={t('profile.editProfile')}
+          style={glassButton}
+        >
+          <Pencil size={16} color={colors.onHero} strokeWidth={2.2} />
+        </PressableScale>
+      </View>
+    </EdgeToEdge>
+  );
+}
+
 function AccountHeader({
   profile,
   ownerId,
   stats,
-  onBack,
   onEdit,
 }: {
   profile: AccountProfile | null;
   ownerId: string | null;
   stats: HeaderStats | null;
-  onBack: () => void;
   onEdit: () => void;
 }) {
   const { t } = useTranslation();
@@ -137,34 +168,12 @@ function AccountHeader({
   const phone = profile?.phone ?? null;
   const shown = phone?.startsWith('+91') ? `+91 ${formatIndianMobile(phone.slice(3))}` : phone;
   const photo = ownerId ? avatarUri(ownerId, profile?.photo ?? null) : null;
-  const glassButton = [styles.bannerEdit, { backgroundColor: withAlpha(colors.onHero, 0.12), borderColor: withAlpha(colors.onHero, 0.3) }];
   return (
     <View style={styles.header}>
       <EdgeToEdge style={styles.banner}>
         <LinearGradient colors={theme.gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
         <View pointerEvents="none" style={styles.watermark}>
           <BrijMark size={170} />
-        </View>
-        <View style={styles.bannerHeader}>
-          <PressableScale
-            onPress={onBack}
-            accessibilityRole="button"
-            accessibilityLabel={t('common.back')}
-            style={glassButton}
-          >
-            <ArrowLeft size={16} color={colors.onHero} strokeWidth={2.2} />
-          </PressableScale>
-          <AppText variant="title" color="onHero" align="center" accessibilityRole="header" style={styles.bannerTitle}>
-            {t('profile.title')}
-          </AppText>
-          <PressableScale
-            onPress={onEdit}
-            accessibilityRole="button"
-            accessibilityLabel={t('profile.editProfile')}
-            style={glassButton}
-          >
-            <Pencil size={16} color={colors.onHero} strokeWidth={2.2} />
-          </PressableScale>
         </View>
       </EdgeToEdge>
 
@@ -317,13 +326,16 @@ export function ProfileScreen() {
 
   return (
     <>
-    <AppScreen>
+    <AppScreen stickyFirst>
+      <ProfileTopBar
+        onBack={() => (router.canGoBack() ? router.back() : router.push('/home' as never))}
+        onEdit={() => router.push('/settings/profile' as never)}
+      />
       <Animated.View entering={enter(0)}>
         <AccountHeader
           profile={signedIn ? profile : null}
           ownerId={ownerId}
           stats={signedIn ? stats : null}
-          onBack={() => (router.canGoBack() ? router.back() : router.push('/home' as never))}
           onEdit={() => router.push('/settings/profile' as never)}
         />
       </Animated.View>
@@ -438,6 +450,10 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     justifyContent: 'flex-start',
   },
+  topBar: {
+    paddingHorizontal: screenPadding,
+    overflow: 'hidden',
+  },
   watermark: {
     position: 'absolute',
     top: -36,
@@ -448,7 +464,7 @@ const styles = StyleSheet.create({
   bannerHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingTop: spacing.sm,
+    paddingVertical: spacing.sm,
   },
   bannerTitle: { flex: 1 },
   bannerEdit: {

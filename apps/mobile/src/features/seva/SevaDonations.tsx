@@ -140,7 +140,7 @@ export function DonationsScreen() {
   const [removing, setRemoving] = useState<DonationNote | null>(null);
 
   return (
-    <AppScreen edges={['top', 'bottom']} gap={14}>
+    <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
       <SevaHeader title={t('seva.donationsTitle')} subtitle={t('seva.donationsSubtitle')} />
       {list === null ? (
         <SkeletonLoader height={120} borderRadius={radius.xl} />

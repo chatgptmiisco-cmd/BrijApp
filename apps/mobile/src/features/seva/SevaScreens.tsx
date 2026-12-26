@@ -143,7 +143,7 @@ export function SevaHub() {
   const go = (params: Record<string, string> = {}) => router.push(path('/seva/ngos', params));
 
   return (
-    <AppScreen edges={['top', 'bottom']} gap={14}>
+    <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
       <SevaHeader title={t('modules.seva.name')} subtitle={t('seva.subtitle')} trailing={<GuideHelpButton tourId="seva" />} />
       <GuideOffer tourId="seva" />
 
@@ -343,7 +343,7 @@ export function OrgListScreen() {
   const count = list.done ? t('seva.orgCount', { count: list.items.length }) : t('seva.orgCountMore', { count: list.items.length });
 
   return (
-    <AppScreen edges={['top', 'bottom']} gap={12} onRefresh={list.reload} refreshing={list.loading}>
+    <AppScreen edges={['top', 'bottom']} gap={12} onRefresh={list.reload} refreshing={list.loading} stickyFirst>
       <SevaHeader title={t('seva.explore')} />
       {filters.help ? (
         <AppText variant="small" color="textSecondary">
@@ -495,7 +495,7 @@ export function OrgProfileScreen() {
   const address = org ? [org.address, org.pincode && !org.address?.includes(org.pincode) ? org.pincode : null].filter(Boolean).join(' - ') || null : null;
 
   return (
-    <AppScreen edges={['top', 'bottom']} gap={14}>
+    <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
       <SevaHeader title={t('seva.profile')} />
       {failed ? (
         <ErrorState title={t('seva.error')} body={t('seva.errorHint')} onRetry={retry} />

@@ -19,7 +19,6 @@ import Svg, { Circle } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 import { intlLocaleFor } from '@mera-braj/i18n';
 import { mix, radius, screenPadding, spacing, withAlpha } from '@mera-braj/design-tokens';
-import { LargeTitle } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
 import { BottomSheet } from '@/components/BottomSheet';
@@ -346,9 +345,32 @@ function shortDate(intl: string): string {
 }
 
 /** Dark brand banner that opens the tab: the page's own title, the ask ("Begin a parikrama"), and why. */
-function YatraHero({ trailing }: { trailing?: ReactNode }) {
+/** The sticky bar pinned to the top while the page scrolls: icon, page title, trailing action. */
+function YatraTopBar({ trailing }: { trailing?: ReactNode }) {
   const { t } = useTranslation();
   const { theme, colors } = useTheme();
+  return (
+    <View style={styles.topBar}>
+      <LinearGradient
+        colors={theme.gradients.brand}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={StyleSheet.absoluteFill}
+      />
+      <View style={[styles.heroIcon, { backgroundColor: withAlpha(colors.onHero, 0.16) }]}>
+        <Footprints size={22} color={colors.onHero} strokeWidth={2} />
+      </View>
+      <AppText variant="title" color="onHero" numberOfLines={1} style={styles.grow}>
+        {t('modules.yatra.name')}
+      </AppText>
+      {trailing}
+    </View>
+  );
+}
+
+function YatraHero() {
+  const { t } = useTranslation();
+  const { theme } = useTheme();
   return (
     <View style={styles.hero}>
       <LinearGradient
@@ -359,15 +381,6 @@ function YatraHero({ trailing }: { trailing?: ReactNode }) {
       />
       <View pointerEvents="none" style={styles.heroWatermark}>
         <Image source={artwork('icon.peacock-feather')} contentFit="contain" style={styles.heroFeather} />
-      </View>
-      <View style={styles.heroHeader}>
-        <View style={[styles.heroIcon, { backgroundColor: withAlpha(colors.onHero, 0.16) }]}>
-          <Footprints size={22} color={colors.onHero} strokeWidth={2} />
-        </View>
-        <AppText variant="title" color="onHero" numberOfLines={1} style={styles.grow}>
-          {t('modules.yatra.name')}
-        </AppText>
-        {trailing}
       </View>
       <View style={styles.heroBody}>
         <AppText variant="display" display color="onHero" style={styles.heroHeadline}>
@@ -494,12 +507,9 @@ export function YatraScreen() {
   );
 
   return (
-    <AppScreen>
-      {open ? (
-        <LargeTitle title={t('modules.yatra.name')} icon={Footprints} trailing={<GuideHelpButton tourId="yatra" />} />
-      ) : (
-        <YatraHero trailing={<GuideHelpButton tourId="yatra" />} />
-      )}
+    <AppScreen stickyFirst>
+      <YatraTopBar trailing={<GuideHelpButton tourId="yatra" />} />
+      {open ? null : <YatraHero />}
       <GuideOffer tourId="yatra" />
       <Animated.View entering={enter(0)} style={!open ? styles.startOverlap : undefined}>
         {open ? (
@@ -564,16 +574,24 @@ const styles = StyleSheet.create({
   ring: { width: RING_SIZE, height: RING_SIZE, alignItems: 'center', justifyContent: 'center' },
   ringText: { position: 'absolute', alignItems: 'center', paddingHorizontal: 4 },
   links: { marginTop: spacing.lg },
+  topBar: {
+    marginHorizontal: -screenPadding,
+    paddingHorizontal: screenPadding,
+    paddingVertical: spacing.sm,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    overflow: 'hidden',
+  },
   hero: {
     marginHorizontal: -screenPadding,
     paddingHorizontal: screenPadding,
-    paddingTop: spacing.xl,
+    paddingTop: spacing.sm,
     paddingBottom: spacing.xxl + NAME_CARD_OVERLAP,
     overflow: 'hidden',
   },
   heroWatermark: { position: 'absolute', right: -40, top: -8, width: 170, height: 170, opacity: 0.3 },
   heroFeather: { width: 170, height: 170 },
-  heroHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   heroIcon: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
   heroBody: { marginTop: spacing.xl, maxWidth: '78%' },
   heroHeadline: { lineHeight: 34 },

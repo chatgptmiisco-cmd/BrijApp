@@ -302,7 +302,7 @@ export function NearbyScreen() {
 
   if (!town) {
     return (
-      <AppScreen edges={['top', 'bottom']} gap={14}>
+      <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
         <View style={styles.titleRow}>
           <RoundBack />
           <AppText variant="title" display accessibilityRole="header" style={styles.grow}>

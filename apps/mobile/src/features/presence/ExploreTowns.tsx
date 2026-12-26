@@ -34,13 +34,14 @@ function TownBubbles({ query, state }: { query: string; state: BrijState | '' })
   const { colors, language } = useTheme();
   const towns = matchingTowns(query, state);
   if (towns.length === 0) return null;
+  const shown = towns.slice(0, 8);
   return (
     <TourTarget id="explore.towns">
     <View style={styles.block}>
       <SectionRow icon="pin" title={t('presence.townsTitle')} viewAll={t('ui.exploreViewAll')} onViewAll={() => router.push('/brij-towns' as never)} />
       <FlatList
         horizontal
-        data={towns}
+        data={shown}
         keyExtractor={(town) => town.id}
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.bubbles}

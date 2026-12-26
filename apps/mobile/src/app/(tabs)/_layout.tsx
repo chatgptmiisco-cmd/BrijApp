@@ -3,6 +3,7 @@ import { BottomTabBarHeightCallbackContext, BottomTabBarHeightContext } from 'ex
 import { TopTabs } from 'expo-router/js-top-tabs';
 import { useState } from 'react';
 import { useIdentityStore } from '@/stores/identity-store';
+import { useTheme } from '@/theme/ThemeProvider';
 import { CustomTabBar } from '@/components/CustomTabBar';
 
 /**
@@ -17,12 +18,17 @@ export default function TabsLayout() {
   const hydrated = useIdentityStore((s) => s.hydrated);
   const signedIn = useIdentityStore((s) => s.kind === 'account');
   const [barHeight, setBarHeight] = useState(0);
+  const { colors } = useTheme();
   if (hydrated && !signedIn) return <Redirect href="/login" />;
   return (
     <BottomTabBarHeightCallbackContext.Provider value={setBarHeight}>
       <BottomTabBarHeightContext.Provider value={barHeight}>
         <TopTabs
           tabBarPosition="bottom"
+          // react-native-pager-view's native container has no background of its own: Android defaults it to
+          // transparent (the correctly-themed screen below shows through while a tab mounts), but iOS defaults
+          // it to opaque white, which is the flash this removes.
+          pagerStyle={{ backgroundColor: colors.background }}
           tabBar={({ state, emitter, navigateToTab }) => (
             <CustomTabBar
               state={state}

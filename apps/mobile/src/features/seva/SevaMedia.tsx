@@ -52,7 +52,7 @@ export function MediaScreen() {
   }, [id]);
 
   return (
-    <AppScreen edges={['top', 'bottom']} gap={14}>
+    <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
       <SevaHeader title={t('seva.media')} subtitle={org?.name} />
       {failed ? (
         <ErrorState title={t('seva.error')} body={t('seva.errorHint')} />
