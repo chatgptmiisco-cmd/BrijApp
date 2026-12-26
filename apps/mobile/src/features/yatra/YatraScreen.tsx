@@ -508,7 +508,7 @@ export function YatraScreen() {
 
   return (
     <AppScreen stickyFirst>
-      <YatraTopBar trailing={<GuideHelpButton tourId="yatra" />} />
+      <YatraTopBar trailing={<GuideHelpButton tourId="yatra" onHero />} />
       {open ? null : <YatraHero />}
       <GuideOffer tourId="yatra" />
       <Animated.View entering={enter(0)} style={!open ? styles.startOverlap : undefined}>
