@@ -25,7 +25,7 @@ import type { AtlasItem, AtlasPlace, AtlasRoute } from './types';
 
 const NEARBY_RADIUS_M = 5000;
 const MAP_HEIGHT = 340;
-const PAGE = 20;
+const PAGE = 10;
 const START_BOX = { bbox: [BRAJ_FALLBACK_CENTER[0] - 0.9, BRAJ_FALLBACK_CENTER[1] - 0.6, BRAJ_FALLBACK_CENTER[0] + 0.9, BRAJ_FALLBACK_CENTER[1] + 0.6] as const, zoom: BRAJ_FALLBACK_ZOOM };
 
 function fmtDistance(m: number): string {

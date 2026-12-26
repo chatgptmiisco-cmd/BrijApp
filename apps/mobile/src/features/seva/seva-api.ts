@@ -161,7 +161,7 @@ export interface AdminChange { id: string; orgId: string; patch: Record<string, 
 export interface AdminReport { id: string; orgId: string; reason: string; note: string | null; createdAt: string }
 
 /** One page of a moderation queue; a backlog can outgrow a single fetch, so each kind pages independently. */
-export const ADMIN_QUEUE_PAGE_SIZE = 20;
+export const ADMIN_QUEUE_PAGE_SIZE = 10;
 
 type Authed = { db: NonNullable<ReturnType<typeof getSupabase>>; userId: string };
 

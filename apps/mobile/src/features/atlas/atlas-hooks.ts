@@ -29,7 +29,7 @@ interface PagedState { key: string; items: readonly AtlasItem[]; next: string | 
  * Infinite list backed by server-side pagination: the first page loads when the list opens (or the query changes),
  * further pages only when `loadMore` is called (the list reached its end). Responses for a stale query are dropped.
  */
-export function usePagedPlaces(query: PlaceQuery, pageSize = 20, enabled = true) {
+export function usePagedPlaces(query: PlaceQuery, pageSize = 10, enabled = true) {
   const key = useMemo(() => JSON.stringify([query.q ?? '', query.group ?? null, query.state ?? null, query.district ?? null, query.town ?? null, query.near ?? null, pageSize, enabled]), [query, pageSize, enabled]);
   const [s, setS] = useState<PagedState>({ key: '', items: [], next: null, total: 0, failure: null, more: false, done: false });
   const [attempt, setAttempt] = useState(0);

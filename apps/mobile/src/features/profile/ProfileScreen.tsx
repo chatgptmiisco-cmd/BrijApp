@@ -3,8 +3,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Image } from 'expo-image';
 import { ArrowLeft, Camera, Crown, Info, Landmark, LogIn, LogOut, Navigation, Pencil, Settings, Star } from 'lucide-react-native';
-import { useCallback, useState, type ReactNode } from 'react';
-import { Platform, StyleSheet, View, useWindowDimensions, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
+import { useCallback, useState } from 'react';
+import { Platform, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
@@ -31,24 +31,6 @@ import { useYatraStore } from '@/stores/yatra-store';
 import { useEntering } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
 import { artwork } from '@/theme/artwork';
-
-/**
- * Stretches its child to the true screen width, whatever padding its parent applies — measured at
- * runtime (onLayout) rather than assumed from a constant, so it cannot drift out of sync with it.
- */
-function EdgeToEdge({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
-  const { width } = useWindowDimensions();
-  const [inset, setInset] = useState(0);
-  const onLayout = (e: LayoutChangeEvent) => {
-    const x = e.nativeEvent.layout.x;
-    if (x !== inset) setInset(x);
-  };
-  return (
-    <View onLayout={onLayout} style={[style, { width, marginLeft: -inset }]}>
-      {children}
-    </View>
-  );
-}
 
 function cardShadow(color: string) {
   const e = elevation.raised;
@@ -125,7 +107,7 @@ function ProfileTopBar({ onBack, onEdit }: { onBack: () => void; onEdit: () => v
   const { theme, colors } = useTheme();
   const glassButton = [styles.bannerEdit, { backgroundColor: withAlpha(colors.onHero, 0.12), borderColor: withAlpha(colors.onHero, 0.3) }];
   return (
-    <EdgeToEdge style={styles.topBar}>
+    <View style={styles.topBar}>
       <LinearGradient colors={theme.gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
       <View style={styles.bannerHeader}>
         <PressableScale
@@ -148,7 +130,7 @@ function ProfileTopBar({ onBack, onEdit }: { onBack: () => void; onEdit: () => v
           <Pencil size={16} color={colors.onHero} strokeWidth={2.2} />
         </PressableScale>
       </View>
-    </EdgeToEdge>
+    </View>
   );
 }
 
@@ -170,12 +152,12 @@ function AccountHeader({
   const photo = ownerId ? avatarUri(ownerId, profile?.photo ?? null) : null;
   return (
     <View style={styles.header}>
-      <EdgeToEdge style={styles.banner}>
+      <View style={styles.banner}>
         <LinearGradient colors={theme.gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
         <View pointerEvents="none" style={styles.watermark}>
           <BrijMark size={170} />
         </View>
-      </EdgeToEdge>
+      </View>
 
       <View style={[styles.cardShadowWrap, cardShadow(colors.primary)]}>
       <LinearGradient
@@ -445,12 +427,16 @@ const CARD_OVERLAP = Math.round((AVATAR_SIZE + 8) / 2);
 const styles = StyleSheet.create({
   header: { alignItems: 'center' },
   banner: {
+    alignSelf: 'stretch',
+    marginHorizontal: -screenPadding,
     paddingHorizontal: screenPadding,
     height: BANNER_HEIGHT,
     overflow: 'hidden',
     justifyContent: 'flex-start',
   },
   topBar: {
+    alignSelf: 'stretch',
+    marginHorizontal: -screenPadding,
     paddingHorizontal: screenPadding,
     overflow: 'hidden',
   },

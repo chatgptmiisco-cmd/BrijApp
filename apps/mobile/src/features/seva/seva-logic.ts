@@ -222,7 +222,7 @@ export const EMPTY_FILTERS: SearchFilters = {
   q: '', state: null, district: null, city: null, category: null, help: null, verifiedOnly: false, sort: 'name',
 };
 
-export const PAGE_SIZE = 20;
+export const PAGE_SIZE = 10;
 
 export function searchParams(f: SearchFilters, offset: number, limit = PAGE_SIZE): Record<string, unknown> {
   return {
