@@ -2,11 +2,11 @@ import Constants from 'expo-constants';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Image } from 'expo-image';
-import { ArrowLeft, Camera, Crown, Info, Landmark, LogIn, LogOut, Navigation, Pencil, Settings, Star } from 'lucide-react-native';
+import { ArrowLeft, Camera, Info, Landmark, LogIn, LogOut, Navigation, Pencil, Settings, Star } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 import { elevation, mix, radius, screenPadding, spacing, withAlpha } from '@mera-braj/design-tokens';
 import { AppScreen } from '@/components/AppScreen';
@@ -172,18 +172,6 @@ function AccountHeader({
         accessibilityLabel={t('profile.changePhoto')}
         style={styles.avatarWrap}
       >
-        <Svg width={AVATAR_SIZE + 24} height={AVATAR_SIZE + 24} style={styles.halo}>
-          <Circle
-            cx={(AVATAR_SIZE + 24) / 2}
-            cy={(AVATAR_SIZE + 24) / 2}
-            r={(AVATAR_SIZE + 24) / 2 - 2}
-            stroke={colors.accent}
-            strokeWidth={1.4}
-            strokeDasharray="2 7"
-            strokeLinecap="round"
-            fill="none"
-          />
-        </Svg>
         <SparkleDot style={styles.sparkleA} size={11} color={colors.accent} />
         <SparkleDot style={styles.sparkleB} size={8} color={colors.accent} />
         <SparkleDot style={styles.sparkleC} size={8} color={colors.accent} />
@@ -203,9 +191,6 @@ function AccountHeader({
         </View>
         <View style={[styles.camera, { backgroundColor: colors.primary, borderColor: colors.card }]}>
           <Camera size={14} color={colors.onPrimary} strokeWidth={2.2} />
-        </View>
-        <View style={[styles.crown, { backgroundColor: colors.accent, borderColor: colors.card }]}>
-          <Crown size={12} color={colors.text} strokeWidth={2.4} fill={colors.accent} />
         </View>
       </PressableScale>
 
@@ -477,7 +462,6 @@ const styles = StyleSheet.create({
   avatarWrap: {
     marginBottom: spacing.xs,
   },
-  halo: { position: 'absolute', top: -12, left: -12 },
   sparkleA: { position: 'absolute', left: -14, top: 8 },
   sparkleB: { position: 'absolute', right: -6, top: -6 },
   sparkleC: { position: 'absolute', left: 2, bottom: -8 },
@@ -498,17 +482,6 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 15,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  crown: {
-    position: 'absolute',
-    right: 0,
-    top: -2,
-    width: 24,
-    height: 24,
-    borderRadius: 12,
     borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
