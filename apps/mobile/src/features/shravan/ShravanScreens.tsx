@@ -676,8 +676,9 @@ export function FullPlayerScreen() {
 
 export function ListeningHistoryScreen() {
   const { t } = useTranslation();
+  const router = useRouter();
   const [rows, setRows] = useState<ListenRecord[] | null>(null);
-  const { stories } = useStoryViews(undefined, rows ? rows.map((r) => r.itemId) : undefined);
+  const { stories, lang } = useStoryViews(undefined, rows ? rows.map((r) => r.itemId) : undefined);
 
   useEffect(() => {
     let cancelled = false;
@@ -714,6 +715,14 @@ export function ListeningHistoryScreen() {
               image={story ? artwork(storyArtworkKey(story.id)) : null}
               title={story?.title ?? r.itemId}
               subtitle={`${new Date(r.startedAt).toLocaleDateString()} · ${clock(r.playedMs)}${r.completed ? ' ✓' : ''}`}
+              onPress={
+                story
+                  ? () => {
+                      void startStory(story, lang);
+                      router.push({ pathname: '/shravan/[id]', params: { id: story.id } } as never);
+                    }
+                  : undefined
+              }
             />
           );
         })
