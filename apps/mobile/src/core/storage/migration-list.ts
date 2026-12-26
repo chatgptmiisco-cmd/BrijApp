@@ -482,4 +482,23 @@ CREATE TABLE local_donations (
 CREATE INDEX idx_local_donations_owner ON local_donations (owner_id, donated_on DESC);
 `,
   },
+  {
+    version: 20,
+    name: 'notifications_inbox',
+    // A log of notifications delivered or tapped on this phone (push today; in-app events may write
+    // here later), so the Notifications page has something real to show instead of inventing entries.
+    // id is the OS notification identifier, so a push that is both delivered and tapped is one row.
+    sql: `
+CREATE TABLE local_notifications (
+  id          TEXT PRIMARY KEY NOT NULL,
+  owner_id    TEXT NOT NULL REFERENCES local_owners (id) ON DELETE CASCADE,
+  title       TEXT NOT NULL CHECK (length(title) BETWEEN 1 AND 200),
+  body        TEXT NOT NULL DEFAULT '' CHECK (length(body) <= 2000),
+  route       TEXT CHECK (route IS NULL OR length(route) <= 200),
+  received_at TEXT NOT NULL,
+  read        INTEGER NOT NULL DEFAULT 0 CHECK (read IN (0, 1))
+);
+CREATE INDEX idx_local_notifications_owner ON local_notifications (owner_id, received_at DESC);
+`,
+  },
 ];

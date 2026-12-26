@@ -193,6 +193,7 @@ function RootStack() {
           <Stack.Screen name="seva" />
           <Stack.Screen name="bhajan" />
           <Stack.Screen name="settings" />
+          <Stack.Screen name="notifications" />
           <Stack.Screen name="nearby" />
           <Stack.Screen name="brij-towns" />
           <Stack.Screen name="town" />

@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter, type Href } from 'expo-router';
 import {
+  Bell,
   ChevronRight,
   Clock,
   Flower2,
@@ -12,7 +13,6 @@ import {
   MapPin,
   Mic,
   Moon,
-  Settings,
   Stamp,
   Sun,
   Sunrise,
@@ -21,6 +21,7 @@ import {
 import { useCallback, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
+import Svg, { Circle } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 import { intlLocaleFor } from '@mera-braj/i18n';
 import { radius, spacing, withAlpha } from '@mera-braj/design-tokens';
@@ -52,26 +53,48 @@ import { tileArtworkKey } from '@/theme/artwork-keys';
 import { useTheme } from '@/theme/ThemeProvider';
 import { decideHeroAction, greetingPeriod, planDashboard } from './home-state';
 
-/* ------------------------------------------------------------------------------------------ */
-/* Header                                                                                      */
-/* ------------------------------------------------------------------------------------------ */
+const APP_ICON = require('../../../assets/images/icon.png') as number;
+const BRAND_DISC_SIZE = 46;
 
-/** Compact branded header: feather mark in a maroon disc, serif wordmark and a Settings shortcut. */
+/** Compact branded header: the app icon in a gold-ringed medallion, a two-weight wordmark and a notifications shortcut. */
 function HomeHeader() {
   const { t } = useTranslation();
   const router = useRouter();
   const { colors } = useTheme();
+  const name = t('common.appName');
+  const splitAt = name.indexOf(' ');
+  const firstWord = splitAt === -1 ? name : name.slice(0, splitAt);
+  const secondWord = splitAt === -1 ? '' : name.slice(splitAt + 1);
   return (
     <View style={styles.header}>
       <View style={styles.brand} accessibilityRole="header">
-        <View style={[styles.brandDisc, { backgroundColor: colors.primary }]}>
-          <Image source={artwork('icon.peacock-feather')} contentFit="contain" style={styles.brandFeather} accessible={false} />
+        <View style={styles.brandDisc}>
+          <Image source={APP_ICON} contentFit="cover" style={styles.brandIcon} accessible={false} />
+          <Svg width={BRAND_DISC_SIZE} height={BRAND_DISC_SIZE} style={StyleSheet.absoluteFill} pointerEvents="none">
+            <Circle
+              cx={BRAND_DISC_SIZE / 2}
+              cy={BRAND_DISC_SIZE / 2}
+              r={BRAND_DISC_SIZE / 2 - 1.3}
+              stroke={colors.accent}
+              strokeWidth={1.4}
+              strokeDasharray="1.6 4.4"
+              strokeLinecap="round"
+              fill="none"
+            />
+          </Svg>
         </View>
         <AppText variant="title" display color="heading" numberOfLines={1} style={styles.grow}>
-          {t('common.appName')}
+          <AppText variant="title" display italic weight="regular" color="heading">
+            {firstWord}
+          </AppText>
+          {secondWord ? (
+            <AppText variant="title" display weight="bold" color="heading">
+              {` ${secondWord}`}
+            </AppText>
+          ) : null}
         </AppText>
       </View>
-      <IconButton icon={Settings} accessibilityLabel={t('settings.title')} onPress={() => router.push('/settings')} />
+      <IconButton icon={Bell} accessibilityLabel={t('notifications.title')} onPress={() => router.push('/notifications')} />
     </View>
   );
 }
@@ -615,8 +638,8 @@ export function HomeScreen() {
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: spacing.xs },
   brand: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, flex: 1 },
-  brandDisc: { width: 42, height: 42, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
-  brandFeather: { width: 26, height: 26 },
+  brandDisc: { width: BRAND_DISC_SIZE, height: BRAND_DISC_SIZE, borderRadius: BRAND_DISC_SIZE / 2, overflow: 'hidden' },
+  brandIcon: { width: '100%', height: '100%' },
   grow: { flex: 1, gap: 2 },
   hero: { borderRadius: radius.xl, overflow: 'hidden', minHeight: 204, justifyContent: 'flex-end' },
   heroImageWrap: { position: 'absolute', top: 0, right: 0, bottom: 0, width: '64%' },

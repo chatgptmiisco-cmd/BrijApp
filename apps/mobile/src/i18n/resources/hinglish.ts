@@ -349,6 +349,11 @@ const hinglish: Resources = {
     errNetwork: 'Server tak nahi pahunch sake. Connection jaanchkar phir koshish karein.',
     privacyNote: 'Messages mein kabhi aapka naam, jagah ya aapki prarthana nahi dikhti. Ise kabhi bhi band kar sakte hain, aur log out karne par is phone par band ho jaati hain.',
     rowHint: 'Updates aur reminders',
+    emptyTitle: 'Abhi koi notification nahi',
+    emptyBody: 'Aapke maange hue updates aur reminders yahan dikhenge.',
+    today: 'Aaj',
+    earlier: 'Pehle',
+    clearAll: 'Sab hataayein',
   },
   presence: {
     notificationBody: 'Nearby places aur distance chalu hain',

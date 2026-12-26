@@ -20,13 +20,13 @@ export function GuideHelpButton({ tourId }: { tourId: string }) {
       accessibilityRole="button"
       accessibilityLabel={ui('helpLabel')}
       hitSlop={4}
-      style={[styles.btn, { backgroundColor: colors.primarySoft }]}
+      style={styles.btn}
     >
-      <CircleHelp size={22} color={colors.primary} />
+      <CircleHelp size={22} color={colors.text} strokeWidth={2} />
     </PressableScale>
   );
 }
 
 const styles = StyleSheet.create({
-  btn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  btn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
 });

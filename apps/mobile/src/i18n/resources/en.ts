@@ -346,6 +346,11 @@ const en = {
     errNetwork: 'Could not reach the server. Check your connection and try again.',
     privacyNote: 'Messages never show your name, places or what you pray. You can turn this off at any time, and logging out stops them on this phone.',
     rowHint: 'Updates and reminders',
+    emptyTitle: 'No notifications yet',
+    emptyBody: 'Updates and reminders you ask for will show up here.',
+    today: 'Today',
+    earlier: 'Earlier',
+    clearAll: 'Clear all',
   },
   presence: {
     notificationBody: 'Nearby places and distance are on',
