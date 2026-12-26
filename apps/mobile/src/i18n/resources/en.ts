@@ -1417,7 +1417,7 @@ const en = {
     pvUpdates: 'Community Updates',
     pvBanner: 'Devotees together in the spirit of Brij.',
     ppCoverTitle: 'My Brij Yatra Passport',
-    ppSub: 'Your personal record of the sacred places of Brij',
+    ppSub: 'Your personal record of the sacred places',
     ppViewAll: 'View all places',
     ppByRegion: 'Places by Region',
     ppAdd: 'Add a place visit',

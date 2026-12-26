@@ -1417,7 +1417,7 @@ const hinglish: Resources = {
     pvUpdates: 'Samudaay ki khabrein',
     pvBanner: 'Brij ki bhaavna mein bhakt ek saath.',
     ppCoverTitle: 'Mera Brij Yatra Passport',
-    ppSub: 'Brij ke pavitra sthaanon ka aapka niji record',
+    ppSub: 'Pavitra sthaanon ka aapka niji record',
     ppViewAll: 'Sabhi sthaan dekhein',
     ppByRegion: 'Kshetra ke anusaar sthaan',
     ppAdd: 'Sthaan ki yatra jodein',

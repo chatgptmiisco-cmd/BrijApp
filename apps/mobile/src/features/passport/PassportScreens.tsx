@@ -2,7 +2,7 @@ import { randomUUID } from 'expo-crypto';
 import { Image } from 'expo-image';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { BadgeCheck, ChevronRight, Circle, CircleCheck, Footprints, MapPin, Plus, Stamp, type LucideIcon } from 'lucide-react-native';
+import { BadgeCheck, ChevronLeft, ChevronRight, Circle, CircleCheck, Footprints, MapPin, Plus, type LucideIcon } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +10,6 @@ import { mix, radius, spacing, withAlpha } from '@mera-braj/design-tokens';
 import { AppHeader } from '@/components/AppHeader';
 import { AppScreen } from '@/components/AppScreen';
 import { AppText } from '@/components/AppText';
-import { TitleBadge } from '@/components/TitleBadge';
 import { Art } from '@/components/art/Art';
 import { PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { FilterChips, PlaceCard } from '@/components/discovery';
@@ -188,8 +187,19 @@ export function PassportHome() {
   return (
     <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
       <View style={styles.header}>
-        <TitleBadge icon={Stamp} />
+        <PressableScale
+          onPress={() => router.back()}
+          accessibilityRole="button"
+          accessibilityLabel={t('common.back')}
+          hitSlop={4}
+          style={[styles.backBtn, { backgroundColor: colors.primarySoft }]}
+        >
+          <ChevronLeft size={22} color={colors.text} strokeWidth={2} />
+        </PressableScale>
         <View style={styles.grow}>
+          <AppText variant="caption" color="textSecondary" numberOfLines={1}>
+            {t('nav.home')}
+          </AppText>
           <AppText variant="title" display color="heading" accessibilityRole="header" numberOfLines={2}>
             {t('modules.passport.name')}
           </AppText>
@@ -478,6 +488,7 @@ export function PassportScanScreen() {
 const styles = StyleSheet.create({
   grow: { flex: 1, gap: 4 },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  backBtn: { width: 40, height: 40, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   headerButton: { width: 46, height: 46, borderRadius: 23 },
   cover: { height: 164, borderRadius: radius.xl, overflow: 'hidden', justifyContent: 'center' },
   coverSlim: { height: 130 },

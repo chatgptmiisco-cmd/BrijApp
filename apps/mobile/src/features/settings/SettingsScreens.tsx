@@ -93,7 +93,7 @@ export function SettingsScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('settings.title')} trailing={<GuideHelpButton tourId="settings" />} />
+      <AppHeader title={t('settings.title')} path={t('nav.profile')} trailing={<GuideHelpButton tourId="settings" />} />
       <GuideOffer tourId="settings" />
 
       <View style={styles.groups}>

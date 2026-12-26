@@ -144,7 +144,7 @@ export function SevaHub() {
 
   return (
     <AppScreen edges={['top', 'bottom']} gap={14} stickyFirst>
-      <SevaHeader title={t('modules.seva.name')} subtitle={t('seva.subtitle')} trailing={<GuideHelpButton tourId="seva" />} />
+      <SevaHeader title={t('modules.seva.name')} subtitle={t('seva.subtitle')} path={t('nav.home')} trailing={<GuideHelpButton tourId="seva" />} />
       <GuideOffer tourId="seva" />
 
       <View style={styles.banner}>
@@ -344,7 +344,7 @@ export function OrgListScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']} gap={12} onRefresh={list.reload} refreshing={list.loading} stickyFirst>
-      <SevaHeader title={t('seva.explore')} />
+      <SevaHeader title={t('seva.explore')} path={t('modules.seva.name')} />
       {filters.help ? (
         <AppText variant="small" color="textSecondary">
           {t(`seva.helpIntro.${filters.help}`)}

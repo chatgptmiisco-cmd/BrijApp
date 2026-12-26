@@ -150,7 +150,7 @@ export function SankalpHomeScreen() {
 
   return (
     <AppScreen edges={['top', 'bottom']}>
-      <AppHeader title={t('modules.sankalp.name')} icon={Flower2} trailing={<GuideHelpButton tourId="sankalp" />} />
+      <AppHeader title={t('modules.sankalp.name')} path={t('nav.home')} icon={Flower2} trailing={<GuideHelpButton tourId="sankalp" />} />
       <GuideOffer tourId="sankalp" />
       <TourTarget id="sankalp.note" style={styles.note}>
         <AppText variant="small" color="textSecondary">

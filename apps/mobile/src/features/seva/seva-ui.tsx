@@ -52,17 +52,22 @@ export function CategoryTag({ id, strong = false }: { id: string; strong?: boole
 }
 
 /** Round back button with the page title (and an optional one-line subtitle), as in the My Seva designs. */
-export function SevaHeader({ title, subtitle, trailing }: { title: string; subtitle?: string; trailing?: ReactNode }) {
+export function SevaHeader({ title, subtitle, path, trailing }: { title: string; subtitle?: string; path?: string; trailing?: ReactNode }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
   const back = () => (router.canGoBack() ? router.back() : router.replace('/' as never));
   return (
     <View style={styles.header}>
-      <PressableScale onPress={back} accessibilityRole="button" accessibilityLabel={t('common.back')} hitSlop={4} style={[styles.back, { backgroundColor: colors.accentSoft }]}>
-        <ChevronLeft size={22} color={colors.text} strokeWidth={2.2} />
+      <PressableScale onPress={back} accessibilityRole="button" accessibilityLabel={t('common.back')} hitSlop={4} style={[styles.back, { backgroundColor: colors.primarySoft }]}>
+        <ChevronLeft size={22} color={colors.text} strokeWidth={2} />
       </PressableScale>
       <View style={styles.flex}>
+        {path ? (
+          <AppText variant="caption" color="textSecondary" numberOfLines={1}>
+            {path}
+          </AppText>
+        ) : null}
         <AppText variant="title" display color="heading" accessibilityRole="header" numberOfLines={2}>
           {title}
         </AppText>
@@ -225,5 +230,5 @@ const styles = StyleSheet.create({
   listed: { flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 28, paddingHorizontal: 11, borderRadius: radius.pill },
   outline: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 10, borderRadius: radius.pill, borderWidth: 1.5 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: spacing.sm },
-  back: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
+  back: { width: 40, height: 40, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
 });
