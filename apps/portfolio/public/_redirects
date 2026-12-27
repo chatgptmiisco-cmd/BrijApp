@@ -1,0 +1,2 @@
+# Netlify and Cloudflare Pages: any /app/... address without a file of its own opens the web app (it routes on the client).
+/app/*  /app/index.html  200

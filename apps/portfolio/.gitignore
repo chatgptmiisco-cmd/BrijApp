@@ -8,3 +8,6 @@ scripts/sourcing/cache
 
 # built from apps/admin by scripts/sync-admin.mjs
 public/admin
+
+# built from apps/mobile (Expo web) by scripts/sync-app.mjs
+public/app

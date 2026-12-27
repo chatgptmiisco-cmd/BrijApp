@@ -44,6 +44,17 @@ The site is static, so any static host works (Netlify, Vercel, Cloudflare Pages,
    - nginx: serve `out/` and make sure `/hi/` resolves to `hi/index.html` (`try_files $uri $uri/ =404;`).
 4. Add a `sitemap.xml` once the domain is known. `public/robots.txt` already allows crawling.
 
+### The web app at /app
+
+The complete Mera Brij web app (the Expo app in `apps/mobile`, production build) is served at `/app`, next to the admin console at `/admin`.
+`scripts/sync-app.mjs` builds it into `public/app` with base path `/app` (`npm run dev` builds it once if missing, `npm run build` always rebuilds it, `npm run app` rebuilds on demand; it takes a minute or two).
+It reads its public `EXPO_PUBLIC_*` values from `apps/mobile/.env`. Preview-only modules (Mera Bhajan) stay hidden because it is the production build.
+
+- Local: `npm run dev`, then open http://localhost:3000/app. Or `npm run build && npm run start` and open http://localhost:3100/app.
+- Every fixed screen address (`/app/yatra/`) is a real file; addresses with an id (`/app/community/<id>/`) need the host to send unknown `/app/...` addresses to `/app/index.html`.
+  Netlify and Cloudflare Pages read `public/_redirects`, Vercel reads `vercel.json`. nginx: `location /app/ { try_files $uri $uri/ /app/index.html; }`.
+- Google sign-in on the web: add the site's origin (for example `https://your-domain` and `http://localhost:3000`) to the Google web client's Authorized JavaScript origins.
+
 ### Images
 
 `public/photos` is generated. To add or swap an image: add it to `scripts/sourcing/chosen.json` (id, Commons file name, focal point, alt text in both languages),

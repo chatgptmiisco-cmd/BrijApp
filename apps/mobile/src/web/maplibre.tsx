@@ -26,7 +26,9 @@ type GlMap = maplibregl.Map;
 let libPromise: Promise<typeof import('maplibre-gl')> | null = null;
 function loadLib() {
   libPromise ??= import('maplibre-gl').then((lib) => {
-    lib.setWorkerUrl(new URL('/maplibre-gl-worker.mjs', window.location.origin).href);
+    // The worker sits next to the app's other public files, below the base path when the app is served from a sub-path (e.g. /app).
+    const base = (process.env.EXPO_BASE_URL ?? '').replace(/\/$/, '');
+    lib.setWorkerUrl(new URL(`${base}/maplibre-gl-worker.mjs`, window.location.origin).href);
     return lib;
   });
   return libPromise;

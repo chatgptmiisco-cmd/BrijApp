@@ -11,7 +11,9 @@ createServer(async (req, res) => {
     let p = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
     let f = join(ROOT, p);
     if ((await stat(f).catch(() => null))?.isDirectory()) f = join(f, 'index.html');
-    const body = await readFile(f);
+    let body;
+    try { body = await readFile(f); }
+    catch (e) { if (!p.replace(/\\/g, '/').startsWith('/app/')) throw e; f = join(ROOT, 'app', 'index.html'); body = await readFile(f); } // the web app handles its own addresses
     res.writeHead(200, { 'content-type': TYPES[extname(f)] ?? 'application/octet-stream', 'cache-control': 'no-cache' });
     res.end(body);
   } catch {

@@ -239,6 +239,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   experiments: {
     typedRoutes: true,
     reactCompiler: true,
+    // Web only: set when the web app is served below a path of a larger site (the portfolio serves it at /app; see apps/portfolio/scripts/sync-app.mjs).
+    ...(process.env.EXPO_WEB_BASE_URL ? { baseUrl: process.env.EXPO_WEB_BASE_URL } : {}),
   },
   // Over-the-air updates (EAS Update), pointed at the EAS project above. Channels (development / preview /
   // production) are set per build profile in eas.json; an update published to a channel reaches only
