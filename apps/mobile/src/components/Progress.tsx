@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { StyleSheet, View, type DimensionValue } from 'react-native';
+import { Platform, StyleSheet, View, type DimensionValue } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedProps,
@@ -53,6 +53,9 @@ interface ProgressRingProps {
 }
 
 /** Circular progress (e.g. Sankalp). Animated stroke; static when motion is reduced. */
+/** Web: react-native-svg turns `origin` into an invalid DOM attribute, so the ring is turned with CSS instead. */
+const WEB_START_AT_TOP = { transform: [{ rotate: '-90deg' }] } as const;
+
 export function ProgressRing({
   value,
   size = 96,
@@ -87,6 +90,7 @@ export function ProgressRing({
       accessibilityValue={{ min: 0, max: 100, now: Math.round(clamp01(value) * 100) }}
       style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}
     >
+      <View style={[StyleSheet.absoluteFill, Platform.OS === 'web' && WEB_START_AT_TOP]}>
       <Svg width={size} height={size} style={StyleSheet.absoluteFill}>
         <Circle
           cx={size / 2}
@@ -106,10 +110,10 @@ export function ProgressRing({
           strokeDasharray={`${circumference} ${circumference}`}
           animatedProps={animatedProps}
           fill="none"
-          rotation={-90}
-          origin={`${size / 2}, ${size / 2}`}
+          {...(Platform.OS === 'web' ? {} : { rotation: -90, origin: `${size / 2}, ${size / 2}` })}
         />
       </Svg>
+      </View>
       {centerText ? (
         <AppText variant={size >= 110 ? 'title' : 'small'} weight="semibold" align="center">
           {centerText}

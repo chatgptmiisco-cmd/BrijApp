@@ -1,11 +1,12 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useRouter } from 'expo-router';
+import { useCanGoBack, useRouter } from 'expo-router';
 import { ArrowRight, Check, ChevronLeft, type LucideIcon } from 'lucide-react-native';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Keyboard,
   KeyboardAvoidingView,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -51,6 +52,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
   const insets = useSafeAreaInsets();
   const hero = artwork('homeHero');
   const router = useRouter();
+  const canGoBack = useCanGoBack();
   const keyboardOpen = useKeyboardOpen();
   const [cta, setCta] = useState<ReactNode>(null);
   const split = useGateSplit();
@@ -70,7 +72,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
       >
         {split ? (
           <View style={styles.splitTop}>
-            {router.canGoBack() ? (
+            {canGoBack ? (
               <PressableScale onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t('common.back')} hitSlop={4} style={[styles.splitBack, { backgroundColor: colors.card, borderColor: colors.separator }]}>
                 <ChevronLeft size={20} color={colors.text} strokeWidth={2} />
               </PressableScale>
@@ -101,7 +103,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
               end={{ x: 1, y: 0.5 }}
               style={StyleSheet.absoluteFill}
             />
-            {router.canGoBack() ? (
+            {canGoBack ? (
               <PressableScale
                 onPress={() => router.back()}
                 accessibilityRole="button"
@@ -437,7 +439,7 @@ export function GradientButton({
 
 function GoogleG() {
   return (
-    <Svg width={22} height={22} viewBox="0 0 48 48" accessible={false}>
+    <Svg width={22} height={22} viewBox="0 0 48 48" {...(Platform.OS === 'web' ? {} : { accessible: false })}>
       <Path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z" />
       <Path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z" />
       <Path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z" />

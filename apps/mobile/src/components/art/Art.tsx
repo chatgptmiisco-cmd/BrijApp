@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { type StyleProp, type ViewStyle } from 'react-native';
+import { Platform, type StyleProp, type ViewStyle } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { mix, type ThemeColors } from '@mera-braj/design-tokens';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -63,8 +63,7 @@ export function Art({ name, width, onBrand = false, opacity = 1, style }: ArtPro
       height={width / ASPECT[name]}
       opacity={opacity}
       style={style}
-      accessible={false}
-      importantForAccessibility="no-hide-descendants"
+      {...(Platform.OS === 'web' ? { 'aria-hidden': true } : { accessible: false, importantForAccessibility: 'no-hide-descendants' as const })}
     />
   );
 }

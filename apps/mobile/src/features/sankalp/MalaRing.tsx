@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { useMemo } from 'react';
 import Svg, { Circle } from 'react-native-svg';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -37,7 +38,7 @@ export function MalaRing({ size, done, litColor, gold: finished = false }: MalaR
   const lit = litColor ?? colors.primary;
   const current = Math.min(done, MALA_BEADS - 1);
   return (
-    <Svg width={size} height={size} accessible={false} importantForAccessibility="no-hide-descendants">
+    <Svg width={size} height={size} accessible={Platform.OS === 'web' ? undefined : false} {...(Platform.OS === 'web' ? {} : { importantForAccessibility: 'no-hide-descendants' as const })}>
       {beads.map(({ i, x, y }) => {
         if (finished) return <Circle key={i} cx={x} cy={y} r={3.4} fill="#E0B454" />;
         const chanted = i < done;

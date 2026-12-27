@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { usePathname, useRouter } from 'expo-router';
 import { Pointer } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, BackHandler, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, BackHandler, Platform, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
   FadeIn,
@@ -180,6 +180,7 @@ function TourLayer({ tour, active }: { tour: GuideTour; active: ActiveTour }) {
 
   // Android back button pauses the guide instead of leaving the screen underneath.
   useEffect(() => {
+    if (Platform.OS === 'web') return undefined; // no hardware back button in a browser (BackHandler logs an error there)
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       store().pause();
       return true;
