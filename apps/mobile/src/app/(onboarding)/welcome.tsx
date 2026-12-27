@@ -13,6 +13,7 @@ import { ProgressDots } from '@/features/onboarding/OnboardingFrame';
 import { artwork } from '@/theme/artwork';
 import { useEntering } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
+import { useGateSplit } from '@/web/ui/gate-context';
 
 const GOLD = '#E6C885';
 
@@ -37,9 +38,11 @@ export default function Welcome() {
   const hero = artwork('homeHero');
   const feather = artwork('icon.peacock-feather');
   const deep = theme.gradients.brand[1];
+  const split = useGateSplit();
 
   return (
-    <View style={[styles.fill, { backgroundColor: colors.background }]}>
+    <View style={[styles.fill, { backgroundColor: colors.background }, split && styles.splitFill]}>
+      {split ? null : (
       <View style={styles.hero}>
         <LinearGradient colors={theme.gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
         {hero ? <Image source={hero} contentFit="cover" contentPosition="right top" style={StyleSheet.absoluteFill} accessible={false} /> : null}
@@ -54,7 +57,8 @@ export default function Welcome() {
           </View>
         </Animated.View>
       </View>
-      <View style={[styles.sheet, { backgroundColor: colors.background, paddingBottom: insets.bottom + spacing.lg }]}>
+      )}
+      <View style={[styles.sheet, split && styles.sheetSplit, { backgroundColor: colors.background, paddingBottom: insets.bottom + spacing.lg }]}>
         <Animated.View entering={enter(1)} style={styles.text}>
           <Ornament color={colors.accent} />
           <AppText variant="display" display align="center" accessibilityRole="header">
@@ -79,6 +83,8 @@ export default function Welcome() {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   hero: { flex: 1 },
+  splitFill: { justifyContent: 'center' },
+  sheetSplit: { marginTop: 0, borderRadius: 0, paddingHorizontal: 40 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   ring: { position: 'absolute', borderRadius: 999, borderWidth: 1, borderColor: 'rgba(230,200,133,0.3)' },
   ring2: { width: 208, height: 208, borderStyle: 'dashed' },

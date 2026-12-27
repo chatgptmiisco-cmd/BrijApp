@@ -48,7 +48,7 @@ import { ReminderControl } from './ReminderControl';
 import { sankalpRepository } from './sankalp-repository';
 import { type Cadence, type GoalDefinition, type GoalKind } from './sankalp-logic';
 
-const PERIOD_KEY: Record<Cadence, string> = {
+export const PERIOD_KEY: Record<Cadence, string> = {
   daily: 'sankalp.periodDaily',
   weekly: 'sankalp.periodWeekly',
   monthly: 'sankalp.periodMonthly',
@@ -56,7 +56,7 @@ const PERIOD_KEY: Record<Cadence, string> = {
 };
 
 /** Refresh the store whenever a Sankalp screen gains focus (handles day rollover, restarts). */
-function useRefreshOnFocus() {
+export function useRefreshOnFocus() {
   const refresh = useSankalpStore((s) => s.refresh);
   useFocusEffect(
     useCallback(() => {
@@ -65,7 +65,7 @@ function useRefreshOnFocus() {
   );
 }
 
-function unitLabel(t: (k: string) => string, goal: Pick<GoalDefinition, 'unit'>): string {
+export function unitLabel(t: (k: string) => string, goal: Pick<GoalDefinition, 'unit'>): string {
   return t(`sankalp.units.${goal.unit}`);
 }
 
@@ -191,7 +191,7 @@ export function SankalpHomeScreen() {
 
 /** ---------- Create ---------- */
 
-interface Template {
+export interface Template {
   icon: LucideIcon;
   key: 'tplJap' | 'tplReading' | 'tplSatsang' | 'tplSeva' | 'tplCustom';
   kind: GoalKind;
@@ -200,7 +200,7 @@ interface Template {
   isJap: boolean;
 }
 
-const TEMPLATES: readonly Template[] = [
+export const TEMPLATES: readonly Template[] = [
   { icon: Flower2, key: 'tplJap', kind: 'count', target: 108, cadence: 'daily', isJap: true },
   {
     icon: BookOpen,

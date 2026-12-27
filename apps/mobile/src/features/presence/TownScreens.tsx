@@ -392,7 +392,7 @@ function SeeAllTowns() {
 const nowMs = () => Date.now();
 
 /** This person's self-recorded visits of one place of the list, re-read whenever the page comes into focus. */
-function useVisitsOf(key: string): { visits: Visit[]; reload: () => Promise<void> } {
+export function useVisitsOf(key: string): { visits: Visit[]; reload: () => Promise<void> } {
   const [visits, setVisits] = useState<Visit[]>([]);
   const reload = useCallback(async () => {
     if (key === '') return;

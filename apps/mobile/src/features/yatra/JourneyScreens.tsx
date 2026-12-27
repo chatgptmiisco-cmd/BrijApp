@@ -47,14 +47,14 @@ import {
 } from './yatra-persistence';
 import { yatraRecorder } from './yatra-recorder';
 
-const COMPLETION_KEY: Record<Completion, string> = {
+export const COMPLETION_KEY: Record<Completion, string> = {
   completed: 'yatra.completed',
   partial: 'yatra.partial',
   abandoned: 'yatra.abandoned',
 };
 const COMPLETIONS: readonly Completion[] = ['completed', 'partial', 'abandoned'];
 
-function CompletionChips({
+export function CompletionChips({
   value,
   onChange,
 }: {
@@ -90,7 +90,7 @@ function CompletionChips({
   );
 }
 
-function SourceBadge({ session }: { session: SessionRow }) {
+export function SourceBadge({ session }: { session: SessionRow }) {
   const { t } = useTranslation();
   if (session.source === 'manual') return <StatusPill label={t('yatra.sourceManual')} />;
   if (session.uncertain) {
@@ -99,7 +99,7 @@ function SourceBadge({ session }: { session: SessionRow }) {
   return <StatusPill tone="primary" label={t('yatra.sourceGps')} />;
 }
 
-function distanceOf(s: SessionRow): number {
+export function distanceOf(s: SessionRow): number {
   return s.source === 'manual' ? (s.manualDistanceM ?? 0) : s.distanceM;
 }
 

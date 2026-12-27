@@ -40,9 +40,9 @@ import { addVisit, listVisits, type Visit } from './visits-sql';
 
 const log = createLogger('passport-screens');
 const nowMs = () => Date.now();
-const PLACE_ART = ['templeArch', 'hills', 'lotus', 'tulsi'] as const;
+export const PLACE_ART = ['templeArch', 'hills', 'lotus', 'tulsi'] as const;
 
-interface PlaceView {
+export interface PlaceView {
   readonly id: string;
   readonly name: string;
   readonly region: string;
@@ -51,7 +51,7 @@ interface PlaceView {
 }
 
 /** Places from the shared catalogue plus this person's own visits, and the counting rules applied. */
-function usePassport() {
+export function usePassport() {
   const { language } = useTheme();
   const { items, loaded } = useContentList('place');
   const [visits, setVisits] = useState<Visit[]>([]);
@@ -93,7 +93,7 @@ function usePassport() {
   return { places, visits, progress, loading: !loaded || !visitsLoaded, reload };
 }
 
-function usePlaceVisitAction(reload: () => Promise<void>) {
+export function usePlaceVisitAction(reload: () => Promise<void>) {
   const { t } = useTranslation();
   const toast = useToast();
   return async (place: PlaceView) => {

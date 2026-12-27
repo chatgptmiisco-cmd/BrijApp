@@ -123,6 +123,12 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       ITSAppUsesNonExemptEncryption: false,
     },
   },
+  // Web (approved 2026-12-27, ADR-002 amendment): one static single-page app from the same Expo codebase.
+  web: {
+    bundler: 'metro',
+    output: 'single',
+    favicon: './assets/images/icon.png',
+  },
   android: {
     package: `${ID_BASE}${idSuffix[APP_ENV]}`,
     ...(GOOGLE_SERVICES_FILE ? { googleServicesFile: GOOGLE_SERVICES_FILE } : {}),

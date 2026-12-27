@@ -30,7 +30,7 @@ interface Category {
 }
 
 // Routes opens Yatra (where a route is walked and recorded); there is no separate list of routes yet.
-const CATEGORIES: readonly Category[] = [
+export const CATEGORIES: readonly Category[] = [
   { key: 'places', icon: Landmark, labelKey: 'ui.explorePlaces', href: '/passport' },
   { key: 'stories', icon: Headphones, labelKey: 'ui.exploreStories', href: '/shravan' },
   { key: 'routes', icon: Route, labelKey: 'ui.exploreRoutes', href: '/yatra' },

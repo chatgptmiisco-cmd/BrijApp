@@ -73,7 +73,7 @@ export async function pickAndAddPhoto(ownerId: string, sessionId: string): Promi
     const id = randomUUID();
     const fileName = `${id}.jpg`;
     const dest = new FS.File(dir, fileName);
-    new FS.File(saved.uri).copy(dest);
+    await new FS.File(saved.uri).copy(dest);
 
     const photo: PhotoRecord = {
       id,

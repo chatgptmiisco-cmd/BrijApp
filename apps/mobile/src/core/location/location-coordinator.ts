@@ -1,7 +1,6 @@
-import * as Location from 'expo-location';
 import { ownerLifecycle } from '@/core/identity/owner-lifecycle';
 import { createLogger } from '@/core/telemetry/logger';
-import { i18n } from '@/i18n';
+import { locationDriver } from './location-driver';
 import {
   LeaseRegistry,
   type AcquireResult,
@@ -20,7 +19,7 @@ import {
  * validated on real phones (roadmap Phase 05/16). Nothing here claims to survive force-stop.
  */
 
-export const LOCATION_TASK = 'mera-braj-location-task';
+export { LOCATION_TASK } from './location-driver';
 
 const log = createLogger('location');
 /** How long `stopAll()` waits for the native task to confirm it stopped before giving up on it. */
@@ -33,31 +32,13 @@ let appliedKey: string | null = null;
 
 const keyOf = (p: LocationPolicy) => `${p.background}|${p.accuracy}|${p.purposes.join(',')}`;
 async function startNative(policy: LocationPolicy): Promise<void> {
-  const accuracy = policy.accuracy === 'high' ? Location.Accuracy.High : Location.Accuracy.Balanced;
-  // The always-on "presence" purpose alone needs far less than a recorded journey: a position every
-  // minute or 50 m is enough for daily distance and the current town, and spares the battery.
-  const presenceOnly = policy.purposes.length === 1 && policy.purposes[0] === 'presence';
-  await Location.startLocationUpdatesAsync(LOCATION_TASK, {
-    accuracy,
-    // Hypotheses from spec §7.5; tune on field walks.
-    timeInterval: presenceOnly ? 60000 : 5000,
-    distanceInterval: presenceOnly ? 50 : 5,
-    pausesUpdatesAutomatically: false,
-    showsBackgroundLocationIndicator: true,
-    activityType: presenceOnly ? Location.ActivityType.Other : Location.ActivityType.Fitness,
-    foregroundService: {
-      // Neutral wording on purpose: this notification can appear on the lock screen (spec §10.2).
-      notificationTitle: i18n.t('common.appName'),
-      notificationBody: i18n.t(presenceOnly ? 'presence.notificationBody' : 'yatra.notificationBody'),
-      killServiceOnDestroy: false,
-    },
-  });
+  await locationDriver.start(policy);
   appliedKey = keyOf(policy);
 }
 
 async function stopNative(): Promise<void> {
-  if (await Location.hasStartedLocationUpdatesAsync(LOCATION_TASK)) {
-    await Location.stopLocationUpdatesAsync(LOCATION_TASK);
+  if (await locationDriver.hasStarted()) {
+    await locationDriver.stop();
   }
   appliedKey = null;
 }
@@ -70,11 +51,11 @@ async function applyPolicy(policy: LocationPolicy | null): Promise<void> {
   }
   if (
     appliedKey === keyOf(policy) &&
-    (await Location.hasStartedLocationUpdatesAsync(LOCATION_TASK))
+    (await locationDriver.hasStarted())
   ) {
     return;
   }
-  if (await Location.hasStartedLocationUpdatesAsync(LOCATION_TASK)) await stopNative();
+  if (await locationDriver.hasStarted()) await stopNative();
   await startNative(policy);
 }
 
@@ -142,7 +123,7 @@ export const locationCoordinator = {
   async stopOrphanedTask(): Promise<boolean> {
     if (leaseRegistry.policy() !== null) return false;
     try {
-      if (!(await Location.hasStartedLocationUpdatesAsync(LOCATION_TASK))) return false;
+      if (!(await locationDriver.hasStarted())) return false;
       await stopNative();
       return true;
     } catch (error) {
@@ -156,7 +137,7 @@ export const locationCoordinator = {
   status: () => leaseRegistry.status(),
 
   isTaskRunning(): Promise<boolean> {
-    return Location.hasStartedLocationUpdatesAsync(LOCATION_TASK);
+    return locationDriver.hasStarted();
   },
 };
 

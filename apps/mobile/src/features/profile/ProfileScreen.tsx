@@ -46,7 +46,7 @@ function cardShadow(color: string) {
 }
 
 /** Short count for a large number, e.g. 2400 -> "2.4k". Left as-is below 1000. */
-function compactCount(n: number): string {
+export function compactCount(n: number): string {
   if (n < 1000) return String(n);
   return `${(n / 1000).toFixed(n % 1000 >= 100 ? 1 : 0)}k`;
 }
@@ -58,7 +58,7 @@ interface HeaderStats {
 }
 
 /** Real counts only: journeys saved, distinct places visited, and lifetime naam jap chants. */
-function useHeaderStats(ownerId: string | null, signedIn: boolean): HeaderStats {
+export function useHeaderStats(ownerId: string | null, signedIn: boolean): HeaderStats {
   const journeys = useYatraStore((s) => s.stats.savedCount);
   const refreshYatra = useYatraStore((s) => s.refresh);
   const [placesVisited, setPlacesVisited] = useState(0);

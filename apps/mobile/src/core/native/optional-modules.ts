@@ -11,6 +11,7 @@
  */
 
 import { requireOptionalNativeModule } from 'expo-modules-core';
+import { Platform } from 'react-native';
 
 type Loader<T> = () => T | null;
 
@@ -40,7 +41,12 @@ export interface ViewShotModule {
 
 /* eslint-disable @typescript-eslint/no-require-imports */
 export const optionalModules = {
-  notifications: guarded(() => require('expo-notifications') as typeof import('expo-notifications')),
+  notifications: guarded(() => {
+    // expo-notifications cannot schedule reminders or receive Expo push in a browser (web push needs its own service worker and a
+    // server-side sender, which is not part of this build). Reminders and push therefore report "not available" on web.
+    if (Platform.OS === 'web') throw new Error('expo-notifications is not supported in the browser build');
+    return require('expo-notifications') as typeof import('expo-notifications');
+  }),
   imagePicker: guarded(() => require('expo-image-picker') as typeof import('expo-image-picker')),
   imageManipulator: guarded(
     () => require('expo-image-manipulator') as typeof import('expo-image-manipulator'),
@@ -59,12 +65,12 @@ export const optionalModules = {
   }),
   clipboard: guarded(() => {
     // Probe first: a build made before expo-clipboard was added has no native half, and the Bhakti prayer page then falls back to Share.
-    if (!requireOptionalNativeModule('ExpoClipboard')) throw new Error('expo-clipboard is not in this build');
+    if (Platform.OS !== 'web' && !requireOptionalNativeModule('ExpoClipboard')) throw new Error('expo-clipboard is not in this build');
     return require('expo-clipboard') as typeof import('expo-clipboard');
   }),
   speech: guarded(() => {
     // Probe first: requiring the JS of a module whose native half is missing logs a red error in dev builds.
-    if (!requireOptionalNativeModule('ExpoSpeech')) throw new Error('expo-speech is not in this build');
+    if (Platform.OS !== 'web' && !requireOptionalNativeModule('ExpoSpeech')) throw new Error('expo-speech is not in this build');
     return require('expo-speech') as typeof import('expo-speech');
   }),
   viewShot: guarded(() => require('react-native-view-shot') as ViewShotModule),

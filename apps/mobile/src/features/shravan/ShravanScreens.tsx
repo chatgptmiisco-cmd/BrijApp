@@ -40,7 +40,7 @@ import { filterStories, regionsOf, toStoryView, type StoryView } from './story-v
 
 const log = createLogger('shravan-screens');
 
-function useStoryViews(langOverride?: Locale, wantIds?: readonly string[]) {
+export function useStoryViews(langOverride?: Locale, wantIds?: readonly string[]) {
   const { language } = useTheme();
   const pref = usePreferencesStore((s) => s.audioLanguage);
   const lang = langOverride ?? resolveAudioLanguage(pref, language);
@@ -106,7 +106,7 @@ function useStoryViews(langOverride?: Locale, wantIds?: readonly string[]) {
   return { stories, loaded, lang, hasMore: next !== null, loadMore };
 }
 
-const clock = (ms: number) => {
+export const clock = (ms: number) => {
   const s = Math.max(0, Math.floor(ms / 1000));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
@@ -122,7 +122,7 @@ function useElapsed(startedMs: number | null): number {
   return startedMs === null ? 0 : Math.max(0, now - startedMs);
 }
 
-function startStory(story: StoryView, lang: Locale) {
+export function startStory(story: StoryView, lang: Locale) {
   return usePlaybackStore.getState().play({
     storyId: story.id,
     title: story.title,
@@ -134,7 +134,7 @@ function startStory(story: StoryView, lang: Locale) {
 }
 
 /** The most recent listening record (real time listened), re-read whenever the screen is shown. */
-function useLastListen(): ListenRecord | null {
+export function useLastListen(): ListenRecord | null {
   const [last, setLast] = useState<ListenRecord | null>(null);
   useFocusEffect(
     useCallback(() => {
@@ -221,7 +221,7 @@ function StoryRow({ story, onPress, last = false }: { story: StoryView; onPress:
   );
 }
 
-function PlayDisc({ story, lang, size = 58, onBrand = true }: { story: StoryView; lang: Locale; size?: number; onBrand?: boolean }) {
+export function PlayDisc({ story, lang, size = 58, onBrand = true }: { story: StoryView; lang: Locale; size?: number; onBrand?: boolean }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const playing = usePlaybackStore((s) => s.current?.storyId) === story.id;

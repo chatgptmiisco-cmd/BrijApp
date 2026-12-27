@@ -27,7 +27,7 @@ const PREVIEW_HEIGHT = 172;
  * background, typography (a real "Aa" in the app font), card surface, primary button, accent colour
  * and the navigation bar with its selected pill.
  */
-function ThemePreview({ theme, language }: { theme: Theme; language: Locale }) {
+export function ThemePreview({ theme, language }: { theme: Theme; language: Locale }) {
   const c = theme.colors;
   return (
     <View style={[styles.preview, { backgroundColor: c.background }]}>
@@ -61,7 +61,7 @@ function ThemePreview({ theme, language }: { theme: Theme; language: Locale }) {
 }
 
 /** "Match my phone": the light and the dark theme split down the middle. */
-function SystemPreview({ language }: { language: Locale }) {
+export function SystemPreview({ language }: { language: Locale }) {
   return (
     <View style={[styles.preview, styles.systemPreview]}>
       <View style={styles.half}>
@@ -79,7 +79,7 @@ function SystemPreview({ language }: { language: Locale }) {
 }
 
 /** "Festival themes": previews the festival theme in force today, else the next one coming up. */
-function festivalPreviewTheme(): Theme {
+export function festivalPreviewTheme(): Theme {
   const today = localDayKey(new Date());
   const id = activeFestival(today) ?? nextFestival(today)?.theme ?? 'holi';
   return themes[id];

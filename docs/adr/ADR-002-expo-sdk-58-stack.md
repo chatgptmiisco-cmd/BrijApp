@@ -31,3 +31,12 @@
   (TanStack Query, Zustand, i18next, Supabase client, expo-location / task-manager / audio /
   notifications / haptics / linear-gradient / blur, react-hook-form, Skia, an icon library) are added in
   the phase that first uses them, each via `npx expo install` where Expo-managed.
+
+## Amendment 2026-12-27: web is now a supported platform
+
+- **Decision (owner approved 2026-12-27):** Mera Brij targets three platforms from the one Expo codebase: Android, iOS and a signed-in responsive web app. This reverses the "Android/iOS only" line above for `react-dom` and `react-native-web`.
+- **Added:** `react-native-web` and `react-dom` (Expo-pinned via `npx expo install`), `@expo/metro-runtime`, and `maplibre-gl` (browser map engine behind the existing map components). No new backend, schema or API.
+- **Configuration:** `web: { bundler: 'metro', output: 'single' }` in `app.config.ts`; `.wasm` added to Metro asset extensions (expo-sqlite runs SQLite as WebAssembly in the browser).
+- **Isolation rule:** browser replacements live in `apps/mobile/src/web/` and are aliased in `metro.config.js` for the web platform only (`expo-secure-store`, `expo-file-system`, `@maplibre/maplibre-react-native`); platform-specific logic uses `.web.ts` next to the native file. Android and iOS bundles contain none of it.
+- **Not changed:** the product spec's separate Next.js admin web (`apps/admin`) and the showcase site (`apps/portfolio`).
+- **Consequences / open items:** see docs/WEB_COMPATIBILITY_MATRIX.md (Web Push, Apple on web, Safari/Firefox QR, background location are not available in a browser).

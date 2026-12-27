@@ -134,7 +134,7 @@ function HeroButton({
   );
 }
 
-const STATE_LABEL: Record<string, string> = {
+export const STATE_LABEL: Record<string, string> = {
   RECORDING: 'yatra.recording',
   PREPARING: 'yatra.recording',
   PAUSED: 'yatra.pausedState',
@@ -453,7 +453,7 @@ function WelcomeCards() {
   );
 }
 
-function Dashboard() {
+export function Dashboard() {
   const enter = useEntering();
   const open = useYatraStore((s) => s.open);
   const saved = useYatraStore((s) => s.saved);

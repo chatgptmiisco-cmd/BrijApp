@@ -3,7 +3,8 @@ import * as TaskManager from 'expo-task-manager';
 import { createLogger } from '@/core/telemetry/logger';
 import { ingestPresence } from '@/core/presence/presence-service';
 import { ingestLocations, toFixes } from '@/features/yatra/yatra-recorder';
-import { LOCATION_TASK, leaseRegistry } from './location-coordinator';
+import { leaseRegistry } from './location-coordinator';
+import { LOCATION_TASK } from './location-driver';
 import { publishFixes } from './fix-bus';
 
 const log = createLogger('location-task');
@@ -16,13 +17,9 @@ const log = createLogger('location-task');
  *
  * !! UNVERIFIED ON DEVICE (see location-coordinator.ts).
  */
-TaskManager.defineTask<{ locations?: LocationObject[] }>(LOCATION_TASK, async ({ data, error }) => {
-  if (error) {
-    log.error('location task reported an error', error);
-    return;
-  }
-  const locations = data?.locations;
-  if (!locations || locations.length === 0) return;
+/** One batch of positions through the app's pipeline (the phone's background task and the browser watcher both call this). */
+export async function processLocationBatch(locations: LocationObject[]): Promise<void> {
+  if (locations.length === 0) return;
   const generation = leaseRegistry.generation;
   try {
     // The durable Yatra write comes first; optional consumers (Shravan, Passport) only afterwards.
@@ -35,4 +32,14 @@ TaskManager.defineTask<{ locations?: LocationObject[] }>(LOCATION_TASK, async ({
     // Never rethrow into the OS callback; the next batch will try again. Message is redacted.
     log.error('could not store a location batch', e);
   }
+}
+
+TaskManager.defineTask<{ locations?: LocationObject[] }>(LOCATION_TASK, async ({ data, error }) => {
+  if (error) {
+    log.error('location task reported an error', error);
+    return;
+  }
+  const locations = data?.locations;
+  if (!locations || locations.length === 0) return;
+  await processLocationBatch(locations);
 });

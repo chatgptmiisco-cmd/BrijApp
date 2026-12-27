@@ -25,6 +25,7 @@ import { PressableScale } from '@/components/PressableScale';
 import { artwork } from '@/theme/artwork';
 import { fontFamilyFor } from '@/theme/fonts';
 import { useTheme } from '@/theme/ThemeProvider';
+import { useGateSplit } from '@/web/ui/gate-context';
 import { OTP_LENGTH } from './auth-logic';
 import { authService } from './auth-service';
 
@@ -52,6 +53,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
   const router = useRouter();
   const keyboardOpen = useKeyboardOpen();
   const [cta, setCta] = useState<ReactNode>(null);
+  const split = useGateSplit();
   return (
     <CtaSlot.Provider value={{ keyboardOpen, setCta }}>
     <KeyboardAvoidingView
@@ -66,6 +68,15 @@ export function AuthFrame({ children }: { children: ReactNode }) {
         keyboardDismissMode="on-drag"
         showsVerticalScrollIndicator={false}
       >
+        {split ? (
+          <View style={styles.splitTop}>
+            {router.canGoBack() ? (
+              <PressableScale onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t('common.back')} hitSlop={4} style={[styles.splitBack, { backgroundColor: colors.card, borderColor: colors.separator }]}>
+                <ChevronLeft size={20} color={colors.text} strokeWidth={2} />
+              </PressableScale>
+            ) : null}
+          </View>
+        ) : (
         <View style={styles.hd}>
           <View style={styles.banner}>
             <LinearGradient
@@ -131,7 +142,8 @@ export function AuthFrame({ children }: { children: ReactNode }) {
             </LinearGradient>
           </View>
         </View>
-        <View style={styles.body}>{children}</View>
+        )}
+        <View style={[styles.body, split && styles.bodySplit]}>{children}</View>
       </ScrollView>
       {keyboardOpen && cta ? (
         <View style={[styles.ctaBar, { backgroundColor: colors.background, borderTopColor: colors.separator }]}>{cta}</View>
@@ -601,6 +613,9 @@ const styles = StyleSheet.create({
   },
   feather: { width: 50, height: 50, transform: [{ rotate: '8deg' }] },
   body: { paddingHorizontal: 22, paddingTop: DISC / 2 + 14, gap: 14 },
+  bodySplit: { paddingHorizontal: 32, paddingTop: 12 },
+  splitTop: { paddingHorizontal: 32, paddingTop: 36, minHeight: 80 },
+  splitBack: { width: 40, height: 40, borderRadius: 20, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center' },
   headingBox: { alignItems: 'center', gap: spacing.xs },
   lead: { maxWidth: 300 },
   fieldWrap: { gap: 6 },

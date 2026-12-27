@@ -450,3 +450,37 @@ before this change).
 TypeScript typecheck is clean and the existing mobile test suite (450 tests) passes unchanged. NOT RUN:
 not exercised on a device — only read and typechecked. The design canvas's Profile board (board 18) was
 updated to match (no Privacy row).
+
+### Web build (Phase A, 2026-12-27)
+The web app runs in a browser, so: Parikrama and nearby-places location work only while the tab is open (no background tracking); local reminders and push are unavailable (Web Push needs a service worker, VAPID keys and a backend sender: separate approval); Sign in with Apple is not offered; QR scanning needs BarcodeDetector (Chrome/Edge); the credential store cannot defend against script injected into the page; the own-voice save for Naam Jap and Mera Bhajan creation are not supported on web. Verified in Chrome only. See docs/WEB_COMPATIBILITY_MATRIX.md.
+
+## Web Phase B limitations (2026-12-27)
+
+- Only Home, Meri Braj Yatra and Braj Shravan have web layouts. Every other screen renders its phone layout in a 780 px column inside the web shell until it is redesigned.
+- Dialogs and sheets are still the phone bottom sheets (no desktop dialog/drawer variant yet); the story player and Mera Bhajan are unchanged.
+- The web-only `.web.tsx` files are listed in Expo Router's native route context (about 18 extra modules in the native bundle); they are never evaluated on Android/iOS.
+- Browser session storage is not equivalent to native secure storage: the web adapter encrypts with a non-extractable IndexedDB key, but script running in the page (XSS) can still use the session. Keep a strict CSP when the site is deployed.
+- Imagery is limited to the supplied paintings and generated town scenes; there is no photography of sacred places. Hero artwork is shared between Home, Yatra and Shravan.
+- Verified in Chrome only; Safari, Firefox and phone browsers are NOT RUN. The Home dashboard cards are the phone cards and look small in the two-column row.
+
+## Web Phase B+ limitations (2026-12-27)
+
+- Artwork resolution: story paintings (~180 px), place photos (416 px), module tiles (~300-480 px) and banners (<= 720 px) are too small for large web display. Web screens frame them small; this is a stop-gap, not a fix. See `docs/WEB_ARTWORK_MANIFEST.md`.
+- Shravan on web: playback is speech read-aloud with play/stop only. No scrubber, pause or speed. The two player surfaces (`MiniPlayerBar`, `ActivityDock`) are not yet unified.
+- Only Home, Yatra and Shravan have web layouts; 70 other routes use the mobile layout inside the shell (see `docs/WEB_PHASE_C_INVENTORY.md`).
+- Mera Bhajan is hidden on production web (nav, Home, direct links redirect to Home); it stays reachable in development and staging builds. The native engine is not changed.
+- Tested in Chrome only, against a faked backend. The intermittent `@mera-braj/design-tokens` Metro resolution error (web exports only, about half of runs; fixed by retrying or using a private TEMP for Metro's cache) is unresolved; see DEVELOPMENT_PROGRESS.
+- Existing lint error in `features/splash/BrandSplash.tsx` (react-hooks/immutability) is unrelated to the web work.
+- Web artwork: the registry (`assets/web`, `npm run artwork:sync-web`) is wired but empty, so heroes, bento tiles, town photographs and story illustrations still use the earlier small or generated art.
+- Maps need network access to the tile server; without it the web map shows its loading state and then the existing fallback.
+
+## Phase C web limitations (added)
+- Settings account deletion, profile edit, notifications inbox, journey review/manual save, journey delete, new sankalp, QR save and the temple "I visited" action are re-implemented in the web screens against the same services. A change to the native versions must be mirrored by hand.
+- Atlas, Bhakti, Bhajan: closed modules; no map-first Atlas layout, Bhakti is only centred, Bhajan keeps its phone layout (and is hidden on production web). Seva register, manage and admin are native screens in a centred frame.
+- Seva and Parivar sample data: only the faked backend was used, so population states were not exercised.
+- Temples have no coordinates (town-centre map only) and no photographs exist; places use painted fallbacks. Only four passport stamps exist.
+- Notifications, reminders, background location, app icon and haptics are shown as "not available in the browser". Naam Jap own-voice recording and journey photo picking/share cards are phone components and unverified in a browser.
+- The theme page still says "Match my phone" (native wording, not overridden).
+- The top-bar title is cut off with an ellipsis for long titles at 390 px.
+- Seva photo viewer is a native `Modal`; the Parivar Seva card follows the module flag (stricter than the phone tile).
+- Web-only code no longer enters native bundles (Metro rule for `*.web` route files); Phase B screens had been bundled into native builds before this.

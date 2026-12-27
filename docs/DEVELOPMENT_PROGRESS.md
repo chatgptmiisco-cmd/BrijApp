@@ -772,3 +772,76 @@ Implemented: 22 alternate icons (10 Signature + 12 Festival) bundled natively on
 ## App icons: Supabase backend + Follow Brij — 2026-12-24
 
 Migration `20261224000000_app_icon_remote_config.sql` APPLIED to production (owner-approved) with `supabase db push`; existing schema unchanged (same table/function/policy/trigger counts and column hash before and after). Validation `supabase/tests/app_icon_validation.sql` passed on the real project and rolled back (no fixtures, audit rows or schedules left; a tampered copy fails as expected). Live state: 22 icons (10 + 12), remote switching OFF, no schedules. Anonymous API checks: RPC answers `enabled:false`; schedule insert, settings update, `updated_by` read and admin functions are all refused. App side: typecheck clean, 488 tests pass, Android bundle builds. NOT RUN: device behaviour, an admin-role session against production (admin permissions were exercised by the rolled-back test with fixture admins). See docs/APP_ICONS.md.
+
+## Web foundation (Phase A) — 2026-12-27
+
+Implemented; browser-verified in Chrome only (signed-in checks used a Supabase-faking harness, not real accounts); typecheck clean, 492 app tests pass, Android and iOS bundles still build. Same Expo codebase now builds for the web: SQLite (wasm), encrypted browser credential store, MapLibre GL map, browser geolocation for Parikrama, IndexedDB file store for photos, Google Identity Services sign-in (needs the site origin added in Google Cloud). Not available on web: local reminders, push, Apple sign-in, Bhajan creation. No visual redesign yet (Phase B). See docs/WEB_COMPATIBILITY_MATRIX.md and the ADR-002 amendment.
+
+## Web design system and adaptive shell (Phase B) — 2026-12-27
+
+Implemented; browser-verified in Chrome only. Not committed or deployed. Design: `docs/WEB_DESIGN_SYSTEM.md`; screenshots: `docs/screenshots/web-phase-b/` (1920, 1440, 1280, 1024, 768, 390 for Home, Yatra, Shravan; plus recording, Hindi, theme menu, collapsed sidebar). Shell (collapsible sidebar, top bar with theme/language menus, mobile bottom bar and drawer), web design-system components, and the first three modules (Home, Meri Braj Yatra, Braj Shravan) redesigned for the browser. The Yatra recording strip no longer overlaps Pause/Finish (it is a layout row under the page). Web bundle: main chunk 7.37 MB to 4.16 MB (gzip 1.47 to 0.98 MB) by serving a generated lucide icon subset and loading maplibre-gl on demand (1.04 MB separate chunk). Checks: `tsc` clean, 492 app tests and 10 design-token tests pass, Android and iOS exports build. NOT RUN: real Supabase accounts/data, real audio playback, Safari/Firefox/mobile browsers, native device regression of the shared edits, Lighthouse, screen-reader pass.
+
+## Web premium visual refinement (Phase B+) — 2026-12-27
+
+Status: implemented; awaiting the owner's visual approval. Not committed, not pushed, not deployed. Phase C not started.
+
+Verified now (latest code):
+- `tsc --noEmit` clean; `npm test` 492 pass / 0 fail; design-tokens tests 10 pass.
+- Web, Android and iOS `expo export` all succeed (Android 4940 modules, iOS 4942). `maplibre-gl`, the shell storage key, `data-mb` and the reduced-motion CSS are absent from both native bundles.
+- ESLint on `src`: 1 error and 3 warnings, all in other sessions' committed files (`features/splash/BrandSplash.tsx`, `core/updates/UpdateAppliedModal.tsx`, `features/auth/AuthParts.tsx`). None are in files changed by the web work; they were not touched.
+- Shared files changed (`HomeScreen`, `YatraScreen`, `ShravanScreens`) only gained `export` keywords and optional props (`mapHeight`, `hideMap`); defaults reproduce the old native behaviour.
+
+Verified in Chrome against a faked Supabase backend (mocked-backend verification; no real account or data): Yatra location dialog (desktop centred 560 px, phone bottom sheet), Shravan audio-language dialog (desktop and phone), profile popover, Escape closes each, keyboard tab order with visible outline, reduced-motion disables all 17 animated elements, all four languages and the Shyam (dark) and Diwali (festival) themes on Home / Yatra / Shravan at 1440 px with no page-level horizontal scroll.
+
+NOT RUN: Safari, Firefox, real mobile browsers, a real Supabase account or data, real audio playback (web speech availability untested), Lighthouse, screen-reader pass, Google web sign-in on a real origin, contrast audit of every festival theme, native device regression.
+
+Intermittent web export failure ("Unable to resolve module @mera-braj/design-tokens"): seen 6 times in roughly 15 web exports (it is a different onboarding file each time), never in Android or iOS exports run in the same period. The workspace link and package are intact, the failure comes and goes on identical code, and `--clear` does not fix it (it failed with `--clear` too). Exports run with a private temp directory (`TEMP`/`TMP` pointed at an empty folder, so Metro uses its own cache) succeeded every time (4 of 4: two web, one Android, one iOS). Cause is therefore NOT confirmed, but the evidence points at Metro's shared on-disk cache or file-map being disturbed by other node/Metro processes running from this working tree (there are several long-running node processes from other sessions). Workaround: retry, or build with a private `TEMP`. Not a defect in the app code or the workspace links; it should still be watched in CI.
+
+Bundle (web, production): main chunk 3.89 MB (0.92 MB gzip), entry 1.13 MB, maplibre-gl 1.04 MB lazy.
+
+Review material: `docs/screenshots/web-phase-b-plus-review/` (six images), full set `docs/screenshots/web-phase-b-plus/`, previous design `docs/screenshots/web-phase-b/`. Artwork needs: `docs/WEB_ARTWORK_MANIFEST.md`. Phase C plan: `docs/WEB_PHASE_C_INVENTORY.md`.
+
+
+## Web Phase B+ round 2 — independent review changes — 2026-12-27
+
+Status: implemented; awaiting visual approval. Not committed, not pushed, not deployed.
+
+Screenshot discrepancy: `docs/screenshots/web-phase-b-plus-review/` (and `web-phase-b-plus/`) were generated from the Phase B+ build; none of its files is byte-identical to any of the 23 Phase B images in `web-phase-b/`. If the reviewer saw older designs, they were looking at the wrong folder. This round's images are in `web-phase-b-plus-r2/` and `web-phase-b-plus-review/` (replaced with the latest 1920 px and 390 px full-page shots, taken from a production-environment build).
+
+Changes (web presentation only; native files are untouched apart from optional props):
+- Shell: sidebar is lighter (card surface, hairline edge, 244 px / 76 px rail, soft active pill with a dot, quieter group labels).
+- Platform wording: `web/web-copy.ts` overrides the phone-worded strings that the web screens show (this phone, phone settings, phone voice, background recording) with browser wording in all four languages; applied only by the web build; native resources untouched.
+- Mera Bhajan: hidden in production web (sidebar, Home card) and `app/bhajan/_layout.web.tsx` redirects direct links to /home in production; development and staging builds keep it. Seva, Passport, Sankalp, Shravan tiles follow their module flags (Home falls back from the feature layout to a plain grid if any module is off). The native Bhajan code is untouched.
+- Yatra: slim header; idle = start panel beside a large map; recording = controls column (GPS status, distance, time, Pause, Finish) beside the live map, no onboarding banner or town discovery before them, recording strip not repeated on /yatra; phone-size browsers show distance, time, Pause and Finish above the map. Map loading state with slow-connection note added (`web/maplibre.tsx`); the existing map failure states are unchanged.
+- Shravan: twilight "listening room" with aarti rings, arch painting, play/stop/previous/next, "Up next" list and the language / player / history actions beside the player; library as framed-painting cards (phone-size browsers keep compact rows). Only play and stop exist in the audio engine; nothing else is simulated.
+- Home: asymmetric two-column feature grid (Yatra large + Passport/Sankalp pair; Shravan tall + Seva), practice panel with live totals or three quick actions, shorter hero and phone-size card heights.
+- Artwork integration: `assets/web/**` -> `npm run artwork:sync-web` (also run by `prepare-web.mjs`) -> `src/web/artwork.generated.ts` -> `src/web/artwork.ts` lookups (`hero-*`, `bento-*`, `town-<id>`, `story-<id>`, `yatra-arch-*`). No files exist yet, so every slot still shows its previous art; no placeholders were added.
+
+Checks on the final code: `tsc` clean; 492 app tests + 10 design-token tests pass; ESLint clean on all changed files (the only findings are the three pre-existing files listed above); web (production env), Android (4944 modules) and iOS (4946 modules) exports succeed, with no web-only code in the native bundles. Chrome checks on the production build (mocked backend): Bhajan absent from nav and Home and `/bhajan`, `/bhajan/library` redirect to /home; dialogs, popover, keyboard order, reduced motion; recording at 1440x900 has Pause and Finish at y=471-523 and clickable, at 390x844 at y=268-320 and clickable; five languages/themes at 1440 with no page-level horizontal scroll.
+
+NOT RUN: Safari, Firefox, real phones, real Supabase account/data, real audio, Lighthouse, screen reader, tile-loaded maps (the test machine has no map tile access, so maps show the loading state or the base layer), the artwork integration with real files (no files delivered), festival themes other than Diwali.
+
+## Phase C: web transformation of the remaining screens
+
+- Layout registry: `WIDE_PREFIXES` and `NARROW_EXCEPTIONS` in `src/web/shell/nav-items.ts`. A route is wide only if its prefix is listed and it is not an exception.
+- Per-module browser strings: `src/web/copy/<module>.ts` (keys `web.<module>.*`, four languages), applied by `applyModuleCopy` from `applyWebCopy`; native resources are untouched.
+- New primitives in `src/web/ui`: `WebTabs`, `WebStat`, `WebEmpty`, `WebListDetail`, `WebFormPage`, `WebTable`, `WebMapPanel`, `WebChoice`, `WebPageHead`, plus `gate-context.ts` and `shell/GateLayout.web.tsx`.
+- Web screens live in `features/*/…Web*.tsx` and are imported by `*.web.tsx` route files. Native files only gained `export` keywords, except the small `useGateSplit` branches in `AuthParts.tsx` and `(onboarding)/welcome.tsx` (no effect outside the web split).
+- Duplicated logic to keep in step with native: account deletion (settings index), profile edit and notifications load/save, review/manual journey save, journey delete, new sankalp submit, QR save, temple "I visited" save.
+- **Expo Router bundles `*.web.tsx` into native builds.** Its native context regex matches `.web` files, so every browser screen was being compiled into the Android and iOS bundles (dead code; Android grew from 4920 to 5024 modules). `metro.config.js` now resolves `*.web` route files under `src/app` to an empty module on native. Android 4920 modules, iOS 4922, no web screens in either bundle.
+
+## Phase C: reproducible web build procedure and Metro resolution fix
+
+- Symptom: `expo export --platform web` failed intermittently with `Unable to resolve module @mera-braj/design-tokens` (a different importer each time). After the B+ notes it also failed 3 of 3 once Phase C code was added, even with a private temp folder, so the shared temp cache was not the (only) cause.
+- The workspace packages are NTFS directory junctions in `node_modules/@mera-braj`. Metro's hierarchical lookup through a junction was unreliable. `metro.config.js` now sets `resolver.extraNodeModules` for `api-client`, `design-tokens`, `domain`, `i18n`, `tracking-core` and `validation`, pointing at `packages/<name>`; Metro uses it when the normal lookup finds nothing.
+- Result after the change: 6 of 6 exports succeeded on the first attempt (web x3, Android x2, iOS x2 including the final runs). That is a small sample, so the cause is described as probable, not proven; if the error returns, rerun once and report it.
+- Procedure: from `apps/mobile`, `node scripts/prepare-web.mjs`, then `EXPO_PUBLIC_APP_ENV=production npx expo export --platform web --output-dir <dir>` (use a private `TEMP`/`TMP` folder if other Metro processes are running on the machine). Native: `npx expo export --platform android|ios`. After a web export, restart any static file server pointed at the output folder (the export deletes `index.html` first).
+
+### Phase C verification (Chrome only, faked Supabase backend, production-env web build)
+- `tsc --noEmit` clean; `npm test` 492 pass, 0 fail; ESLint: only the 4 pre-existing problems in other sessions' files (`BrandSplash.tsx`, `UpdateAppliedModal.tsx`, `AuthParts.tsx` warnings).
+- Exports: web 2593 modules, Android 4920, iOS 4922, all successful on the first attempt. No browser screen (`HomeWebScreen`, `SettingsWebFrame`, `SevaWebHub`) and no `maplibre-gl` in the native bundles.
+- Responsive sweep of 27 redesigned routes at 1920, 1440, 1280, 1024, 768 and 390 px (`docs/screenshots/web-phase-c/`, plus `report-<width>.txt`): no page-level horizontal scroll. Two layout bugs found and fixed during the sweep (form panels wider than a phone screen; a 420 px empty gap in page heads on phones). Remaining off-screen elements are intentional scroll strips (settings pills, filter chips).
+- Direct URL load and browser refresh keep the route (`/sankalp/new`, `/settings/theme`, `/passport/scan`, `/seva/ngos`). Keyboard: skip link, sidebar and page controls take focus in order with a visible ring. Reduced motion: no running animations.
+- Themes Shyam and Diwali and languages Hindi, Gujarati and Hinglish rendered on Explore, Settings, Passport, Sankalp and Parivar at 1440: no horizontal overflow (`docs/screenshots/web-phase-c/themes-languages/`).
+- NOT RUN: Safari, Firefox, real phones, real Supabase account or data (screens were rendered with empty tables, so populated states such as journey detail, a Seva organisation, community events, notification rows and stamps are unverified), real audio, real GPS, map tiles, QR camera path on a real device, Google web sign-in, other festival themes, screen reader, Lighthouse, native devices.
+- `/settings/atlas` threw "Cannot read properties of undefined (reading 'find')" under the faked backend (empty atlas tables). It is a closed module, so it was not changed; whether it happens with real data is NOT RUN.

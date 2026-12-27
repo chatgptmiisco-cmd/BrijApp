@@ -44,7 +44,7 @@ import {
 
 const nowMs = () => Date.now();
 
-function useParivarData() {
+export function useParivarData() {
   const { language } = useTheme();
   const communities = useContentList('community');
   const events = useContentList('event');
@@ -60,7 +60,7 @@ function useParivarData() {
 
 /* ------------------------------------------------------------------ small pieces */
 
-function DateBlock({ date }: { date: string }) {
+export function DateBlock({ date }: { date: string }) {
   const { colors, language } = useTheme();
   const parts = splitDate(date);
   if (!parts) return null;

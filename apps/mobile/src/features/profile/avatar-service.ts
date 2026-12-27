@@ -146,7 +146,7 @@ export async function pickAvatar(ownerId: string, previous: string | null): Prom
 
     dir.create({ intermediates: true, idempotent: true });
     const fileName = `avatar-${randomUUID()}.jpg`;
-    new FS.File(saved.uri).copy(new FS.File(dir, fileName));
+    await new FS.File(saved.uri).copy(new FS.File(dir, fileName));
     await accountProfile.setPhoto(ownerId, fileName);
     deleteFile(ownerId, previous);
     void uploadToCloud(ownerId, fileName);

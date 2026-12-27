@@ -14,6 +14,8 @@ import { GuideHost } from '@/features/guide/GuideHost';
 import { ToastProvider } from '@/components/Toast';
 import { envResult } from '@/core/config/env';
 import { UpdateBanner } from '@/core/updates/UpdateBanner';
+import '@/web/init';
+import { WebShell } from '@/web/shell/WebShell'; // web only: loads stored files at start (a no-op on Android and iOS)
 import '@/core/location/location-task'; // registers the background task at module scope
 import { presenceService } from '@/core/presence/presence-service';
 import { createLogger } from '@/core/telemetry/logger';
@@ -123,7 +125,9 @@ function AppRoot() {
         <ThemeProvider>
           <ToastProvider>
             <ThemedStatusBar />
-            <RootStack />
+            <WebShell>
+              <RootStack />
+            </WebShell>
             <PushBridge />
             <HeartbeatBridge />
             <AppIconBridge />

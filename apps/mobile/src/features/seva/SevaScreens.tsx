@@ -255,7 +255,7 @@ function FacetList({ level, filters, onPick }: { level: 'state' | 'district' | '
   );
 }
 
-function FilterSheet({ visible, onClose, filters, onChange }: { visible: boolean; onClose: () => void; filters: SearchFilters; onChange: (f: SearchFilters) => void }) {
+export function FilterSheet({ visible, onClose, filters, onChange }: { visible: boolean; onClose: () => void; filters: SearchFilters; onChange: (f: SearchFilters) => void }) {
   const { t } = useTranslation();
   const [step, setStep] = useState<Step>('main');
   const close = () => {
@@ -409,7 +409,7 @@ function Heading({ title }: { title: string }) {
   );
 }
 
-function Bullets({ items }: { items: readonly string[] }) {
+export function Bullets({ items }: { items: readonly string[] }) {
   const { colors } = useTheme();
   return (
     <View style={styles.bullets}>
@@ -425,7 +425,7 @@ function Bullets({ items }: { items: readonly string[] }) {
   );
 }
 
-function InfoRow({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string | null | undefined }) {
+export function InfoRow({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string | null | undefined }) {
   const { colors } = useTheme();
   if (!value) return null;
   return (
@@ -445,7 +445,7 @@ function InfoRow({ icon: Icon, label, value }: { icon: LucideIcon; label: string
   );
 }
 
-function InfoCard({ children, style }: { children: React.ReactNode; style?: StyleProp<ViewStyle> }) {
+export function InfoCard({ children, style }: { children: React.ReactNode; style?: StyleProp<ViewStyle> }) {
   const { colors } = useTheme();
   return <View style={[styles.infoCard, { backgroundColor: colors.card }, cardShadow, style]}>{children}</View>;
 }

@@ -115,12 +115,21 @@ function DetailsPanel({ title, children }: { title: string; children: ReactNode 
   );
 }
 
-function ActiveJourney({
+export function ActiveJourney({
   session,
   foregroundOnly,
+  mapHeight,
+  workspace,
+  controlsFirst,
 }: {
   session: SessionRow;
   foregroundOnly: boolean;
+  /** Overrides the default map height (the browser layout gives the map more room). */
+  mapHeight?: number;
+  /** Browser layout: the journey controls form a column beside the map instead of stacking above and below it. */
+  workspace?: boolean;
+  /** Small browser screens: distance, time and Pause / Finish sit above the map so they are in view without scrolling. */
+  controlsFirst?: boolean;
 }) {
   const { t } = useTranslation();
   const { colors, language } = useTheme();
@@ -130,7 +139,7 @@ function ActiveJourney({
   const refreshOpen = useYatraStore((s) => s.refreshOpen);
   const { height: windowHeight } = useWindowDimensions();
   // Map-first: the path canvas leads the screen (about a third of the display, 240-340 units).
-  const canvasHeight = Math.max(240, Math.min(340, Math.round(windowHeight * 0.34)));
+  const canvasHeight = mapHeight ?? Math.max(240, Math.min(340, Math.round(windowHeight * 0.34)));
   const [sheet, setSheet] = useState<null | 'options' | 'confirm'>(null);
   const [busy, setBusy] = useState(false);
   const [now, setNow] = useState(() => Date.now());
@@ -186,7 +195,7 @@ function ActiveJourney({
     });
 
   return (
-    <View style={styles.gap}>
+    <View style={workspace ? styles.workspace : styles.gap}>
       <View style={styles.pills}>
         <StatusPill label={t(STATE_KEY[session.state] ?? 'yatra.recording')} tone="primary" />
         {recording ? (
@@ -197,13 +206,102 @@ function ActiveJourney({
         {session.name}
       </AppText>
 
-      <JourneyMap
-        ownerId={session.ownerId}
-        sessionId={session.id}
-        pointVersion={session.acceptedCount}
-        height={canvasHeight}
-        live={recording}
-      />
+      {controlsFirst ? (
+        <>
+      <View
+        style={styles.metrics}
+        accessible
+        accessibilityLabel={`${t('yatra.distanceLabel')}: ${t('yatra.km', { value: formatKm(session.distanceM, intl) })}. ${t('yatra.timeLabel')}: ${formatDuration(session.activeMs)}`}
+        accessibilityLiveRegion="polite"
+      >
+        <View>
+          <AppText variant="caption" weight="semibold" color="textSecondary">
+            {t('yatra.distanceLabel')}
+          </AppText>
+          <AppText variant="metric">{t('yatra.km', { value: formatKm(session.distanceM, intl) })}</AppText>
+        </View>
+        <View>
+          <AppText variant="caption" weight="semibold" color="textSecondary">
+            {t('yatra.timeLabel')}
+          </AppText>
+          <AppText variant="headline">{formatDuration(session.activeMs)}</AppText>
+        </View>
+      </View>
+
+      {session.uncertain ? (
+        <View
+          style={[styles.gap_note, { backgroundColor: mix(colors.card, colors.warning, 0.12) }]}
+          accessibilityRole="alert"
+        >
+          <TriangleAlert size={18} color={colors.warning} />
+          <AppText variant="small" style={styles.grow}>
+            {t('yatra.gapNote')}
+          </AppText>
+        </View>
+      ) : null}
+
+      <View style={styles.controls}>
+        {recording ? (
+          <SecondaryButton
+            label={t('yatra.pause')}
+            disabled={busy}
+            style={styles.controlSide}
+            onPress={() => void run(() => yatraRecorder.pause(session))}
+          />
+        ) : null}
+        {resumable ? (
+          <PrimaryButton
+            label={t('yatra.resume')}
+            disabled={busy}
+            style={styles.controlMain}
+            onPress={() => void resume()}
+          />
+        ) : null}
+        {session.state === 'FINISHING' ? (
+          <PrimaryButton
+            label={t('yatra.save')}
+            style={styles.controlMain}
+            onPress={() => router.push('/journey/review')}
+          />
+        ) : resumable ? (
+          <SecondaryButton
+            label={t('yatra.finish')}
+            disabled={busy}
+            style={styles.controlSide}
+            onPress={() => void finish()}
+          />
+        ) : (
+          <PrimaryButton
+            label={t('yatra.finish')}
+            disabled={busy}
+            style={styles.controlMain}
+            onPress={() => void finish()}
+          />
+        )}
+      </View>
+
+      <View style={workspace ? styles.workspaceMap : undefined}>
+        <JourneyMap
+          ownerId={session.ownerId}
+          sessionId={session.id}
+          pointVersion={session.acceptedCount}
+          height={canvasHeight}
+          live={recording}
+        />
+      </View>
+
+        </>
+      ) : (
+        <>
+      <View style={workspace ? styles.workspaceMap : undefined}>
+        <JourneyMap
+          ownerId={session.ownerId}
+          sessionId={session.id}
+          pointVersion={session.acceptedCount}
+          height={canvasHeight}
+          live={recording}
+        />
+      </View>
 
       <View
         style={styles.metrics}
@@ -276,6 +374,9 @@ function ActiveJourney({
           />
         )}
       </View>
+
+        </>
+      )}
 
       <DetailsPanel title={t('ui.details')}>
         <Stat label={t('yatra.signalLabel')} value={signalText} />
@@ -395,7 +496,7 @@ function YatraHero() {
 }
 
 /** Lifetime totals, shown only once there is something real to show (no fabricated placeholder numbers). */
-function StatsCard({ stats, intl }: { stats: LifetimeStats; intl: string }) {
+export function StatsCard({ stats, intl }: { stats: LifetimeStats; intl: string }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   return (
@@ -425,14 +526,20 @@ function StatsCard({ stats, intl }: { stats: LifetimeStats; intl: string }) {
   );
 }
 
-function StartPanel({
+export function StartPanel({
   onForegroundOnly,
   stats,
   intl,
+  mapHeight,
+  hideMap,
 }: {
   onForegroundOnly: (v: boolean) => void;
   stats: LifetimeStats;
   intl: string;
+  /** Overrides the default map height (the browser layout gives the map more room). */
+  mapHeight?: number;
+  /** The browser layout draws its own, larger map beside the panel. */
+  hideMap?: boolean;
 }) {
   const { t } = useTranslation();
   const { colors, language } = useTheme();
@@ -469,7 +576,7 @@ function StartPanel({
 
       {stats.savedCount > 0 ? <StatsCard stats={stats} intl={intl} /> : null}
 
-      <LocationMap height={160} />
+      {hideMap ? null : <LocationMap height={mapHeight ?? 160} />}
 
       <TourTarget id="yatra.why">
         <GhostButton
@@ -542,6 +649,9 @@ export function YatraScreen() {
 }
 
 const styles = StyleSheet.create({
+  // Browser workspace: controls in the first column, the map spanning the second (CSS grid; web only, never used by the phone layout).
+  workspace: { display: 'grid', gridTemplateColumns: 'minmax(320px, 400px) minmax(0, 1fr)', columnGap: 24, rowGap: 14, alignItems: 'start' } as never,
+  workspaceMap: { gridColumn: 2, gridRow: '1 / span 9' } as never,
   gap: { gap: spacing.md },
   grow: { flex: 1 },
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },

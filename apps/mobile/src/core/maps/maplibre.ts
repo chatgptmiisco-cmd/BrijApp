@@ -12,7 +12,8 @@ export function getMapLibre(): MapLibre | null {
   if (cached !== undefined) return cached;
   try {
     cached = require('@maplibre/maplibre-react-native') as MapLibre;
-  } catch {
+  } catch (e) {
+    console.warn('[maplibre] not available in this build', e);
     cached = null;
   }
   return cached;
