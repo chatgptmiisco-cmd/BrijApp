@@ -15,7 +15,14 @@ export function metaFor(locale: Locale): Metadata {
     alternates: { canonical: locale === 'en' ? '/' : '/hi/', languages: { en: '/', hi: '/hi/' } },
     openGraph: { type: 'website', title: c.meta.title, description: c.meta.description, locale: locale === 'en' ? 'en_IN' : 'hi_IN', siteName: 'Mera Brij', images: [{ url: '/og.jpg', width: 1200, height: 630 }] },
     twitter: { card: 'summary_large_image', title: c.meta.title, description: c.meta.description, images: ['/og.jpg'] },
-    icons: { icon: '/img/app-icon.png', apple: '/img/app-icon.png' },
+    icons: {
+      icon: [
+        { url: '/favicon.ico', sizes: 'any' },
+        { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
+        { url: '/favicon-192.png', sizes: '192x192', type: 'image/png' },
+      ],
+      apple: '/apple-touch-icon.png',
+    },
   };
 }
 

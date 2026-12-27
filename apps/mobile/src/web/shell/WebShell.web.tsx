@@ -1,7 +1,7 @@
 import { useRouter, usePathname, useSegments } from 'expo-router';
 import { track } from '@/web/ui/tracking';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Bell, Check, ChevronsLeft, ChevronsRight, Languages, Menu, Palette, Settings, UserRound, X, type LucideIcon } from 'lucide-react-native';
+import { Bell, Check, ChevronLeft, ChevronRight, Languages, Menu, Palette, Settings, UserRound, X, type LucideIcon } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -162,9 +162,10 @@ function NavLink({ item, pathname, collapsed, tone }: { item: NavItem; pathname:
 function Sidebar({ collapsed, forced, onToggle, pathname }: { collapsed: boolean; forced: boolean; onToggle: () => void; pathname: string }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const Toggle = collapsed ? ChevronsRight : ChevronsLeft;
+  const Toggle = collapsed ? ChevronRight : ChevronLeft;
   return (
-    <View style={[styles.sidebar, { width: collapsed ? SIDEBAR_RAIL : SIDEBAR_OPEN, backgroundColor: colors.card, borderRightColor: colors.separator }]}>
+    <View style={[styles.sidebarWrap, { width: collapsed ? SIDEBAR_RAIL : SIDEBAR_OPEN }]}>
+    <View style={[styles.sidebar, { backgroundColor: colors.card, borderRightColor: colors.separator }]}>
       <View style={[styles.brand, collapsed && { justifyContent: 'center', paddingHorizontal: 0 }]}>
         <BrijMark size={collapsed ? 40 : 40} />
         {!collapsed ? (
@@ -197,24 +198,20 @@ function Sidebar({ collapsed, forced, onToggle, pathname }: { collapsed: boolean
           ))}
         </View>
       </ScrollView>
+    </View>
       {!forced ? (
         <WebPressable
           accessibilityRole="button"
           accessibilityLabel={t(collapsed ? 'web.expandSidebar' : 'web.collapseSidebar')}
+          aria-expanded={!collapsed}
           onPress={onToggle}
           style={(({ hovered, focused }) => [
-            styles.collapse,
-            collapsed && { alignSelf: 'center' },
-            hovered && { backgroundColor: colors.primarySoft },
-            focused && { boxShadow: `0 0 0 2px ${colors.primary}` },
+            styles.handle,
+            { backgroundColor: hovered ? colors.primary : colors.card, borderColor: hovered ? colors.primary : colors.separator },
+            focused && { boxShadow: `0 0 0 3px ${colors.primarySoft}, 0 0 0 5px ${colors.primary}` },
           ])}
         >
-          <Toggle size={18} color={colors.textSecondary} />
-          {!collapsed ? (
-            <AppText variant="small" style={{ color: colors.textSecondary }}>
-              {t('web.collapseSidebar')}
-            </AppText>
-          ) : null}
+          {({ hovered }: { hovered?: boolean }) => <Toggle size={16} strokeWidth={2.4} color={hovered ? colors.onPrimary : colors.textSecondary} />}
         </WebPressable>
       ) : null}
     </View>
@@ -469,7 +466,9 @@ const styles = StyleSheet.create({
   page: { flex: 1, width: '100%', minHeight: 0 },
   dockWrap: { alignSelf: 'center', width: '100%', maxWidth: 760 },
   skip: { position: 'absolute', top: 10, left: 10, zIndex: 100, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 10 },
-  sidebar: { height: '100%' as never, overflow: 'hidden', paddingBottom: 14, borderRightWidth: StyleSheet.hairlineWidth, flexShrink: 0, transitionProperty: 'width', transitionDuration: '220ms' as never },
+  sidebar: { height: '100%' as never, overflow: 'hidden', paddingBottom: 14, borderRightWidth: StyleSheet.hairlineWidth },
+  sidebarWrap: { height: '100%' as never, flexShrink: 0, position: 'relative', zIndex: 30, transitionProperty: 'width', transitionDuration: '220ms' as never },
+  handle: { position: 'absolute', top: 30, right: -14, width: 28, height: 28, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(60,20,20,0.16)' as never, transitionProperty: 'background-color, border-color', transitionDuration: '140ms' as never },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 20, paddingTop: 16, paddingBottom: 14, minHeight: 72 },
   sideScroll: { flex: 1 },
   sideScrollContent: { paddingHorizontal: 12, paddingBottom: 12 },

@@ -55,7 +55,7 @@ export function Login() {
 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-[11px] bg-gradient-to-br from-saffron-400 to-saffron-600 shadow-[0_8px_18px_-8px_var(--color-saffron-600)] ring-1 ring-white/25"><img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-6 rounded-md" /></span>
+            <img src={`${import.meta.env.BASE_URL}app-icon.png`} alt="" className="size-9 rounded-[11px] shadow-[0_8px_18px_-8px_var(--color-saffron-600)] ring-1 ring-black/10" />
             <span className="text-[14px] font-semibold tracking-[-0.01em]">Brij Command Centre</span>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line-strong)] bg-[var(--panel)]/70 px-3 py-1 text-[11px] font-medium text-[var(--muted)] backdrop-blur"><Lock className="size-3" />Administrators only</span>
