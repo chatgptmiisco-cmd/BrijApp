@@ -7,11 +7,7 @@ import { intlLocaleFor } from '@mera-braj/i18n';
 import { AppText } from '@/components/AppText';
 import { ConfirmationDialog } from '@/components/ConfirmationDialog';
 import { SkeletonLoader } from '@/components/Progress';
-import { identityRepository } from '@/core/identity/identity-repository';
-import { getDatabase } from '@/core/storage/database';
 import { createLogger } from '@/core/telemetry/logger';
-import { localDateOf } from '@/features/sankalp/dates';
-import { deviceTimeZone } from '@/stores/sankalp-store';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Panel } from '@/web/ui/Panel';
 import { Reveal } from '@/web/ui/Reveal';
@@ -22,7 +18,8 @@ import { WebPage } from '@/web/ui/WebPage';
 import { WebPressable } from '@/web/ui/WebPressable';
 import { useBreakpoint } from '@/web/ui/breakpoints';
 import { track } from '@/web/ui/tracking';
-import { clearNotifications, listNotifications, markNotificationRead, type InboxNotification } from './notifications-sql';
+import { inbox } from './inbox-service';
+import type { InboxNotification } from './notifications-sql';
 
 const log = createLogger('notifications-inbox-web');
 
@@ -83,11 +80,10 @@ export function NotificationsWebScreen() {
   const reload = useCallback(async () => {
     setFailed(false);
     try {
-      const owner = await identityRepository.ensureActiveOwner();
-      const { db } = await getDatabase();
-      setOwnerId(owner.id);
-      setToday(localDateOf(Date.now(), deviceTimeZone()));
-      setItems(await listNotifications(db, owner.id));
+      const snap = await inbox.load();
+      setOwnerId(snap.ownerId);
+      setToday(snap.today);
+      setItems(snap.items);
     } catch (error) {
       log.warn('could not read notifications', error);
       setFailed(true);
@@ -102,13 +98,8 @@ export function NotificationsWebScreen() {
   const select = async (item: InboxNotification) => {
     setSelectedId(item.id);
     if (!ownerId || item.read) return;
-    setItems((prev) => prev?.map((x) => (x.id === item.id ? { ...x, read: true } : x)) ?? prev);
-    try {
-      const { db } = await getDatabase();
-      await markNotificationRead(db, ownerId, item.id);
-    } catch (error) {
-      log.warn('could not mark notification read', error);
-    }
+    setItems((prev) => inbox.withRead(prev, item.id) ?? prev);
+    await inbox.markRead(ownerId, item);
   };
 
   const openRelated = (item: InboxNotification) => {
@@ -125,19 +116,11 @@ export function NotificationsWebScreen() {
     if (!ownerId) return;
     setItems([]);
     setSelectedId(null);
-    try {
-      const { db } = await getDatabase();
-      await clearNotifications(db, ownerId);
-    } catch (error) {
-      log.warn('could not clear notifications', error);
-      void reload();
-    }
+    if (!(await inbox.clear(ownerId))) void reload();
   };
 
   const all = items ?? [];
-  const isTodayItem = (n: InboxNotification) => today !== null && localDateOf(Date.parse(n.receivedAt), deviceTimeZone()) === today;
-  const todays = all.filter(isTodayItem);
-  const earlier = all.filter((n) => !isTodayItem(n));
+  const { todays, earlier } = inbox.group(all, today);
   const unread = all.filter((n) => !n.read).length;
   const selected = all.find((n) => n.id === selectedId) ?? null;
 

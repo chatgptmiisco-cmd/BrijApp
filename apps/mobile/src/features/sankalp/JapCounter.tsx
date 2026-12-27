@@ -132,6 +132,8 @@ interface JapCounterProps {
   total: number;
   lifetime: number;
   disabled?: boolean;
+  /** Web only: the widest the ring may be (the card it sits in). Native leaves it unset. */
+  maxSize?: number;
 }
 
 /**
@@ -142,7 +144,7 @@ interface JapCounterProps {
  * saved. All motion stops when the phone's "remove animations" setting is on. Each tap says the name once (the person's own
  * recording or the phone's voice; can be switched off); no forced vibration.
  */
-export function JapCounter({ goalId, goalTitle, total, lifetime, disabled }: JapCounterProps) {
+export function JapCounter({ goalId, goalTitle, total, lifetime, disabled, maxSize }: JapCounterProps) {
   const { t } = useTranslation();
   const { colors, isDark, language } = useTheme();
   const { width } = useWindowDimensions();
@@ -174,7 +176,7 @@ export function JapCounter({ goalId, goalTitle, total, lifetime, disabled }: Jap
   }, [reduced, breath]);
 
   const { malas, beadsInCurrent } = malaProgress(total);
-  const size = Math.min(330, width - 40);
+  const size = Math.min(330, width - 40, maxSize ?? Number.POSITIVE_INFINITY);
   const disc = Math.round(size * 0.64);
   const accent = celebrate ? '#E0B454' : name.aura;
 

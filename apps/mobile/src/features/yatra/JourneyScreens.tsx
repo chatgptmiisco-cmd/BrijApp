@@ -1,18 +1,15 @@
-import { track } from '@/core/analytics/analytics-runtime';
 import { JourneyMap } from '@/core/maps/JourneyMap';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { filterJourneys, totalDistanceM, type PeriodFilter, type SourceFilter } from './history-filter';
 import { ShareCardSheet } from './ShareCardSheet';
 import { PhotosSection } from './PhotosSection';
-import { photoFileNames } from './media-sql';
-import { deletePhotoFiles } from './photo-service';
+import { checkManualJourney, deleteSavedJourney, saveManualJourney, saveReviewedJourney } from './journey-service';
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { ChevronRight, Footprints } from 'lucide-react-native';
 import { useState } from 'react';
 import Animated from 'react-native-reanimated';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { randomUUID } from 'expo-crypto';
 import { intlLocaleFor } from '@mera-braj/i18n';
 import { radius, spacing } from '@mera-braj/design-tokens';
 import { AppHeader } from '@/components/AppHeader';
@@ -25,27 +22,16 @@ import { SkeletonLoader } from '@/components/Progress';
 import { StatusPill } from '@/components/StatusPill';
 import { ConfirmationDialog } from '@/components/ConfirmationDialog';
 import { FormInput } from '@/components/FormInput';
-import { requestSync } from '@/core/sync/cloud-sync';
 import { PressableScale } from '@/components/PressableScale';
 import { EmptyState } from '@/components/States';
 import { useToast } from '@/components/Toast';
-import { haptic } from '@/core/haptics';
-import { identityRepository } from '@/core/identity/identity-repository';
-import { getDatabase } from '@/core/storage/database';
 import { localDateOf } from '@/features/sankalp/dates';
 import { deviceTimeZone } from '@/stores/sankalp-store';
 import { useYatraStore } from '@/stores/yatra-store';
 import { useEntering } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
-import { formatDuration, formatJourneyDate, formatKm, parseKm, parseManualDate } from './format';
-import {
-  createManualSession,
-  deleteSaved,
-  updateMeta,
-  type Completion,
-  type SessionRow,
-} from './yatra-persistence';
-import { yatraRecorder } from './yatra-recorder';
+import { formatDuration, formatJourneyDate, formatKm } from './format';
+import type { Completion, SessionRow } from './yatra-persistence';
 
 export const COMPLETION_KEY: Record<Completion, string> = {
   completed: 'yatra.completed',
@@ -111,7 +97,6 @@ export function JourneyReviewScreen() {
   const toast = useToast();
   const { language } = useTheme();
   const open = useYatraStore((s) => s.open);
-  const refresh = useYatraStore((s) => s.refresh);
   const [name, setName] = useState(open?.name ?? '');
   const [note, setNote] = useState('');
   const [completion, setCompletion] = useState<Completion>(
@@ -125,20 +110,7 @@ export function JourneyReviewScreen() {
   const save = async () => {
     setSaving(true);
     try {
-      await yatraRecorder.finish(open, completion);
-      if (completion === 'completed') track('yatra_complete');
-      const owner = await identityRepository.ensureActiveOwner();
-      const { db } = await getDatabase();
-      await updateMeta(
-        db,
-        owner.id,
-        open.id,
-        { name: name.trim() || open.name, completion, note: note.trim() || null },
-        new Date().toISOString(),
-      );
-      haptic.success();
-      await refresh();
-      requestSync();
+      await saveReviewedJourney(open, { name, note, completion });
       router.replace('/yatra');
     } catch {
       toast.show(t('yatra.saveError'), 'error');
@@ -313,7 +285,6 @@ export function JourneyDetailScreen() {
   const { language } = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
   const session = useYatraStore((s) => s.saved.find((j) => j.id === id));
-  const refresh = useYatraStore((s) => s.refresh);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [sharePreview, setSharePreview] = useState(false);
   const intl = intlLocaleFor(language);
@@ -426,12 +397,7 @@ export function JourneyDetailScreen() {
         onConfirm={async () => {
           setConfirmDelete(false);
           try {
-            const owner = await identityRepository.ensureActiveOwner();
-            const { db } = await getDatabase();
-            // collect the photo files first; the records go with the journey, then the files are removed
-            const photoFiles = await photoFileNames(db, owner.id, session.id);
-            if (await deleteSaved(db, owner.id, session.id)) deletePhotoFiles(owner.id, photoFiles);
-            await refresh();
+            await deleteSavedJourney(session);
             router.back();
           } catch {
             toast.show(t('yatra.saveError'), 'error');
@@ -448,7 +414,6 @@ export function ManualJourneyScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const toast = useToast();
-  const refresh = useYatraStore((s) => s.refresh);
   const [name, setName] = useState('');
   const [day, setDay] = useState('');
   const [month, setMonth] = useState('');
@@ -462,33 +427,16 @@ export function ManualJourneyScreen() {
   const save = async () => {
     const timezone = deviceTimeZone();
     const today = localDateOf(Date.now(), timezone);
-    const date = parseManualDate(day, month, year, today);
-    const km = parseKm(distance);
-    const next = {
-      date: date ? undefined : t('yatra.errDate'),
-      distance: km !== null ? undefined : t('yatra.errDistance'),
-    };
-    setErrors(next);
-    if (!date || km === null) return;
+    const checked = checkManualJourney({ day, month, year, distance, today });
+    setErrors({
+      date: checked.ok || !checked.dateInvalid ? undefined : t('yatra.errDate'),
+      distance: checked.ok || !checked.distanceInvalid ? undefined : t('yatra.errDistance'),
+    });
+    if (!checked.ok) return;
 
     setSaving(true);
     try {
-      const owner = await identityRepository.ensureActiveOwner();
-      const { db } = await getDatabase();
-      await createManualSession(db, {
-        id: randomUUID(),
-        ownerId: owner.id,
-        name: name.trim() || t('yatra.defaultName'),
-        startedAt: `${date}T00:00:00.000Z`,
-        distanceKm: km,
-        completion,
-        note: note.trim() || null,
-        timezone: 'UTC', // a manual date has no time of day: keep it exactly as entered
-        now: new Date().toISOString(),
-      });
-      haptic.success();
-      await refresh();
-      requestSync();
+      await saveManualJourney(checked, { name, note, completion, defaultName: t('yatra.defaultName') });
       router.back();
     } catch {
       toast.show(t('yatra.saveError'), 'error');

@@ -51,7 +51,7 @@ export function WebButton({
       {kind === 'gold' ? <LinearGradient colors={GOLD_GRADIENT} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} /> : null}
       <View style={styles.row}>
         {Icon ? <Icon size={20} color={fg} strokeWidth={2.2} /> : null}
-        <AppText variant="button" weight="bold" style={{ color: fg }} numberOfLines={2}>
+        <AppText variant="button" weight="bold" style={{ color: fg, flexShrink: 1 }} numberOfLines={2}>
           {label}
         </AppText>
       </View>
@@ -60,6 +60,6 @@ export function WebButton({
 }
 
 const styles = StyleSheet.create({
-  button: { minHeight: 52, paddingHorizontal: 26, borderRadius: 999, overflow: 'hidden', alignSelf: 'flex-start', justifyContent: 'center', cursor: 'pointer' as never },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  button: { minHeight: 52, maxWidth: '100%', paddingHorizontal: 26, borderRadius: 999, overflow: 'hidden', alignSelf: 'flex-start', justifyContent: 'center', cursor: 'pointer' as never },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
 });

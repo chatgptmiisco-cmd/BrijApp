@@ -96,7 +96,7 @@ export function Logo({ org, size = 56 }: { org: Pick<OrgCard, 'logoUrl' | 'categ
 }
 
 /** One compact directory row: logo or category icon, name, location, category tags and a chevron. */
-export function OrgCardView({ org, onOpen }: { org: OrgCard; onOpen: () => void }) {
+export function OrgCardView({ org, onOpen, wrapPlace = false }: { org: OrgCard; onOpen: () => void; wrapPlace?: boolean }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const place = locationLine(org);
@@ -116,7 +116,7 @@ export function OrgCardView({ org, onOpen }: { org: OrgCard; onOpen: () => void 
         {place !== '' ? (
           <View style={styles.placeRow}>
             <MapPin size={13} color={colors.textSecondary} />
-            <AppText variant="small" color="textSecondary" numberOfLines={1} style={styles.flex}>
+            <AppText variant="small" color="textSecondary" numberOfLines={wrapPlace ? 2 : 1} style={styles.flex}>
               {place}
             </AppText>
           </View>
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   tag: { paddingHorizontal: 10, minHeight: 26, borderRadius: radius.pill, justifyContent: 'center' },
   logo: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   card: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingLeft: 12, paddingRight: 10, borderRadius: 17, borderWidth: StyleSheet.hairlineWidth },
-  cardText: { flex: 1, gap: 5 },
+  cardText: { flex: 1, gap: 5, minWidth: 0 },
   placeRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center' },
   listed: { flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 28, paddingHorizontal: 11, borderRadius: radius.pill },

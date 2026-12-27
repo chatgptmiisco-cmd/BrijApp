@@ -1,5 +1,4 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
-import { randomUUID } from 'expo-crypto';
 import { ArrowLeft, Footprints, History, MapPinOff, PencilLine, Share2, Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -12,17 +11,12 @@ import { SkeletonLoader } from '@/components/Progress';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { StatusPill } from '@/components/StatusPill';
 import { useToast } from '@/components/Toast';
-import { track as trackEvent } from '@/core/analytics/analytics-runtime';
-import { haptic } from '@/core/haptics';
-import { identityRepository } from '@/core/identity/identity-repository';
 import { JourneyMap } from '@/core/maps/JourneyMap';
-import { requestSync } from '@/core/sync/cloud-sync';
-import { getDatabase } from '@/core/storage/database';
 import { localDateOf } from '@/features/sankalp/dates';
 import { deviceTimeZone } from '@/stores/sankalp-store';
 import { useYatraStore } from '@/stores/yatra-store';
 import { useTheme } from '@/theme/ThemeProvider';
-import { Grid } from '@/web/ui/Grid';
+import { Grid, Span } from '@/web/ui/Grid';
 import { Panel } from '@/web/ui/Panel';
 import { Reveal } from '@/web/ui/Reveal';
 import { WebButton } from '@/web/ui/WebButton';
@@ -36,15 +30,13 @@ import { WebPressable } from '@/web/ui/WebPressable';
 import { WebStat } from '@/web/ui/WebStat';
 import { useBreakpoint } from '@/web/ui/breakpoints';
 import { track } from '@/web/ui/tracking';
-import { formatDuration, formatJourneyDate, formatKm, parseKm, parseManualDate } from './format';
+import { formatDuration, formatJourneyDate, formatKm } from './format';
 import { filterJourneys, totalDistanceM, type PeriodFilter, type SourceFilter } from './history-filter';
 import { COMPLETION_KEY, SourceBadge, distanceOf } from './JourneyScreens';
-import { photoFileNames } from './media-sql';
+import { checkManualJourney, deleteSavedJourney, saveManualJourney, saveReviewedJourney } from './journey-service';
 import { PhotosSection } from './PhotosSection';
-import { deletePhotoFiles } from './photo-service';
 import { ShareCardSheet } from './ShareCardSheet';
-import { createManualSession, deleteSaved, updateMeta, type Completion, type SessionRow } from './yatra-persistence';
-import { yatraRecorder } from './yatra-recorder';
+import type { Completion, SessionRow } from './yatra-persistence';
 
 const COMPLETION_ORDER: readonly Completion[] = ['completed', 'partial', 'abandoned'];
 
@@ -210,7 +202,9 @@ export function JourneyHistoryWebScreen() {
             <Grid columns={isMobile ? 2 : 3} gap={16}>
               <WebStat icon={History} label={t('web.journeys.statJourneys')} value={String(allSaved.length)} />
               <WebStat icon={Footprints} label={t('web.journeys.statDistance')} value={t('yatra.km', { value: formatKm(totalDistanceM(allSaved, distanceOf), intl) })} />
-              {isMobile ? <View /> : <WebStat label={t('web.journeys.statCompleted')} value={String(completed)} />}
+              <Span span={isMobile ? 2 : 1}>
+                <WebStat label={t('web.journeys.statCompleted')} value={String(completed)} />
+              </Span>
             </Grid>
           </Reveal>
           <Reveal delay={80}>
@@ -237,7 +231,6 @@ export function JourneyDetailWebScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const session = useYatraStore((s) => s.saved.find((j) => j.id === id));
   const loaded = useYatraStore((s) => s.loaded);
-  const refresh = useYatraStore((s) => s.refresh);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [sharePreview, setSharePreview] = useState(false);
   const intl = intlLocaleFor(language);
@@ -337,9 +330,6 @@ export function JourneyDetailWebScreen() {
         )}
       </Reveal>
       <Panel padding={isMobile ? 16 : 24}>
-        <AppText display variant="title" color="heading" role="heading" aria-level={2} style={styles.photosTitle}>
-          {t('web.journeys.photosHeading')}
-        </AppText>
         <PhotosSection ownerId={session.ownerId} sessionId={session.id} />
       </Panel>
 
@@ -366,12 +356,7 @@ export function JourneyDetailWebScreen() {
         onConfirm={async () => {
           setConfirmDelete(false);
           try {
-            const owner = await identityRepository.ensureActiveOwner();
-            const { db } = await getDatabase();
-            // collect the photo files first; the records go with the journey, then the files are removed
-            const photoFiles = await photoFileNames(db, owner.id, session.id);
-            if (await deleteSaved(db, owner.id, session.id)) deletePhotoFiles(owner.id, photoFiles);
-            await refresh();
+            await deleteSavedJourney(session);
             router.replace('/journey/history');
           } catch {
             toast.show(t('yatra.saveError'), 'error');
@@ -390,7 +375,6 @@ export function JourneyReviewWebScreen() {
   const toast = useToast();
   const { language } = useTheme();
   const open = useYatraStore((s) => s.open);
-  const refresh = useYatraStore((s) => s.refresh);
   const [name, setName] = useState(open?.name ?? '');
   const [note, setNote] = useState('');
   const [completion, setCompletion] = useState<Completion>(open?.uncertain ? 'partial' : 'completed');
@@ -403,14 +387,7 @@ export function JourneyReviewWebScreen() {
   const save = async () => {
     setSaving(true);
     try {
-      await yatraRecorder.finish(open, completion);
-      if (completion === 'completed') trackEvent('yatra_complete');
-      const owner = await identityRepository.ensureActiveOwner();
-      const { db } = await getDatabase();
-      await updateMeta(db, owner.id, open.id, { name: name.trim() || open.name, completion, note: note.trim() || null }, new Date().toISOString());
-      haptic.success();
-      await refresh();
-      requestSync();
+      await saveReviewedJourney(open, { name, note, completion });
       router.replace('/yatra');
     } catch {
       toast.show(t('yatra.saveError'), 'error');
@@ -464,7 +441,6 @@ export function ManualJourneyWebScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const toast = useToast();
-  const refresh = useYatraStore((s) => s.refresh);
   const [name, setName] = useState('');
   const [day, setDay] = useState('');
   const [month, setMonth] = useState('');
@@ -479,28 +455,12 @@ export function ManualJourneyWebScreen() {
   const save = async () => {
     const timezone = deviceTimeZone();
     const today = localDateOf(Date.now(), timezone);
-    const date = parseManualDate(day, month, year, today);
-    const km = parseKm(distance);
-    setErrors({ date: date ? undefined : t('yatra.errDate'), distance: km !== null ? undefined : t('yatra.errDistance') });
-    if (!date || km === null) return;
+    const checked = checkManualJourney({ day, month, year, distance, today });
+    setErrors({ date: checked.ok || !checked.dateInvalid ? undefined : t('yatra.errDate'), distance: checked.ok || !checked.distanceInvalid ? undefined : t('yatra.errDistance') });
+    if (!checked.ok) return;
     setSaving(true);
     try {
-      const owner = await identityRepository.ensureActiveOwner();
-      const { db } = await getDatabase();
-      await createManualSession(db, {
-        id: randomUUID(),
-        ownerId: owner.id,
-        name: name.trim() || t('yatra.defaultName'),
-        startedAt: `${date}T00:00:00.000Z`,
-        distanceKm: km,
-        completion,
-        note: note.trim() || null,
-        timezone: 'UTC', // a manual date has no time of day: keep it exactly as entered
-        now: new Date().toISOString(),
-      });
-      haptic.success();
-      await refresh();
-      requestSync();
+      await saveManualJourney(checked, { name, note, completion, defaultName: t('yatra.defaultName') });
       router.replace('/journey/history');
     } catch {
       toast.show(t('yatra.saveError'), 'error');
@@ -581,7 +541,6 @@ const styles = StyleSheet.create({
   panelLabel: { paddingHorizontal: 12, paddingTop: 8 },
   noteBox: { gap: 8 },
   actionRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  photosTitle: { marginBottom: 12 },
   group: { gap: 10 },
   dateRow: { flexDirection: 'row', gap: 12 },
   dateCell: { flex: 1, minWidth: 0 },

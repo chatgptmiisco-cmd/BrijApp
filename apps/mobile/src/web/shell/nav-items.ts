@@ -18,9 +18,9 @@ export interface NavItem {
 /** The five tabs of the native app, in the same order. */
 export const PRIMARY_NAV: readonly NavItem[] = [
   { key: 'home', href: '/home', label: 'nav.home', icon: House, match: ['/home', '/'] },
-  { key: 'explore', href: '/explore', label: 'nav.explore', icon: Compass, match: ['/explore', '/brij-towns', '/town', '/temple', '/event', '/nearby'] },
+  { key: 'explore', href: '/explore', label: 'nav.explore', icon: Compass, match: ['/explore', '/brij-towns', '/town', '/temple', '/nearby'] },
   { key: 'yatra', href: '/yatra', label: 'nav.yatra', icon: Footprints, module: 'yatra', match: ['/yatra', '/journey'] },
-  { key: 'parivar', href: '/parivar', label: 'nav.parivar', icon: Users, module: 'parivar', match: ['/parivar', '/community'] },
+  { key: 'parivar', href: '/parivar', label: 'nav.parivar', icon: Users, module: 'parivar', match: ['/parivar', '/community', '/event'] },
   { key: 'profile', href: '/profile', label: 'nav.profile', icon: UserRound, match: ['/profile'] },
 ];
 
@@ -54,13 +54,14 @@ export function titleKeyFor(pathname: string): string {
  * Layout registry. A route listed here has a web screen that manages its own width (a full-width page, a master-detail
  * frame, a map workspace). Every other route is held to a readable column. Add a prefix when its screens are delivered.
  */
-const WIDE_PREFIXES: readonly string[] = ['/home', '/yatra', '/journey', '/passport', '/sankalp', '/shravan', '/bhakti', '/parivar', '/community', '/seva', '/settings', '/notifications', '/explore', '/brij-towns', '/town', '/temple', '/nearby', '/event', '/profile'];
+const WIDE_PREFIXES: readonly string[] = ['/home', '/yatra', '/journey', '/passport', '/sankalp', '/shravan', '/bhakti', '/parivar', '/community', '/seva', '/settings', '/notifications', '/explore', '/brij-towns', '/town', '/temple', '/nearby', '/event', '/profile', '/bhajan'];
 
-/** Routes under a wide prefix that still use the phone layout (closed or developer-only screens): they stay in the readable column. */
-const NARROW_EXCEPTIONS: readonly string[] = ['/settings/atlas', '/settings/content', '/settings/content-list', '/settings/content-edit', '/settings/diagnostics'];
+/** Routes under a wide prefix that still use the phone layout and need the readable column. None remain: Atlas, the content manager and diagnostics now have their own web screens. */
+const NARROW_EXCEPTIONS: readonly string[] = [];
 
 export function isWideRoute(pathname: string): boolean {
   if (pathname === '/') return true;
   if (NARROW_EXCEPTIONS.includes(pathname)) return false;
   return WIDE_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
+

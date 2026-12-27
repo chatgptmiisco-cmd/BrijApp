@@ -22,10 +22,13 @@ export const sevaCopy: WebCopyBundle = {
         colName: 'Name',
         contactPanel: 'Get in touch',
         profilePanel: 'Listing',
+        photosCount_one: '{{count}} photo',
+        photosCount_other: '{{count}} photos',
+        certifications: 'Certifications',
         photosCount: '{{count}} photos',
       },
     },
-    seva: { donationsNote: 'These are your own notes, kept in this browser. This app takes no payment and cannot confirm a donation.' },
+    seva: { reason: { wrong_info: 'Wrong or outdated information', inappropriate: 'Inappropriate content', spam: 'Spam or advertising', scam: 'Looks like a scam' }, donationsNote: 'These are your own notes, kept in this browser. This app takes no payment and cannot confirm a donation.' },
   },
   hi: {
     web: {
@@ -47,10 +50,11 @@ export const sevaCopy: WebCopyBundle = {
         colName: 'नाम',
         contactPanel: 'संपर्क करें',
         profilePanel: 'सूची',
+        certifications: 'प्रमाणपत्र',
         photosCount: '{{count}} फ़ोटो',
       },
     },
-    seva: { donationsNote: 'ये आपके अपने नोट हैं, जो इसी ब्राउज़र में रखे गए हैं। यह ऐप कोई भुगतान नहीं लेता और दान की पुष्टि नहीं कर सकता।' },
+    seva: { reason: { wrong_info: 'गलत या पुरानी जानकारी', inappropriate: 'अनुचित सामग्री', spam: 'स्पैम या विज्ञापन', scam: 'धोखाधड़ी जैसा लगता है' }, donationsNote: 'ये आपके अपने नोट हैं, जो इसी ब्राउज़र में रखे गए हैं। यह ऐप कोई भुगतान नहीं लेता और दान की पुष्टि नहीं कर सकता।' },
   },
   gu: {
     web: {
@@ -72,10 +76,11 @@ export const sevaCopy: WebCopyBundle = {
         colName: 'નામ',
         contactPanel: 'સંપર્ક કરો',
         profilePanel: 'યાદી',
+        certifications: 'પ્રમાણપત્રો',
         photosCount: '{{count}} ફોટા',
       },
     },
-    seva: { donationsNote: 'આ તમારી પોતાની નોંધ છે, જે આ બ્રાઉઝરમાં રાખવામાં આવી છે. આ એપ કોઈ ચુકવણી લેતી નથી અને દાનની પુષ્ટિ કરી શકતી નથી.' },
+    seva: { reason: { wrong_info: 'ખોટી અથવા જૂની માહિતી', inappropriate: 'અયોગ્ય સામગ્રી', spam: 'સ્પામ અથવા જાહેરાત', scam: 'છેતરપિંડી જેવું લાગે છે' }, donationsNote: 'આ તમારી પોતાની નોંધ છે, જે આ બ્રાઉઝરમાં રાખવામાં આવી છે. આ એપ કોઈ ચુકવણી લેતી નથી અને દાનની પુષ્ટિ કરી શકતી નથી.' },
   },
   hinglish: {
     web: {
@@ -97,9 +102,10 @@ export const sevaCopy: WebCopyBundle = {
         colName: 'Naam',
         contactPanel: 'Sampark karein',
         profilePanel: 'Soochi',
+        certifications: 'Pramaanpatra',
         photosCount: '{{count}} photo',
       },
     },
-    seva: { donationsNote: 'Yeh aapke apne notes hain, jo is browser mein rakhe gaye hain. Yeh app koi payment nahin leta aur daan ki pushti nahin kar sakta.' },
+    seva: { reason: { wrong_info: 'Galat ya purani jaankari', inappropriate: 'Anuchit saamagri', spam: 'Spam ya vigyapan', scam: 'Dhokhadhadi jaisa lagta hai' }, donationsNote: 'Yeh aapke apne notes hain, jo is browser mein rakhe gaye hain. Yeh app koi payment nahin leta aur daan ki pushti nahin kar sakta.' },
   },
 };

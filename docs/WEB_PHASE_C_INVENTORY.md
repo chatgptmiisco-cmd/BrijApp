@@ -277,3 +277,35 @@ Counts (hand-counted, plus or minus 2): 73 screen routes; about 54 WEB, 6 WRAP (
 - Web screens live in `features/*/…Web*.tsx` and are imported by `*.web.tsx` route files. Native files only gained `export` keywords, except the small `useGateSplit` branches in `AuthParts.tsx` and `(onboarding)/welcome.tsx` (no effect outside the web split).
 - Duplicated logic to keep in step with native: account deletion (settings index), profile edit and notifications load/save, review/manual journey save, journey delete, new sankalp submit, QR save, temple "I visited" save.
 - **Expo Router bundles `*.web.tsx` into native builds.** Its native context regex matches `.web` files, so every browser screen was being compiled into the Android and iOS bundles (dead code; Android grew from 4920 to 5024 modules). `metro.config.js` now resolves `*.web` route files under `src/app` to an empty module on native. Android 4920 modules, iOS 4922, no web screens in either bundle.
+
+### Completion round (supersedes the earlier "wrapper only / narrow" notes above)
+
+**Status of the routes that were open at the end of the first Phase C pass**
+
+| Route(s) | Web presentation now | Notes |
+|---|---|---|
+| `/settings/atlas` | Map-first split workspace (filters, results/detail panel, map) from tablet width; phone width keeps the native screen (`AtlasWebScreen.tsx`) | Gate `atlasEnabled()` unchanged. Atlas data hooks/services untouched. |
+| `/bhakti` | Library with filter panel and sticky "Now playing" panel (`BhaktiWebLibrary.tsx`) | Same queries and cards as native. |
+| `/bhakti/[id]`, `/bhakti/player` | Native screens in a reader-width frame | Wrapper only: toolbar and mini-player are positioned inside the screen. |
+| `/bhajan` index, library | Desktop pages (`BhajanWebScreens.tsx`), **dev and staging only** | Production web still redirects to Home (`bhajan/_layout.web.tsx`, covered by `route-compat.test.ts`). |
+| `/bhajan/record`, `/bhajan/[id]` | Native screens in a 780 px column (dev/staging) | Need microphone and on-device engine. |
+| `/settings/content`, `content-list`, `content-edit` | Card grid, `WebTable` list; edit form is the native screen in a column | `previewFeaturesEnabled()` redirect kept. English only, as native. |
+| `/settings/diagnostics` | Two tables plus audio test (`DiagnosticsWebScreen.tsx`) | "Not in production" redirect kept. |
+| `/seva/register`, `/seva/manage`, `/seva/admin` | Native screens in a centred frame | Intentionally not redesigned: single large components with role/moderation logic. `/seva/admin` still shows raw organisation ids and patch keys (native `AdminScreen`); reasons have labels. |
+
+`NARROW_EXCEPTIONS` in `src/web/shell/nav-items.ts` is now empty; `/bhajan` was added to the wide prefixes. All 73 routes are accounted for in the table above and in the earlier coverage table.
+
+**Atlas crash (cause established):** the `/settings/atlas` blank page was `Cannot read properties of undefined (reading 'find')` at `AtlasScreen.tsx` (`meta?.regions.find`). The verification harness answered the `atlas_meta` RPC with `[]`; `useAtlasMeta` accepts any truthy response. With a real-contract `atlas_meta` object (fixture) the page loads with no errors. It is therefore a test-harness limitation, not a browser incompatibility. Robustness gap left as is (closed module): the native `AtlasScreen` would still blank on a malformed meta response. The web wrapper shows a retryable error instead.
+
+**Duplicated business logic (now one implementation).** Each behaviour has a pure `*-actions.ts` (injected owner/db/clock/uuid, unit-tested under node:test) and a thin `*-service.ts`; native and web screens call them:
+account deletion (`settings/delete-account-*`), profile edit (`profile/profile-edit-*`), notifications inbox (`notifications/inbox-*`), journey save/delete (`yatra/journey-*`), sankalp goal form (`sankalp/goal-form.ts`), QR save (`passport/qr.ts` `registerScan` + `scan-service.ts`), temple visit (`passport/visit-*`). 27 new tests. Native changes were mechanical call swaps. Left separate on purpose: avatar pick/remove UX, navigation targets after save/delete, camera/detector code.
+
+**Fixes from the populated-state audit:** Parivar highlighted for `/event/*`; sankalp jap card fits its card; avatar placeholder shows initials/icon; passport tiles equal size; Yatra distance fits its ring; journey history shows all three stats on phones; plurals; locale-aware dates (`src/web/format.ts`, Seva donations/requests); contact buttons wrap; mobile page titles wrap to two lines and the browser tab title follows the route; shared "phone" wording is rewritten for the browser in all four languages (`src/web/copy/device-wording.ts`, web build only).
+
+**The "51 px Yatra overflow" at 1440:** investigated in the DOM; the document is exactly 1440 px wide with no scrollable container. The only nodes past the right edge are decorative SVG shapes inside the clipped hero. Not a layout defect; no change made.
+
+**Verification in this round (one run each, not repeated):** `tsc --noEmit` clean; `npm test` 523 pass / 0 fail (includes `src/web/route-compat.test.ts`); web export 2624 modules, Android 4932, iOS 4934, all succeeded; native Hermes bundles contain none of the web screens (Atlas/Bhakti/Bhajan/Content/Diagnostics web screens, GateLayout, SettingsWebFrame, WebAvatar, maplibre-gl). ESLint: see DEVELOPMENT_PROGRESS.
+
+**Verified with MOCKED backend only** (fixtures in the QA scratch harness, not in the repo): empty and populated states of journeys, Seva, Parivar, notifications, passport, sankalp, profile, story history at 1440 and 390 px, before the final UI fixes. The final UI fixes themselves were NOT re-screenshotted.
+
+**NOT RUN:** the final fixes in a browser; six-width re-sweep; real Supabase account and data; real audio, GPS, map tiles; Safari/Firefox; real phones; native device regression; Bhakti tables under fixtures; Atlas map/list modes beyond the landing view.

@@ -12,16 +12,10 @@ import { ConfirmationDialog } from '@/components/ConfirmationDialog';
 import { festivalPreviewTheme, SystemPreview, ThemePreview } from '@/components/Selectors';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { useToast } from '@/components/Toast';
-import { accountSession } from '@/core/auth/account-session';
-import { identityRepository } from '@/core/identity/identity-repository';
-import { deleteOwnerData } from '@/core/privacy/local-data';
-import { getDatabase } from '@/core/storage/database';
-import { deleteAllBhajanFiles } from '@/features/bhajan/bhajan-files';
-import { deleteAllPhotoFiles } from '@/features/yatra/photo-service';
 import { LANGUAGE_DESCRIPTIONS, LANGUAGE_NATIVE_NAMES } from '@/i18n';
 import { useIdentityStore } from '@/stores/identity-store';
+import { deleteMyAccount } from './delete-account-service';
 import { usePreferencesStore } from '@/stores/preferences-store';
-import { useYatraStore } from '@/stores/yatra-store';
 import { fontFamilyFor } from '@/theme/fonts';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Panel } from '@/web/ui/Panel';
@@ -61,26 +55,13 @@ export function SettingsIndexWebScreen() {
     setConfirmDelete(false);
     setDeleting(true);
     try {
-      const owner = await identityRepository.ensureActiveOwner();
-      const r = await accountSession.deleteAccount();
-      if (!r.ok) {
-        toast.show(t(r.reason === 'journey-open' ? 'auth.logOutBlocked' : 'account.deleteFailed'), 'error');
-        return;
+      const outcome = await deleteMyAccount();
+      if (outcome === 'deleted') {
+        router.replace('/login' as never);
+        toast.show(t('account.deleted'));
+      } else {
+        toast.show(t(outcome === 'journey-open' ? 'auth.logOutBlocked' : 'account.deleteFailed'), 'error');
       }
-      try {
-        const { db } = await getDatabase();
-        await deleteOwnerData(db, owner.id);
-        deleteAllPhotoFiles(owner.id);
-        deleteAllBhajanFiles(owner.id);
-        useYatraStore.getState().reset();
-      } catch {
-        // The account is already gone server-side; a leftover local cache is cleaned up at next sign-in.
-      }
-      await useIdentityStore.getState().hydrate();
-      router.replace('/login' as never);
-      toast.show(t('account.deleted'));
-    } catch {
-      toast.show(t('account.deleteFailed'), 'error');
     } finally {
       setDeleting(false);
     }

@@ -37,7 +37,7 @@ import { GuideHelpButton } from '@/features/guide/GuideHelpButton';
 import { GuideOffer } from '@/features/guide/GuideOffer';
 import { TourTarget } from '@/features/guide/TourTarget';
 import { useIdentityStore } from '@/stores/identity-store';
-import { useSankalpStore, type NewGoalInput } from '@/stores/sankalp-store';
+import { useSankalpStore } from '@/stores/sankalp-store';
 import { useEntering } from '@/theme/motion';
 import { useTheme } from '@/theme/ThemeProvider';
 import { JapCounter } from './JapCounter';
@@ -46,6 +46,7 @@ import { MonthCalendar } from './MonthCalendar';
 import { EditGoalControl } from './EditGoalControl';
 import { ReminderControl } from './ReminderControl';
 import { sankalpRepository } from './sankalp-repository';
+import { buildNewGoalInput, goalFormErrors } from './goal-form';
 import { type Cadence, type GoalDefinition, type GoalKind } from './sankalp-logic';
 
 export const PERIOD_KEY: Record<Cadence, string> = {
@@ -286,15 +287,7 @@ export function NewSankalpScreen() {
 
   const submit = async () => {
     setSaving(true);
-    const input: NewGoalInput = {
-      title: name,
-      kind,
-      unit: isJap ? 'jap' : creditYatra && kind === 'count' ? 'journeys' : kind === 'duration' ? 'minutes' : 'times',
-      target: Number(target || '0'),
-      cadence,
-      isJap,
-      ...(creditYatra && kind === 'count' && !isJap ? { creditSource: 'yatra' as const } : {}),
-    };
+    const input = buildNewGoalInput({ name, kind, target, cadence, isJap, creditYatra });
     const result = await createGoal(input);
     setSaving(false);
     if (result.ok) {
@@ -302,16 +295,12 @@ export function NewSankalpScreen() {
       router.replace({ pathname: '/sankalp/[id]', params: { id: result.id } });
       return;
     }
-    if ('issues' in result) {
-      setErrors({
-        name: result.issues.some((i) => i.field === 'title') ? t('sankalp.errName') : undefined,
-        target: result.issues.some((i) => i.field === 'target')
-          ? t('sankalp.errTarget')
-          : undefined,
-      });
-    } else {
-      setErrors({ form: t('sankalp.errStorage') });
-    }
+    const failure = goalFormErrors(result);
+    setErrors({
+      name: failure.name ? t('sankalp.errName') : undefined,
+      target: failure.target ? t('sankalp.errTarget') : undefined,
+      form: failure.form ? t('sankalp.errStorage') : undefined,
+    });
   };
 
   const kinds: [GoalKind, string][] = [

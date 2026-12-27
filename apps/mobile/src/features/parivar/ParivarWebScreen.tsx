@@ -91,7 +91,7 @@ function CommunityTile({ c, joined, onOpen, onToggle }: { c: CommunityView; join
           {c.city ? (
             <View style={styles.cityLine}>
               <MapPin size={14} color={colors.primary} />
-              <AppText variant="small" color="textSecondary" numberOfLines={1} style={styles.grow}>
+              <AppText variant="small" color="textSecondary" numberOfLines={2} style={styles.grow}>
                 {c.city}
               </AppText>
             </View>

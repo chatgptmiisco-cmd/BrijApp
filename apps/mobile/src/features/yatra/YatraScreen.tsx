@@ -13,7 +13,7 @@ import {
   TriangleAlert,
 } from 'lucide-react-native';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
@@ -70,14 +70,18 @@ const NAME_CARD_OVERLAP = 20;
 /** Decorative badge framing the lifetime distance total — a closed ring, not a progress gauge (there is no target to measure against). */
 function DistanceRing({ km, label }: { km: string; label: string }) {
   const { colors } = useTheme();
-  const r = RING_SIZE / 2 - 4;
+  // Browser only: the text is sized to the ring so a long distance ("1,234.0 km") stays inside it. The phone keeps its fixed 76 px ring.
+  const web = Platform.OS === 'web';
+  const size = web ? 96 : RING_SIZE;
+  const webFont = km.length <= 7 ? 17 : km.length <= 9 ? 14 : 11;
+  const r = size / 2 - 4;
   return (
-    <View style={styles.ring} accessible accessibilityLabel={`${label}: ${km}`}>
-      <Svg width={RING_SIZE} height={RING_SIZE}>
-        <Circle cx={RING_SIZE / 2} cy={RING_SIZE / 2} r={r} stroke={colors.primary} strokeWidth={3} fill="none" />
+    <View style={[styles.ring, web && { width: size, height: size }]} accessible accessibilityLabel={`${label}: ${km}`}>
+      <Svg width={size} height={size}>
+        <Circle cx={size / 2} cy={size / 2} r={r} stroke={colors.primary} strokeWidth={3} fill="none" />
       </Svg>
-      <View style={styles.ringText}>
-        <AppText variant="subtitle" numberOfLines={1} maxScale={1}>
+      <View style={[styles.ringText, web && { maxWidth: size - 22 }]}>
+        <AppText variant="subtitle" numberOfLines={1} maxScale={1} style={web ? { fontSize: webFont, lineHeight: webFont + 6 } : undefined}>
           {km}
         </AppText>
       </View>

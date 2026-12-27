@@ -1,6 +1,7 @@
 import { previewFeaturesEnabled } from '@/core/config/feature-flags';
 import { i18n } from '@/i18n';
 import { applyModuleCopy } from './copy';
+import { applyDeviceWording } from './copy/device-wording';
 
 /**
  * Browser wording. The app's shared strings talk about "this phone"; in a browser that is inaccurate (data lives in the browser,
@@ -117,6 +118,7 @@ const FIVE_MODULES: Record<string, string> = {
 };
 
 export function applyWebCopy(): void {
+  applyDeviceWording();
   applyModuleCopy();
   for (const [lng, copy] of Object.entries(BUNDLES)) i18n.addResourceBundle(lng, 'translation', copy, true, true);
   if (!previewFeaturesEnabled()) {

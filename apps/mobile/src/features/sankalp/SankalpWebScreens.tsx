@@ -16,7 +16,7 @@ import { GuideHelpButton } from '@/features/guide/GuideHelpButton';
 import { GuideOffer } from '@/features/guide/GuideOffer';
 import { TourTarget } from '@/features/guide/TourTarget';
 import { useIdentityStore } from '@/stores/identity-store';
-import { useSankalpStore, type NewGoalInput } from '@/stores/sankalp-store';
+import { useSankalpStore } from '@/stores/sankalp-store';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Grid } from '@/web/ui/Grid';
 import { Panel } from '@/web/ui/Panel';
@@ -37,6 +37,7 @@ import { JapHistory } from './JapHistory';
 import { MonthCalendar } from './MonthCalendar';
 import { ReminderControl } from './ReminderControl';
 import { PERIOD_KEY, TEMPLATES, useRefreshOnFocus, unitLabel, type Template } from './SankalpScreens';
+import { buildNewGoalInput, goalFormErrors } from './goal-form';
 import { type Cadence, type GoalDefinition, type GoalKind } from './sankalp-logic';
 import { sankalpRepository } from './sankalp-repository';
 
@@ -233,15 +234,7 @@ export function NewSankalpWebScreen() {
 
   const submit = async () => {
     setSaving(true);
-    const input: NewGoalInput = {
-      title: name,
-      kind,
-      unit: isJap ? 'jap' : creditYatra && kind === 'count' ? 'journeys' : kind === 'duration' ? 'minutes' : 'times',
-      target: Number(target || '0'),
-      cadence,
-      isJap,
-      ...(creditYatra && kind === 'count' && !isJap ? { creditSource: 'yatra' as const } : {}),
-    };
+    const input = buildNewGoalInput({ name, kind, target, cadence, isJap, creditYatra });
     const result = await createGoal(input);
     setSaving(false);
     if (result.ok) {
@@ -249,14 +242,12 @@ export function NewSankalpWebScreen() {
       router.replace({ pathname: '/sankalp/[id]', params: { id: result.id } });
       return;
     }
-    if ('issues' in result) {
-      setErrors({
-        name: result.issues.some((i) => i.field === 'title') ? t('sankalp.errName') : undefined,
-        target: result.issues.some((i) => i.field === 'target') ? t('sankalp.errTarget') : undefined,
-      });
-    } else {
-      setErrors({ form: t('sankalp.errStorage') });
-    }
+    const failure = goalFormErrors(result);
+    setErrors({
+      name: failure.name ? t('sankalp.errName') : undefined,
+      target: failure.target ? t('sankalp.errTarget') : undefined,
+      form: failure.form ? t('sankalp.errStorage') : undefined,
+    });
   };
 
   const kinds = (['count', 'duration', 'binary'] as const).map((k) => ({ key: k, label: t(`sankalp.kind${k === 'count' ? 'Count' : k === 'duration' ? 'Duration' : 'Binary'}`) }));
@@ -400,6 +391,7 @@ export function SankalpDetailWebScreen() {
   const [amount, setAmount] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [lifetime, setLifetime] = useState(0);
+  const [japWidth, setJapWidth] = useState(0);
   useRefreshOnFocus();
 
   const total = progress?.total;
@@ -466,7 +458,9 @@ export function SankalpDetailWebScreen() {
         </AppText>
       ) : goal.isJap ? (
         <>
-          <JapCounter goalId={goal.id} goalTitle={goal.title} total={progress.total} lifetime={lifetime} />
+          <View style={styles.japBox} onLayout={(e) => setJapWidth(Math.floor(e.nativeEvent.layout.width))}>
+            <JapCounter goalId={goal.id} goalTitle={goal.title} total={progress.total} lifetime={lifetime} maxSize={japWidth > 0 ? Math.max(200, japWidth - 48) : undefined} />
+          </View>
           <AppText variant="caption" color="textSecondary" align="center">
             {t('web.sankalp.japKeyboard')}
           </AppText>
@@ -607,7 +601,8 @@ const styles = StyleSheet.create({
   cols: { flexDirection: 'row', gap: 28, alignItems: 'flex-start' },
   templatesCol: { width: 380, flexShrink: 0 },
   stack: { gap: 24 },
-  counter: { alignItems: 'center', gap: 18 },
+  counter: { alignItems: 'center', gap: 18, minWidth: 0, maxWidth: '100%', overflow: 'hidden' },
+  japBox: { alignSelf: 'stretch', width: '100%', minWidth: 0, maxWidth: '100%', overflow: 'hidden' },
   logBox: { alignSelf: 'stretch', gap: 14 },
   amountRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 14 },
   counterCol: { flex: 1.1, minWidth: 0 },

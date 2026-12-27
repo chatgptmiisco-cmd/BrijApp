@@ -62,3 +62,22 @@ export async function listScans(db: SqlExecutor, ownerId: string, limit = 30): P
   );
   return rows.map((r) => ({ id: r.id, placeCode: r.place_code, scannedAt: r.scanned_at, status: r.status }));
 }
+
+export type ScanOutcome = 'saved' | 'duplicate' | 'invalid';
+
+/**
+ * The one copy of "a code was scanned", shared by the phone camera and the web camera/typed-code screens.
+ * A recognised code is stored as PENDING (never as a visit) and no link is ever opened from a code.
+ * Rejects only on storage failure; the screens treat that as 'invalid'.
+ */
+export async function registerScan(
+  db: SqlExecutor,
+  ownerId: string,
+  raw: string,
+  clock: { id: string; now: string },
+): Promise<ScanOutcome> {
+  const parsed = parseCheckinQr(raw);
+  if (!parsed.ok) return 'invalid';
+  const result = await saveScan(db, ownerId, { id: clock.id, placeCode: parsed.placeCode, token: parsed.token, scannedAt: clock.now });
+  return result === 'SAVED' ? 'saved' : 'duplicate';
+}

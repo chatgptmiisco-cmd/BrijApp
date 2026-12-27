@@ -362,8 +362,11 @@ function TopBar({ pathname, onMenu }: { pathname: string; onMenu: () => void }) 
   const { colors } = useTheme();
   const { isMobile } = useBreakpoint();
   const title = t(titleKeyFor(pathname));
+  useEffect(() => {
+    if (typeof document !== 'undefined') document.title = `${title} · ${t('common.appName')}`;
+  }, [title, t]);
   return (
-    <View style={[styles.topBar, { borderBottomColor: colors.separator, backgroundColor: withAlpha(colors.background, 0.92) }]}>
+    <View style={[styles.topBar, isMobile && styles.topBarMobile, { borderBottomColor: colors.separator, backgroundColor: withAlpha(colors.background, 0.92) }]}>
       {isMobile ? <BarButton icon={Menu} label={t('web.openMenu')} onPress={onMenu} /> : null}
       <View style={styles.titleBlock}>
         {!isMobile ? (
@@ -371,7 +374,7 @@ function TopBar({ pathname, onMenu }: { pathname: string; onMenu: () => void }) 
             {t('common.appName').toUpperCase()}
           </AppText>
         ) : null}
-        <AppText display variant={isMobile ? 'subtitle' : 'title'} color="heading" numberOfLines={1} role="heading" aria-level={1}>
+        <AppText display variant={isMobile ? 'subtitle' : 'title'} color="heading" numberOfLines={isMobile ? 2 : 1} role="heading" aria-level={1}>
           {title}
         </AppText>
       </View>
@@ -479,8 +482,9 @@ const styles = StyleSheet.create({
   activeBar: { position: 'absolute', left: -14, top: 11, bottom: 11, width: 4, borderTopRightRadius: 4, borderBottomRightRadius: 4 },
   collapse: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 42, marginHorizontal: 14, paddingHorizontal: 12, borderRadius: 12 },
   topBar: { position: 'relative', zIndex: 20, flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 72, paddingHorizontal: 28, borderBottomWidth: StyleSheet.hairlineWidth },
+  topBarMobile: { paddingHorizontal: 10, gap: 6 },
   titleBlock: { flex: 1, minWidth: 0 },
-  barActions: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  barActions: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   anchor: { position: 'relative' },
   barButton: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   menuRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 46, paddingHorizontal: 12, borderRadius: 12 },

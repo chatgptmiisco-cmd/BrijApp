@@ -1,5 +1,4 @@
 import * as Location from 'expo-location';
-import { randomUUID } from 'expo-crypto';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { CalendarDays, LocateFixed, MapPin, Route as RouteIcon, SearchX } from 'lucide-react-native';
 import { useMemo, useState, type ReactNode } from 'react';
@@ -9,17 +8,13 @@ import { AppText } from '@/components/AppText';
 import { SearchField } from '@/components/discovery';
 import { TownArt } from '@/components/TownArt';
 import { useToast } from '@/components/Toast';
-import { identityRepository } from '@/core/identity/identity-repository';
 import { BRIJ_STATES, BRIJ_TOWNS, templeName, townById, townName, type BrijTown } from '@/core/presence/braj-towns';
 import { findTemple, nearbyPlaces, placeArt, templeKey, townDistanceKm } from '@/core/presence/place-art';
 import { regionAt, sameRegion } from '@/core/presence/regions';
 import { routeName, routeOfTown } from '@/core/presence/routes';
-import { getDatabase } from '@/core/storage/database';
 import { createLogger } from '@/core/telemetry/logger';
-import { addVisit } from '@/features/passport/visits-sql';
-import { localDateOf } from '@/features/sankalp/dates';
+import { recordPlaceVisit } from '@/features/passport/visit-service';
 import { useModuleEnabled } from '@/stores/server-flags-store';
-import { deviceTimeZone } from '@/stores/sankalp-store';
 import { townPhoto } from '@/web/artwork';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Arch } from '@/web/ui/Arch';
@@ -44,7 +39,6 @@ import { useFavourites } from './use-favourites';
 const log = createLogger('town-web');
 const PAGE = 12;
 const SIDE = 380;
-const nowMs = () => Date.now();
 
 type StateFilter = 'all' | (typeof BRIJ_STATES)[number];
 
@@ -374,11 +368,8 @@ export function TempleWebScreen() {
   const markVisited = async () => {
     setBusy(true);
     try {
-      const owner = await identityRepository.ensureActiveOwner();
-      const { db } = await getDatabase();
-      const today = localDateOf(nowMs(), deviceTimeZone());
-      const result = await addVisit(db, owner.id, { id: randomUUID(), placeName: temple.en, visitedOn: today, note: '', placeId: key }, new Date().toISOString(), today);
-      toast.show(t(result.ok ? 'ui.visitSaved' : 'ui.visitSaveFailed'), result.ok ? 'success' : 'error');
+      const saved = await recordPlaceVisit({ name: temple.en, id: key });
+      toast.show(t(saved ? 'ui.visitSaved' : 'ui.visitSaveFailed'), saved ? 'success' : 'error');
       await reload();
     } catch (error) {
       log.warn('could not save the visit', error);

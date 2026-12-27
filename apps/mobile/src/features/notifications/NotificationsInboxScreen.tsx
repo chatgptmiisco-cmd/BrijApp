@@ -11,13 +11,10 @@ import { AppText } from '@/components/AppText';
 import { PressableScale } from '@/components/PressableScale';
 import { GhostButton } from '@/components/Buttons';
 import { EmptyState } from '@/components/States';
-import { identityRepository } from '@/core/identity/identity-repository';
-import { getDatabase } from '@/core/storage/database';
 import { createLogger } from '@/core/telemetry/logger';
-import { localDateOf } from '@/features/sankalp/dates';
-import { deviceTimeZone } from '@/stores/sankalp-store';
 import { useTheme } from '@/theme/ThemeProvider';
-import { clearNotifications, listNotifications, markNotificationRead, type InboxNotification } from './notifications-sql';
+import { inbox } from './inbox-service';
+import type { InboxNotification } from './notifications-sql';
 
 const log = createLogger('notifications-inbox');
 
@@ -84,11 +81,10 @@ export function NotificationsInboxScreen() {
 
   const reload = useCallback(async () => {
     try {
-      const owner = await identityRepository.ensureActiveOwner();
-      const { db } = await getDatabase();
-      setOwnerId(owner.id);
-      setToday(localDateOf(Date.now(), deviceTimeZone()));
-      setItems(await listNotifications(db, owner.id));
+      const snap = await inbox.load();
+      setOwnerId(snap.ownerId);
+      setToday(snap.today);
+      setItems(snap.items);
     } catch (error) {
       log.warn('could not read notifications', error);
       setItems([]);
@@ -103,13 +99,8 @@ export function NotificationsInboxScreen() {
   const open = async (item: InboxNotification) => {
     if (!ownerId) return;
     if (!item.read) {
-      setItems((prev) => prev?.map((x) => (x.id === item.id ? { ...x, read: true } : x)) ?? prev);
-      try {
-        const { db } = await getDatabase();
-        await markNotificationRead(db, ownerId, item.id);
-      } catch (error) {
-        log.warn('could not mark notification read', error);
-      }
+      setItems((prev) => inbox.withRead(prev, item.id) ?? prev);
+      await inbox.markRead(ownerId, item);
     }
     if (item.route) {
       try {
@@ -123,17 +114,10 @@ export function NotificationsInboxScreen() {
   const clearAll = async () => {
     if (!ownerId) return;
     setItems([]);
-    try {
-      const { db } = await getDatabase();
-      await clearNotifications(db, ownerId);
-    } catch (error) {
-      log.warn('could not clear notifications', error);
-      void reload();
-    }
+    if (!(await inbox.clear(ownerId))) void reload();
   };
 
-  const todays = today === null ? [] : (items ?? []).filter((n) => localDateOf(Date.parse(n.receivedAt), deviceTimeZone()) === today);
-  const earlier = today === null ? (items ?? []) : (items ?? []).filter((n) => localDateOf(Date.parse(n.receivedAt), deviceTimeZone()) !== today);
+  const { todays, earlier } = inbox.group(items ?? [], today);
 
   return (
     <AppScreen edges={['top', 'bottom']} gap={14}>

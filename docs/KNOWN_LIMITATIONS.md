@@ -484,3 +484,12 @@ The web app runs in a browser, so: Parikrama and nearby-places location work onl
 - The top-bar title is cut off with an ellipsis for long titles at 390 px.
 - Seva photo viewer is a native `Modal`; the Parivar Seva card follows the module flag (stricter than the phone tile).
 - Web-only code no longer enters native bundles (Metro rule for `*.web` route files); Phase B screens had been bundled into native builds before this.
+
+## Web Phase C completion — remaining limitations
+
+- Wrapper-only (phone screens in a centred frame): Seva register/manage/admin, Bhakti detail and player, Bhajan record and detail, content-edit form.
+- `/seva/admin` shows raw organisation ids and patch keys (fix needs the native moderation screen).
+- Native `AtlasScreen` blanks on a malformed `atlas_meta` response (closed module; web wrapper handles it).
+- Content manager and diagnostics are English only (as native).
+- Final UI fixes after the populated-state audit were not re-screenshotted; real account/data, audio, GPS, map tiles, Safari/Firefox, real phones and native devices remain NOT RUN.
+- Intermittent Metro resolution: mitigated by `extraNodeModules`; the earlier 3/3 failures have not recurred in about a dozen later exports, but a reproducible root cause was not proven.

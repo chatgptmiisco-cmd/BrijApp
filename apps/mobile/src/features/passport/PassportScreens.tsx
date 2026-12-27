@@ -1,4 +1,3 @@
-import { randomUUID } from 'expo-crypto';
 import { Image } from 'expo-image';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -23,8 +22,7 @@ import { pickLocalized } from '@/core/content/content-types';
 import { identityRepository } from '@/core/identity/identity-repository';
 import { getDatabase } from '@/core/storage/database';
 import { createLogger } from '@/core/telemetry/logger';
-import { localDateOf } from '@/features/sankalp/dates';
-import { deviceTimeZone } from '@/stores/sankalp-store';
+import { recordPlaceVisit } from './visit-service';
 import { useYatraStore } from '@/stores/yatra-store';
 import { useTheme } from '@/theme/ThemeProvider';
 import { GuideHelpButton } from '@/features/guide/GuideHelpButton';
@@ -36,10 +34,9 @@ import { placeArtworkKey, regionArtworkKey, stampArtworkKey } from '@/theme/artw
 import { computeProgress, type PassportProgress } from './passport-progress';
 import { QrScannerPreview } from './QrScannerPreview';
 import { VisitsSection } from './VisitsSection';
-import { addVisit, listVisits, type Visit } from './visits-sql';
+import { listVisits, type Visit } from './visits-sql';
 
 const log = createLogger('passport-screens');
-const nowMs = () => Date.now();
 export const PLACE_ART = ['templeArch', 'hills', 'lotus', 'tulsi'] as const;
 
 export interface PlaceView {
@@ -97,21 +94,11 @@ export function usePlaceVisitAction(reload: () => Promise<void>) {
   const { t } = useTranslation();
   const toast = useToast();
   return async (place: PlaceView) => {
+    if (!(await recordPlaceVisit({ name: place.name, id: place.id }))) {
+      toast.show(t('ui.visitSaveFailed'), 'error');
+      return;
+    }
     try {
-      const owner = await identityRepository.ensureActiveOwner();
-      const { db } = await getDatabase();
-      const today = localDateOf(nowMs(), deviceTimeZone());
-      const result = await addVisit(
-        db,
-        owner.id,
-        { id: randomUUID(), placeName: place.name, visitedOn: today, note: '', placeId: place.id },
-        new Date().toISOString(),
-        today,
-      );
-      if (!result.ok) {
-        toast.show(t('ui.visitSaveFailed'), 'error');
-        return;
-      }
       await reload();
     } catch (error) {
       log.warn('could not save the visit', error);

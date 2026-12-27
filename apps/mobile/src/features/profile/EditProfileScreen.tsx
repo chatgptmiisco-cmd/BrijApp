@@ -12,22 +12,12 @@ import { LoadingOverlay } from '@/components/BrijLoader';
 import { GhostButton, PrimaryButton, SecondaryButton } from '@/components/Buttons';
 import { FormInput } from '@/components/FormInput';
 import { useToast } from '@/components/Toast';
-import { cloudClientFor } from '@/core/sync/cloud-sync';
-import { accountProfile, MAX_NAME_LENGTH, type AccountProfile } from '@/core/identity/account-profile';
+import { MAX_NAME_LENGTH, type AccountProfile } from '@/core/identity/account-profile';
 import { formatIndianMobile } from '@/features/auth/auth-logic';
 import { useIdentityStore } from '@/stores/identity-store';
 import { useTheme } from '@/theme/ThemeProvider';
-import { avatarAvailable, avatarUri, pickAvatar, removeAvatar, restoreAvatarFromCloud } from './avatar-service';
-
-/** Best effort: the name is also kept in the person's own account row. */
-async function saveNameToAccount(ownerId: string, name: string): Promise<void> {
-  try {
-    const client = await cloudClientFor(ownerId);
-    await client?.from('profiles').update({ display_name: name.slice(0, 80) }).eq('id', ownerId);
-  } catch {
-    /* the name is saved on this phone either way */
-  }
-}
+import { avatarAvailable, avatarUri, pickAvatar, removeAvatar } from './avatar-service';
+import { loadProfileForEdit, saveProfileName } from './profile-edit-service';
 
 /** Edit the name and picture. Both stay on this phone; the phone number is shown but cannot be changed here. */
 export function EditProfileScreen() {
@@ -45,18 +35,10 @@ export function EditProfileScreen() {
   useFocusEffect(
     useCallback(() => {
       if (!ownerId) return;
-      void accountProfile
-        .load(ownerId)
-        .then(async (p) => {
-          setProfile(p);
-          setName((current) => (current === '' ? (p.name ?? '') : current));
-          // Reinstall or a new phone: no local photo file yet, but the account may have one saved.
-          if (signedIn && !p.photo) {
-            const restored = await restoreAvatarFromCloud(ownerId).catch(() => null);
-            if (restored) setProfile((cur) => (cur ? { ...cur, photo: restored } : cur));
-          }
-        })
-        .catch(() => undefined);
+      void loadProfileForEdit(ownerId, signedIn, (p) => {
+        setProfile(p);
+        setName((current) => (current === '' ? (p.name ?? '') : current));
+      }).catch(() => undefined);
     }, [ownerId, signedIn]),
   );
 
@@ -93,20 +75,20 @@ export function EditProfileScreen() {
 
   const save = async () => {
     if (!ownerId) return;
-    const clean = name.trim();
-    if (clean.length === 0) {
+    if (name.trim().length === 0) {
       setError(t('profile.errName'));
       return;
     }
     setError(undefined);
     setBusy(true);
     try {
-      await accountProfile.setName(ownerId, clean);
-      void saveNameToAccount(ownerId, clean);
-      toast.show(t('profile.saved'), 'success');
-      router.back();
-    } catch {
-      toast.show(t('profile.saveFailed'), 'error');
+      const outcome = await saveProfileName(ownerId, name);
+      if (outcome === 'saved') {
+        toast.show(t('profile.saved'), 'success');
+        router.back();
+      } else {
+        toast.show(t('profile.saveFailed'), 'error');
+      }
     } finally {
       setBusy(false);
     }

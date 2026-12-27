@@ -1,4 +1,3 @@
-import { randomUUID } from 'expo-crypto';
 import { Image } from 'expo-image';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ArrowLeft, BadgeCheck, CircleCheck, Footprints, MapPin, ScanLine, Stamp } from 'lucide-react-native';
@@ -20,7 +19,7 @@ import { TourTarget } from '@/features/guide/TourTarget';
 import { artForKey } from '@/features/shravan/story-view';
 import { useYatraStore } from '@/stores/yatra-store';
 import { artwork } from '@/theme/artwork';
-import { placeArtworkKey, regionArtworkKey, stampArtworkKey } from '@/theme/artwork-keys';
+import { regionArtworkKey, stampArtworkKey } from '@/theme/artwork-keys';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Grid } from '@/web/ui/Grid';
 import { Panel } from '@/web/ui/Panel';
@@ -35,10 +34,12 @@ import { WebPageHead } from '@/web/ui/WebPageHead';
 import { WebPressable } from '@/web/ui/WebPressable';
 import { WebStat } from '@/web/ui/WebStat';
 import { useBreakpoint } from '@/web/ui/breakpoints';
+import { formatWebDate } from '@/web/format';
 import { track } from '@/web/ui/tracking';
 import { PLACE_ART, usePassport, usePlaceVisitAction, type PlaceView } from './PassportScreens';
 import { VisitsSection } from './VisitsSection';
-import { listScans, parseCheckinQr, saveScan, type QrScan } from './qr';
+import { listScans, type QrScan } from './qr';
+import { handleScannedCode } from './scan-service';
 import { type Visit } from './visits-sql';
 
 const log = createLogger('passport-web');
@@ -46,22 +47,20 @@ const log = createLogger('passport-web');
 /* ------------------------------------------------------------------------------------------ stamps */
 
 function useStampArt(place: Pick<PlaceView, 'id' | 'region'>) {
-  const stamp = artwork(stampArtworkKey(place.id));
-  const photo = artwork(placeArtworkKey(place.id));
-  const region = artwork(regionArtworkKey(place.region));
-  return { source: stamp ?? photo ?? region, contain: stamp !== null && photo === null };
+  // Only a real stamp is shown as the stamp; a place without one gets the painted placeholder, never a photograph.
+  return { source: artwork(stampArtworkKey(place.id)) };
 }
 
 /** The stamp picture of a place (its stamp, its photo or its region's painting), greyed until the place is visited. */
-function StampPicture({ place, visited, size }: { place: PlaceView; visited: boolean; size: number }) {
+function StampPicture({ place, visited, size, ratio }: { place: PlaceView; visited: boolean; size: number; ratio?: number }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const { source, contain } = useStampArt(place);
+  const { source } = useStampArt(place);
   const dim = visited ? null : ({ filter: 'grayscale(1)', opacity: 0.5 } as never);
   return (
-    <View accessible accessibilityLabel={t('web.passport.stampOf', { name: place.name })} style={[styles.pic, { height: size, backgroundColor: colors.primarySoft }]}>
+    <View accessible accessibilityLabel={t('web.passport.stampOf', { name: place.name })} style={[styles.pic, ratio ? { aspectRatio: ratio } : { height: size }, { backgroundColor: colors.primarySoft }]}>
       {source ? (
-        <Image source={source} contentFit={contain ? 'contain' : 'cover'} accessible={false} style={[contain ? { width: size * 0.8, height: size * 0.8 } : StyleSheet.absoluteFill, dim]} />
+        <Image source={source} contentFit="contain" accessible={false} style={[{ width: '84%', height: '84%' }, dim]} />
       ) : (
         <View style={dim}>
           <Art name={artForKey(place.id, PLACE_ART)} width={Math.round(size * 0.55)} />
@@ -105,7 +104,7 @@ function StampTile({ place, visited, selected, onPress }: { place: PlaceView; vi
         focused && ({ outline: `3px solid ${colors.accent}`, outlineOffset: 2 } as never),
       ]}
     >
-      <StampPicture place={place} visited={visited} size={150} />
+      <StampPicture place={place} visited={visited} size={150} ratio={1.15} />
       <View style={styles.tileBody}>
         <AppText display variant="bodyLarge" color="heading" numberOfLines={2}>
           {place.name}
@@ -132,6 +131,7 @@ function PlacesSkeleton() {
 /** A place in detail: stamp, region, status, "I visited" and the person's own visits. Shared by the book's side panel and the place page. */
 function PlaceDetailPanel({ place, visited, visits, onMark, onOpen }: { place: PlaceView; visited: boolean; visits: readonly Visit[]; onMark: () => void; onOpen?: () => void }) {
   const { t } = useTranslation();
+  const { language } = useTheme();
   return (
     <Panel padding={24} style={styles.detail}>
       <StampPicture place={place} visited={visited} size={200} />
@@ -159,7 +159,7 @@ function PlaceDetailPanel({ place, visited, visits, onMark, onOpen }: { place: P
       ) : (
         visits.map((v) => (
           <AppText key={v.id} variant="small" color="textSecondary">
-            {`${v.visitedOn} · ${t('ui.visitSelfRecorded')}`}
+            {`${formatWebDate(v.visitedOn, language)} · ${t('ui.visitSelfRecorded')}`}
           </AppText>
         ))
       )}
@@ -348,12 +348,14 @@ export function CollectionWebScreen() {
                 </AppText>
               </View>
               <View style={styles.search}>
-                <FormInput label={t('web.passport.searchLabel')} value={query} onChangeText={setQuery} maxLength={60} />
+                <FormInput label={t('web.passport.searchLabel')} placeholder={t('web.passport.searchPlaceholder')} value={query} onChangeText={setQuery} maxLength={60} />
               </View>
             </View>
             <ProgressBar value={total === 0 ? 0 : done / total} label={t('ui.ppBookTitle')} />
             {regions.length > 1 ? (
-              <FilterChips tall label={t('ui.shrRegions')} value={region} onChange={setRegion} options={[{ value: '', label: t('ui.ppAllPlaces') }, ...regions.map((r) => ({ value: r, label: r }))]} />
+              <View style={styles.chipsBox}>
+                <FilterChips tall label={t('ui.shrRegions')} value={region} onChange={setRegion} options={[{ value: '', label: t('ui.ppAllPlaces') }, ...regions.map((r) => ({ value: r, label: r }))]} />
+              </View>
             ) : null}
             <AppText variant="small" color="textSecondary" accessibilityLiveRegion="polite">
               {t('web.passport.placesCount', { count: list.length })}
@@ -429,6 +431,7 @@ export function PlaceDetailsWebScreen() {
 
 export function PassportHistoryWebScreen() {
   const { t } = useTranslation();
+  const { language } = useTheme();
   const router = useRouter();
   return (
     <WebFormPage
@@ -451,7 +454,7 @@ export function PassportHistoryWebScreen() {
         </Panel>
       }
     >
-      <VisitsSection />
+      <VisitsSection formatDate={(d) => formatWebDate(d, language)} />
     </WebFormPage>
   );
 }
@@ -491,7 +494,7 @@ type Outcome = null | 'saved' | 'duplicate' | 'invalid';
 
 export function PassportScanWebScreen() {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, language } = useTheme();
   const support = cameraSupport();
   const [scanning, setScanning] = useState(false);
   const [starting, setStarting] = useState(false);
@@ -542,22 +545,11 @@ export function PassportScanWebScreen() {
       if (handled.current) return;
       handled.current = true;
       stopCamera();
-      const parsed = parseCheckinQr(data);
-      if (!parsed.ok) {
-        setOutcome('invalid');
-        return;
-      }
-      try {
-        const owner = await identityRepository.ensureActiveOwner();
-        const { db } = await getDatabase();
-        const result = await saveScan(db, owner.id, { id: randomUUID(), placeCode: parsed.placeCode, token: parsed.token, scannedAt: new Date().toISOString() });
-        setOutcome(result === 'SAVED' ? 'saved' : 'duplicate');
-        setCode('');
-        await reload();
-      } catch (error) {
-        log.warn('could not save the scan', error);
-        setOutcome('invalid');
-      }
+      const outcome = await handleScannedCode(data);
+      setOutcome(outcome);
+      if (outcome === 'invalid') return;
+      setCode('');
+      await reload();
     },
     [reload, stopCamera],
   );
@@ -630,7 +622,7 @@ export function PassportScanWebScreen() {
             ) : (
               scans.map((s) => (
                 <AppText key={s.id} variant="small" color="textSecondary" style={styles.asideBody}>
-                  {`${new Date(s.scannedAt).toLocaleString()} · ${s.placeCode} · ${t('ui.qrStatusPending')}`}
+                  {`${formatWebDate(s.scannedAt, language, true)} · ${s.placeCode} · ${t('ui.qrStatusPending')}`}
                 </AppText>
               ))
             )}
@@ -709,23 +701,24 @@ export function PassportScanWebScreen() {
 const styles = StyleSheet.create({
   pic: { borderRadius: 18, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   tag: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  tile: { borderRadius: 24, overflow: 'hidden', cursor: 'pointer' as never },
-  tileBody: { padding: 14, gap: 4 },
+  tile: { flexGrow: 1, borderRadius: 24, overflow: 'hidden', cursor: 'pointer' as never },
+  tileBody: { padding: 14, gap: 4, flexGrow: 1 },
   skeletons: { gap: 14 },
   detail: { gap: 12 },
   actionRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   block: { gap: 24 },
-  region: { borderRadius: 24, borderWidth: 1, overflow: 'hidden', cursor: 'pointer' as never },
+  region: { flexGrow: 1, borderRadius: 24, borderWidth: 1, overflow: 'hidden', cursor: 'pointer' as never },
   regionPic: { height: 150, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   regionStamp: { width: 110, height: 110 },
   regionBody: { padding: 18, gap: 8 },
-  gridCol: { flex: 1, minWidth: 0 },
+  gridCol: { flex: 1, minWidth: 0, maxWidth: '100%' },
   cols: { flexDirection: 'row', gap: 24, alignItems: 'flex-start' },
   side: { width: 380, flexShrink: 0 },
-  filters: { gap: 14 },
+  filters: { gap: 14, minWidth: 0, maxWidth: '100%', overflow: 'hidden' },
+  chipsBox: { alignSelf: 'stretch', minWidth: 0, maxWidth: '100%', overflow: 'hidden' },
   progressRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16 },
   progressText: { gap: 4, flexGrow: 1 },
-  search: { flexGrow: 1, flexBasis: 260, maxWidth: 420 },
+  search: { flexGrow: 1, flexBasis: 240, minWidth: 0, maxWidth: 420 },
   crumb: { flexDirection: 'row' },
   back: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingHorizontal: 14, borderRadius: 999, cursor: 'pointer' as never },
   asideBody: { marginTop: 8 },

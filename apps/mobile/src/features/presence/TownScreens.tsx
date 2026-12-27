@@ -1,4 +1,3 @@
-import { randomUUID } from 'expo-crypto';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { CalendarDays, ChevronRight, MapPin } from 'lucide-react-native';
@@ -26,11 +25,10 @@ import { REGIONS, sameRegion } from '@/core/presence/regions';
 import { regionLabel } from '@/core/presence/presence-service';
 import { getDatabase } from '@/core/storage/database';
 import { createLogger } from '@/core/telemetry/logger';
-import { localDateOf } from '@/features/sankalp/dates';
-import { addVisit, listVisits, type Visit } from '@/features/passport/visits-sql';
+import { recordPlaceVisit } from '@/features/passport/visit-service';
+import { listVisits, type Visit } from '@/features/passport/visits-sql';
 import { usePresenceSummary } from './PresenceScreens';
 import { Chip, PlaceRow, RoundBack, TownRow, secondName, stateLabel } from './town-ui';
-import { deviceTimeZone } from '@/stores/sankalp-store';
 import { useTheme } from '@/theme/ThemeProvider';
 
 const log = createLogger('town-screens');
@@ -389,7 +387,6 @@ function SeeAllTowns() {
 
 /* ------------------------------------------------------------------ one place */
 
-const nowMs = () => Date.now();
 
 /** This person's self-recorded visits of one place of the list, re-read whenever the page comes into focus. */
 export function useVisitsOf(key: string): { visits: Visit[]; reload: () => Promise<void> } {
@@ -443,17 +440,8 @@ export function TempleScreen() {
   const markVisited = async () => {
     setBusy(true);
     try {
-      const owner = await identityRepository.ensureActiveOwner();
-      const { db } = await getDatabase();
-      const today = localDateOf(nowMs(), deviceTimeZone());
-      const result = await addVisit(
-        db,
-        owner.id,
-        { id: randomUUID(), placeName: temple.en, visitedOn: today, note: '', placeId: key },
-        new Date().toISOString(),
-        today,
-      );
-      if (!result.ok) toast.show(t('ui.visitSaveFailed'), 'error');
+      const saved = await recordPlaceVisit({ name: temple.en, id: key });
+      if (!saved) toast.show(t('ui.visitSaveFailed'), 'error');
       else toast.show(t('ui.visitSaved'), 'success');
       await reload();
     } catch (error) {

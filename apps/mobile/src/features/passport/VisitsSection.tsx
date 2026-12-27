@@ -23,7 +23,7 @@ const log = createLogger('passport-visits');
  * Places the person has been, recorded by themselves (PAS-05). Always labelled "self-recorded": a
  * typed visit is a memory, never proof of presence, and no place catalogue is implied.
  */
-export function VisitsSection({ version = 0 }: { version?: number }) {
+export function VisitsSection({ version = 0, formatDate }: { version?: number; /** Web only: how a recorded day is shown. Native keeps the stored form. */ formatDate?: (isoDay: string) => string }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const toast = useToast();
@@ -142,7 +142,7 @@ export function VisitsSection({ version = 0 }: { version?: number }) {
             <View style={styles.grow}>
               <AppText weight="semibold">{v.placeName}</AppText>
               <AppText variant="small" color="textSecondary">
-                {`${v.visitedOn} · ${t('ui.visitSelfRecorded')}`}
+                {`${formatDate ? formatDate(v.visitedOn) : v.visitedOn} · ${t('ui.visitSelfRecorded')}`}
               </AppText>
               {v.note ? (
                 <AppText variant="small" color="textSecondary">

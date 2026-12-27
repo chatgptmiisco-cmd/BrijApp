@@ -845,3 +845,9 @@ NOT RUN: Safari, Firefox, real phones, real Supabase account/data, real audio, L
 - Themes Shyam and Diwali and languages Hindi, Gujarati and Hinglish rendered on Explore, Settings, Passport, Sankalp and Parivar at 1440: no horizontal overflow (`docs/screenshots/web-phase-c/themes-languages/`).
 - NOT RUN: Safari, Firefox, real phones, real Supabase account or data (screens were rendered with empty tables, so populated states such as journey detail, a Seva organisation, community events, notification rows and stamps are unverified), real audio, real GPS, map tiles, QR camera path on a real device, Google web sign-in, other festival themes, screen reader, Lighthouse, native devices.
 - `/settings/atlas` threw "Cannot read properties of undefined (reading 'find')" under the faked backend (empty atlas tables). It is a closed module, so it was not changed; whether it happens with real data is NOT RUN.
+
+## Web Phase C completion round
+
+Implementation complete for every applicable route (see `docs/WEB_PHASE_C_INVENTORY.md`, "Completion round"). Business behaviour for account deletion, profile edit, notifications, journey save/delete, sankalp creation, QR save and temple visits is shared between native and web. Checks run once: `tsc` clean; 523 tests pass; web, Android and iOS exports succeed; web screens are absent from native bundles. Everything user-visible was verified against a mocked backend only; the owner is testing the browser build. Nothing committed, pushed or deployed.
+
+Local launch: `cd mera-braj/apps/mobile && node scripts/prepare-web.mjs && npx expo export --platform web --output-dir dist-web` then serve `dist-web` with any static server that falls back to `index.html`; for development `npx expo start --web`.

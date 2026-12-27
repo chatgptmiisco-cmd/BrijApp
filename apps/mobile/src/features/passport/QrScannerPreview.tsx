@@ -1,4 +1,3 @@
-import { randomUUID } from 'expo-crypto';
 import { ScanLine } from 'lucide-react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -12,7 +11,8 @@ import { optionalModules } from '@/core/native/optional-modules';
 import { getDatabase } from '@/core/storage/database';
 import { createLogger } from '@/core/telemetry/logger';
 import { useTheme } from '@/theme/ThemeProvider';
-import { listScans, parseCheckinQr, saveScan, type QrScan } from './qr';
+import { listScans, type QrScan } from './qr';
+import { handleScannedCode } from './scan-service';
 
 const log = createLogger('qr-scanner');
 type Outcome = null | 'saved' | 'duplicate' | 'invalid';
@@ -77,26 +77,9 @@ export function QrScannerPreview() {
     if (handled.current) return; // one scan per opening; the camera fires repeatedly
     handled.current = true;
     setScanning(false);
-    const parsed = parseCheckinQr(data);
-    if (!parsed.ok) {
-      setOutcome('invalid');
-      return;
-    }
-    try {
-      const owner = await identityRepository.ensureActiveOwner();
-      const { db } = await getDatabase();
-      const result = await saveScan(db, owner.id, {
-        id: randomUUID(),
-        placeCode: parsed.placeCode,
-        token: parsed.token,
-        scannedAt: new Date().toISOString(),
-      });
-      setOutcome(result === 'SAVED' ? 'saved' : 'duplicate');
-      await reload();
-    } catch (error) {
-      log.warn('could not save the scan', error);
-      setOutcome('invalid');
-    }
+    const outcome = await handleScannedCode(data);
+    setOutcome(outcome);
+    if (outcome !== 'invalid') await reload();
   };
 
   const CameraView = cam?.CameraView;

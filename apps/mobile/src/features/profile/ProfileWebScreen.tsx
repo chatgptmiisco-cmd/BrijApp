@@ -1,13 +1,11 @@
 import Constants from 'expo-constants';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { Image } from 'expo-image';
 import { Bell, Camera, Flower2, Footprints, Info, Landmark, LogIn, LogOut, MapPin, Navigation, Pencil, Settings, Stamp, type LucideIcon } from 'lucide-react-native';
 import { useCallback, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { AppText } from '@/components/AppText';
-import { Avatar } from '@/components/Avatar';
 import { LoadingOverlay } from '@/components/BrijLoader';
 import { BrijMark } from '@/components/BrijMark';
 import { ConfirmationDialog } from '@/components/ConfirmationDialog';
@@ -18,12 +16,12 @@ import { formatIndianMobile } from '@/features/auth/auth-logic';
 import { LinkRow } from '@/features/presence/PresenceWebParts';
 import { useIdentityStore } from '@/stores/identity-store';
 import { useModuleEnabled } from '@/stores/server-flags-store';
-import { artwork } from '@/theme/artwork';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Grid } from '@/web/ui/Grid';
 import { Panel } from '@/web/ui/Panel';
 import { Reveal } from '@/web/ui/Reveal';
 import { SectionHead } from '@/web/ui/SectionHead';
+import { WebAvatar } from '@/web/ui/WebAvatar';
 import { WebButton } from '@/web/ui/WebButton';
 import { WebPage } from '@/web/ui/WebPage';
 import { WebPressable } from '@/web/ui/WebPressable';
@@ -65,13 +63,7 @@ function IdentityCard({ profile, ownerId, signedIn, onEdit, onLogin }: { profile
           ]}
         >
           <View style={[styles.avatarRing, { borderColor: colors.card }]}>
-            {photo ? (
-              <Avatar size={AVATAR} uri={photo} seed={ownerId ?? 'brij'} />
-            ) : (
-              <View style={[styles.avatarDefault, { backgroundColor: colors.primary }]}>
-                <Image source={artwork('icon.peacock-feather')} contentFit="contain" style={styles.feather} accessible={false} />
-              </View>
-            )}
+            <WebAvatar size={AVATAR} uri={photo} name={signedIn ? profile?.name : null} />
           </View>
           {signedIn ? (
             <View style={[styles.camera, { backgroundColor: colors.primary, borderColor: colors.card }]}>
@@ -290,8 +282,6 @@ const styles = StyleSheet.create({
   identityBody: { alignItems: 'center', gap: 12, paddingHorizontal: 24, paddingBottom: 28, marginTop: -(AVATAR / 2 + 4) },
   avatarWrap: { borderRadius: 999, cursor: 'pointer' as never },
   avatarRing: { borderWidth: 4, borderRadius: 999 },
-  avatarDefault: { width: AVATAR, height: AVATAR, borderRadius: AVATAR / 2, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  feather: { width: AVATAR * 0.6, height: AVATAR * 0.6 },
   camera: { position: 'absolute', right: 2, bottom: 4, width: 32, height: 32, borderRadius: 16, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   group: { gap: 4 },
   groupTitle: { paddingHorizontal: 12, paddingTop: 8, paddingBottom: 4 },

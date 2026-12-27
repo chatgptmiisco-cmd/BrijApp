@@ -23,23 +23,33 @@ import { SectionHead } from '@/web/ui/SectionHead';
 import { WebButton } from '@/web/ui/WebButton';
 import { WebEmpty } from '@/web/ui/WebEmpty';
 import { WebHero } from '@/web/ui/WebHero';
-import { WebPage } from '@/web/ui/WebPage';
+import { WebPage, useGutter } from '@/web/ui/WebPage';
 import { WebPressable } from '@/web/ui/WebPressable';
 import { WebStat } from '@/web/ui/WebStat';
 import { WebTable } from '@/web/ui/WebTable';
-import { useBreakpoint } from '@/web/ui/breakpoints';
+import { CONTENT_MAX, useBreakpoint } from '@/web/ui/breakpoints';
+import { screenPadding } from '@mera-braj/design-tokens';
 import { track } from '@/web/ui/tracking';
 import { DonationNoteSheet, useDonationNotes } from './SevaDonations';
 import { PhotoViewer, creditFor } from './SevaMedia';
 import { useMyRequests } from './SevaRequests';
 import { Bullets, FilterSheet, InfoCard, InfoRow } from './SevaScreens';
-import { formatRupees, toDayMonthYear, totalRupees, type DonationNote } from './donations-sql';
+import { formatRupees, totalRupees, type DonationNote } from './donations-sql';
 import { fetchOrg, myOrgIds, reportOrg, type MyApplication } from './seva-api';
 import {
   BRIJ_PLACE, CATEGORY_IDS, contactActions, EMPTY_FILTERS, HELP_OPTIONS, locationLine, requirementsAreCurrent, activeFilterCount,
   type ContactAction, type OrgDetail, type SearchFilters,
 } from './seva-logic';
 import { CATEGORY_ICON, CategoryTag, Logo, OrgCardView, StatusBadge, useOrgList } from './seva-ui';
+
+const LOCALE: Record<string, string> = { en: 'en-IN', hi: 'hi-IN', gu: 'gu-IN', hinglish: 'en-IN' };
+/** One date format for every Seva web screen, in the app language. Plain YYYY-MM-DD dates are read as calendar days (no time zone shift). */
+function fmtDate(iso: string, language: string): string {
+  const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  const d = day ? new Date(Number(day[1]), Number(day[2]) - 1, Number(day[3])) : new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return new Intl.DateTimeFormat(LOCALE[language] ?? 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+}
 
 const path = (p: string, params?: Record<string, string>) => ({ pathname: p, params } as never);
 const ring = (colors: { accent: string }, on: boolean) => (on ? ({ outline: `2px solid ${colors.accent}`, outlineOffset: 2 } as never) : null);
@@ -181,7 +191,7 @@ function BrijOrgs({ go }: { go: (params?: Record<string, string>) => void }) {
       />
       <Grid columns={Math.min(columns, 2)} gap={16}>
         {shown.items.map((o) => (
-          <OrgCardView key={o.id} org={o} onOpen={() => router.push(path('/seva/ngo', { id: o.id }))} />
+          <OrgCardView wrapPlace key={o.id} org={o} onOpen={() => router.push(path('/seva/ngo', { id: o.id }))} />
         ))}
       </Grid>
     </View>
@@ -216,7 +226,7 @@ export function SevaWebHub() {
   const { t } = useTranslation();
   const router = useRouter();
   const { colors } = useTheme();
-  const { isWide, isMobile, columns } = useBreakpoint();
+  const { isWide, isMobile } = useBreakpoint();
   const go = (params: Record<string, string> = {}) => router.push(path('/seva/ngos', params));
   const image = webArtAny(HERO_NAMES.home) ?? artwork('homeHero');
 
@@ -370,7 +380,7 @@ export function SevaWebDirectory() {
             <>
               <Grid columns={cols} gap={16}>
                 {list.items.map((o) => (
-                  <OrgCardView key={o.id} org={o} onOpen={() => router.push(path('/seva/ngo', { id: o.id }))} />
+                  <OrgCardView wrapPlace key={o.id} org={o} onOpen={() => router.push(path('/seva/ngo', { id: o.id }))} />
                 ))}
               </Grid>
               {!list.done ? <WebButton kind="quiet" label={t('seva.showMore')} onPress={list.loadMore} disabled={list.loadingMore} /> : null}
@@ -458,7 +468,7 @@ export function SevaWebProfile() {
               {locationLine(org) !== '' ? (
                 <View style={styles.countRow}>
                   <MapPin size={15} color={colors.textSecondary} />
-                  <AppText color="textSecondary">{locationLine(org)}</AppText>
+                  <AppText color="textSecondary" style={styles.grow}>{locationLine(org)}</AppText>
                 </View>
               ) : null}
               <View style={styles.wrap}>
@@ -469,7 +479,7 @@ export function SevaWebProfile() {
               </View>
             </View>
             {actions.length > 0 ? (
-              <View style={styles.wrap}>
+              <View style={[styles.wrap, styles.contactRow, isMobile && { width: '100%' }]}>
                 {actions.map((a, i) => {
                   const label = t(`seva.actionShort.${a.kind}`);
                   return i === 0 ? (
@@ -610,7 +620,14 @@ export function SevaWebProfile() {
                     <InfoRow icon={Building2} label={t('seva.darpan')} value={org.darpanId} />
                     <InfoRow icon={Building2} label={t('seva.founded')} value={org.foundedYear ? String(org.foundedYear) : null} />
                   </InfoCard>
-                  {org.certifications.length > 0 ? <Bullets items={org.certifications} /> : null}
+                  {org.certifications.length > 0 ? (
+                    <>
+                      <AppText variant="small" weight="semibold" color="heading">
+                        {t('web.seva.certifications')}
+                      </AppText>
+                      <Bullets items={org.certifications} />
+                    </>
+                  ) : null}
                 </Block>
               ) : null}
               <Panel padding={20} style={[styles.stack, { backgroundColor: colors.accentSoft }]}>
@@ -666,7 +683,8 @@ export function SevaWebProfile() {
 
 /** Browser "My donations": total beside a table of the person's own notes (kept in this browser). */
 export function SevaWebDonations() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const language = i18n.language;
   const router = useRouter();
   const { colors } = useTheme();
   const { isMobile } = useBreakpoint();
@@ -725,7 +743,7 @@ export function SevaWebDonations() {
                     </AppText>
                   </View>
                   <AppText variant="small" color="textSecondary">
-                    {toDayMonthYear(d.donatedOn)}
+                    {fmtDate(d.donatedOn, language)}
                   </AppText>
                   {d.note ? <AppText variant="small">{d.note}</AppText> : null}
                   <View style={styles.wrap}>{trash(d)}</View>
@@ -738,7 +756,7 @@ export function SevaWebDonations() {
               rowKey={(d) => d.id}
               columns={[
                 { key: 'org', header: t('web.seva.colOrg'), flex: 3, render: orgLink },
-                { key: 'date', header: t('web.seva.colDate'), flex: 1.4, render: (d) => <AppText variant="small">{toDayMonthYear(d.donatedOn)}</AppText> },
+                { key: 'date', header: t('web.seva.colDate'), flex: 1.4, render: (d) => <AppText variant="small">{fmtDate(d.donatedOn, language)}</AppText> },
                 { key: 'note', header: t('web.seva.colNote'), flex: 3, render: (d) => <AppText variant="small" color="textSecondary" numberOfLines={3}>{d.note}</AppText> },
                 { key: 'amount', header: t('web.seva.colAmount'), flex: 1.2, render: (d) => <AppText weight="bold" color="primary">{formatRupees(d.amountRupees)}</AppText> },
                 { key: 'x', header: '', flex: 0.5, render: trash },
@@ -792,12 +810,12 @@ function useMyOrgNames() {
 
 /** Browser "My requests": registrations and claims with their review status, plus the organisations the person manages. */
 export function SevaWebRequests() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const { isMobile } = useBreakpoint();
   const { state, retry } = useMyRequests();
   const orgs = useMyOrgNames();
-  const date = (iso: string) => new Date(iso).toLocaleDateString();
+  const date = (iso: string) => fmtDate(iso, i18n.language);
   const kindLabel = (a: MyApplication) => t(a.kind === 'claim' ? 'seva.claim' : 'seva.requestNew');
   const nameOf = (a: MyApplication) => a.name || t(a.kind === 'claim' ? 'seva.claim' : 'seva.registerTitle');
   const note = (a: MyApplication) => (a.status === 'submitted' ? t('seva.requestWaiting') : a.status === 'approved' ? t('seva.requestApproved') : a.reviewerNote ? t('seva.requestNote', { note: a.reviewerNote }) : t('seva.requestRejected'));
@@ -922,9 +940,11 @@ export function SevaWebMedia() {
 
 /** Frames a phone-built form screen (register, manage, admin) as a centred workspace column instead of a stretched page. */
 export function SevaWebFrame({ children, maxWidth = 880 }: { children: ReactNode; maxWidth?: number }) {
+  // The phone screen inside pads itself by screenPadding; top up to the standard page gutter so its content lines up with other pages.
+  const gutter = useGutter();
   return (
-    <View style={styles.frameOuter}>
-      <View style={[styles.frameInner, { maxWidth }]}>{children}</View>
+    <View style={[styles.frameOuter, { paddingHorizontal: Math.max(0, gutter - screenPadding) }]}>
+      <View style={[styles.frameInner, { maxWidth: Math.min(maxWidth, CONTENT_MAX) }]}>{children}</View>
     </View>
   );
 }
@@ -947,6 +967,7 @@ const styles = StyleSheet.create({
   search: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 46, paddingHorizontal: 16, borderRadius: 999, borderWidth: 1 },
   input: { flex: 1, fontSize: 15, minHeight: 42 },
   countRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  contactRow: { maxWidth: '100%', minWidth: 0 },
   identity: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 20 },
   helpTag: { minHeight: 28, paddingHorizontal: 12, borderRadius: 999, justifyContent: 'center' },
   photoRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
