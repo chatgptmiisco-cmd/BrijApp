@@ -54,3 +54,9 @@ art.resize((48, 48), Image.LANCZOS).save(IMG / 'favicon.png')
 art.resize((256, 256), Image.LANCZOS).save(ROOT / 'apps/mobile/assets/app-icons/thumbs/default.webp', quality=88)
 art.resize((512, 512), Image.LANCZOS).save(ROOT / 'apps/admin/public/app-icons/default.webp', quality=88)
 print('main icon set written')
+
+# Google Play Console "App icon": 512x512 PNG, under 1 MB, square (Play applies its own corner mask).
+store = ROOT / 'apps/mobile/assets/store'
+store.mkdir(parents=True, exist_ok=True)
+art.resize((512, 512), Image.LANCZOS).convert('RGBA').save(store / 'play-store-icon-512.png', optimize=True)
+print('play store icon written')
