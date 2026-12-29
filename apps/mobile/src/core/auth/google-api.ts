@@ -47,6 +47,10 @@ export type GoogleSignInOutcome =
 function errorCode(e: unknown): string {
   return typeof e === 'object' && e !== null && 'code' in e ? String((e as { code: unknown }).code) : '';
 }
+/** Development builds only: says which step failed (code and message, never the token) so a setup mistake can be found. */
+function diagnose(step: string, detail: unknown): void {
+  if (typeof __DEV__ !== 'undefined' && __DEV__) console.warn(`[google-signin] ${step}`, detail);
+}
 function errorMessage(e: unknown): string {
   return typeof e === 'object' && e !== null && 'message' in e ? String((e as { message: unknown }).message) : '';
 }
@@ -88,10 +92,14 @@ export function createGoogleApi(
         await sdk.signOut().catch(() => undefined);
         const result = await sdk.signIn();
         if (result.type === 'cancelled') return { ok: false, reason: 'cancelled' };
-        if (!result.data.idToken) return { ok: false, reason: 'unavailable' };
+        if (!result.data.idToken) {
+          diagnose('Google returned no ID token', undefined);
+          return { ok: false, reason: 'unavailable' };
+        }
         idToken = result.data.idToken;
         name = result.data.user.name?.trim() || null;
       } catch (e) {
+        diagnose('native sign-in failed', { code: errorCode(e), message: errorMessage(e) });
         if (CANCELLED_CODES.has(errorCode(e))) return { ok: false, reason: 'cancelled' };
         if (isNetworkMessage(errorMessage(e)) || errorCode(e) === '7') return { ok: false, reason: 'network' };
         return { ok: false, reason: 'unavailable' };
@@ -100,6 +108,7 @@ export function createGoogleApi(
       try {
         const { data, error } = await auth.signInWithIdToken({ provider: 'google', token: idToken });
         if (error) {
+          diagnose('Supabase rejected the Google token', { status: error.status, name: error.name, message: error.message });
           if (error.name === 'AuthRetryableFetchError' || error.status === 0 || (error.status === undefined && isNetworkMessage(error.message ?? ''))) {
             return { ok: false, reason: 'network' };
           }
