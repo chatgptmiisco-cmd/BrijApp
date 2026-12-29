@@ -35,8 +35,8 @@ const APP_ENV = resolveAppEnv(process.env.EXPO_PUBLIC_APP_ENV, process.env.EAS_B
  * read from any environment variable or .env file: EAS CLI reads them from this file to find the project.
  * Find them with `npx eas-cli project:info`. The app `slug` must match the EAS project slug.
  */
-const EAS_PROJECT_ID = 'f7052a97-0191-416b-8fec-f2f82578129d';
-const EAS_OWNER = 'miiscolab';
+const EAS_PROJECT_ID = 'ffc75034-c906-4855-8777-37d33a59b7c1';
+const EAS_OWNER = 'miiscoorg';
 
 /**
  * Google sign-in (docs/GOOGLE_SIGN_IN_SETUP.md). The Google client IDs come from the Firebase project and are public
@@ -61,10 +61,17 @@ function googleServicesFileFor(packageName: string): string | undefined {
     const parsed = JSON.parse(readFileSync(GOOGLE_SERVICES_JSON, 'utf8')) as {
       client?: { client_info?: { android_client_info?: { package_name?: string } } }[];
     };
-    if (parsed.client?.some((c) => c.client_info?.android_client_info?.package_name === packageName)) return GOOGLE_SERVICES_JSON;
-    console.warn(`[app.config] ${GOOGLE_SERVICES_JSON} has no Android app for ${packageName}; push notifications will not work in this build.`);
+    if (
+      parsed.client?.some((c) => c.client_info?.android_client_info?.package_name === packageName)
+    )
+      return GOOGLE_SERVICES_JSON;
+    console.warn(
+      `[app.config] ${GOOGLE_SERVICES_JSON} has no Android app for ${packageName}; push notifications will not work in this build.`,
+    );
   } catch {
-    console.warn(`[app.config] ${GOOGLE_SERVICES_JSON} could not be read; push notifications will not work in this build.`);
+    console.warn(
+      `[app.config] ${GOOGLE_SERVICES_JSON} could not be read; push notifications will not work in this build.`,
+    );
   }
   return undefined;
 }
@@ -75,9 +82,12 @@ function googleServicesFileFor(packageName: string): string | undefined {
  * button on iPhone); Apple, email and phone sign-in are unaffected. Android builds never need the iOS value.
  */
 function googleSignInPlugin(): ExpoConfig['plugins'] & unknown[] {
-  if (GOOGLE_IOS_URL_SCHEME) return [['@react-native-google-signin/google-signin', { iosUrlScheme: GOOGLE_IOS_URL_SCHEME }]];
+  if (GOOGLE_IOS_URL_SCHEME)
+    return [['@react-native-google-signin/google-signin', { iosUrlScheme: GOOGLE_IOS_URL_SCHEME }]];
   if (process.env.EAS_BUILD_PLATFORM === 'ios') {
-    console.warn('[app.config] EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID is not set: this iOS build has no Google sign-in.');
+    console.warn(
+      '[app.config] EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID is not set: this iOS build has no Google sign-in.',
+    );
     return [];
   }
   return ['@react-native-google-signin/google-signin'];
@@ -103,14 +113,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   slug: 'mera-brij',
   owner: EAS_OWNER,
   scheme: APP_ENV === 'production' ? 'merabraj' : `merabraj-${APP_ENV}`,
-  // 1.1.0: adds the native Google Sign-In module, so OTA updates must not reach 1.0.0 builds (see runtimeVersion below).
-  // 1.2.0: adds the native pager (react-native-pager-view) for swiping between the bottom tabs, so OTA updates must not reach 1.1.x builds.
-  // 1.3.0: adds native Sign in with Apple (expo-apple-authentication) and the iOS Apple Sign In capability.
-  // 1.4.0: adds the native alternate app icons (plugins/app-icons + modules/expo-app-icon: Android launcher aliases, iOS alternate icon sets).
   version: '1.0.0',
   orientation: 'portrait',
-  // Main icon: the Divine Bansuri artwork (feather, flute and lotus), built by tools/generate-main-icon.py
-  // (owner decision 2026-12-24; replaces the earlier feather-and-flute mark from tools/generate-icons.py).
   icon: './assets/images/icon.png',
   userInterfaceStyle: 'automatic',
   ios: {
