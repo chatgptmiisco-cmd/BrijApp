@@ -13,6 +13,15 @@ function Store({ label, soon }: { label: string; soon: string }) {
   );
 }
 
+function WebApp({ label, open, href }: { label: string; open: string; href: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener" className="flex min-h-[60px] min-w-[210px] items-center gap-3 rounded-2xl bg-gradient-to-br from-[#f7e5b0] to-[#e2bc6c] px-5 py-2 text-left text-maroon shadow-[0_14px_40px_-10px_rgba(226,188,108,.6)] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3a14 14 0 0 1 0 18" /><path d="M12 3a14 14 0 0 0 0 18" /></svg>
+      <span><span className="block text-[15px] font-bold leading-tight">{label}</span><span className="block text-[12px] opacity-75">{open}</span></span>
+    </a>
+  );
+}
+
 export function Download({ c }: { c: Content }) {
   const d = c.download;
   return (
@@ -28,6 +37,7 @@ export function Download({ c }: { c: Content }) {
         <h2 className="font-display display-xl mx-auto mt-5 max-w-5xl font-medium" data-reveal>{d.title}</h2>
         <p className="mx-auto mt-6 max-w-xl text-lg text-ivory/90" data-reveal>{d.lead}</p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4" data-reveal>
+          <WebApp label={d.webLabel} open={d.webOpen} href={d.webHref} />
           <Store label={d.playLabel} soon={d.soon} />
           <Store label={d.storeLabel} soon={d.soon} />
         </div>

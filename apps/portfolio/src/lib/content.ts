@@ -40,7 +40,7 @@ export interface Content {
   heritage: { eyebrow: string; title: string; lead: string; items: Heritage[]; source: string };
   seva: { eyebrow: string; title: string; lead: string; ways: { name: string; line: string }[]; categories: string[]; no: string; noBody: string };
   vision: { eyebrow: string; quote: string; body: string; principles: { title: string; body: string }[]; languages: string };
-  download: { eyebrow: string; title: string; lead: string; playLabel: string; storeLabel: string; soon: string; note: string; photos: string };
+  download: { eyebrow: string; title: string; lead: string; webLabel: string; webOpen: string; webHref: string; playLabel: string; storeLabel: string; soon: string; note: string; photos: string };
   footer: { tagline: string; nav: string; privacyTitle: string; privacyBody: string; copyright: string; credits: string };
 }
 
@@ -199,11 +199,14 @@ const en: Content = {
   download: {
     eyebrow: 'Early access',
     title: 'Brij is never far from you.',
-    lead: 'Mera Brij is being prepared for its first release. Store links will appear on this page the day it is published.',
+    lead: 'Mera Brij is being prepared for its first release. Store links will appear on this page the day it is published. You can already use the web app in your browser.',
+    webLabel: 'Web App',
+    webOpen: 'Open in your browser',
+    webHref: 'https://maheshwariradhebraj.org/app/',
     playLabel: 'Google Play',
     storeLabel: 'App Store',
     soon: 'Not yet published',
-    note: 'Early access: the app is not on a store yet. Nothing here can be downloaded today.',
+    note: 'Early access: the mobile app is not on a store yet. The web app is open to use today.',
     photos: 'Screens shown are the app’s Home and recreations of its other screens.',
   },
   footer: {
@@ -323,11 +326,14 @@ const hi: Content = {
   download: {
     eyebrow: 'शुरुआती पहुँच',
     title: 'ब्रज कभी आपसे दूर नहीं।',
-    lead: 'मेरा ब्रज अपने पहले संस्करण की तैयारी में है। प्रकाशित होने के दिन स्टोर के लिंक इसी पृष्ठ पर दिखेंगे।',
+    lead: 'मेरा ब्रज अपने पहले संस्करण की तैयारी में है। प्रकाशित होने के दिन स्टोर के लिंक इसी पृष्ठ पर दिखेंगे। वेब ऐप आप अभी अपने ब्राउज़र में उपयोग कर सकते हैं।',
+    webLabel: 'वेब ऐप',
+    webOpen: 'ब्राउज़र में खोलें',
+    webHref: 'https://maheshwariradhebraj.org/app/',
     playLabel: 'Google Play',
     storeLabel: 'App Store',
     soon: 'अभी प्रकाशित नहीं',
-    note: 'शुरुआती पहुँच: ऐप अभी किसी स्टोर पर नहीं है। आज यहाँ से कुछ डाउनलोड नहीं किया जा सकता।',
+    note: 'शुरुआती पहुँच: मोबाइल ऐप अभी किसी स्टोर पर नहीं है। वेब ऐप आज से उपयोग के लिए खुला है।',
     photos: 'दिखाई गई स्क्रीन ऐप का होम और उसकी अन्य स्क्रीन के पुनर्निर्माण हैं।',
   },
   footer: {
