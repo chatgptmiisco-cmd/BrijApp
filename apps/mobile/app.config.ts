@@ -119,7 +119,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   userInterfaceStyle: 'automatic',
   ios: {
     bundleIdentifier: `${ID_BASE}${idSuffix[APP_ENV]}`,
-    supportsTablet: false,
+    // iPad: the app runs full screen (not as a letterboxed iPhone app). It stays portrait, so full screen is required
+    // (Apple only allows a portrait-only iPad app when it opts out of multitasking).
+    supportsTablet: true,
+    requireFullScreen: true,
     // Sign in with Apple capability (App Store rule 4.8: required because Google sign-in is offered).
     usesAppleSignIn: true,
     infoPlist: {

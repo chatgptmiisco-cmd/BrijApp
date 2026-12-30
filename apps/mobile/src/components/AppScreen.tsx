@@ -25,6 +25,7 @@ import { screenPadding, spacing } from '@mera-braj/design-tokens';
 import { AppHeader, LargeTitle } from '@/components/AppHeader';
 import { PageHeader } from '@/components/PageHeader';
 import { OfflineBanner } from '@/components/OfflineBanner';
+import { useColumnStyle } from '@/theme/layout';
 import { useTheme } from '@/theme/ThemeProvider';
 
 /** A page header that shrinks to a one-line title as the content scrolls under it. */
@@ -75,6 +76,8 @@ export function AppScreen({
 }: AppScreenProps) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
+  // On an iPad the content sits in a centred column; the background still fills the whole screen.
+  const column = useColumnStyle();
   // Inside the tabs the floating bar overlays the screen, so the end of the content clears it.
   const tabBarHeight = useContext(BottomTabBarHeightContext) ?? 0;
   const padding = padded ? styles.padded : undefined;
@@ -142,6 +145,7 @@ export function AppScreen({
             collapsing ? { paddingTop: collapsing.expanded } : null,
             extra,
             contentStyle,
+            column,
           ]}
           stickyHeaderIndices={stickyHeader ? [0] : undefined}
           showsVerticalScrollIndicator={false}
@@ -186,7 +190,7 @@ export function AppScreen({
         ) : null}
         </View>
       ) : (
-        <View style={[styles.fill, padding, gap !== undefined ? { gap } : null, contentStyle]}>{children}</View>
+        <View style={[styles.fill, padding, gap !== undefined ? { gap } : null, contentStyle, column]}>{children}</View>
       )}
       </KeyboardAvoidingView>
     </SafeAreaView>
