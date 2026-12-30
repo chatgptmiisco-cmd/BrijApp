@@ -25,6 +25,7 @@ import { AppText, useTextScale } from '@/components/AppText';
 import { PressableScale } from '@/components/PressableScale';
 import { artwork } from '@/theme/artwork';
 import { fontFamilyFor } from '@/theme/fonts';
+import { useColumnStyle } from '@/theme/layout';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useGateSplit } from '@/web/ui/gate-context';
 import { OTP_LENGTH } from './auth-logic';
@@ -56,6 +57,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
   const keyboardOpen = useKeyboardOpen();
   const [cta, setCta] = useState<ReactNode>(null);
   const split = useGateSplit();
+  const column = useColumnStyle(560);
   return (
     <CtaSlot.Provider value={{ keyboardOpen, setCta }}>
     <KeyboardAvoidingView
@@ -145,7 +147,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
           </View>
         </View>
         )}
-        <View style={[styles.body, split && styles.bodySplit]}>{children}</View>
+        <View style={[styles.body, split && styles.bodySplit, column]}>{children}</View>
       </ScrollView>
       {keyboardOpen && cta ? (
         <View style={[styles.ctaBar, { backgroundColor: colors.background, borderTopColor: colors.separator }]}>{cta}</View>

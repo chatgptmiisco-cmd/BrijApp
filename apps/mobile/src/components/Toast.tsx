@@ -8,12 +8,13 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, StyleSheet, useWindowDimensions } from 'react-native';
 import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CheckCircle2, CircleAlert, Info } from 'lucide-react-native';
 import { elevation, radius, spacing } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
+import { TABLET_MIN_WIDTH } from '@/theme/layout';
 import { useTheme } from '@/theme/ThemeProvider';
 
 type Tone = 'info' | 'success' | 'error';
@@ -37,6 +38,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const counter = useRef(0);
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  // On a tablet the toast is a centred card, not a bar across the whole screen.
+  const wide = width >= TABLET_MIN_WIDTH ? { left: (width - 560) / 2, right: (width - 560) / 2 } : null;
 
   const show = useCallback((text: string, tone: Tone = 'info') => {
     if (timer.current) clearTimeout(timer.current);
@@ -77,6 +81,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           style={[
             styles.toast,
             { bottom: insets.bottom + 96, backgroundColor: colors.card, shadowColor: colors.text },
+            wide,
           ]}
         >
           <ToastIcon size={20} color={accent} strokeWidth={2.25} />

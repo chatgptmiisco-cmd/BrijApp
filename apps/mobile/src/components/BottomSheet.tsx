@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, spacing } from '@mera-braj/design-tokens';
 import { AppText } from '@/components/AppText';
 import { useMotion } from '@/theme/motion';
+import { useColumnStyle } from '@/theme/layout';
 import { useTheme } from '@/theme/ThemeProvider';
 
 interface BottomSheetProps {
@@ -34,6 +35,7 @@ export function BottomSheet({ visible, onClose, title, children }: BottomSheetPr
   const { reduced, spring, duration } = useMotion();
   const insets = useSafeAreaInsets();
   const { height: screenHeight } = useWindowDimensions();
+  const column = useColumnStyle(640);
 
   const [mounted, setMounted] = useState(visible);
   const [prevVisible, setPrevVisible] = useState(visible);
@@ -101,6 +103,7 @@ export function BottomSheet({ visible, onClose, title, children }: BottomSheetPr
                 styles.sheet,
                 { backgroundColor: colors.card, paddingBottom: insets.bottom + spacing.lg },
                 sheetStyle,
+                column,
               ]}
             >
               <View style={[styles.handle, { backgroundColor: colors.border }]} />
