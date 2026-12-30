@@ -130,9 +130,10 @@ export function BhaktiLibrary({ top }: { top: (count: string | undefined) => Rea
   const letters = useMemo(() => entries.flatMap((e, i) => (e.kind === 'letter' ? [{ letter: e.letter, index: i }] : [])), [entries]);
   const showRail = mode === 'prayers' && !prayCards && letters.length > 1;
 
+  // The page header stays pinned above the list (like the other pages); only the controls below it scroll with the content.
+  const pinned = top(!active.loading && !active.error && active.total > 0 ? t(mode === 'prayers' ? 'bhakti.count' : 'bhakti.trackCount', { n: active.total }) : undefined);
   const header = (
     <View style={styles.listHead}>
-      {top(!active.loading && !active.error && active.total > 0 ? t(mode === 'prayers' ? 'bhakti.count' : 'bhakti.trackCount', { n: active.total }) : undefined)}
       {lookups ? (
         <>
           <TourTarget id="bhakti.switch">
@@ -190,6 +191,8 @@ export function BhaktiLibrary({ top }: { top: (count: string | undefined) => Rea
   return (
     <View style={styles.fill}>
       <AppScreen scroll={false} padded={false}>
+        <View style={styles.pinned}>{pinned}</View>
+        <View style={styles.fill}>
         <FlatList
           // The number of columns cannot change on a live list, so each layout gets its own list.
           key={`${mode}-${twoColumns ? 2 : 1}-${mode === 'prayers' ? prayCards : recGrid}`}
@@ -230,6 +233,7 @@ export function BhaktiLibrary({ top }: { top: (count: string | undefined) => Rea
             ))}
           </View>
         ) : null}
+        </View>
       </AppScreen>
       <MiniPlayer />
     </View>
@@ -255,6 +259,7 @@ const Gap = () => <View style={{ height: spacing.md }} />;
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
+  pinned: { gap: spacing.md, paddingHorizontal: screenPadding, paddingBottom: spacing.sm },
   listHead: { gap: spacing.md, paddingBottom: spacing.md },
   listPad: { paddingHorizontal: screenPadding, paddingTop: spacing.sm, paddingBottom: MINI_PLAYER_SPACE + spacing.xl },
   column: { gap: spacing.md },

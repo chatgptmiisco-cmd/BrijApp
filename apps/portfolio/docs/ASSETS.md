@@ -68,8 +68,8 @@ file states "nothing here is reviewed by a person or field-verified", so the cou
 
 ## 5. Not available, on purpose
 
-- **Download.** The app is not on Google Play or the App Store. The closing section shows two disabled, labelled "Not yet published"
-  buttons and an early-access note. There is no sign-up form, because there is no backend to receive it.
+- **Download.** The mobile app is not on Google Play or the App Store. The closing section shows two disabled, labelled "Not yet published"
+  buttons, an active "Web App" button that opens https://maheshwariradhebraj.org/app/ in a new tab, and an early-access note. There is no sign-up form, because there is no backend to receive it.
 - **Audio.** No audio plays anywhere. The Shravan waveform is decorative and the section says stories are read aloud by the phone's own voice.
   No recorded audio is cleared for publication.
 - **Contact details and social links.** None are recorded in the repository, so none are shown.

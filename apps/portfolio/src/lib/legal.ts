@@ -9,7 +9,7 @@ import type { Locale } from './content';
 export type Slug = 'privacy' | 'terms' | 'child-safety' | 'delete-account';
 export const SLUGS: Slug[] = ['privacy', 'terms', 'child-safety', 'delete-account'];
 
-export const UPDATED = { en: '17 December 2026', hi: '17 दिसंबर 2026' } as const;
+export const UPDATED = { en: '30 December 2026', hi: '30 दिसंबर 2026' } as const;
 /** Owner-supplied; when empty the pages say the address will be published, instead of inventing one. */
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? '';
 
@@ -28,11 +28,17 @@ const en: Record<Slug, Doc> = {
         'Your name, if you enter it. It is kept only on your phone.',
         'Anything you create in the app: journeys (Yatra), sankalps, Naam Jap goals, Passport visits, photos, a profile picture and your bhajan recordings.',
       ] },
-      { h: 'What stays on your phone', p: ['Your journeys, sankalps, photos, profile picture, listening history, Passport visits and preferences are stored on your phone. The profile picture and name are not uploaded. Photos are not uploaded.'] },
-      { h: 'What is saved to your account', p: ['When you are signed in, the app saves your journeys (including the route points recorded during a journey) and your sankalps to your own account on our servers, so they can be kept safe. There is no separate switch for this. Your data is stored with Supabase, our database provider. Only you can read your own records.'] },
+      { h: 'What stays on your phone', p: ['Your journeys, sankalps, photos, profile picture, listening history, Passport visits and preferences are stored on your phone. Your name and the photos you add to your journeys are not uploaded. Your profile picture is the one exception: when you are signed in, it is also saved to your account (see below).'] },
+      { h: 'What is saved to your account', ul: [
+        'When you are signed in, the app saves your journeys (including the route points recorded during a journey) and your sankalps to your own account on our servers, so they can be kept safe. There is no separate switch for this.',
+        'When you are signed in, your profile picture is saved to your account, so it can be restored on a new phone. Choosing a new picture replaces it, and removing the picture deletes the saved copy.',
+        'If you manage a seva listing, the images and documents you add to it are uploaded to our servers. Listing images are shown publicly with the listing.',
+        'Your data is stored with Supabase, our database provider. Only you can read your own account records.',
+      ] },
       { h: 'Location', ul: [
         'During a journey the app records your position to measure distance and draw your route. This needs your permission and runs only while you record.',
-        '“Nearby places and distance” is optional and off until you turn it on. When on, the app uses your location all the time to count the distance you cover and to tell you which town you are in. It keeps distance per day, the town, and one last position that is overwritten. It keeps no route. This stays on your phone and is not uploaded.',
+        '“Nearby places and distance” is optional and off until you turn it on. When on, the app uses your location all the time to count the distance you cover and to tell you which town you are in. It keeps distance per day, the town, and one last position that is overwritten. It keeps no route. This distance, town and last position stay on your phone and are not uploaded.',
+        'To show sacred places near you, the app sends your current position to our servers with the request for nearby places, only while you use that screen with location on.',
         'You can turn location off at any time in the app or in your phone’s settings.',
       ] },
       { h: 'Basic activity signal', p: ['The app sends a small signal to our servers while it is open: a random app ID created on your phone, the platform, app version, phone operating system version, whether the app is active, and your push notification token if you turned notifications on. It does not contain your name, phone number, location or anything you write, and it is not linked to your account.'] },
@@ -177,11 +183,17 @@ const hi: Record<Slug, Doc> = {
         'आपका नाम, यदि आप दर्ज करें। यह केवल आपके फ़ोन में रहता है।',
         'ऐप में आप जो बनाते हैं: यात्राएँ (यात्रा), संकल्प, नाम जप लक्ष्य, पासपोर्ट यात्राएँ, फ़ोटो, प्रोफ़ाइल चित्र और आपकी भजन रिकॉर्डिंग।',
       ] },
-      { h: 'आपके फ़ोन में क्या रहता है', p: ['आपकी यात्राएँ, संकल्प, फ़ोटो, प्रोफ़ाइल चित्र, सुनने का इतिहास, पासपोर्ट यात्राएँ और पसंद आपके फ़ोन में रखी जाती हैं। प्रोफ़ाइल चित्र और नाम अपलोड नहीं होते। फ़ोटो भी अपलोड नहीं होते।'] },
-      { h: 'आपके खाते में क्या सहेजा जाता है', p: ['साइन इन होने पर ऐप आपकी यात्राएँ (यात्रा के दौरान दर्ज मार्ग-बिंदुओं सहित) और संकल्प हमारे सर्वर पर आपके अपने खाते में सहेजता है, ताकि वे सुरक्षित रहें। इसके लिए अलग स्विच नहीं है। आपका डेटा हमारे डेटाबेस प्रदाता Supabase पर रखा जाता है। आपके अपने रिकॉर्ड केवल आप पढ़ सकते हैं।'] },
+      { h: 'आपके फ़ोन में क्या रहता है', p: ['आपकी यात्राएँ, संकल्प, फ़ोटो, प्रोफ़ाइल चित्र, सुनने का इतिहास, पासपोर्ट यात्राएँ और पसंद आपके फ़ोन में रखी जाती हैं। आपका नाम और यात्राओं में जोड़े गए फ़ोटो अपलोड नहीं होते। प्रोफ़ाइल चित्र अपवाद है: साइन इन होने पर वह आपके खाते में भी सहेजा जाता है (नीचे देखें)।'] },
+      { h: 'आपके खाते में क्या सहेजा जाता है', ul: [
+        'साइन इन होने पर ऐप आपकी यात्राएँ (यात्रा के दौरान दर्ज मार्ग-बिंदुओं सहित) और संकल्प हमारे सर्वर पर आपके अपने खाते में सहेजता है, ताकि वे सुरक्षित रहें। इसके लिए अलग स्विच नहीं है।',
+        'साइन इन होने पर आपका प्रोफ़ाइल चित्र आपके खाते में सहेजा जाता है, ताकि नए फ़ोन पर वापस मिल सके। नया चित्र चुनने पर वह बदल जाता है, और चित्र हटाने पर सहेजी हुई प्रति हट जाती है।',
+        'यदि आप कोई सेवा प्रविष्टि संभालते हैं, तो उसमें जोड़ी गई छवियाँ और दस्तावेज़ हमारे सर्वर पर अपलोड होते हैं। प्रविष्टि की छवियाँ प्रविष्टि के साथ सार्वजनिक रूप से दिखती हैं।',
+        'आपका डेटा हमारे डेटाबेस प्रदाता Supabase पर रखा जाता है। आपके खाते के रिकॉर्ड केवल आप पढ़ सकते हैं।',
+      ] },
       { h: 'स्थान (लोकेशन)', ul: [
         'यात्रा के दौरान ऐप दूरी मापने और आपका मार्ग बनाने के लिए आपकी स्थिति दर्ज करता है। इसके लिए आपकी अनुमति चाहिए और यह केवल रिकॉर्डिंग के समय चलता है।',
-        '“आस-पास के स्थान और दूरी” वैकल्पिक है और आपके चालू करने तक बंद रहता है। चालू होने पर ऐप आपकी तय की गई दूरी गिनने और यह बताने के लिए कि आप किस नगर में हैं, हर समय स्थान का उपयोग करता है। यह प्रतिदिन की दूरी, नगर, और एक आख़िरी स्थिति रखता है जो हर बार बदल जाती है। कोई मार्ग नहीं रखा जाता। यह आपके फ़ोन में रहता है, अपलोड नहीं होता।',
+        '“आस-पास के स्थान और दूरी” वैकल्पिक है और आपके चालू करने तक बंद रहता है। चालू होने पर ऐप आपकी तय की गई दूरी गिनने और यह बताने के लिए कि आप किस नगर में हैं, हर समय स्थान का उपयोग करता है। यह प्रतिदिन की दूरी, नगर, और एक आख़िरी स्थिति रखता है जो हर बार बदल जाती है। कोई मार्ग नहीं रखा जाता। यह दूरी, नगर और आख़िरी स्थिति आपके फ़ोन में रहती है, अपलोड नहीं होती।',
+        'आपके पास के पवित्र स्थान दिखाने के लिए, स्थान चालू होने पर और केवल उस स्क्रीन के उपयोग के समय, ऐप आपकी वर्तमान स्थिति पास के स्थानों के अनुरोध के साथ हमारे सर्वर को भेजता है।',
         'आप ऐप में या फ़ोन की सेटिंग में कभी भी स्थान बंद कर सकते हैं।',
       ] },
       { h: 'बुनियादी गतिविधि संकेत', p: ['ऐप खुला होने पर हमारे सर्वर को एक छोटा संकेत भेजता है: आपके फ़ोन में बनी एक यादृच्छिक ऐप आईडी, प्लेटफ़ॉर्म, ऐप संस्करण, फ़ोन के ऑपरेटिंग सिस्टम का संस्करण, ऐप सक्रिय है या नहीं, और यदि आपने सूचनाएँ चालू की हैं तो आपका पुश टोकन। इसमें आपका नाम, फ़ोन नंबर, स्थान या आपका लिखा कुछ भी नहीं होता, और यह आपके खाते से जुड़ा नहीं होता।'] },
